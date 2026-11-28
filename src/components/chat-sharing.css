@@ -3,7 +3,7 @@
   --share-muted:#657985;
   --share-line:#dce6e9;
   --share-paper:#fff;
-  --share-soft:#eef5f3;
+  --share-soft:#eef0f5;
   box-sizing:border-box;
   width:min(620px,calc(100vw - 28px));
   max-height:calc(100dvh - 40px);
@@ -94,8 +94,8 @@
   background:transparent;
 }
 .td-sharing-dialog .td-sharing-primary {
-  border-color:#087f72;
-  background:#087f72;
+  border-color:#08307f;
+  background:#08307f;
   color:#fff;
 }
 .td-sharing-dialog .td-sharing-actions {
@@ -116,7 +116,7 @@
   cursor:default;
 }
 .td-sharing-dialog :is(button,input,textarea,select):focus-visible {
-  outline:3px solid #339d8870;
+  outline:3px solid #33569d70;
   outline-offset:3px;
 }
 .td-upload-preview {
@@ -194,7 +194,7 @@
   min-height:220px;
   padding:26px;
   border-radius:15px;
-  background:linear-gradient(130deg,#0d4b47,#24596d);
+  background:linear-gradient(130deg,#0d224b,#24596d);
   color:#fff !important;
   font-size:24px;
   font-weight:600;
@@ -238,11 +238,11 @@
   flex:0 0 48px;
   width:48px;
   height:48px;
-  border:2px solid #168d75;
+  border:2px solid #163e8d;
   border-radius:50%;
 }
 .td-status-list .is-viewed .td-status-ring {
-  border-color:#96aaa9;
+  border-color:#969daa;
 }
 .td-sharing-dialog .employee-avatar {
   width:38px;
@@ -268,7 +268,7 @@
   width:20px;
   height:20px;
   margin:0;
-  accent-color:#087f72;
+  accent-color:#08307f;
 }
 .td-status-viewers {
   display:grid;

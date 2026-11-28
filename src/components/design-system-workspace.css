@@ -354,15 +354,15 @@
 }
 
 .tds-hub .tds-status-published {
-  background: #163c36;
-  border-color: #388774;
-  color: #b0f0d7;
+  background: #16233c;
+  border-color: #385287;
+  color: #b0c5f0;
 }
 
 .tds-hub .tds-status-pending_approval {
-  background: #3d321b;
-  border-color: #8f7746;
-  color: #f5dc9d;
+  background: #1e2a3a;
+  border-color: #48658d;
+  color: #b8c6da;
 }
 
 .tds-hub .tds-status-archived {
@@ -636,7 +636,7 @@
 .tds-hub .tds-feedback {
   min-height: 24px;
   margin: 10px 0;
-  color: #9fdfd4;
+  color: #9fb4df;
   font-size: 14px;
 }
 
@@ -816,15 +816,15 @@
 }
 
 .tdkit-success {
-  background: #174333;
-  color: #c1f4da;
-  border-color: #569b7f;
+  background: #172643;
+  color: #c1d2f4;
+  border-color: #566d9b;
 }
 
 .tdkit-warning {
-  background: #45371b;
-  color: #ffe9ae;
-  border-color: #aa8b47;
+  background: #212d3f;
+  color: #cad4e3;
+  border-color: #52729f;
 }
 
 .tdkit-card {

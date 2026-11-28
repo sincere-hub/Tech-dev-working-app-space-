@@ -90,14 +90,14 @@
   text-transform: capitalize;
 }
 
-.td-build-state[data-state="success"] { background: #163e34; color: #adf2cb; }
+.td-build-state[data-state="success"] { background: #16233e; color: #adc4f2; }
 .td-build-state:is([data-state="failure"], [data-state="timed_out"]) {
   background: #512d3a;
   color: #ffc9cf;
 }
 .td-build-state:is([data-state="queued"], [data-state="in_progress"], [data-state="waiting"]) {
-  background: #49391e;
-  color: #ffe0a5;
+  background: #233144;
+  color: #c4d0e0;
 }
 
 .td-build-systems .td-build-failure { color: #ffc9cf; overflow-wrap: anywhere; }

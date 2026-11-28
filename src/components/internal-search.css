@@ -199,14 +199,14 @@
 
 .td-internal-search
   .suite-search-result[data-result-kind="task"] {
-  --search-accent: #a9e6d9;
+  --search-accent: #a9bde6;
   --search-tint: #284c4c;
 }
 
 .td-internal-search
   .suite-search-result[data-result-kind="notice"] {
-  --search-accent: #e7d09c;
-  --search-tint: #4c4332;
+  --search-accent: #aebed5;
+  --search-tint: #323d4c;
 }
 
 .td-search-result-icon {

@@ -4,7 +4,7 @@
   --calm-ink: #202c39;
   --calm-muted: #657382;
   --calm-line: #e2e8ed;
-  --calm-accent: #087f72;
+  --calm-accent: #08307f;
   --ink: #202c39;
   --muted: #657382;
   --line: #e2e8ed;
@@ -121,7 +121,7 @@
 
 .app-shell.organised-shell.calm-workspace
 .desktop-primary-nav .side-nav-item.active {
-  background: #e4f2ee;
+  background: #e4e9f2;
   color: var(--calm-accent);
 }
 
@@ -142,8 +142,8 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #d9eee8;
-  color: #24544b;
+  background: #d9e0ee;
+  color: #243454;
   box-shadow: none;
   font-weight: 700;
 }
@@ -184,8 +184,8 @@
 .app-shell.organised-shell.calm-workspace
 .account-panel :is(button, .account-role) {
   border-color: var(--calm-line);
-  background: #edf4f3;
-  color: #245b52;
+  background: #edeff4;
+  color: #24365b;
   box-shadow: none;
 }
 
@@ -532,8 +532,8 @@
   width: 42px;
   height: 44px;
   border-radius: 12px;
-  background: #e0f1ec;
-  color: #27675e;
+  background: #e0e6f1;
+  color: #273c67;
 }
 
 .calm-workspace .calm-notice-preview {
@@ -596,7 +596,7 @@
   justify-items: start;
   gap: 10px;
   padding: 27px 0;
-  color: #80938c;
+  color: #808693;
 }
 
 .calm-workspace .calm-empty :is(h2, h3) {
@@ -646,8 +646,8 @@
   border: 0;
   border-radius: 19px;
   background:
-    radial-gradient(ellipse at 100% 0, #0a7f7160, transparent 70%),
-    linear-gradient(120deg, #004d47, #08675c);
+    radial-gradient(ellipse at 100% 0, #0a317f60, transparent 70%),
+    linear-gradient(120deg, #001a4d, #082867);
   box-shadow: none;
   color: #fff;
 }
@@ -668,7 +668,7 @@
 
 .app-shell.organised-shell.calm-workspace .clock-eyebrow {
   margin: 0;
-  color: #e2f5ef;
+  color: #e2e8f5;
   font-size: 11px;
   letter-spacing: .06em;
 }
@@ -681,7 +681,7 @@
 }
 
 .app-shell.organised-shell.calm-workspace .clock-date {
-  color: #d2eae2;
+  color: #d2daea;
   font-size: 12px;
 }
 
@@ -697,17 +697,17 @@
   padding: 5px 10px;
   border: 0;
   border-radius: 50px;
-  background: #e0f3eb;
-  color: #184e43;
+  background: #e0e6f3;
+  color: #182a4e;
   font-size: 11px;
 }
 
 .app-shell.organised-shell.calm-workspace .clock-state i {
-  background: #839b91;
+  background: #838b9b;
 }
 
 .app-shell.organised-shell.calm-workspace .clock-state-live i {
-  background: #18ad79;
+  background: #184aad;
 }
 
 .app-shell.organised-shell.calm-workspace .clock-state i::before,
@@ -723,11 +723,11 @@
   gap: 12px;
   margin-top: 20px;
   padding-top: 17px;
-  border-top: 1px solid #d8f4ed40;
+  border-top: 1px solid #d8e1f440;
 }
 
 .app-shell.organised-shell.calm-workspace .clock-hours-label {
-  color: #d8eee6;
+  color: #d8dfee;
   font-size: 11px;
 }
 
@@ -743,8 +743,8 @@
   padding: 10px 16px;
   border: 0;
   border-radius: 11px;
-  background: #d9f0e8;
-  color: #194e44;
+  background: #d9e1f0;
+  color: #192b4e;
   box-shadow: none;
   font-size: 13px;
 }
@@ -758,8 +758,8 @@
   right: -130px;
   opacity: .45;
   box-shadow:
-    0 0 0 35px #c6f3e50c,
-    0 0 0 70px #c6f3e508;
+    0 0 0 35px #c6d5f30c,
+    0 0 0 70px #c6d5f308;
 }
 
 /* More tools */
@@ -819,8 +819,8 @@
 .drawer-pages button[aria-current],
 .app-shell.organised-shell.calm-workspace
 .drawer-group button[aria-current] {
-  background: #e0eee9;
-  color: #076c60;
+  background: #e0e5ee;
+  color: #07296c;
 }
 
 .app-shell.organised-shell.calm-workspace
@@ -866,9 +866,9 @@
 }
 
 .app-shell.organised-shell.calm-workspace .metric-chip {
-  border-color: #d5e4df;
-  background: #eaf3ef;
-  color: #336357;
+  border-color: #d5dae4;
+  background: #eaedf3;
+  color: #334363;
 }
 
 .app-shell.organised-shell.calm-workspace
@@ -928,8 +928,8 @@
   .tdaf-icon
 ) {
   border-color: #d1dfdf;
-  background: #eef4f2;
-  color: #36645a;
+  background: #eef0f4;
+  color: #364564;
 }
 
 .app-shell.organised-shell.calm-workspace .tdtb-priority > i {
@@ -941,11 +941,11 @@
 }
 
 .app-shell.organised-shell.calm-workspace .tdtb-progress {
-  background: #e5ecea;
+  background: #e5e7ec;
 }
 
 .app-shell.organised-shell.calm-workspace .tdtb-progress > span {
-  background: #4b9b86;
+  background: #4b669b;
 }
 
 .app-shell.organised-shell.calm-workspace
@@ -957,7 +957,7 @@
 
 .app-shell.organised-shell.calm-workspace .tdaf-submit {
   border: 0;
-  background: #087f72;
+  background: #08307f;
   color: #fff;
   box-shadow: none;
 }
@@ -1026,14 +1026,14 @@
 .td-chat .td-chat-tabs button[aria-pressed="true"],
 .app-shell.organised-shell.calm-workspace
 .td-chat .td-chat-contact.is-active {
-  border-color: #c8dfd9;
-  background: #e2f0eb;
-  color: #176556;
+  border-color: #c8d0df;
+  background: #e2e7f0;
+  color: #173165;
 }
 
 .app-shell.organised-shell.calm-workspace
 .td-chat .td-chat-contact:hover {
-  background: #edf4f2;
+  background: #edeff4;
 }
 
 .app-shell.organised-shell.calm-workspace .td-chat :is(
@@ -1067,8 +1067,8 @@
 
 .app-shell.organised-shell.calm-workspace
 .td-chat .is-mine > .td-chat-bubble {
-  border-color: #cee2db;
-  background: #e1f0e9;
+  border-color: #ced5e2;
+  background: #e1e6f0;
 }
 
 .app-shell.organised-shell.calm-workspace
@@ -1083,47 +1083,47 @@
 
 .app-shell.organised-shell.calm-workspace
 .td-chat :is(.td-chat-send, .td-chat-voice-control > button) {
-  border-color: #087f72;
-  background: #087f72;
+  border-color: #08307f;
+  background: #08307f;
   color: #fff;
 }
 
 .app-shell.organised-shell.calm-workspace
 .td-chat :is(.td-chat-day span, .td-reply-composer, .td-reply-quote) {
-  border-color: #c9dfd6;
-  background: #e4efea;
-  color: #3c665a;
+  border-color: #c9d0df;
+  background: #e4e8ef;
+  color: #3c4a66;
   box-shadow: none;
 }
 
 .app-shell.organised-shell.calm-workspace
 .td-chat .td-reply-quote > strong {
-  color: #24685c;
+  color: #243b68;
 }
 
 .app-shell.organised-shell.calm-workspace
 .td-chat .td-reply-quote > span {
-  color: #4b665d;
+  color: #4b5466;
 }
 
 .app-shell.organised-shell.calm-workspace
 .td-chat .td-chat-bubble footer button {
-  color: #4e6a61;
+  color: #4e576a;
 }
 
 /* Focus, feedback and mobile navigation */
 
 .app-shell.organised-shell.calm-workspace
 :is(button, a, input, select, textarea, summary):focus-visible {
-  outline: 3px solid #138c794d;
+  outline: 3px solid #133b8c4d;
   outline-offset: 3px;
 }
 
 .app-shell.organised-shell.calm-workspace .toast {
-  border-color: #bdd9d1;
-  background: #e5f3ed;
-  color: #1d5547;
-  box-shadow: 0 6px 24px #1c554419;
+  border-color: #bdc6d9;
+  background: #e5eaf3;
+  color: #1d3055;
+  box-shadow: 0 6px 24px #1c2f5519;
 }
 
 @media (max-width: 900px) {

@@ -15,18 +15,18 @@
 }
 
 [data-module-id="platform.build-systems"] {
-  --td-dev-accent: #e9cc95;
-  --td-dev-tint: #49412e;
+  --td-dev-accent: #abbcd3;
+  --td-dev-tint: #2e3949;
 }
 
 [data-module-id="platform.code-review"] {
-  --td-dev-accent: #a1e4dc;
+  --td-dev-accent: #a1b7e4;
   --td-dev-tint: #284b4d;
 }
 
 [data-module-id="platform.testing"] {
-  --td-dev-accent: #b4e8c6;
-  --td-dev-tint: #2b4b3f;
+  --td-dev-accent: #b4c5e8;
+  --td-dev-tint: #2b364b;
 }
 
 [data-module-id="platform.deployments"] {
@@ -210,7 +210,7 @@
 
 .suite-group[data-suite-group="platform"]
   .provider-needed {
-  color: #e2cd9f;
+  color: #acbdd4;
 }
 
 /* Individual tool heading */
@@ -292,10 +292,10 @@
   gap: 11px;
   margin: 0 0 18px;
   padding: 13px 15px;
-  border: 1px solid #796b4e;
+  border: 1px solid #4e6079;
   border-radius: 12px;
   background: #37352b;
-  color: #dfd2b5;
+  color: #b9c7db;
   font-size: 12px;
   line-height: 1.75;
 }
@@ -308,7 +308,7 @@
 .td-developer-workspace .suite-provider-note strong {
   display: block;
   margin-bottom: 3px;
-  color: #f0e0bb;
+  color: #c8d3e3;
   font-size: 12px;
 }
 

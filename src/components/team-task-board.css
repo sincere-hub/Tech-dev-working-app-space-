@@ -163,7 +163,7 @@
   border: 1px solid #7088a6;
   border-radius: 7px;
   background: #102037;
-  color: #d9ffe9;
+  color: #d9e6ff;
   cursor: pointer;
 }
 
@@ -175,8 +175,8 @@
 }
 
 .td-task-board .tdtb-check.is-done {
-  border-color: #78bfa0;
-  background: #245c4a;
+  border-color: #7890bf;
+  background: #24375c;
 }
 
 .td-task-board .tdtb-check:disabled {
@@ -326,9 +326,9 @@
 }
 
 .td-task-board .tdtb-priority.is-high {
-  border-color: #9e7950;
-  background: #423324;
-  color: #ffe0ac;
+  border-color: #51719d;
+  background: #243142;
+  color: #c8d3e3;
 }
 
 .td-task-board .tdtb-status-in_progress {
@@ -338,9 +338,9 @@
 }
 
 .td-task-board .tdtb-status-done {
-  border-color: #5d9e85;
-  background: #244536;
-  color: #bcf2d8;
+  border-color: #5d739e;
+  background: #242f45;
+  color: #bccef2;
 }
 
 .td-task-board .tdtb-select {

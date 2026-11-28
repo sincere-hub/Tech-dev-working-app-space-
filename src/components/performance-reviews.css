@@ -273,8 +273,8 @@
 }
 
 .td-reviews .pr-steps [data-done="true"] {
-  background: #e4f4ec;
-  color: #235f43;
+  background: #e4e9f4;
+  color: #23375f;
 }
 
 .td-reviews .pr-answers {
@@ -311,8 +311,8 @@
 }
 
 .td-reviews .pr-success {
-  background: #e5f3ec;
-  color: #245c45;
+  background: #e5eaf3;
+  color: #24375c;
 }
 
 .td-reviews .pr-empty {

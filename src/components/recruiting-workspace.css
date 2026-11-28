@@ -13,7 +13,7 @@
   line-height: 1.6;
   background:
     radial-gradient(ellipse at 100% 0, #ceecf4, transparent 60%),
-    linear-gradient(145deg, #eaf2fc, #f5fafc 55%, #e9f4f3);
+    linear-gradient(145deg, #eaf2fc, #f5fafc 55%, #e9edf4);
 }
 
 .td-recruiting :is(h2, h3, h4, p) {
@@ -52,7 +52,7 @@
   border: 1px solid #34617b;
   border-radius: 17px;
   background:
-    radial-gradient(ellipse at 100% 0, #3b9b9480, transparent 65%),
+    radial-gradient(ellipse at 100% 0, #3b5b9b80, transparent 65%),
     linear-gradient(115deg, #10263f, #1d566d);
 }
 
@@ -78,7 +78,7 @@
 }
 
 .td-recruiting .rc-hero .rc-kicker {
-  color: #b2eee8;
+  color: #b2c6ee;
 }
 
 .td-recruiting .rc-panel {
@@ -328,8 +328,8 @@
 }
 
 .td-recruiting .rc-success {
-  background: #e3f3eb;
-  color: #235c43;
+  background: #e3e8f3;
+  color: #23365c;
 }
 
 .td-recruiting summary {

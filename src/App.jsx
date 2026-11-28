@@ -1,3 +1,4 @@
+import CompanyNoticeBell from './components/CompanyNoticeBell.jsx';
 import DesktopDashboard, {useDesktopMode} from "./components/DesktopDashboard.jsx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
@@ -64,7 +65,7 @@ import {
   clearStartupAvatarCache,
 } from "./startup-experience.jsx";
 import { CalmTasks } from "./components/CalmWorkspace.jsx";
-import AppearanceSettings from "./components/AppearanceSettings.jsx";
+
 
 
 const navigation = [
@@ -2125,7 +2126,9 @@ if (!session) return <AuthScreen />;
         <header className="topbar">
           <div className="topbar-left"><button className="icon-button menu-trigger" aria-label="Open menu" aria-expanded={mobileMenuOpen} aria-controls="workspace-menu" onClick={toggleNavigation}><Menu size={21} /></button><Brand compact /><span className="desktop-page-name">{heading}</span></div>
           <nav className="desktop-primary-nav" aria-label="Primary navigation">{navigation.filter(item => ["overview", "tasks", "attendance"].includes(item.id)).map(item => <NavItem key={item.id} item={item} active={activeView === item.id} onClick={() => navigate(item.id)} />)}</nav>
-          <div className="topbar-right"><button type="button" className="top-avatar td-profile-trigger" aria-label="Open your profile" onClick={openProfile}>
+          <div className="topbar-right">
+<CompanyNoticeBell userId={userId} noticesOpen={activeView === 'notices'} announcements={announcements} loading={dataLoading} onOpen={() => navigate('notices')} />
+<button type="button" className="top-avatar td-profile-trigger" aria-label="Open your profile" onClick={openProfile}>
  <span>{initials(displayName)}</span>{avatarSrc && <img key={avatarSrc} src={avatarSrc} alt="" onError={event => { event.currentTarget.hidden = true; }} />}
  </button></div>
         </header>
@@ -2360,7 +2363,7 @@ async function choosePhoto(event) {
         <strong className="account-name">{name}</strong>
         <span className="account-email">{email}</span>
         <span className="account-role">{role || "employee"}</span>
-        <AppearanceSettings />
+        {null}
 
 {role === "admin" && (
   <label className="account-feature-toggle">

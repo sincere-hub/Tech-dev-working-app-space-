@@ -54,7 +54,7 @@
 #root .app-shell .td-idp-v2 .td-idp-v2-tabs {
   gap:0;
   padding:0;
-  background:#e7f0e9;
+  background:#e7eaf0;
 }
 
 #root .app-shell .td-idp-v2 .td-idp-v2-tabs button {
@@ -81,11 +81,11 @@
 #root .app-shell:has(.td-idp-v2) .page-navigation {
   margin:0;
   padding:6px 16px;
-  background:#174b31;
+  background:#17284b;
 }
 
 #root .app-shell:has(.td-idp-v2) .page-back-button {
-  color:#e4f5e9;
+  color:#e4eaf5;
 }
 
 @media(max-width:767px){

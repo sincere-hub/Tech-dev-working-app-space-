@@ -178,13 +178,13 @@
   font-weight: 700;
 }
 .td-benefits .bf-pill[data-state="reviewing"] {
-  background: #fff0d4;
-  color: #79500f;
+  background: #e3e8f0;
+  color: #2e405a;
 }
 .td-benefits .bf-pill[data-state="answered"],
 .td-benefits .bf-pill[data-state="closed"] {
-  background: #e4f4ec;
-  color: #235f43;
+  background: #e4e9f4;
+  color: #23375f;
 }
 
 .td-benefits summary {
@@ -284,7 +284,7 @@
   background: #fcecee;
   color: #8f2935;
 }
-.td-benefits .bf-notice { background: #e5f3ec; color: #245c45; }
+.td-benefits .bf-notice { background: #e5eaf3; color: #24375c; }
 .td-benefits .bf-empty {
   display: grid;
   justify-items: center;
@@ -362,13 +362,13 @@
 }
 
 .td-benefits .bf-pill[data-state="approved"] {
-  background: #e4f4ec;
-  color: #235f43;
+  background: #e4e9f4;
+  color: #23375f;
 }
 
 .td-benefits .bf-pill[data-state="pending"] {
-  background: #fff0d4;
-  color: #79500f;
+  background: #e3e8f0;
+  color: #2e405a;
 }
 
 .td-benefits .bf-pill[data-state="declined"] {

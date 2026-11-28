@@ -1,25 +1,25 @@
 /* Richer clock card */
 
 .app-shell.organised-shell.calm-workspace .clock-card {
-  border: 1px solid #54c9ab40;
+  border: 1px solid #547bc940;
 
   background:
     radial-gradient(
       ellipse at 100% 0%,
-      #3ed2b226,
+      #3e6fd226,
       transparent 65%
     ),
     linear-gradient(
       118deg,
-      #032d29 0%,
-      #06594b 35%,
-      #0b7864 68%,
+      #03112d 0%,
+      #062259 35%,
+      #0b2f78 68%,
       #0b3f5c 100%
     );
 
   box-shadow:
-    0 12px 28px #064c3d17,
-    inset 0 1px 0 #c3ffec26;
+    0 12px 28px #061d4c17,
+    inset 0 1px 0 #c3d7ff26;
 }
 
 /* Clock in/out button */
@@ -29,20 +29,20 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #effff5a6;
+  border: 1px solid #eff4ffa6;
 
   background: linear-gradient(
     115deg,
-    #c6f0dc,
-    #eafff3 52%,
-    #caeee7
+    #c6d4f0,
+    #eaf1ff 52%,
+    #cad6ee
   );
 
-  color: #124839;
+  color: #122448;
 
   box-shadow:
     inset 0 1px 0 #fff8,
-    0 3px 10px #002b2726;
+    0 3px 10px #000e2b26;
 }
 
 /* Diagonal light sweep */
@@ -188,8 +188,8 @@ input.td-theme-switch::after {
 
 .app-shell.organised-shell.calm-workspace
 input.td-theme-switch:checked {
-  border-color: #087f72;
-  background: #087f72;
+  border-color: #08307f;
+  background: #08307f;
 }
 
 .app-shell.organised-shell.calm-workspace
@@ -204,7 +204,7 @@ input.td-theme-switch:checked::after {
   --calm-ink: #e6edf3;
   --calm-muted: #a5b3c0;
   --calm-line: #2c3b48;
-  --calm-accent: #75d6ba;
+  --calm-accent: #7595d6;
   --ink: #e6edf3;
   --muted: #a5b3c0;
   --line: #2c3b48;
@@ -251,7 +251,7 @@ input.td-theme-switch:checked::after {
 :root[data-techdev-theme="dark"]
 .app-shell.organised-shell.calm-workspace
 .mobile-nav-item.active {
-  color: #75d6ba !important;
+  color: #7595d6 !important;
 }
 
 :root[data-techdev-theme="dark"]
@@ -267,14 +267,14 @@ input.td-theme-switch:checked::after {
 :root[data-techdev-theme="dark"]
 .app-shell.organised-shell.calm-workspace
 :is(.calm-action, .calm-check[aria-pressed="true"]) {
-  color: #123c31;
+  color: #12203c;
 }
 
 :root[data-techdev-theme="dark"]
 .app-shell.organised-shell.calm-workspace
 .topbar .account-menu > .account-trigger {
-  background: #23443f;
-  color: #bcebdc;
+  background: #232e44;
+  color: #bccceb;
 }
 
 :root[data-techdev-theme="dark"]
@@ -342,15 +342,15 @@ input.td-theme-switch:checked::after {
   .drawer-pages button[aria-current],
   .drawer-group button[aria-current]
 ) {
-  border-color: #34574e;
-  background: #213f38;
-  color: #a8e3cf;
+  border-color: #344057;
+  background: #212b3f;
+  color: #a8bce3;
 }
 
 :root[data-techdev-theme="dark"]
 .app-shell.organised-shell.calm-workspace
 :is(.calm-in-progress, .calm-task-open .calm-in-progress) {
-  color: #75d6ba;
+  color: #7595d6;
 }
 
 /* Attendance and manager task board */
@@ -384,9 +384,9 @@ input.td-theme-switch:checked::after {
   .tdtb-check,
   .tdaf-icon
 ) {
-  border-color: #34574e;
-  background: #213f38;
-  color: #b9e4d5;
+  border-color: #344057;
+  background: #212b3f;
+  color: #b9c7e4;
 }
 
 :root[data-techdev-theme="dark"]
@@ -443,9 +443,9 @@ input.td-theme-switch:checked::after {
   .td-reply-composer,
   .td-reply-quote
 ) {
-  border-color: #34574e;
-  background: #213f38;
-  color: #b9e4d5;
+  border-color: #344057;
+  background: #212b3f;
+  color: #b9c7e4;
 }
 
 :root[data-techdev-theme="dark"]
@@ -455,7 +455,7 @@ input.td-theme-switch:checked::after {
   .td-reply-quote > span,
   .td-chat-bubble footer button
 ) {
-  color: #b9d8cb;
+  color: #b9c3d8;
 }
 
 /* Feedback */
@@ -468,9 +468,9 @@ input.td-theme-switch:checked::after {
 
 :root[data-techdev-theme="dark"]
 .app-shell.organised-shell.calm-workspace .toast {
-  border-color: #34574e;
-  background: #213f38;
-  color: #d3f0e3;
+  border-color: #344057;
+  background: #212b3f;
+  color: #d3ddf0;
 }
 
 /* Dedicated HR tools, when present */
@@ -556,7 +556,7 @@ input.td-theme-switch:checked::after {
   .rc-candidate[aria-pressed="true"],
   .pr-review-choice[aria-pressed="true"]
 ) {
-  border-color: #41695c;
-  background: #213f38;
-  color: #c0eadc;
+  border-color: #414e69;
+  background: #212b3f;
+  color: #c0ceea;
 }

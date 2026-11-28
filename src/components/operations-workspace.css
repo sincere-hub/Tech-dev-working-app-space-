@@ -130,14 +130,14 @@
 
 .td-operations [data-status="done"],
 .td-operations [data-health="Responding"] > span {
-  background: #e5f6ed;
-  color: #126140;
+  background: #e5ebf6;
+  color: #122c61;
 }
 
 .td-operations [data-status="in_progress"],
 .td-operations [data-health="Redirect"] > span {
-  background: #fff1d5;
-  color: #75500e;
+  background: #e3e9f1;
+  color: #2d3e56;
 }
 
 .td-operations :is([data-health="HTTP error"], [data-health="Unreachable"], [data-health="Timed out"]) > span {

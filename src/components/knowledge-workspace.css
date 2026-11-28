@@ -1,8 +1,8 @@
 /* One consistent, readable palette for Docs & Wiki. */
 body #root .app-shell .td-knowledge.td-knowledge-compact {
- --knowledge-text:#183e2b;
- --knowledge-muted:#526c5a;
- --knowledge-border:#d9e5dc;
+ --knowledge-text:#18253e;
+ --knowledge-muted:#525b6c;
+ --knowledge-border:#d9dde5;
  color:var(--knowledge-text);
  color-scheme:light;
  background:#fff;
@@ -24,12 +24,12 @@ body #root .app-shell .td-knowledge-compact [hidden] {
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-heading {
  display:flex;align-items:center;gap:14px;margin:0;padding:22px;
- background:linear-gradient(120deg,#123c2b,#225c40);
+ background:linear-gradient(120deg,#12203c,#22355c);
  border:0;border-radius:0;color:#fff;
 }
 body #root .app-shell .td-knowledge-compact
 .td-knowledge-heading :is(h1,p) {
- margin:3px 0;color:#f4fff7;
+ margin:3px 0;color:#f4f8ff;
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-heading h1 {
  font-size:27px;letter-spacing:-.03em;
@@ -39,7 +39,7 @@ body #root .app-shell .td-knowledge-compact .td-knowledge-heading p {
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-heading-icon {
  display:grid;place-items:center;flex:0 0 44px;height:44px;
- background:#ffffff16;border-radius:10px;color:#ffd198;
+ background:#ffffff16;border-radius:10px;color:#bbc9dc;
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-layout {
  display:grid;grid-template-columns:200px minmax(0,1fr);
@@ -47,19 +47,19 @@ body #root .app-shell .td-knowledge-compact .td-knowledge-layout {
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-sidebar {
  margin:0;padding:12px 0;border:0;border-radius:0;
- background:#153e2c;color:#ecf8f0;
+ background:#15233e;color:#ecf0f8;
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-sidebar nav {
  display:grid;gap:0;
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-nav-label {
- padding:10px 16px;color:#d1e6d8;
+ padding:10px 16px;color:#d1d8e6;
  font-size:10px;letter-spacing:.12em;
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-nav-item {
  display:flex;align-items:center;gap:10px;width:100%;
  padding:15px 14px;min-height:64px;background:transparent;
- color:#effbf3;border:0;border-radius:0;text-align:left;
+ color:#eff3fb;border:0;border-radius:0;text-align:left;
 }
 body #root .app-shell .td-knowledge-compact
 .td-knowledge-nav-item > span {
@@ -74,8 +74,8 @@ body #root .app-shell .td-knowledge-compact .td-knowledge-nav-item small {
 }
 body #root .app-shell .td-knowledge-compact
 .td-knowledge-nav-item[aria-current] {
- background:#fff;color:#234d35;
- box-shadow:inset 3px 0 #f4b265;
+ background:#fff;color:#23314d;
+ box-shadow:inset 3px 0 #92a8c7;
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-help {
  display:none;
@@ -85,26 +85,26 @@ body #root .app-shell .td-knowledge-compact .td-knowledge-content {
 }
 body #root .app-shell .td-knowledge-compact .td-knowledge-breadcrumb {
  display:flex;align-items:center;gap:8px;padding:12px 18px;
- background:#f2f7ef;color:#42634c;
- border-bottom:1px solid #d9e5dc;font-size:11px;
+ background:#eff2f7;color:#424d63;
+ border-bottom:1px solid #d9dde5;font-size:11px;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs {
- min-width:0;margin:0;padding:0;gap:0;background:#fff;color:#183e2b;
+ min-width:0;margin:0;padding:0;gap:0;background:#fff;color:#18253e;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(h1,h2,h3,h4,p,li,dt,dd,label,small,span,strong):not(.td-file-type-icon) {
- color:#234b34;-webkit-text-fill-color:currentColor;opacity:1;
+ color:#23304b;-webkit-text-fill-color:currentColor;opacity:1;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(.ld-hero,.ld-library,.ld-reader,.ld-editor,.ld-paper,
 .ld-management,.record-discussion,.comment-list article,.td-wiki-summary) {
  min-width:0;margin:0;padding:18px;background:#fff;
- background-image:none;color:#234b34;
- border:1px solid #dce7df;border-radius:0;box-shadow:none;
+ background-image:none;color:#23304b;
+ border:1px solid #dce0e7;border-radius:0;box-shadow:none;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-hero {
  display:flex;align-items:center;flex-wrap:wrap;
- gap:12px;background:#f8fbf6;
+ gap:12px;background:#f6f8fb;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-hero h1 {
  margin:0;font-size:19px;
@@ -113,7 +113,7 @@ body #root .app-shell .td-knowledge-compact .legion-docs .ld-hero p {
  display:none;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-eyebrow {
- font-size:10px;letter-spacing:.1em;color:#4c6f55;
+ font-size:10px;letter-spacing:.1em;color:#4c586f;
 }
 body #root .app-shell .td-knowledge-compact
 .legion-docs .ld-library-heading {
@@ -125,7 +125,7 @@ body #root .app-shell .td-knowledge-compact .legion-docs h2 {
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(.lf-summary,.lf-access,.ld-byline,.ld-status) {
- margin:8px 0;font-size:11px;color:#526c5a;line-height:1.6;
+ margin:8px 0;font-size:11px;color:#525b6c;line-height:1.6;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-filters {
  display:flex;align-items:center;flex-wrap:wrap;
@@ -134,14 +134,14 @@ body #root .app-shell .td-knowledge-compact .legion-docs .ld-filters {
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-search {
  display:flex;align-items:center;flex:1;gap:8px;
  min-width:min(100%,200px);padding:0 10px;
- background:#fff;color:#52705b;
- border:1px solid #bdd1c3;border-radius:7px;
+ background:#fff;color:#525c70;
+ border:1px solid #bdc4d1;border-radius:7px;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(input,select,textarea) {
  min-width:0;max-width:100%;min-height:42px;padding:9px 11px;
- background:#fff;color:#183e2b;-webkit-text-fill-color:#183e2b;
- border:1px solid #bdd1c3;border-radius:7px;
+ background:#fff;color:#18253e;-webkit-text-fill-color:#18253e;
+ border:1px solid #bdc4d1;border-radius:7px;
  font:inherit;font-size:14px;box-shadow:none;
 }
 body #root .app-shell .td-knowledge-compact
@@ -150,14 +150,14 @@ body #root .app-shell .td-knowledge-compact
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(input,textarea)::placeholder {
- color:#607868;-webkit-text-fill-color:#607868;opacity:1;
+ color:#606878;-webkit-text-fill-color:#606878;opacity:1;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs option {
- background:#fff;color:#183e2b;
+ background:#fff;color:#18253e;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(input[type=checkbox],input[type=radio]) {
- width:17px;min-height:17px;accent-color:#2e7750;
+ width:17px;min-height:17px;accent-color:#2e4677;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-fields {
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -168,14 +168,14 @@ body #root .app-shell .td-knowledge-compact .legion-docs .ld-wide {
 }
 body #root .app-shell .td-knowledge-compact .legion-docs button {
  min-height:40px;padding:8px 12px;
- border:1px solid #c4d7ca;border-radius:7px;
- background:#f3f8f0;color:#285238;
+ border:1px solid #c4cad7;border-radius:7px;
+ background:#f0f3f8;color:#283652;
  font:inherit;font-size:12px;cursor:pointer;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(.ld-primary,.td-wiki-save) {
- background:linear-gradient(125deg,#ffd298,#f3b264);
- border-color:#e8b677;color:#51330e;
+ background:linear-gradient(125deg,#bbc9dc,#91a7c6);
+ border-color:#96abc9;color:#202d3f;
 }
 body #root .app-shell .td-knowledge-compact
 .legion-docs button:disabled {
@@ -183,14 +183,14 @@ body #root .app-shell .td-knowledge-compact
 }
 body #root .app-shell .td-knowledge-compact
 :is(button,a,input,select,textarea,summary):focus-visible {
- outline:3px solid #3c8661;outline-offset:3px;
+ outline:3px solid #3c5586;outline-offset:3px;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs a {
- color:#176944;text-underline-offset:3px;
+ color:#173269;text-underline-offset:3px;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs
 :is(.ld-tag,.ld-status,.td-wrs-status) {
- background:#fff0d8;color:#6a471c;border-color:#ecd2ac;
+ background:#e5eaf2;color:#2e3f58;border-color:#bcc9dc;
  border-radius:5px;padding:3px 7px;font-size:10px;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-grid {
@@ -200,7 +200,7 @@ body #root .app-shell .td-knowledge-compact .legion-docs .ld-grid {
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-card {
  min-width:0;margin:0;padding:14px;background:#fff;background-image:none;
- border:1px solid #dce7df;border-radius:0;box-shadow:none;transform:none;
+ border:1px solid #dce0e7;border-radius:0;box-shadow:none;transform:none;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-card::before,
 body #root .app-shell .td-knowledge-compact .legion-docs .ld-card::after {
@@ -219,11 +219,11 @@ body #root .app-shell .td-knowledge-compact .legion-docs .ld-excerpt {
 }
 body #root .app-shell .td-knowledge-compact
 .legion-docs .ld-article-body :is(p,li) {
- font-size:14px;line-height:1.85;color:#294a35;
+ font-size:14px;line-height:1.85;color:#29344a;
 }
 body #root .app-shell .td-knowledge-compact
 .legion-docs .ld-article-body h3 {
- font-size:17px;color:#183e2b;
+ font-size:17px;color:#18253e;
 }
 
 /* Uploaded files: compact rows. */
@@ -240,11 +240,11 @@ body #root .app-shell .td-knowledge-compact .td-compact-file >
 :is(.td-file-type-icon,.td-compact-file-icon) {
  grid-column:1;grid-row:1;display:grid;place-items:center;
  align-content:center;gap:3px;width:36px;min-width:36px;height:44px;
- margin:0;border:1px solid #cbdccf;border-radius:7px;
+ margin:0;border:1px solid #cbd1dc;border-radius:7px;
 }
 body #root .app-shell .td-knowledge-compact
 .td-compact-file > .td-compact-file-icon {
- background:#edf5ef;color:#2e6950;
+ background:#edf0f5;color:#2e4269;
 }
 body #root .app-shell .td-knowledge-compact
 .td-compact-file > .td-file-type-icon svg {
@@ -268,11 +268,11 @@ body #root .app-shell .td-knowledge-compact .td-compact-file-copy p {
 }
 body #root .app-shell .td-knowledge-compact
 .td-compact-file-copy p span {
- color:#536f5c;
+ color:#535c6f;
 }
 body #root .app-shell .td-knowledge-compact
 .td-compact-file-copy > small {
- display:block;margin-top:3px;color:#8b4a20;font-size:11px;
+ display:block;margin-top:3px;color:#3a5171;font-size:11px;
 }
 body #root .app-shell .td-knowledge-compact
 .legion-files .td-compact-file > footer {
@@ -300,7 +300,7 @@ body #root .app-shell .td-knowledge-compact .legion-docs
  color:#8a3926;
 }
 body #root .app-shell .td-knowledge-compact .legion-docs .lf-success {
- padding:12px;background:#edf7ec;color:#285937;
+ padding:12px;background:#ecf0f7;color:#283859;
 }
 
 @media(max-width:760px) {

@@ -63,7 +63,7 @@
 
 .td-code-facts > div > span { color: #b9cde1; font-size: .8rem; }
 .td-code-facts [data-ci] { text-transform: capitalize; }
-.td-code-facts [data-ci="success"] { color: #89e4aa; }
+.td-code-facts [data-ci="success"] { color: #89a7e4; }
 .td-code-facts [data-ci="failure"] { color: #ffb1a9; }
 
 .td-code-tools input {
@@ -207,7 +207,7 @@
 }
 
 .td-code-catalog .td-code-facts [data-ci="success"] {
-  color: #17623d;
+  color: #173062;
 }
 
 .td-code-catalog .td-code-facts [data-ci="failure"],
@@ -220,8 +220,8 @@
   outline-offset: 3px;
 }
 .td-code-catalog .td-pipeline-status[data-result="success"] {
-  background: #e0f3e8;
-  color: #17623d;
+  background: #e0e6f3;
+  color: #173062;
 }
 
 .td-code-catalog .td-pipeline-status:is(
@@ -237,6 +237,6 @@
   [data-result="in_progress"],
   [data-result="waiting"]
 ) {
-  background: #fff0ce;
-  color: #6b480d;
+  background: #dfe5ee;
+  color: #29394f;
 }

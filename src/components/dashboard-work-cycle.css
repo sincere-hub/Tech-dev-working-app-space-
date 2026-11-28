@@ -14,7 +14,7 @@
 .td-work-cycle h2{margin:5px 0;font-size:21px}
 .td-cycle-eyebrow{
   margin:0;font-size:10px;letter-spacing:.12em;
-  font-weight:700;color:#087b72;
+  font-weight:700;color:#082e7b;
 }
 .td-work-cycle>header>span{
   font-size:12px;color:var(--calm-muted);
@@ -58,7 +58,7 @@
   font-variant-numeric:tabular-nums;
 }
 .td-cycle-totals i{
-  width:9px;height:9px;border-radius:3px;background:#0abda5;
+  width:9px;height:9px;border-radius:3px;background:#0a46bd;
 }
 .td-cycle-totals>div+div i{background:#ea6072}
 .td-cycle-note{
@@ -71,7 +71,7 @@
   background:linear-gradient(125deg,#1c3443,#122c32);
 }
 :root[data-techdev-theme=dark] .td-cycle-eyebrow{
-  color:#70e5d2;
+  color:#7097e5;
 }
 :root[data-techdev-theme=dark] .td-cycle-track{
   stroke:#2a4855;

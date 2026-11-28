@@ -248,7 +248,7 @@
   height: 23px;
   padding: 0 6px;
   border-radius: 20px;
-  background: #62d8d2;
+  background: #6289d8;
   color: #08262c;
   font-size: 11px;
 }
@@ -262,7 +262,7 @@
   border: 1px solid #487584;
   border-radius: 50%;
   background: linear-gradient(135deg, #2c6471, #193f51);
-  color: #b6f1ed;
+  color: #b6caf1;
 }
 
 .td-chat-sidebar-footer {
@@ -291,7 +291,7 @@
   height: 7px;
   margin-right: 7px;
   border-radius: 50%;
-  background: #60d1b3;
+  background: #6086d1;
   content: "";
 }
 
@@ -502,7 +502,7 @@
 
 .is-mine > .td-chat-bubble {
   max-width: min(90%, 580px);
-  border-color: #39716e;
+  border-color: #394c71;
   border-radius: 15px 4px 15px 15px;
   background: linear-gradient(130deg, #24585a, #183f48);
 }
@@ -653,10 +653,10 @@
   width: 46px;
   height: 46px;
   padding: 0;
-  border: 1px solid #65a298;
+  border: 1px solid #6579a2;
   border-radius: 13px;
-  background: linear-gradient(135deg, #338979, #215c5c);
-  color: #f3fffc;
+  background: linear-gradient(135deg, #335089, #215c5c);
+  color: #f3f7ff;
   box-shadow: inset 0 1px #ffffff1c;
 }
 
@@ -828,15 +828,15 @@
   min-height: 0;
   height: 20px;
   margin: -10px 0 0;
-  accent-color: #5bcec5;
+  accent-color: #5b81ce;
 }
 
 .td-chat-dialog .td-chat-primary {
   min-height: 45px;
   padding: 11px 16px;
-  border: 1px solid #6aa6a4;
+  border: 1px solid #6a7ea6;
   border-radius: 11px;
-  background: linear-gradient(125deg, #337f7b, #21565f);
+  background: linear-gradient(125deg, #334c7f, #21565f);
   color: #f2ffff;
   font-size: 14px;
   font-weight: 650;
@@ -1138,12 +1138,12 @@
 .td-chat .td-chat-voice-control > button {
   width: 46px;
   height: 46px;
-  border-color: #65a298;
+  border-color: #6579a2;
   border-radius: 13px;
   background: linear-gradient(
-    135deg, #338979, #215c5c
+    135deg, #335089, #215c5c
   );
-  color: #f3fffc;
+  color: #f3f7ff;
 }
 
 .td-chat-voice-warning {

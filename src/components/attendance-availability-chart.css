@@ -27,14 +27,14 @@
   color:#58718a;background:#edf4f9;
 }
 .td-report-status.is-live{
-  color:#056b76;border-color:#8de4de;background:#e3fbf7;
+  color:#056b76;border-color:#8daae4;background:#e3ebfb;
 }
 .td-availability-legend{
   display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px;
 }
 .td-availability-legend span{
   padding:6px 10px;border-radius:7px;
-  background:#bff6f4;color:#075f71;
+  background:#bfd1f6;color:#075f71;
   font-size:11px;font-weight:700;
 }
 .td-availability-legend span+span{
@@ -94,5 +94,5 @@
   background:#243e52;color:#d7eaf6;border-color:#3f6078;
 }
 :root[data-techdev-theme=dark] .td-report-status.is-live{
-  background:#114d50;color:#9ff4e3;
+  background:#114d50;color:#9fbbf4;
 }

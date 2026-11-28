@@ -35,9 +35,9 @@
 
   /* Fixed viewport sizing bypasses the collapsed form wrapper. */
   #root .app-shell.organised-shell.calm-workspace .td-chat {
-    --calm-ink: #173b29;
-    --calm-muted: #496253;
-    --calm-line: #d5e2d8;
+    --calm-ink: #17233b;
+    --calm-muted: #495162;
+    --calm-line: #d5d9e2;
 
     position: fixed;
     inset: var(--td-pc-chat-top, 136px) 12px 12px;
@@ -54,10 +54,10 @@
     padding: 0;
     overflow: hidden;
     box-sizing: border-box;
-    border: 1px solid #a9c5b1;
+    border: 1px solid #a9b2c5;
     border-radius: 14px;
-    background: #f4f8f5;
-    color: #173b29;
+    background: #f4f5f8;
+    color: #17233b;
     color-scheme: light;
     opacity: 1;
   }
@@ -72,9 +72,9 @@
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    background: #f4f8f5;
-    color: #173b29;
-    border-color: #d5e2d8;
+    background: #f4f5f8;
+    color: #17233b;
+    border-color: #d5d9e2;
   }
 
   #root .app-shell .td-chat :is(
@@ -85,9 +85,9 @@
     .td-chat-disclosure,
     .td-chat-sidebar-footer
   ) {
-    background: #f4f8f5;
-    color: #40594a;
-    border-color: #d5e2d8;
+    background: #f4f5f8;
+    color: #404859;
+    border-color: #d5d9e2;
   }
 
   #root .app-shell .td-chat .td-chat-welcome {
@@ -102,7 +102,7 @@
     .td-chat-contact-main strong,
     .td-chat-bubble > strong
   ) {
-    color: #173b29;
+    color: #17233b;
   }
 
   #root .app-shell .td-chat :is(
@@ -115,18 +115,18 @@
     .td-chat-composer > small,
     .td-chat-bubble time
   ) {
-    color: #496253;
+    color: #495162;
   }
 
   #root .app-shell .td-chat .td-chat-contact {
     background: #fff;
-    color: #173b29;
-    border-color: #e0e9e2;
+    color: #17233b;
+    border-color: #e0e3e9;
   }
 
   #root .app-shell .td-chat .td-chat-contact:is(:hover, .is-active) {
-    background: #e1efe5;
-    border-color: #80af8e;
+    background: #e1e6ef;
+    border-color: #8090af;
   }
 
   #root .app-shell .td-chat :is(
@@ -134,9 +134,9 @@
     .td-chat-room-header
   ) {
     flex: 0 0 auto;
-    background: #174b31;
-    color: #f0fff4;
-    border-color: #477b56;
+    background: #17284b;
+    color: #f0f5ff;
+    border-color: #47587b;
   }
 
   #root .app-shell .td-chat :is(
@@ -146,7 +146,7 @@
     .td-chat-room-title,
     .td-chat-room-title > span
   ) {
-    color: #f0fff4;
+    color: #f0f5ff;
   }
 
   #root .app-shell .td-chat :is(
@@ -156,21 +156,21 @@
     .td-chat-menu > div
   ) {
     background: #fff;
-    color: #173b29;
-    border-color: #adc8b5;
+    color: #17233b;
+    border-color: #adb6c8;
   }
 
   #root .app-shell .td-chat :is(input, textarea) {
     background: #fff;
-    color: #173b29;
-    caret-color: #173b29;
-    -webkit-text-fill-color: #173b29;
+    color: #17233b;
+    caret-color: #17233b;
+    -webkit-text-fill-color: #17233b;
     color-scheme: light;
   }
 
   #root .app-shell .td-chat :is(input, textarea)::placeholder {
-    color: #526b5e;
-    -webkit-text-fill-color: #526b5e;
+    color: #525a6b;
+    -webkit-text-fill-color: #525a6b;
     opacity: 1;
   }
 
@@ -179,43 +179,43 @@
     .td-chat-tabs button,
     .td-chat-pagination button
   ) {
-    background: #fff0d9;
-    color: #65360c;
-    border-color: #e4bf8b;
+    background: #e6ebf2;
+    color: #26354b;
+    border-color: #a1b4ce;
   }
 
   #root .app-shell .td-chat .td-chat-menu > div button {
-    color: #173b29;
+    color: #17233b;
   }
 
   #root .app-shell .td-chat .td-chat-menu > div button:hover {
-    background: #e1efe5;
+    background: #e1e6ef;
   }
 
   #root .app-shell .td-chat .td-chat-bubble {
     background: #fff;
-    color: #173b29;
-    border-color: #d5e2d8;
+    color: #17233b;
+    border-color: #d5d9e2;
   }
 
   #root .app-shell .td-chat .is-mine > .td-chat-bubble {
-    background: #dceee2;
-    color: #173b29;
-    border-color: #a8cdb5;
+    background: #dce2ee;
+    color: #17233b;
+    border-color: #a8b4cd;
   }
 
   #root .app-shell .td-chat .td-chat-bubble > p,
   #root .app-shell .td-chat .td-chat-bubble a {
-    color: #173b29;
+    color: #17233b;
   }
 
   #root .app-shell .td-chat :is(
     .td-chat-send,
     .td-chat-voice-control > button
   ) {
-    background: #226b42;
+    background: #223a6b;
     color: #fff;
-    border-color: #226b42;
+    border-color: #223a6b;
   }
 
   #root .app-shell .td-chat .td-chat-list {

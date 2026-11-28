@@ -1,141 +1,141 @@
 /* Explicit Search colours prevent white-on-white results. */
 #root .app-shell .td-internal-search {
-  --calm-ink: #173b29;
-  --calm-muted: #496253;
+  --calm-ink: #17233b;
+  --calm-muted: #495162;
   color-scheme: light;
-  color: #173b29;
+  color: #17233b;
   box-sizing: border-box;
   padding: clamp(14px, 2vw, 24px);
-  border: 1px solid #477856;
+  border: 1px solid #475778;
   border-radius: 18px;
-  background: linear-gradient(140deg, #174b31, #205c3b);
+  background: linear-gradient(140deg, #17284b, #20345c);
 }
 
 #root .app-shell .td-internal-search .td-search-heading {
-  background: #123d29;
-  border-color: #527f60;
-  color: #f2fff5;
+  background: #12203d;
+  border-color: #52617f;
+  color: #f2f6ff;
 }
 
 #root .app-shell .td-internal-search .td-search-heading h1 {
-  color: #f2fff5;
+  color: #f2f6ff;
 }
 
 #root .app-shell .td-internal-search .td-search-heading p {
-  color: #d5efdd;
+  color: #d5deef;
 }
 
 #root .app-shell .td-internal-search .td-search-heading-icon {
-  background: #ffb763;
-  border-color: #ffd39b;
-  color: #432607;
+  background: #98adca;
+  border-color: #bdcadd;
+  color: #192331;
 }
 
 #root .app-shell .td-internal-search .td-search-box {
   background: #fff;
-  border-color: #afcbb6;
-  color: #305740;
+  border-color: #afb8cb;
+  color: #303d57;
 }
 
 #root .app-shell .td-internal-search .td-search-box input {
   background: transparent;
-  color: #173b29;
-  caret-color: #173b29;
-  -webkit-text-fill-color: #173b29;
+  color: #17233b;
+  caret-color: #17233b;
+  -webkit-text-fill-color: #17233b;
   opacity: 1;
 }
 
 #root .app-shell .td-internal-search .td-search-box input::placeholder {
-  color: #526b5e;
-  -webkit-text-fill-color: #526b5e;
+  color: #525a6b;
+  -webkit-text-fill-color: #525a6b;
   opacity: 1;
 }
 
 #root .app-shell .td-internal-search .td-search-box button {
-  background: #ffb763;
-  border-color: #e79a43;
-  color: #432607;
+  background: #98adca;
+  border-color: #738fb7;
+  color: #192331;
 }
 
 #root .app-shell .td-internal-search .td-search-box:focus-within {
-  outline: 3px solid #ffb763;
+  outline: 3px solid #98adca;
   outline-offset: 3px;
 }
 
 #root .app-shell .td-internal-search .td-search-scope {
-  color: #d5efdd;
+  color: #d5deef;
 }
 
 #root .app-shell .td-internal-search .td-search-results-heading h2 {
-  color: #f2fff5;
+  color: #f2f6ff;
 }
 
 #root .app-shell .td-internal-search .td-search-results-heading > span {
-  background: #ffb763;
-  border-color: #e79a43;
-  color: #432607;
+  background: #98adca;
+  border-color: #738fb7;
+  color: #192331;
 }
 
 #root .app-shell .td-internal-search .suite-search-result {
-  --search-accent: #65360c;
-  --search-tint: #fff0d9;
+  --search-accent: #26354b;
+  --search-tint: #e6ebf2;
   background: #fff;
-  border-color: #c6d9cb;
-  color: #173b29;
-  box-shadow: 0 5px 16px #08281720;
+  border-color: #c6ccd9;
+  color: #17233b;
+  box-shadow: 0 5px 16px #08132820;
 }
 
 #root .app-shell .td-internal-search .td-search-result-copy h3,
 #root .app-shell .td-internal-search .suite-search-result > strong {
-  color: #173b29;
+  color: #17233b;
 }
 
 #root .app-shell .td-internal-search .td-search-preview,
 #root .app-shell .td-internal-search .td-search-expand > p,
 #root .app-shell .td-internal-search .suite-search-result > p {
-  color: #40594a;
+  color: #404859;
 }
 
 #root .app-shell .td-internal-search .td-search-result-icon,
 #root .app-shell .td-internal-search .td-search-type {
-  background: #fff0d9;
-  border-color: #edc38e;
-  color: #65360c;
+  background: #e6ebf2;
+  border-color: #a9bad2;
+  color: #26354b;
 }
 
 #root .app-shell .td-internal-search .td-search-expand > summary,
 #root .app-shell .td-internal-search .suite-search-result a {
-  color: #166440;
+  color: #163064;
 }
 
 #root .app-shell .td-internal-search mark {
-  background: #ffd294;
-  color: #432607;
+  background: #b8c7db;
+  color: #192331;
 }
 
 #root .app-shell .td-internal-search .td-search-empty {
   background: #fff;
-  border-color: #a9c5b1;
-  color: #173b29;
+  border-color: #a9b2c5;
+  color: #17233b;
 }
 
 #root .app-shell .td-internal-search .td-search-empty h2 {
-  color: #173b29;
+  color: #17233b;
 }
 
 #root .app-shell .td-internal-search .td-search-empty > p {
-  color: #40594a;
+  color: #404859;
 }
 
 #root .app-shell .td-internal-search .td-search-empty > span,
 #root .app-shell .td-internal-search .td-search-categories > span {
-  background: #fff0d9;
-  border-color: #edc38e;
-  color: #65360c;
+  background: #e6ebf2;
+  border-color: #a9bad2;
+  color: #26354b;
 }
 
 #root .app-shell .td-internal-search :is(button, summary, a):focus-visible {
-  outline: 3px solid #b96716;
+  outline: 3px solid #466289;
   outline-offset: 3px;
 }
 
@@ -163,7 +163,7 @@
   }
 
   #root .app-shell:has(.td-chat) .topbar .menu-trigger {
-    color: #f0fff4;
+    color: #f0f5ff;
   }
 
   #root .app-shell:has(.td-chat) .page-content {
@@ -188,7 +188,7 @@
   }
 
   #root .app-shell:has(.td-chat) .page-back-button {
-    color: #e2f5e8;
+    color: #e2e8f5;
   }
 
   /* The existing fieldset must also stretch with the chat. */

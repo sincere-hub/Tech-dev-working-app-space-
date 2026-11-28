@@ -41,15 +41,15 @@
 }
 
 .td-wr-status[data-tone="current"] {
-  color: #c0ffe4;
-  background: #153e38;
-  border-color: #397c68;
+  color: #c0d5ff;
+  background: #15233e;
+  border-color: #394f7c;
 }
 
 .td-wr-status[data-tone="due"] {
-  color: #ffe4b2;
-  background: #44351e;
-  border-color: #94703f;
+  color: #ccd6e5;
+  background: #212e41;
+  border-color: #48648b;
 }
 
 .td-wiki-review dl,
@@ -171,16 +171,16 @@
 
 .legion-docs .td-wiki-summary
 .td-wrs-status[data-tone="current"] {
-  background: #153e38;
-  border-color: #43836e;
-  color: #c0ffe4;
+  background: #15233e;
+  border-color: #435883;
+  color: #c0d5ff;
 }
 
 .legion-docs .td-wiki-summary
 .td-wrs-status[data-tone="due"] {
-  background: #44351e;
-  border-color: #94703f;
-  color: #ffe4b2;
+  background: #212e41;
+  border-color: #48648b;
+  color: #ccd6e5;
 }
 
 .legion-docs .td-wiki-summary

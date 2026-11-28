@@ -101,7 +101,7 @@
   --tdp-line: #54708d;
   --tdp-soft: #203a55;
   --tdp-error: #ffc1cf;
-  --tdp-positive: #a3e7cc;
+  --tdp-positive: #a3bae7;
   --tdp-note: #203752;
 
   padding: 24px;
@@ -121,7 +121,7 @@
   --tdp-line: #71869c;
   --tdp-soft: #e9f0f7;
   --tdp-error: #a21637;
-  --tdp-positive: #146044;
+  --tdp-positive: #142d60;
   --tdp-note: #e9f0f7;
 
   background: #f1f5fa;
@@ -398,7 +398,7 @@
 
 .tds-pattern .tdp-notice {
   min-height: 24px;
-  color: #a6dfce;
+  color: #a6b9df;
   font-size: 14px;
 }
 

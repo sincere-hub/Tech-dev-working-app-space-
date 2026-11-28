@@ -185,15 +185,15 @@
 .td-idp-status:is(
   [data-status="approved"], [data-status="done"], [data-status="published"]
 ) {
-  background: #173d3a;
-  color: #b4f0d0;
-  border-color: #42796a;
+  background: #17243d;
+  color: #b4c8f0;
+  border-color: #425479;
 }
 
 .td-idp-status:is([data-status="pending_approval"], [data-status="blocked"]) {
-  background: #4a3b26;
-  color: #ffdf9e;
-  border-color: #896b3e;
+  background: #26354a;
+  color: #bfccde;
+  border-color: #445e83;
 }
 
 .td-idp-status[data-status="rejected"] {

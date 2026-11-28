@@ -385,7 +385,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #176146;
+  color: #173061;
 }
 
 .td-onboarding .ob-late {
@@ -403,8 +403,8 @@
 }
 
 .td-onboarding .ob-notice {
-  background: #e8f4ee;
-  color: #235d47;
+  background: #e8ecf4;
+  color: #23365d;
 }
 
 .td-onboarding .ob-empty {
@@ -569,8 +569,8 @@
 }
 
 .td-onboarding .ob-help-queue {
-  border-color: #c5b177;
-  background: linear-gradient(135deg, #fffcf3, #fff);
+  border-color: #7f99bd;
+  background: linear-gradient(135deg, #f7f9fb, #fff);
 }
 
 .td-onboarding .ob-help-form summary {

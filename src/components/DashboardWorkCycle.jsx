@@ -233,8 +233,8 @@ export default function DashboardWorkCycle({
           id={id+"-clean-work"}
           x1="0" y1="0" x2="1" y2="1"
         >
-          <stop offset="0" stopColor="#087853"/>
-          <stop offset=".5" stopColor="#08b49c"/>
+          <stop offset="0" stopColor="#082d78"/>
+          <stop offset=".5" stopColor="#0841b4"/>
           <stop offset="1" stopColor="#36d9ec"/>
         </linearGradient>
         <linearGradient
@@ -250,7 +250,7 @@ export default function DashboardWorkCycle({
       <circle
         cx="160" cy="160" r="128"
         fill="none"
-        stroke="#dfeae3"
+        stroke="#dfe3ea"
         strokeWidth="36"
       />
 

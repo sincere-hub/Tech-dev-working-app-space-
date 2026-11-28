@@ -317,14 +317,7 @@ export default function DesktopDashboard({
         </button>
       </form>
 
-      <button
-        type="button"
-        className="td-pc-notification"
-        aria-label="Open company activity"
-        onClick={()=>onView('activity')}
-      >
-        <Bell size={18}/>
-      </button>
+      {null}
 
       <div className="td-pc-profile-copy">
         <strong>{displayName||name}</strong>
@@ -613,7 +606,7 @@ export default function DesktopDashboard({
                 d="M 20 110 A 90 90 0 0 1 200 110"
                 pathLength="100"
                 fill="none"
-                stroke="#0daa7c"
+                stroke="#0d41aa"
                 strokeWidth="12"
                 strokeLinecap="round"
                 strokeDasharray={`${data&&model.total?model.percent:0} 100`}

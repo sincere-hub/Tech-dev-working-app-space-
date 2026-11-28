@@ -437,10 +437,10 @@
   align-items: center;
   gap: 8px;
   padding: 6px 11px;
-  border: 1px solid #7d6b46;
+  border: 1px solid #465d7d;
   border-radius: 999px;
-  background: #382e1c;
-  color: #f6dfa0;
+  background: #1d2837;
+  color: #bac8dc;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.4;
@@ -456,9 +456,9 @@
 }
 
 .dw-workroom .dw-approved {
-  border-color: #427e70;
-  background: #173c34;
-  color: #ace9d0;
+  border-color: #42567e;
+  background: #17233c;
+  color: #acc0e9;
 }
 
 .dw-workroom .dw-changes_requested {
@@ -550,9 +550,9 @@
 
 .dw-workroom .dw-success {
   margin: 16px 0;
-  color: #bdeedb;
-  background: #17382f;
-  border-color: #4b806f;
+  color: #bdcdee;
+  background: #172238;
+  border-color: #4b5d80;
 }
 
 /* In-app review preview */
