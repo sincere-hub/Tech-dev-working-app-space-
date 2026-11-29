@@ -1,3 +1,5 @@
+import { Maximize2 as ChatExpandIcon, Minimize2 as ChatRestoreIcon } from "lucide-react";
+import useNatureWallpapers from "../lib/useNatureWallpapers.js";
 import useDesktopChatFrame from "../lib/useDesktopChatFrame.js";
 import { ChatDeleteMenu, ChatMediaMessage, ChatMediaUpload, ChatMessageText } from "./ChatSharing.jsx";
 import {
@@ -153,8 +155,186 @@ function CompanyChat({
   const locks = useRef(new Set());
   const alive = useRef(true);
   const chatRoot = useRef(null);
+
+  const [focusChat,setFocusChat] =
+    useState(false);
+
+  const [sidebarSize,setSidebarSize] =
+    useState(300);
+
+  const resizeDrag = useRef(null);
+
+  function resizeChat(clientX,commit=false) {
+
+    const root = chatRoot.current;
+
+    if (!root) return;
+
+    const rect = root.getBoundingClientRect();
+
+    const requested = clientX - rect.left;
+
+    if (commit && requested < 110) {
+
+      setFocusChat(true);
+
+      return;
+
+    }
+
+    const maximum = Math.max(
+      220,
+      rect.width-340
+    );
+
+    const width = Math.round(
+
+      Math.min(
+        maximum,
+        Math.max(220,requested)
+      )
+
+    );
+
+    root.style.setProperty(
+
+      "--td-chat-sidebar-width",
+
+      width+"px"
+
+    );
+
+    if (commit) {
+
+      setSidebarSize(width);
+
+    }
+
+  }
+
+  function startChatResize(event) {
+
+    if (event.button !== 0) return;
+
+    const root = chatRoot.current;
+
+    if (!root) return;
+
+    event.preventDefault();
+
+    resizeDrag.current = {
+
+      pointerId:event.pointerId,
+
+      previous:root.style.getPropertyValue(
+        "--td-chat-sidebar-width"
+      )
+
+    };
+
+    event.currentTarget.setPointerCapture(
+      event.pointerId
+    );
+
+  }
+
+  function moveChatResize(event) {
+
+    if (
+      resizeDrag.current?.pointerId
+        !==event.pointerId
+    ) return;
+
+    resizeChat(event.clientX);
+
+  }
+
+  function finishChatResize(event) {
+
+    if (
+      resizeDrag.current?.pointerId
+        !==event.pointerId
+    ) return;
+
+    resizeDrag.current=null;
+
+    resizeChat(event.clientX,true);
+
+  }
+
+  function cancelChatResize() {
+
+    const previous=resizeDrag.current;
+
+    resizeDrag.current=null;
+
+    if (!previous) return;
+
+    const root=chatRoot.current;
+
+    if (previous.previous) {
+
+      root?.style.setProperty(
+        "--td-chat-sidebar-width",
+        previous.previous
+      );
+
+    } else {
+
+      root?.style.removeProperty(
+        "--td-chat-sidebar-width"
+      );
+
+    }
+
+  }
+
+  function keyboardChatResize(event) {
+
+    if (
+      !["ArrowLeft","ArrowRight","Home","End"]
+        .includes(event.key)
+    ) return;
+
+    event.preventDefault();
+
+    const root=chatRoot.current;
+
+    const sidebar=root?.querySelector(
+      ".td-chat-sidebar"
+    );
+
+    if (!root||!sidebar) return;
+
+    if (event.key==="Home") {
+
+      setFocusChat(true);
+
+      return;
+
+    }
+
+    const rect=root.getBoundingClientRect();
+
+    const width=
+      sidebar.getBoundingClientRect().width;
+
+    const next=event.key==="End"
+
+      ?rect.width-340
+
+      :width+(
+        event.key==="ArrowLeft"?-24:24
+      );
+
+    resizeChat(rect.left+next,true);
+
+  }
   useDesktopChatFrame(chatRoot);
   useChatViewport(chatRoot);
+
+  const wallpaperPhoto =
+    useNatureWallpapers(chatRoot, userId);
 
   useEffect(() => {
     try {
@@ -474,6 +654,46 @@ const room = inbox.rooms.find(
   const active =
     selected === "archive" || Boolean(room);
 
+  const layoutControl = (
+
+    <button
+
+      type="button"
+
+      className="td-chat-icon td-chat-layout-toggle"
+
+      aria-label={
+        focusChat
+          ?"Restore conversation list"
+          :"Expand conversation"
+      }
+
+      title={
+        focusChat
+          ?"Restore conversation list"
+          :"Expand conversation"
+      }
+
+      aria-pressed={focusChat}
+
+      onClick={()=>
+        setFocusChat(value=>!value)
+      }
+
+    >
+
+      {focusChat
+
+        ?<ChatRestoreIcon size={19}/>
+
+        :<ChatExpandIcon size={19}/>
+
+      }
+
+    </button>
+
+  );
+
   return (
     <ChatSignalsProvider
       userId={userId}
@@ -485,6 +705,10 @@ const room = inbox.rooms.find(
         active ? " td-chat-open" : ""
       }`}
       aria-label="Company chat"
+
+      data-td-chat-focus={
+        active&&focusChat?"true":"false"
+      }
     >
       <aside className="td-chat-sidebar">
         <header className="td-chat-top">
@@ -725,9 +949,53 @@ const room = inbox.rooms.find(
         </footer>
       </aside>
 
+      {active&&!focusChat&&(
+
+        <div
+
+          className="td-chat-resize-divider"
+
+          role="separator"
+
+          tabIndex={0}
+
+          aria-label="Resize conversation list"
+
+          aria-orientation="vertical"
+
+          aria-valuemin={220}
+
+          aria-valuemax={2000}
+
+          aria-valuenow={sidebarSize}
+
+          title="Drag left to expand the conversation"
+
+          onPointerDown={startChatResize}
+
+          onPointerMove={moveChatResize}
+
+          onPointerUp={finishChatResize}
+
+          onPointerCancel={cancelChatResize}
+
+          onLostPointerCapture={cancelChatResize}
+
+          onKeyDown={keyboardChatResize}
+
+        >
+
+          <span aria-hidden="true"/>
+
+        </div>
+
+      )}
+
       {selected === "archive" ? (
         <section className="td-chat-room">
           <header className="td-chat-room-header">
+        {layoutControl}
+
             <button
               type="button"
               className="td-chat-icon td-chat-back"
@@ -743,7 +1011,8 @@ const room = inbox.rooms.find(
                 read-only
               </small>
             </div>
-          </header>
+          <WallpaperCredit photo={wallpaperPhoto} />
+      </header>
 
           <div className="td-chat-feed">
             {legacy.map(message => (
@@ -781,6 +1050,10 @@ const room = inbox.rooms.find(
         </section>
       ) : room ? (
         <RoomPane
+
+          layoutControl={layoutControl}
+
+    wallpaperPhoto={wallpaperPhoto}
           key={room.room_id}
           room={room}
           userId={userId}
@@ -814,6 +1087,7 @@ const room = inbox.rooms.find(
         />
       ) : (
         <div className="td-chat-welcome">
+    <WallpaperCredit photo={wallpaperPhoto} />
           <MessageSquare size={44} />
           <h2>Your team, connected</h2>
           <p>
@@ -854,6 +1128,9 @@ const room = inbox.rooms.find(
 }
 
 function RoomPane({
+
+  layoutControl,
+  wallpaperPhoto,
   room,
   userId,
   employees,
@@ -1125,6 +1402,8 @@ useEffect(() => {
       aria-label={title}
     >
       <header className="td-chat-room-header">
+        {layoutControl}
+
         <button
           type="button"
           className="td-chat-icon td-chat-back"
@@ -1252,6 +1531,7 @@ useEffect(() => {
             </button>
           </div>
         </details>
+      <WallpaperCredit photo={wallpaperPhoto} />
       </header>
 
       {searchOpen && (
@@ -2297,3 +2577,52 @@ function ChatDetails({
     </ChatDialog>
   );
 }
+
+function WallpaperCredit({ photo }) {
+
+  if (!photo) return null;
+
+  return (
+
+    <details className="td-wallpaper-credit">
+
+      <summary title="Photograph attribution">
+        Photo
+      </summary>
+
+      <div>
+
+        <strong>{photo.title}</strong>
+
+        <span>{photo.artist}</span>
+
+        {photo.credit && (
+          <span>{photo.credit}</span>
+        )}
+
+        <a
+          href={photo.source}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Original photograph
+        </a>
+
+        <a
+          href={photo.licenseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {photo.license}
+        </a>
+
+        <small>
+          Displayed with cropping and shading.
+        </small>
+
+      </div>
+
+    </details>
+  );
+}
+

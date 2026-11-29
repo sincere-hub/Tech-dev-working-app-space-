@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Wallet, RefreshCw } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
@@ -267,7 +268,7 @@ export default function BenefitAllowances({
               <div className="bf-fields">
                 <label>
                   Employee
-                  <select name="employee" defaultValue="" required>
+                  <EmployeeSelect name="employee" defaultValue="" required>
                     <option value="">Choose an employee</option>
                     {employees
                       .filter(row => !row.is_banned)
@@ -276,7 +277,7 @@ export default function BenefitAllowances({
                           {row.display_name}
                         </option>
                       ))}
-                  </select>
+                  </EmployeeSelect>
                 </label>
 
                 <label>

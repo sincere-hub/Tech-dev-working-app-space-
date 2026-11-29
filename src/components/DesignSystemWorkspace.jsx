@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import {
   useEffect,
   useId,
@@ -955,7 +956,7 @@ function ReferenceEditor({
         <label>
           Maintainer
 
-          <select
+          <EmployeeSelect
             name="maintainer_id"
             defaultValue={owner}
           >
@@ -967,7 +968,7 @@ function ReferenceEditor({
                 {person.display_name || "Employee"}
               </option>
             ))}
-          </select>
+          </EmployeeSelect>
         </label>
 
         <label>

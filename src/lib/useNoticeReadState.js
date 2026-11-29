@@ -1,5 +1,5 @@
 import {
-  useCallback, useEffect, useMemo, useSyncExternalStore,
+  useCallback, useMemo, useSyncExternalStore,
 } from 'react';
 
 const eventName = 'techdev-notices-read';
@@ -31,7 +31,7 @@ function decode(value) {
   }
 }
 
-export default function useNoticeReadState(userId, notices, viewing) {
+export default function useNoticeReadState(userId, notices) {
   const key = userId
     ? `techdev.notice-read.v1:${project}:${userId}`
     : '';
@@ -67,7 +67,7 @@ export default function useNoticeReadState(userId, notices, viewing) {
   );
   const read = useMemo(() => decode(saved), [saved]);
 
-  const markRead = useCallback((items = notices) => {
+  const markRead = useCallback((items = []) => {
     if (!key) return;
 
     const ids = decode(load(key));
@@ -97,21 +97,6 @@ export default function useNoticeReadState(userId, notices, viewing) {
     );
   }, [key, notices]);
 
-  useEffect(() => {
-    if (!viewing) return;
-
-    function seen() {
-      if (document.visibilityState === 'visible') markRead();
-    }
-
-    seen();
-    document.addEventListener('visibilitychange', seen);
-
-    return () => {
-      document.removeEventListener('visibilitychange', seen);
-    };
-  }, [viewing, markRead]);
-
   const unreadCount = key
     ? notices.filter(
         item => item?.id != null &&
@@ -119,5 +104,9 @@ export default function useNoticeReadState(userId, notices, viewing) {
       ).length
     : 0;
 
-  return { unreadCount, markRead };
+  return {
+    unreadCount,
+    markRead,
+    isRead: id => read.has(String(id))
+  };
 }

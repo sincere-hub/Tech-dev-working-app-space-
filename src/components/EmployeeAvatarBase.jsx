@@ -10,6 +10,14 @@ import EmployeeWorkGraph from "./EmployeeWorkGraph.jsx";
 
 const ProfilesContext = createContext(null);
 
+export function useEmployeeDirectory() {
+
+  return useContext(ProfilesContext)?.byId;
+
+}
+
+
+
 function initials(name) {
   return String(name || "Employee")
     .trim().split(/\s+/).filter(Boolean)

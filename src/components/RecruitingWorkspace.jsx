@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
   BriefcaseBusiness,
@@ -179,7 +180,7 @@ function VacancyForm({
             {role === "admin" ? (
               <label>
                 Hiring owner
-                <select
+                <EmployeeSelect
                   name="owner_id"
                   defaultValue={job?.owner_id || userId}
                   required
@@ -196,7 +197,7 @@ function VacancyForm({
                         {person.display_name}
                       </option>
                     ))}
-                </select>
+                </EmployeeSelect>
               </label>
             ) : (
               <div>

@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -401,7 +402,7 @@ export default function OnboardingWorkspace({
               <div className="ob-fields">
                 <label>
                   New colleague
-                  <select
+                  <EmployeeSelect
                     name="employee"
                     defaultValue=""
                     required
@@ -420,7 +421,7 @@ export default function OnboardingWorkspace({
                           {row.display_name}
                         </option>
                       ))}
-                  </select>
+                  </EmployeeSelect>
                 </label>
 
                 <label>
@@ -609,7 +610,7 @@ export default function OnboardingWorkspace({
         <label className="ob-picker">
           {manager ? "Recent journeys" : "My journeys"}
 
-          <select
+          <EmployeeSelect
             value={plan?.id || ""}
             onChange={event =>
               setSelected(event.target.value)
@@ -623,7 +624,7 @@ export default function OnboardingWorkspace({
             </option>
 
             {available.map(row => (
-              <option key={row.id} value={row.id}>
+              <option key={row.id} value={row.id} data-employee-id={row.employee_id}>
                 {person(row.employee_id)?.display_name ||
                   "Employee"}
                 {" · "}
@@ -631,7 +632,7 @@ export default function OnboardingWorkspace({
                 {row.archived ? " · Archived" : ""}
               </option>
             ))}
-          </select>
+          </EmployeeSelect>
         </label>
 
         <label className="ob-archive">

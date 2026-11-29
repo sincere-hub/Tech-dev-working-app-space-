@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useRef, useState } from "react";
 import { ClipboardCheck, Plus, RefreshCw } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
@@ -499,7 +500,7 @@ export default function PerformanceReviews({
               <div className="pr-fields">
                 <label>
                   Employee
-                  <select
+                  <EmployeeSelect
                     name="employee"
                     value={employeeChoice}
                     onChange={event =>
@@ -519,13 +520,13 @@ export default function PerformanceReviews({
                           {person.display_name}
                         </option>
                       ))}
-                  </select>
+                  </EmployeeSelect>
                 </label>
 
                 {role === "admin" ? (
                   <label>
                     Assigned reviewer
-                    <select
+                    <EmployeeSelect
                       name="reviewer"
                       required
                       defaultValue=""
@@ -545,7 +546,7 @@ export default function PerformanceReviews({
                             {person.display_name}
                           </option>
                         ))}
-                    </select>
+                    </EmployeeSelect>
                   </label>
                 ) : (
                   <div>

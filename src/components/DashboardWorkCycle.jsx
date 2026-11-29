@@ -1,13 +1,14 @@
 
 import { useEffect, useId, useState } from "react";
 import { supabase } from "../lib/supabase.js";
-import { monthWindow, workdayCycle } from "../lib/workdayCycle.js";
+import { monthWindow, dashboardWorkdayCycle } from "../lib/workdayCycle.js";
 import "./dashboard-work-cycle.css";
 import './attendance-cycle-clean.css';
 
 export default function DashboardWorkCycle({
   employeeId,
-  refreshKey
+  refreshKey,
+  compact = false
 }) {
   const [snapshot, setSnapshot] = useState(null);
   const [error, setError] = useState("");
@@ -96,6 +97,22 @@ export default function DashboardWorkCycle({
         const end =
           new Date(Math.min(to, now)).toISOString();
 
+        const { data: profile, error: profileError } =
+          await supabase
+            .from("employees")
+            .select("created_at")
+            .eq("id", employeeId)
+            .single()
+            .abortSignal(request.signal);
+
+        if (profileError) throw profileError;
+
+        if (!profile?.created_at) {
+          throw new Error(
+            "Employee start date unavailable."
+          );
+        }
+
         const [sessions, shifts] = await Promise.all([
           read(
             "time_entries",
@@ -111,7 +128,7 @@ export default function DashboardWorkCycle({
             "shifts",
             "id,employee_id,starts_at,ends_at",
             q => q
-              .lt("starts_at", end)
+              .lt("starts_at", new Date(to).toISOString())
               .gt("ends_at", start)
           )
         ]);
@@ -120,7 +137,8 @@ export default function DashboardWorkCycle({
           setSnapshot({
             employeeId,
             now,
-            ...workdayCycle({
+            ...dashboardWorkdayCycle({
+              createdAt: profile.created_at,
               sessions,
               shifts,
               now,
@@ -180,7 +198,189 @@ export default function DashboardWorkCycle({
     year: "numeric"
   }).format(data?.now || Date.now());
 
+
+
+  if (compact) {
+
+    const worked = data?.total > 0
+      ? data.worked / data.total * 100
+      : 0;
+
+    return (
+
+      <section
+        className="td-mobile-attendance"
+        aria-labelledby={id+"-compact"}
+        aria-busy={!data&&!error}
+      >
+
+        <div className="td-mobile-attendance-main">
+
+          <div className="td-mobile-ring">
+
+            <svg
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+            >
+
+              <circle
+                cx="50"
+                cy="50"
+                r="40"
+                fill="none"
+                stroke="#e2e8f0"
+                strokeWidth="8"
+              />
+
+              {data?.total>0&&(
+
+                <g transform="rotate(-90 50 50)">
+
+                  {data.worked>0&&(
+
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      pathLength="100"
+                      fill="none"
+                      stroke="#24558a"
+                      strokeWidth="8"
+                      strokeDasharray={worked+" 100"}
+                    />
+
+                  )}
+
+                  {data.notWorked>0&&(
+
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      pathLength="100"
+                      fill="none"
+                      stroke="#d55069"
+                      strokeWidth="8"
+                      strokeDasharray={(100-worked)+" 100"}
+                      strokeDashoffset={-worked}
+                    />
+
+                  )}
+
+                </g>
+
+              )}
+
+            </svg>
+
+            <strong
+              aria-label={
+                data?.total>0
+                  ?Math.round(worked)+" percent of counted days worked"
+                  :"No counted percentage"
+              }
+            >
+
+              {data?.total>0
+                ?Math.round(worked)+"%"
+                :"—"}
+
+            </strong>
+
+          </div>
+
+          <div className="td-mobile-attendance-copy">
+
+            <h2 id={id+"-compact"}>
+              Monthly workday coverage
+            </h2>
+
+            {data?(
+
+              <>
+
+                <p><i/>{data.worked} days worked</p>
+
+                <p><i/>{data.notWorked} days without recorded work</p>
+
+              </>
+
+            ):(
+
+              <p role="status">
+                {error
+                  ?"Attendance unavailable"
+                  :"Loading attendance…"}
+              </p>
+
+            )}
+
+            <small>{month}</small>
+
+          </div>
+
+        </div>
+
+        {error&&(
+
+          <p
+            className="td-mobile-attendance-error"
+            role="status"
+          >
+
+            {data?"Showing last successful update. ":""}
+
+            {error}{" "}
+
+            <button
+              type="button"
+              onClick={()=>setRetry(value=>value+1)}
+            >
+              Retry
+            </button>
+
+          </p>
+
+        )}
+
+        
+
+      <ShiftCycleSummary data={data}/>
+
+      <details className="td-mobile-attendance-help">
+
+        <summary>How days are counted</summary>
+
+        <p>
+
+          Workday coverage counts completed weekdays
+          since account creation, together with assigned
+          weekend workdays and recorded attendance days.
+
+          Days without recorded work are not necessarily
+          unauthorised absences. Leave and unscheduled
+          weekdays may be included.
+
+          Shift attendance is measured separately using
+          actual recorded clock-in sessions overlapping
+          published shifts.
+
+          Future shifts are not counted as missed.
+
+        </p>
+
+      </details>
+
+    
+
+      </section>
+
+    );
+
+  }
+
   return (
+
     <section
       className="td-work-cycle td-cycle-visible td-cycle-clean"
       aria-labelledby={id + "-heading"}
@@ -189,7 +389,7 @@ export default function DashboardWorkCycle({
       <header>
         <div>
           <p className="td-cycle-eyebrow">ATTENDANCE ANALYTICS</p>
-          <h2 id={id + "-heading"}>Your work cycle</h2>
+          <h2 id={id + "-heading"}>Monthly workday coverage</h2>
         </div>
         <span>{month}</span>
       </header>
@@ -224,7 +424,7 @@ export default function DashboardWorkCycle({
       aria-label={
         data
           ? month+": "+data.worked+" days worked; "+
-            data.notWorked+" scheduled days not worked"
+            data.notWorked+" scheduled days without recorded work"
           : "Attendance cycle awaiting data"
       }
     >
@@ -302,7 +502,7 @@ export default function DashboardWorkCycle({
               <span>
                 <strong>
                   {data.notWorked} {data.notWorked===1?"day":"days"}
-                </strong>{" "}not worked
+                </strong>{" "}without recorded work
               </span>
             </p>
           </>
@@ -317,18 +517,105 @@ export default function DashboardWorkCycle({
 </div>
 
       
-<details className="td-attendance-help">
-  <summary>How days are counted</summary>
-  <p>
-    Worked days have recorded attendance. Not worked counts completed
-    published-shift days with no attendance, including leave.
-    Future days, unscheduled days off and the current incomplete day
-    are excluded from the not-worked count. South African time.
-  </p>
-</details>
+
+
+      <ShiftCycleSummary data={data}/>
+
+      <details className="td-attendance-help">
+
+        <summary>How days are counted</summary>
+
+        <p>
+
+          Workday coverage counts completed weekdays
+          since account creation, together with assigned
+          weekend workdays and recorded attendance days.
+
+          Days without recorded work are not necessarily
+          unauthorised absences. Leave and unscheduled
+          weekdays may be included.
+
+          Shift attendance is measured separately using
+          actual recorded clock-in sessions overlapping
+          published shifts.
+
+          Future shifts are not counted as missed.
+
+        </p>
+
+      </details>
+
+    
     </section>
   );
 }
 
 
 // TD_ATTENDANCE_CLEAN_V1
+
+
+function ShiftCycleSummary({data}) {
+
+  const stats = data?.shiftStats;
+
+  if (!stats) return null;
+
+  const completed =
+    stats.attended + stats.missed;
+
+  const rate = completed > 0
+
+    ? Math.round(
+        stats.attended / completed * 100
+      )
+
+    : null;
+
+  return (
+
+    <section
+      className="td-real-shift-summary"
+      aria-label="Assigned shift attendance"
+    >
+
+      <header>
+
+        <strong>Assigned shifts</strong>
+
+        <span>
+          {rate===null
+            ?"No completed shifts"
+            :rate+"% attended"}
+        </span>
+
+      </header>
+
+      <div className="td-real-shift-grid">
+
+        {[
+          ["Assigned",stats.assigned],
+          ["Attended",stats.attended],
+          ["No clock-in",stats.missed],
+          ["Upcoming",stats.upcoming],
+          ["In progress",stats.inProgress]
+
+        ].map(([label,value])=>(
+
+          <div key={label}>
+
+            <strong>{value}</strong>
+
+            <small>{label}</small>
+
+          </div>
+
+        ))}
+
+      </div>
+
+    </section>
+
+  );
+
+}
+

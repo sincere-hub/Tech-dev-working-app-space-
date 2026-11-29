@@ -1,0 +1,42 @@
+@layer td-readability {
+ .td-chat .td-chat-bubble .td-chat-ticks,
+ .td-chat .td-chat-preview-ticks {
+  background:#102c50!important;
+  color:#e8effa!important;
+  opacity:1!important;
+  border-color:transparent!important;
+  border-radius:6px;
+ }
+ .td-chat .td-chat-bubble .td-chat-ticks.sent,
+ .td-chat .td-chat-preview-ticks.is-sent {
+  color:#c0cedf!important;
+ }
+ .td-chat .td-chat-bubble .td-chat-ticks.sending,
+ .td-chat .td-chat-preview-ticks.is-sending {
+  color:#b3c4d9!important;
+ }
+ .td-chat .td-chat-bubble .td-chat-ticks.delivered,
+ .td-chat .td-chat-preview-ticks.is-delivered {
+  color:#f5f9ff!important;
+ }
+ .td-chat .td-chat-bubble .td-chat-ticks.read,
+ .td-chat .td-chat-preview-ticks.is-read {
+  color:#58e5ff!important;
+ }
+ .td-chat .td-chat-bubble .td-chat-ticks.failed,
+ .td-chat .td-chat-preview-ticks.is-failed {
+  color:#ff8397!important;
+ }
+ .td-chat .td-chat-bubble .td-chat-ticks.blocked,
+ .td-chat .td-chat-preview-ticks.is-blocked {
+  color:#ff7188!important;
+ }
+ .td-chat .td-chat-bubble .td-chat-ticks :is(span,svg),
+ .td-chat .td-chat-preview-ticks :is(span,svg) {
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+ }
+ .td-chat :is(.td-chat-ticks,.td-chat-preview-ticks) svg {
+  stroke:currentColor!important;
+ }
+}

@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import IdpRepoWorkflow,{IdpRepoPolicy} from './IdpRepoWorkflow.jsx';
 import {useEffect,useState} from 'react';
 import {supabase} from '../lib/supabase.js';
@@ -279,11 +280,11 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
 
               <label>
                 <span>Owner</span>
-                <select name="owner_id" defaultValue={editing?.owner_id||userId}>
+                <EmployeeSelect name="owner_id" defaultValue={editing?.owner_id||userId}>
                   {employees.filter(row=>!row.is_banned).map(row=>
                     <option key={row.id} value={row.id}>{row.display_name}</option>
                   )}
-                </select>
+                </EmployeeSelect>
               </label>
 
               <label>

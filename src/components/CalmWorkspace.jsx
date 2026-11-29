@@ -1,3 +1,4 @@
+import "./calm-avatar-fix.css";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -87,6 +88,7 @@ function TaskItem({
   onClaim,
   canEdit = true,
   employee,
+  taskPage = false,
 }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -94,6 +96,34 @@ function TaskItem({
   const locked = useRef(false);
 
   const claimable = !task.assignee_id && !!onClaim;
+
+  const overdue = Boolean(
+
+    task.status !== "done" &&
+    task.due_date &&
+    task.due_date.slice(0,10) < dayKey(now)
+
+  );
+
+  const dueToday = Boolean(
+
+    task.status !== "done" &&
+    task.due_date &&
+    task.due_date.slice(0,10) === dayKey(now)
+
+  );
+
+  const deadline = task.due_date
+
+    ? task.status === "done"
+      ? "Due " + task.due_date.slice(0,10)
+      : dueToday
+        ? "Due today"
+        : overdue
+          ? dueLabel(task.due_date,now)
+          : "Due " + dueLabel(task.due_date,now)
+
+    : "No due date";
 
   async function act(action) {
     if (locked.current) return;
@@ -148,16 +178,61 @@ function TaskItem({
         >
           <span>
             <strong>{task.title}</strong>
-            <small
-              className={
-                task.status === "in_progress"
-                  ? "calm-in-progress"
-                  : ""
-              }
-            >
-              {dueLabel(task.due_date, now)} ·{" "}
-              {statuses[task.status] || "To do"}
-            </small>
+            
+
+            {taskPage ? (
+
+              <span className="td-task-metadata">
+
+                <small className={
+                  "td-task-deadline" +
+                  (overdue?" is-overdue":"") +
+                  (dueToday?" is-today":"")
+                }>
+
+                  {deadline}
+
+                </small>
+
+                <small className={
+                  "td-task-priority" +
+                  (task.priority==="high"
+                    ?" is-high":"")
+                }>
+
+                  {task.priority==="high"
+                    ?"High priority"
+                    :"Normal priority"}
+
+                </small>
+
+                <small className={
+                  "td-task-state state-"+task.status
+                }>
+
+                  {claimable
+                    ?"Available to claim"
+                    :statuses[task.status]||"To do"}
+
+                </small>
+
+              </span>
+
+            ) : (
+
+              <small className={
+                task.status==="in_progress"
+                  ?"calm-in-progress":""
+              }>
+
+                {dueLabel(task.due_date,now)} ·{" "}
+                {statuses[task.status]||"To do"}
+
+              </small>
+
+            )}
+
+  
           </span>
 
           <ChevronDown
@@ -176,7 +251,7 @@ function TaskItem({
             <div className="calm-task-person">
               <EmployeeAvatar
                 employeeId={employee.id}
-                interactive={false}
+                interactive={true}
               />
               <span>{employee.display_name}</span>
             </div>
@@ -362,140 +437,404 @@ export function CalmHome({
   );
 }
 
+
+
 export function CalmTasks({
+
   tasks = [],
   employees = [],
   employeeId,
   isManager = false,
   onTask,
   onClaim,
-  children,
+  children
+
 }) {
-  const [tab, setTab] = useState("today");
+
+  const [tab,setTab] = useState("todo");
+  const [query,setQuery] = useState("");
+
   const now = useDayClock();
-  const key = dayKey(now);
+  const today = dayKey(now);
 
   const mine = tasks.filter(
-    task => task.assignee_id === employeeId
+    task=>task.assignee_id===employeeId
+  );
+
+  const pending = mine.filter(
+    task=>task.status==="todo"
+  );
+
+  const progressing = mine.filter(
+    task=>task.status==="in_progress"
+  );
+
+  const completed = mine.filter(
+    task=>task.status==="done"
+  );
+
+  const overdue = mine.filter(
+    task=>
+      task.status!=="done" &&
+      task.due_date &&
+      task.due_date.slice(0,10)<today
   );
 
   const available = tasks.filter(
-    task => !task.assignee_id && task.status !== "done"
+    task=>
+      !task.assignee_id &&
+      task.status!=="done"
   );
 
-  const tabs = {
-    today: "Today",
-    upcoming: "Upcoming",
-    completed: "Completed",
-    ...(available.length ? { available: "Available work" } : {}),
-    ...(isManager ? { team: "Team board" } : {}),
-  };
+  const groups = [
 
-  const activeTab = tabs[tab] ? tab : "today";
+    {
+      id:"todo",
+      title:"To do",
+      items:pending
+    },
 
-  const list =
-    activeTab === "available"
-      ? available
-      : mine.filter(task =>
-          activeTab === "completed"
-            ? task.status === "done"
-            : task.status !== "done" &&
-              (activeTab === "today"
-                ? !task.due_date ||
-                  task.due_date.slice(0, 10) <= key ||
-                  task.status === "in_progress"
-                : task.due_date &&
-                  task.due_date.slice(0, 10) > key &&
-                  task.status !== "in_progress")
-        );
+    {
+      id:"in_progress",
+      title:"In progress",
+      items:progressing
+    },
+
+    {
+      id:"completed",
+      title:"Completed",
+      items:completed
+    },
+
+    {
+      id:"available",
+      title:"Available",
+      items:available
+    },
+
+    ...(isManager?[{
+
+      id:"team",
+      title:"Team tasks",
+      items:tasks
+
+    }]:[])
+
+  ];
+
+  const current =
+    groups.find(group=>group.id===tab) ||
+    groups[0];
+
+  const searchTerm =
+    query.trim().toLowerCase();
+
+  const list = current.items.filter(task=>
+
+    [
+      task.title,
+      task.description,
+      task.due_date,
+      task.priority
+    ]
+
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase()
+      .includes(searchTerm)
+
+  ).sort((a,b)=>{
+
+    // Tasks past their deadlines appear first.
+
+    const late = task=>
+      task.status!=="done" &&
+      task.due_date &&
+      task.due_date.slice(0,10)<today;
+
+    return (
+
+      Number(Boolean(late(b))) -
+      Number(Boolean(late(a))) ||
+
+      taskOrder(a,b)
+
+    );
+
+  });
+
+  const people = new Map(
+
+    employees.map(
+      employee=>[employee.id,employee]
+    )
+
+  );
 
   return (
-    <section className="calm-tasks">
-      <header className="calm-heading">
-        <h1>{activeTab === "team" ? "Team tasks" : "My tasks"}</h1>
-        <p>
-          {activeTab === "team"
-            ? "Clear assignments and shared progress."
-            : "Focus on what’s next."}
-        </p>
+
+    <section className="calm-tasks td-task-workspace">
+
+      <header className="td-task-page-heading">
+
+        <div>
+
+          <h1>My tasks</h1>
+
+          <p>Manage your assigned work</p>
+
+        </div>
+
+        <CheckCheck
+          size={27}
+          aria-hidden="true"
+        />
+
       </header>
 
       <div
-        className="calm-tabs"
-        role="group"
-        aria-label="Task view"
+
+        className="td-task-summary-grid"
+
+        aria-label="Your task summary"
+
       >
-        {Object.entries(tabs).map(([id, title]) => (
-          <button
-            type="button"
-            key={id}
-            aria-pressed={activeTab === id}
-            onClick={() => setTab(id)}
+
+        {[
+
+          ["To do",pending.length,"pending"],
+
+          ["In progress",progressing.length,"progress"],
+
+          ["Overdue",overdue.length,"overdue"],
+
+          ["Completed",completed.length,"complete"]
+
+        ].map(([label,value,kind])=>(
+
+          <div
+
+            key={kind}
+
+            className={
+              "td-task-stat stat-"+kind
+            }
+
           >
-            {title}
-          </button>
+
+            <strong>{value}</strong>
+
+            <span>{label}</span>
+
+          </div>
+
         ))}
+
       </div>
 
-      {activeTab === "team" ? (
-        children
+      <nav
+
+        className="calm-tabs"
+
+        aria-label="Task categories"
+
+      >
+
+        {groups.map(group=>(
+
+          <button
+
+            type="button"
+
+            key={group.id}
+
+            aria-pressed={
+              current.id===group.id
+            }
+
+            onClick={()=>{
+
+              setTab(group.id);
+              setQuery("");
+
+            }}
+
+          >
+
+            {group.title}
+
+            <small>{group.items.length}</small>
+
+          </button>
+
+        ))}
+
+      </nav>
+
+      {current.id==="team" ? (
+
+        <div className="td-team-task-area">
+
+          {children}
+
+        </div>
+
       ) : (
+
         <>
-          <p className="calm-list-caption">
-            {list.length} {list.length === 1 ? "task" : "tasks"}{" "}
-            {activeTab === "today"
-              ? "to focus on"
-              : activeTab === "upcoming"
-                ? "coming up"
-                : activeTab === "available"
-                  ? "available to claim"
-                  : "completed"}
-          </p>
+
+          <div className="td-task-search-bar">
+
+            <svg
+
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+
+            >
+
+              <circle cx="10.5" cy="10.5" r="6.5"/>
+
+              <path d="m16 16 5 5"/>
+
+            </svg>
+
+            <input
+
+              type="search"
+
+              aria-label="Search tasks"
+
+              placeholder="Search your tasks"
+
+              value={query}
+
+              onChange={event=>
+                setQuery(event.target.value)
+              }
+
+            />
+
+            {query&&(
+
+              <button
+
+                type="button"
+
+                aria-label="Clear task search"
+
+                onClick={()=>setQuery("")}
+
+              >
+
+                Clear
+
+              </button>
+
+            )}
+
+          </div>
+
+          <div className="td-task-section-heading">
+
+            <h2>{current.title}</h2>
+
+            <span>
+
+              {list.length} {
+                list.length===1?"task":"tasks"
+              }
+
+            </span>
+
+          </div>
 
           {list.length ? (
+
             <ul className="calm-task-list">
-              {[...list].sort(taskOrder).map(task => (
+
+              {list.map(task=>(
+
                 <TaskItem
+
                   key={task.id}
+
                   task={task}
+
                   now={now}
+
+                  taskPage
+
                   onTask={onTask}
+
                   onClaim={
-                    activeTab === "available" ? onClaim : undefined
+                    current.id==="available"
+                      ?onClaim
+                      :undefined
                   }
-                  canEdit={task.assignee_id === employeeId}
-                  employee={employees.find(
-                    person => person.id === task.assignee_id
-                  )}
+
+                  canEdit={
+                    task.assignee_id===employeeId
+                  }
+
+                  employee={
+                    people.get(task.assignee_id)
+                  }
+
                 />
+
               ))}
+
             </ul>
+
           ) : (
+
             <div className="calm-empty">
-              <CheckCheck size={30} />
+
+              <CheckCheck
+                size={28}
+                aria-hidden="true"
+              />
+
               <h2>
-                {activeTab === "completed"
-                  ? "Your progress will appear here"
-                  : activeTab === "upcoming"
-                    ? "Nothing scheduled ahead"
-                    : "You’re up to date"}
+
+                {searchTerm
+                  ?"No matching tasks"
+                  :current.id==="completed"
+                    ?"No completed tasks yet"
+                    :current.id==="available"
+                      ?"No available tasks"
+                      :current.id==="in_progress"
+                        ?"No work in progress"
+                        :"No pending tasks"}
+
               </h2>
+
               <p>
-                {activeTab === "completed"
-                  ? "Completed tasks stay here for you to review."
-                  : "Assigned tasks will appear here when there’s work to do."}
+
+                {searchTerm
+
+                  ?"Try another search term."
+
+                  :"Tasks in this category will appear here."}
+
               </p>
+
             </div>
+
           )}
 
-          {!!list.length && (
-            <p className="calm-end-note">
-              <CheckCheck size={25} />
-              <span>One task at a time.</span>
-            </p>
-          )}
         </>
+
       )}
+
     </section>
+
   );
+
 }
+

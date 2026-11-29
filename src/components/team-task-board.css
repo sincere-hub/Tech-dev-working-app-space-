@@ -618,3 +618,41 @@
     opacity: 0.6;
   }
 }
+/* Force perfectly circular employee avatars */
+.tdtb-avatar {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
+    flex: 0 0 36px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.tdtb-avatar > *,
+.tdtb-avatar picture,
+.tdtb-avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.tdtb-avatar img {
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+

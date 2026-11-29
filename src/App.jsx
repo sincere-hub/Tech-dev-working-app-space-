@@ -1,3 +1,5 @@
+import EmployeeSelect from "./components/EmployeeSelect.jsx";
+import NotificationCenter from "./components/NotificationCenter.jsx";
 import CompanyNoticeBell from './components/CompanyNoticeBell.jsx';
 import DesktopDashboard, {useDesktopMode} from "./components/DesktopDashboard.jsx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -23,6 +25,7 @@ import {
   UserRound,
   Plus,
   ShieldCheck,
+  Search,
   Sparkles,
   Users,
   X,
@@ -117,7 +120,83 @@ function withTimeout(promiseFactory, timeoutMs = 15000) {
   });
 }
 
-function isMissingSchemaError(error) {
+async function loadAllCompanyNotices() {
+
+    const items = [];
+
+    const seen = new Set();
+
+    let offset = 0;
+
+    while (true) {
+
+      const result = await withTimeout(()=>
+
+        supabase
+
+          .from("announcements")
+
+          .select(
+            "*, author:employees!announcements_author_id_fkey(display_name,role,job_title)"
+          )
+
+          .order("created_at",{
+            ascending:false
+          })
+
+          .order("id",{
+            ascending:false
+          })
+
+          .range(offset,offset+99)
+
+      );
+
+      if (result.error) return result;
+
+      const batch = result.data||[];
+
+      if (!batch.length) break;
+
+      let added = 0;
+
+      for (const item of batch) {
+
+        if (!seen.has(item.id)) {
+
+          seen.add(item.id);
+
+          items.push(item);
+
+          added++;
+
+        }
+
+      }
+
+      if (!added) {
+
+        throw new Error(
+          "Notification pagination did not advance."
+        );
+
+      }
+
+      offset += batch.length;
+
+    }
+
+    return {
+
+      data:items,
+
+      error:null
+
+    };
+
+  }
+
+  function isMissingSchemaError(error) {
   const normalized = [error?.message, error?.details, error?.hint, error?.code].filter(Boolean).join(" ");
   return /could not find the table|does not exist|relation .* does not exist|42P01|42883|PGRST202|PGRST205/i.test(normalized);
 }
@@ -752,17 +831,7 @@ function openActivityItem(activity) {
             })
         ),
 
-        withTimeout(() =>
-          supabase
-            .from("announcements")
-            .select(
-              "*, author:employees!announcements_author_id_fkey(display_name)"
-            )
-            .order("created_at", {
-              ascending: false,
-            })
-            .limit(40)
-        ),
+        loadAllCompanyNotices(),
 
         withTimeout(() =>
           supabase
@@ -2186,7 +2255,7 @@ if (!session) return <AuthScreen />;
             onTask={updateTask}
             onView={navigate}
             onDownload={downloadPayslip}
-           onSearch={query=>{setDesktopSearch({owner:userId,query});navigate("suite","collaboration.search");}}  onOpenMenu={toggleNavigation}  displayName={displayName}  role={profile?.role || "employee"}  workspace={data} />}
+           onSearch={(query,kind="")=>{setDesktopSearch({owner:userId,query,kind});navigate("suite","collaboration.search");}}  onOpenMenu={toggleNavigation}  displayName={displayName}  role={profile?.role || "employee"}  workspace={data} />}
           {activeView === "tasks" && <TasksView tasks={taskSections} isManager={isManager} employees={data.employees} employeeId={userId} onTask={updateTask} onClaim={claimTask} onSubmit={submitTask} />}
           {activeView === "attendance" && <AttendanceView entries={isManager ? data.timeEntries : data.timeEntries.filter(entry => entry.employee_id === userId)} employees={data.employees} employeeId={userId} openEntry={openEntry} seconds={todaySeconds} onClock={toggleClock} />}
           {activeView === "leave" && <LeaveView isManager={isManager} employeeId={userId} requests={employeeRequests} shiftRequests={employeeShiftRequests} shifts={upcomingShifts} employees={data.employees} onLeave={submitLeave} onShiftRequest={submitShiftRequest} onReview={reviewRequest} onShift={submitShift} />}
@@ -2213,37 +2282,38 @@ if (!session) return <AuthScreen />;
     )
   )}
           {activeView === "manager" && isManager && suiteModule !== "employee-bans" && <ManagerView tasks={data.tasks} announcements={announcements} employees={data.employees} requests={data.leaveRequests} shiftRequests={data.shiftRequests} shifts={data.shifts} onTask={submitTask} onUpdateTask={updateTask} onAnnouncement={submitAnnouncement} onReview={reviewRequest} onShift={submitShift} onView={navigate} />}
-          {activeView === "suite" && <WorkplaceSuite key={suiteModule || "all"} initialModuleId={suiteModule} interactions={data.interactions} onInteract={recordInteraction} records={data.workplaceRecords} employees={data.employees} tasks={data.tasks} announcements={announcements} isManager={isManager} userId={userId} onCreate={submitWorkplaceRecord} onSaveOkr={saveOkr} onSaveMeeting={saveMeeting} onSaveDesignReference={saveDesignReference} onRefreshDesign={() => loadWorkspace(session.user)} onStatus={updateWorkplaceRecord} onDelete={deleteWorkplaceRecord} onNavigate={navigate}role={profile?.role || "employee"}  initialSearchQuery={desktopSearch.owner===userId?desktopSearch.query:""} />}
-          {activeView === "notices" && (
-  <>
-    <PageHeading
-      eyebrow="KEEP UP TO DATE"
-      title="Company notices"
-      description="Announcements shared by your company."
+          {activeView === "suite" && <WorkplaceSuite key={suiteModule || "all"} initialModuleId={suiteModule} interactions={data.interactions} onInteract={recordInteraction} records={data.workplaceRecords} employees={data.employees} tasks={data.tasks} announcements={announcements} isManager={isManager} userId={userId} onCreate={submitWorkplaceRecord} onSaveOkr={saveOkr} onSaveMeeting={saveMeeting} onSaveDesignReference={saveDesignReference} onRefreshDesign={() => loadWorkspace(session.user)} onStatus={updateWorkplaceRecord} onDelete={deleteWorkplaceRecord} onNavigate={navigate}role={profile?.role || "employee"}  initialSearchQuery={desktopSearch.owner===userId?desktopSearch.query:""} initialSearchKind={desktopSearch.owner===userId?desktopSearch.kind||"":""} />}
+          
+
+  {activeView === "notices" && (
+
+    <NotificationCenter
+
+      key={userId}
+
+      userId={userId}
+
+      announcements={announcements}
+
+      loading={dataLoading}
+
+      onEdit={
+        isManager
+          ?editAnnouncement
+          :undefined
+      }
+
+      onDelete={
+        isManager
+          ?deleteAnnouncement
+          :undefined
+      }
+
     />
 
-<Card
-  className="td-company-notices"
-  title="Latest updates"
->
-      {announcements.length ? announcements.map(item => (
-        <AnnouncementRow
-          key={item.id}
-          announcement={item}
-          onEdit={isManager ? editAnnouncement : undefined}
-          onDelete={isManager ? deleteAnnouncement : undefined}
-        />
-      )) : (
-        <EmptyState
-          icon={Megaphone}
-          title="No notices yet"
-          text="Company updates will appear here."
-        />
-      )}
-    </Card>
-  </>
-)}
-          {activeView === "insights" && isManager && <InsightsView data={isManager ? data : { ...data, tasks: personalTasks, timeEntries: data.timeEntries.filter(entry => entry.employee_id === userId) }} isManager={isManager} />}
+  )}
+
+  {activeView === "insights" && isManager && <InsightsView data={isManager ? data : { ...data, tasks: personalTasks, timeEntries: data.timeEntries.filter(entry => entry.employee_id === userId) }} isManager={isManager} />}
           {activeView === "activity" && <ActivityFeedView records={data.workplaceRecords.filter(record => record.module_id === "collaboration.activity")} onOpen={openActivityItem} />}
           </fieldset>
         </div>
@@ -2485,6 +2555,7 @@ function Overview(props) {
  /* TD_PC_DASHBOARD_V1 */
  const { name, employeeId, timeEntries = [], openEntry, seconds, onClock, onView }=props;
  const desktop=useDesktopMode();
+ const [mobileQuery,setMobileQuery]=useState("");
 
  if(desktop)return (
   <DesktopDashboard
@@ -2508,16 +2579,156 @@ function Overview(props) {
  );
 
  
- return <section className="td-dashboard" aria-labelledby="dashboard-title">
-  <header className="td-dashboard-heading"><h1 id="dashboard-title">Dashboard</h1><p>Welcome, {name}</p></header>
-  <ClockCard openEntry={openEntry} seconds={seconds} onClock={onClock}/>
-  <div className="td-dashboard-cards">
-   {[{id:"payslips",label:"Payslips",Icon:FileText},{id:"notices",label:"Notices",Icon:Megaphone},{id:"leave",label:"Shifts",Icon:CalendarDays}].map(({id,label,Icon}) => <button type="button" key={id} onClick={() => onView(id)}><Icon size={25}/><span>{label}</span><ArrowRight size={16}/></button>)}
-  </div>
-  <DashboardWorkCycle employeeId={employeeId} refreshKey={timeEntries.map(entry => `${entry.id}:${entry.clocked_out_at || "open"}`).join("|")}/>
- </section>;
+
+
+ return (
+
+  <section
+    className="td-dashboard td-mobile-dashboard"
+    aria-labelledby="dashboard-title"
+  >
+
+    <header className="td-dashboard-heading">
+
+      <h1 id="dashboard-title">Dashboard</h1>
+
+      <p>Welcome, {name}</p>
+
+    </header>
+
+    <section
+      className="td-mobile-search-area"
+      aria-label="Internal search"
+    >
+
+      <form
+        className="td-mobile-search"
+        role="search"
+        onSubmit={event=>{
+          event.preventDefault();
+          props.onSearch(mobileQuery.trim());
+        }}
+      >
+
+        <Search size={20} aria-hidden="true"/>
+
+        <input
+          type="search"
+          aria-label="Search your workspace"
+          placeholder="Search your workspace"
+          value={mobileQuery}
+          onChange={event=>
+            setMobileQuery(event.target.value)
+          }
+          maxLength={200}
+        />
+
+        <button
+          type="submit"
+          aria-label="Open internal search"
+        >
+
+          <ArrowRight size={20}/>
+
+        </button>
+
+      </form>
+
+      <div className="td-mobile-search-chips">
+
+        {[
+          ["person","People"],
+          ["task","Tasks"],
+          ["notice","Notices"],
+          ["record","Records"]
+        ].map(([kind,label])=>
+
+          <button
+            type="button"
+            key={kind}
+            onClick={()=>
+              props.onSearch(mobileQuery.trim(),kind)
+            }
+          >
+
+            {label}
+
+          </button>
+
+        )}
+
+      </div>
+
+    </section>
+
+    <DashboardWorkCycle
+      compact
+      employeeId={employeeId}
+      refreshKey={timeEntries.map(
+        entry=>entry.id+":"+(entry.clocked_out_at||"open")
+      ).join("|")}
+    />
+
+    <div className="td-mobile-workday">
+
+      <ClockCard
+        openEntry={openEntry}
+        seconds={seconds}
+        onClock={onClock}
+      />
+
+    </div>
+
+    <section
+      className="td-mobile-quick-access"
+      aria-label="Quick access"
+    >
+
+      <h2>Quick access</h2>
+
+      {[
+        {
+          id:"payslips",
+          label:"Payslips",
+          description:"View and download your payslips",
+          Icon:FileText
+        },
+        {
+          id:"leave",
+          label:"Shifts & schedule",
+          description:"View shifts and leave requests",
+          Icon:CalendarDays
+        }
+      ].map(({id,label,description,Icon})=>
+
+        <button
+          type="button"
+          className="td-mobile-quick-row"
+          key={id}
+          onClick={()=>onView(id)}
+        >
+
+          <Icon size={23} aria-hidden="true"/>
+
+          <span>
+            <strong>{label}</strong>
+            <small>{description}</small>
+          </span>
+
+          <ArrowRight size={18} aria-hidden="true"/>
+
+        </button>
+
+      )}
+
+    </section>
+
+  </section>
+
+ );
 
 }
+
 
 function TaskRow({ task, employee, onChange, onClaim, managerMode = false }) {
   const statusLabel = task.status === "done" ? "Done" : task.status === "in_progress" ? "In progress" : "To do";
@@ -2804,7 +3015,7 @@ function LeaveView({ isManager, employeeId, requests, shiftRequests, shifts, emp
       <Stat label={isManager ? "Requests to review" : "Your pending requests"} value={isManager ? requests.filter(item => item.status === "pending").length + shiftRequests.filter(item => item.status === "pending").length : pending} detail={isManager ? "Leave and shift changes" : "Awaiting manager review"} />
       <Stat label={isManager ? "Scheduled shifts" : "Your upcoming shifts"} value={isManager ? shifts.length : myShifts.length} detail="Published in this workspace" />
     </div>
-    {isManager && <Card className="spaced-card" title="Publish a shift" subtitle="Add an upcoming shift to an employee’s shared schedule."><form className="form-grid" onSubmit={onShift}><Field label="Employee"><select name="employee" required defaultValue=""><option value="" disabled>Select an employee</option>{employees.map(employee => <option key={employee.id} value={employee.id}>{employee.display_name}</option>)}</select></Field><Field label="Date"><input name="starts" type="date" min={dateKey()} required /></Field><Field label="Shift"><select name="template">{shiftTemplates.map(shift => <option key={shift.label}>{shift.label}</option>)}</select></Field><Field label="Location"><input name="location" maxLength={120} placeholder="Office, remote, or location" /></Field><button className="primary-button form-action" type="submit"><Plus size={15} /> Publish shift</button></form></Card>}
+    {isManager && <Card className="spaced-card" title="Publish a shift" subtitle="Add an upcoming shift to an employee’s shared schedule."><form className="form-grid" onSubmit={onShift}><Field label="Employee"><EmployeeSelect name="employee" required defaultValue=""><option value="" disabled>Select an employee</option>{employees.map(employee => <option key={employee.id} value={employee.id}>{employee.display_name}</option>)}</EmployeeSelect></Field><Field label="Date"><input name="starts" type="date" min={dateKey()} required /></Field><Field label="Shift"><select name="template">{shiftTemplates.map(shift => <option key={shift.label}>{shift.label}</option>)}</select></Field><Field label="Location"><input name="location" maxLength={120} placeholder="Office, remote, or location" /></Field><button className="primary-button form-action" type="submit"><Plus size={15} /> Publish shift</button></form></Card>}
     <div className="content-columns spaced-card">
       <div className="stack-column">
         {!isManager && <Card title="Request time off" subtitle="Requests need your manager’s approval."><form className="form-grid" onSubmit={onLeave}><Field label="Leave type"><select name="type">{Object.entries(requestTypes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Field label="First day"><input name="start" type="date" min={dateKey()} required /></Field><Field label="Last day"><input name="end" type="date" min={dateKey()} required /></Field><Field label="Note for your manager"><textarea className="wide-field" name="note" maxLength={1000} placeholder="Optional context for your request." /></Field><button className="primary-button form-action" type="submit">Submit leave request <ArrowRight size={15} /></button></form></Card>}
@@ -2914,7 +3125,7 @@ function PayslipsView({ isManager, payslips, employees, employeeId, onDownload, 
   return (
   <section className="td-payroll-workspace">
     <PageHeading eyebrow="PAY & BENEFITS" title={isManager ? "Payroll statements" : "Payslips"} description={isManager ? "Publish pay statements to employees’ private accounts." : "Your pay statements, available when you need them."} />
-    {isManager && <Card title="Publish a payslip" subtitle="The employer supplies the pay values. Techdev does not calculate payroll or tax."><form className="form-grid" onSubmit={onCreate}><Field label="Employee"><select name="employee" required defaultValue=""><option value="" disabled>Select an employee</option>{employees.map(employee => <option key={employee.id} value={employee.id}>{employee.display_name}</option>)}</select></Field><Field label="Period starts"><input name="period_start" type="date" required /></Field><Field label="Period ends"><input name="period_end" type="date" required /></Field><Field label="Gross pay (R)"><input name="gross" type="number" min="0" step="0.01" required /></Field><Field label="Deductions (R)"><input name="deductions" type="number" min="0" step="0.01" defaultValue="0" required /></Field><button className="primary-button form-action" type="submit"><Plus size={15} /> Publish payslip</button></form></Card>}
+    {isManager && <Card title="Publish a payslip" subtitle="The employer supplies the pay values. Techdev does not calculate payroll or tax."><form className="form-grid" onSubmit={onCreate}><Field label="Employee"><EmployeeSelect name="employee" required defaultValue=""><option value="" disabled>Select an employee</option>{employees.map(employee => <option key={employee.id} value={employee.id}>{employee.display_name}</option>)}</EmployeeSelect></Field><Field label="Period starts"><input name="period_start" type="date" required /></Field><Field label="Period ends"><input name="period_end" type="date" required /></Field><Field label="Gross pay (R)"><input name="gross" type="number" min="0" step="0.01" required /></Field><Field label="Deductions (R)"><input name="deductions" type="number" min="0" step="0.01" defaultValue="0" required /></Field><button className="primary-button form-action" type="submit"><Plus size={15} /> Publish payslip</button></form></Card>}
     {Object.keys(grouped).length ? Object.entries(grouped).sort(([a], [b]) => Number(b) - Number(a)).map(([year, yearSlips]) => <Card key={year} className="spaced-card" title={year} subtitle={`${yearSlips.length} pay ${yearSlips.length === 1 ? "statement" : "statements"}`}>
       <div className="slip-list">{yearSlips.map(slip => { const person = employees.find(employee => employee.id === slip.employee_id); return <div className="slip-row" key={slip.id}><span className="slip-icon"><FileText size={17} /></span><span className="slip-description"><strong>{formatDate(slip.period_start, { month: "long", year: "numeric" })}</strong><small>{formatDateRange(slip.period_start, slip.period_end)}{isManager ? ` · ${person?.display_name || "Employee"}` : ""}</small></span><span className="slip-net">{new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR" }).format(slip.gross_pay - slip.deductions)}</span><button className="outline-button small-outline" onClick={() => onDownload(slip)}><ArrowDownToLine size={14} /> PDF</button></div>; })}</div>
     </Card>) : <Card className="spaced-card">{<EmptyState icon={FileText} title="No pay statements yet" text={isManager ? "Publish a statement above when payroll is ready." : "Your company has not published a pay statement."} />}</Card>}
@@ -2928,7 +3139,7 @@ function ManagerView({ tasks, announcements, employees, requests, shiftRequests,
   return (
   <section className="td-manager-workspace">
     <PageHeading eyebrow="TEAM OPERATIONS" title="Manager tools" description="Keep people, work, and team communication moving together." action={<span className="live-badge"><ShieldCheck size={14} /> Manager access</span>} />
-    <div className="stat-grid"><Stat label="Team members" value={employees.length} detail="Active employee accounts" /><Stat label="Tasks in progress" value={openTasks} detail={`${tasks.filter(task => task.status === "done").length} complete`} /><Stat label="Requests to review" value={pending} detail="Leave and shift requests" /></div>
+    <div className="stat-grid"><Stat label="Team members" value={employees.length} detail="Active employee accounts" /><Stat label="Open tasks" value={openTasks} detail={`${tasks.filter(task => task.status === "done").length} complete`} /><Stat label="Requests to review" value={pending} detail="Leave and shift requests" /></div>
     <div className="manager-grid spaced-card">
       <div className="stack-column">
 <TaskAssignment
@@ -2941,7 +3152,15 @@ function ManagerView({ tasks, announcements, employees, requests, shiftRequests,
       </div>
       <div className="stack-column">
         <Card title="Share a team update" subtitle="Announcements are visible to everyone in the workspace."><form className="form-grid" onSubmit={onAnnouncement}><Field label="Headline"><input name="title" required maxLength={120} placeholder="What should the team know?" /></Field><Field label="Message"><textarea className="wide-field" name="body" required maxLength={2000} placeholder="Share a helpful update, reminder, or notice." /></Field><button className="primary-button form-action" type="submit"><Megaphone size={15} /> Publish update</button></form></Card>
-        <Card title="Recent updates" subtitle="Latest company-wide notices.">{announcements.length ? <div className="announcement-list">{announcements.slice(0, 4).map(item => <AnnouncementRow key={item.id} announcement={item} />)}</div> : <EmptyState icon={Megaphone} title="No announcements yet" text="Share an update with your team." />}</Card>
+        <Card title="Recent updates" subtitle="Latest company-wide notices.">{announcements.length ? <div className="announcement-list">{announcements.slice(0, 4).map(item => <button
+    type="button"
+    key={item.id}
+    className="outline-button"
+    onClick={()=>onView("notices")}
+  >
+    {item.title||"Company notice"}
+    <ArrowRight size={15}/>
+  </button>)}</div> : <EmptyState icon={Megaphone} title="No announcements yet" text="Share an update with your team." />}</Card>
       </div>
     </div>
     <div className="content-columns spaced-card">

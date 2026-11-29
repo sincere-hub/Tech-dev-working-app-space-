@@ -1,0 +1,8856 @@
+
+
+/* TD_GLOBAL_SCROLLBAR_REMOVAL_V13 */
+
+/* Give scrollbar removal priority over
+   all existing enterprise theme overrides. */
+
+@layer td-scrollbar-removal, td-enterprise;
+
+@layer td-scrollbar-removal {
+
+  html,
+  body,
+  * {
+
+    scrollbar-width: none !important;
+    scrollbar-color: transparent transparent !important;
+    scrollbar-gutter: auto !important;
+
+    -ms-overflow-style: none !important;
+
+  }
+
+  /* Remove native scrollbars completely. */
+
+  *::-webkit-scrollbar {
+
+    display: none !important;
+
+    width: 0 !important;
+    height: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+
+  }
+
+  /* Remove every scrollbar component. */
+
+  *::-webkit-scrollbar-thumb,
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-track-piece,
+  *::-webkit-scrollbar-corner,
+  *::-webkit-scrollbar-button,
+  *::-webkit-resizer {
+
+    display: none !important;
+
+    width: 0 !important;
+    height: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+
+  }
+
+  /* Remove textarea corner resize handles. */
+
+  textarea {
+
+    resize: none !important;
+
+  }
+
+}
+
+/* END TD_GLOBAL_SCROLLBAR_REMOVAL_V13 */
+
+
+/* TECHDEV WORKFORCE
+   Enterprise visual refinement
+   Existing application functionality preserved
+*/
+
+@layer td-enterprise {
+
+  #root .app-shell.organised-shell.calm-workspace.view-overview {
+    background: #f3f5f8 !important;
+    color: #15283e !important;
+  }
+
+  #root .app-shell.view-overview .main-area {
+    background: transparent !important;
+  }
+
+  #root .app-shell .td-pc-dashboard {
+    --pc-card: #ffffff;
+    --pc-ink: #15283e;
+    --pc-muted: #526479;
+    --pc-line: #dbe2eb;
+    --pc-track: #e2e8f0;
+    color: #15283e !important;
+    gap: 18px !important;
+  }
+
+  #root .app-shell :is(
+    .td-dashboard-heading,
+    .td-pc-overview
+  ) :is(h1,p,.eyebrow),
+  #root .app-shell .td-pc-dashboard > .td-pc-caption {
+    color: #15283e !important;
+  }
+
+  #root .app-shell :is(
+    .td-dashboard-heading,
+    .td-pc-overview
+  ) p {
+    color: #526479 !important;
+  }
+
+  #root .app-shell :is(
+    .td-dashboard-heading,
+    .td-pc-overview
+  ) h1 {
+    font-size: clamp(24px,3vw,30px) !important;
+    letter-spacing: -.025em !important;
+    font-weight: 700 !important;
+  }
+
+  /* NAVIGATION */
+
+  #root .app-shell :is(
+    .topbar,
+    .td-pc-sidebar,
+    .navigation-drawer,
+    .td-bottom-nav
+  ) {
+    background: #102741 !important;
+    border-color: #29435f !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  #root .app-shell .td-pc-sidebar :is(
+    .td-pc-create,
+    .is-active
+  ),
+  #root .app-shell .td-bottom-nav .mobile-nav-item.active {
+    background: #24558a !important;
+    color: #ffffff !important;
+  }
+
+  #root .app-shell .td-pc-sidebar button {
+    border-radius: 7px !important;
+    font-size: 13px !important;
+  }
+
+  #root .app-shell .td-pc-sidebar button:hover {
+    background: #294965 !important;
+    color: #ffffff !important;
+  }
+
+  /* DASHBOARD CARDS */
+
+  #root .app-shell.view-overview :is(
+    .td-pc-panel,
+    .td-pc-stats article,
+    .td-pc-shortcuts button,
+    .td-dashboard-cards button,
+    .td-work-cycle
+  ) {
+    background: #ffffff !important;
+    color: #15283e !important;
+    border: 1px solid #dbe2eb !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 2px #15283e0a !important;
+    color-scheme: light !important;
+  }
+
+  #root .app-shell .td-pc-stats article :is(p,small),
+  #root .app-shell .td-pc-panel :is(
+    .td-pc-caption,
+    .td-pc-empty,
+    .td-pc-chart-key,
+    .td-pc-pager,
+    header p,
+    th
+  ) {
+    color: #526479 !important;
+  }
+
+  #root .app-shell .td-pc-stats article strong {
+    color: #15283e !important;
+    font-size: 30px !important;
+  }
+
+  #root .app-shell .td-pc-stat-icon {
+    background: #e9f0f8 !important;
+    color: #24558a !important;
+    border-radius: 8px !important;
+  }
+
+  #root .app-shell .td-pc-panel h2 {
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    color: #15283e !important;
+  }
+
+  #root .app-shell .td-pc-panel table {
+    font-size: 13px !important;
+  }
+
+  #root .app-shell .td-pc-panel th {
+    font-size: 12px !important;
+  }
+
+  #root .app-shell .td-pc-panel :is(
+    .td-pc-task-title,
+    .td-pc-empty
+  ) {
+    font-size: 13px !important;
+  }
+
+  /* TASK STATUS */
+
+  #root .app-shell .td-pc-status {
+    font-size: 11px !important;
+  }
+
+  #root .app-shell .td-pc-status.status-done {
+    background: #e5f3eb !important;
+    color: #21633e !important;
+  }
+
+  #root .app-shell .td-pc-status.status-in_progress {
+    background: #e3effc !important;
+    color: #24558a !important;
+  }
+
+  #root .app-shell .td-dashboard-cards button {
+    font-weight: 600 !important;
+  }
+
+  #root .app-shell .td-dashboard-cards button > svg {
+    color: #24558a !important;
+  }
+
+  /* CLOCK IN AND CLOCK OUT */
+
+  #root .app-shell .clock-card {
+    background: #14375c !important;
+    border: 1px solid #254b72 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .clock-card :is(
+    .clock-time,
+    .clock-hours,
+    .clock-date,
+    .clock-eyebrow,
+    .clock-hours-label
+  ) {
+    color: #ffffff !important;
+  }
+
+  #root .app-shell .clock-card .clock-time {
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  #root .app-shell .clock-card .clock-action {
+    background: #ffffff !important;
+    color: #14375c !important;
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  /* REMOVE UNNECESSARY DECORATIVE ANIMATIONS */
+
+  #root .app-shell.organised-shell.calm-workspace::before,
+  #root .app-shell .clock-card::before,
+  #root .app-shell .clock-card::after,
+  #root .app-shell .clock-card .clock-orbit,
+  #root .app-shell .clock-card .clock-action::before,
+  #root .app-shell .clock-card .clock-state i::before,
+  #root .app-shell .clock-card .clock-state i::after {
+    animation: none !important;
+    display: none !important;
+    will-change: auto !important;
+  }
+
+  #root .app-shell .clock-card .clock-state i {
+    background: #a6b9ce !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  #root .app-shell .clock-card .clock-state-live i {
+    background: #56e0a3 !important;
+  }
+
+  /* ATTENDANCE ANALYTICS */
+
+  #root .app-shell .td-cycle-clean .td-attendance-ring-svg {
+    filter: none !important;
+  }
+
+  #root .app-shell .td-cycle-clean .td-attendance-center {
+    box-shadow: none !important;
+  }
+
+  #root .app-shell :is(
+    .td-dashboard-cards button,
+    .td-pc-shortcuts button,
+    .clock-action
+  ):focus-visible {
+    outline: 3px solid #3c83d2 !important;
+    outline-offset: 3px !important;
+  }
+
+  /* INTERNAL CHAT MESSAGE RECEIPTS */
+
+  #root .app-shell .td-chat :is(
+    .td-chat-ticks,
+    .td-chat-preview-ticks
+  ) {
+    background: #102c50 !important;
+    color: #c0cedf !important;
+    opacity: 1 !important;
+    border-radius: 4px !important;
+  }
+
+  #root .app-shell .td-chat :is(
+    .td-chat-ticks.delivered,
+    .td-chat-preview-ticks.is-delivered
+  ) {
+    color: #ffffff !important;
+  }
+
+  #root .app-shell .td-chat :is(
+    .td-chat-ticks.read,
+    .td-chat-preview-ticks.is-read
+  ) {
+    color: #58e5ff !important;
+  }
+
+  #root .app-shell .td-chat :is(
+    .td-chat-ticks.failed,
+    .td-chat-ticks.blocked,
+    .td-chat-preview-ticks.is-failed,
+    .td-chat-preview-ticks.is-blocked
+  ) {
+    color: #ff8397 !important;
+  }
+
+  #root .app-shell .td-chat :is(
+    .td-chat-ticks,
+    .td-chat-preview-ticks
+  ) :is(span,svg) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  #root .app-shell .td-chat :is(
+    .td-chat-ticks,
+    .td-chat-preview-ticks
+  ) svg {
+    stroke: currentColor !important;
+  }
+
+  /* MOBILE RESPONSIVENESS */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .td-dashboard-cards {
+      gap: 8px !important;
+    }
+
+    #root .app-shell .td-dashboard-cards button {
+      padding: 14px 10px !important;
+      min-height: 92px !important;
+      gap: 10px !important;
+    }
+
+    #root .app-shell.view-overview .clock-card {
+      padding: 20px !important;
+    }
+  }
+}
+
+
+/* ==========================================
+   TD_CHAT_LAYOUT_V1
+   TECHDEV INTERNAL CHAT
+   ========================================== */
+
+@layer td-enterprise {
+
+  /* MAIN CHAT SURFACE */
+
+  #root .app-shell .td-chat {
+    background: #f3f5f8 !important;
+    border: 1px solid #dbe2eb !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color-scheme: light !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* DESKTOP FULL-SCREEN LAYOUT */
+
+  @media (min-width: 768px) {
+
+    #root .app-shell.organised-shell.calm-workspace .td-chat {
+      position: fixed !important;
+      inset: var(--td-pc-chat-top, 136px) 0 0 !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+      grid-template-columns:
+        clamp(270px, 26vw, 350px)
+        minmax(0, 1fr) !important;
+      grid-template-rows: minmax(0, 1fr) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-back {
+      display: none !important;
+    }
+  }
+
+  /* SIDEBAR */
+
+  #root .app-shell .td-chat .td-chat-sidebar {
+    background: #ffffff !important;
+    border-color: #dbe2eb !important;
+    gap: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-top {
+    background: #102741 !important;
+    padding: 12px 14px !important;
+    min-height: 60px !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-top h1 {
+    font-size: 21px !important;
+    font-weight: 650 !important;
+    letter-spacing: -.02em !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+  }
+
+  /* Remove repetitive workspace branding */
+
+  #root .app-shell .td-chat .td-chat-top small {
+    display: none !important;
+  }
+
+  /* NAVIGATION TABS */
+
+  #root .app-shell .td-chat .td-chat-tabs {
+    padding: 10px 12px 8px !important;
+    gap: 5px !important;
+    background: #ffffff !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-tabs button {
+    min-height: 34px !important;
+    padding: 7px 11px !important;
+    border-radius: 6px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #526479 !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-tabs button[aria-pressed="true"] {
+    background: #e5edf6 !important;
+    color: #17477f !important;
+    border-color: #dbe2eb !important;
+  }
+
+  /* SEARCH FIELD */
+
+  #root .app-shell .td-chat .td-chat-search {
+    min-height: 40px !important;
+    margin: 4px 12px 10px !important;
+    padding: 0 10px !important;
+    border-radius: 7px !important;
+    background: #f3f5f8 !important;
+    border: 1px solid #dbe2eb !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-search input {
+    height: 40px !important;
+    font-size: 14px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* CONVERSATION LIST */
+
+  #root .app-shell .td-chat .td-chat-list {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 0 6px 6px !important;
+    scrollbar-width: thin !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact {
+    background: #ffffff !important;
+    min-height: 65px !important;
+    margin: 0 !important;
+    padding: 10px 9px !important;
+    gap: 9px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #edf0f4 !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact:hover {
+    background: #f0f4f8 !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact.is-active {
+    background: #e5edf6 !important;
+    box-shadow: inset 3px 0 #24558a !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact-main {
+    gap: 3px !important;
+    min-width: 0 !important;
+    background: transparent !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact-main strong {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #15283e !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-preview-text {
+    font-size: 12px !important;
+    color: #65758b !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact-meta {
+    gap: 4px !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact-meta time {
+    font-size: 11px !important;
+    color: #65758b !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-contact-meta b {
+    background: #24558a !important;
+    color: #ffffff !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    border-radius: 10px !important;
+  }
+
+  /* ADMIN SAFETY REPORTS
+     Remain accessible but occupy less space. */
+
+  #root .app-shell .td-chat .td-ai-open {
+    margin: 2px 12px 6px !important;
+    padding: 7px 10px !important;
+    border-radius: 6px !important;
+    border: 1px solid #dbe2eb !important;
+    background: #f3f5f8 !important;
+    font-size: 12px !important;
+    color: #15283e !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide successful connection status.
+     Keep offline status and archived chats. */
+
+  #root .app-shell .td-chat
+  .td-chat-sidebar-footer > .td-chat-live {
+    display: none !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-sidebar-footer:has(> .td-chat-live):not(:has(> button)) {
+    display: none !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-sidebar-footer {
+    padding: 7px 12px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    background: #ffffff !important;
+    border-color: #dbe2eb !important;
+  }
+
+  /* CONVERSATION HEADER */
+
+  #root .app-shell .td-chat .td-chat-room {
+    background: #f3f5f8 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-room-header {
+    background: #102741 !important;
+    min-height: 60px !important;
+    padding: 9px 14px !important;
+    gap: 10px !important;
+    border-color: #29435f !important;
+    box-shadow: none !important;
+    flex-shrink: 0 !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-room-header h2 {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-room-title {
+    background: transparent !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-room-title > span {
+    margin-top: 2px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-room-title > .td-chat-presence-label.is-online {
+    color: #9ce5b9 !important;
+  }
+
+  #root .app-shell .td-chat
+  :is(.td-chat-top,.td-chat-room-header) .td-chat-icon {
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat
+  :is(.td-chat-top,.td-chat-room-header) .td-chat-icon:hover {
+    background: #294965 !important;
+  }
+
+  /* PRIVACY INFORMATION
+     Keep it visible and expandable. */
+
+  #root .app-shell .td-chat details.td-chat-disclosure {
+    padding: 0 !important;
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  #root .app-shell .td-chat
+  details.td-chat-disclosure > summary {
+    min-height: 28px !important;
+    padding: 5px 12px !important;
+    font-size: 11px !important;
+    color: #526479 !important;
+  }
+
+  /* MESSAGE PAGINATION */
+
+  #root .app-shell .td-chat .td-chat-pagination {
+    padding: 4px 10px !important;
+    gap: 5px !important;
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-pagination > small {
+    display: none !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-pagination button {
+    min-height: 29px !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    border-radius: 5px !important;
+    background: #edf2f7 !important;
+    color: #24558a !important;
+  }
+
+  /* Hide pagination when there are no earlier
+     messages and no active message search. */
+
+  #root .app-shell .td-chat
+  .td-chat-room:not(:has(.td-chat-message-search))
+  .td-chat-pagination:has(> button:disabled):has(> small) {
+    display: none !important;
+  }
+
+  /* MESSAGE AREA */
+
+  #root .app-shell .td-chat .td-chat-feed-wrap {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-feed {
+    background: #f3f5f8 !important;
+    padding: 14px 24px !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #bcc9d8 transparent !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-message {
+    margin-bottom: 10px !important;
+    gap: 8px !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-bubble {
+    background: #ffffff !important;
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 9px 12px 5px !important;
+  }
+
+  #root .app-shell .td-chat
+  .is-mine > .td-chat-bubble {
+    background: #17477f !important;
+    border-color: #17477f !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-bubble > p {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-bubble > footer {
+    min-height: 27px !important;
+    gap: 4px !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-day {
+    margin: 10px 0 14px !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-day span {
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 11px !important;
+    color: #65758b !important;
+    box-shadow: none !important;
+  }
+
+  /* MESSAGE COMPOSER */
+
+  #root .app-shell .td-chat .td-chat-composer {
+    background: #ffffff !important;
+    border-top: 1px solid #dbe2eb !important;
+    padding: 9px 12px !important;
+    box-shadow: none !important;
+    flex-shrink: 0 !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-compose-row {
+    background: #f3f5f8 !important;
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+    padding: 4px !important;
+    gap: 5px !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-compose-row textarea {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    min-height: 44px !important;
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    font-size: 16px !important;
+    resize: none !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-compose-row > .td-chat-icon {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: #526479 !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat :is(
+    .td-chat-send,
+    .td-chat-voice-control > button
+  ) {
+    background: #17477f !important;
+    color: #ffffff !important;
+    border-radius: 7px !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide repetitive keyboard instructions.
+     Retain character count while composing. */
+
+  #root .app-shell .td-chat .td-chat-composer > small {
+    display: none !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-composer:focus-within > small {
+    display: flex !important;
+    justify-content: flex-end !important;
+    font-size: 0 !important;
+    margin-top: 3px !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-composer > small > span {
+    font-size: 10px !important;
+  }
+
+  /* EMPTY CONVERSATION */
+
+  #root .app-shell .td-chat .td-chat-welcome {
+    background: #f3f5f8 !important;
+    gap: 8px !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-welcome h2 {
+    font-size: 21px !important;
+    font-weight: 600 !important;
+    color: #15283e !important;
+  }
+
+  #root .app-shell .td-chat .td-chat-welcome > svg {
+    color: #8296ad !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  /* REMOVE DECORATIVE PRESENCE ANIMATION */
+
+  #root .app-shell .td-chat
+  .td-chat-presence-dot::after {
+    animation: none !important;
+  }
+
+  /* MOBILE CHAT */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .td-chat {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #root .app-shell .td-chat:not(.td-chat-open)
+    :is(.td-chat-room,.td-chat-welcome) {
+      display: none !important;
+    }
+
+    #root .app-shell .td-chat.td-chat-open
+    .td-chat-sidebar {
+      display: none !important;
+    }
+
+    #root .app-shell .td-chat.td-chat-open
+    .td-chat-room {
+      display: flex !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-back {
+      display: inline-grid !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-room-header {
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-feed {
+      padding: 10px !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-composer {
+      padding: 6px 8px !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-contact {
+      min-height: 65px !important;
+    }
+
+    #root .app-shell .td-chat
+    .td-chat-compose-row {
+      gap: 3px !important;
+    }
+
+    #root .app-shell .td-chat
+    .td-chat-room-title h2 {
+      font-size: 15px !important;
+      white-space: nowrap !important;
+      text-overflow: ellipsis !important;
+      overflow: hidden !important;
+    }
+  }
+}
+
+/* END TD_CHAT_LAYOUT_V1 */
+
+
+/* =========================================
+   TD_CHAT_ICON_CLEANUP_V1
+   Clean, borderless internal chat controls
+   ========================================= */
+
+@layer td-enterprise {
+
+  /* Remove residual boxes around controls */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble > footer > button,
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks,
+
+  #root .app-shell .td-chat
+  .td-chat-preview-ticks,
+
+  #root .app-shell .td-chat
+  .td-chat-blocked-ticks,
+
+  #root .app-shell .td-chat
+  .td-message-delete,
+
+  #root .app-shell .td-chat
+  .td-chat-icon {
+
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Clean message footer */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble > footer {
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+
+  /* Reply, edit and delete controls */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble > footer > button:not(.td-chat-ticks) {
+
+    color: #526479 !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 4px !important;
+    font-size: 11px !important;
+    transition: color 120ms ease !important;
+  }
+
+  /* Outgoing message controls */
+
+  #root .app-shell .td-chat
+  .is-mine > .td-chat-bubble
+  > footer > button:not(.td-chat-ticks) {
+
+    color: #d5e2f0 !important;
+  }
+
+  /* Delete icon hover */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble > footer
+  > .td-message-delete:hover {
+
+    color: #ff7188 !important;
+    background: transparent !important;
+  }
+
+  /* Reply and edit hover */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble > footer
+  > button:not(.td-chat-ticks):not(.td-message-delete):hover {
+
+    color: #3985d4 !important;
+    background: transparent !important;
+  }
+
+  #root .app-shell .td-chat
+  .is-mine > .td-chat-bubble > footer
+  > button:not(.td-chat-ticks):not(.td-message-delete):hover {
+
+    color: #ffffff !important;
+  }
+
+  /* Message receipt icons */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks {
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 26px !important;
+    min-height: 28px !important;
+    padding: 2px !important;
+    opacity: 1 !important;
+  }
+
+  /* Sending */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks.sending {
+    color: #b3c4d9 !important;
+  }
+
+  /* Sent */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks.sent {
+    color: #c0cedf !important;
+  }
+
+  /* Delivered */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks.delivered {
+    color: #ffffff !important;
+  }
+
+  /* Read */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks.read {
+    color: #58e5ff !important;
+  }
+
+  /* Failed */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks.failed {
+    color: #ff8397 !important;
+  }
+
+  /* Blocked */
+
+  #root .app-shell .td-chat
+  .td-chat-bubble .td-chat-ticks.blocked {
+    color: #ff7188 !important;
+  }
+
+  /* Conversation preview receipts.
+     Darker colours for the white sidebar. */
+
+  #root .app-shell .td-chat
+  .td-chat-preview-ticks {
+
+    color: #64748b !important;
+    min-width: 20px !important;
+    width: 20px !important;
+    flex: 0 0 20px !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-preview-ticks.is-delivered {
+    color: #475569 !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-preview-ticks.is-read {
+    color: #087e9c !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-chat-preview-ticks:is(.is-failed,.is-blocked) {
+    color: #be2341 !important;
+  }
+
+  /* Preserve icon colours */
+
+  #root .app-shell .td-chat
+  :is(
+    .td-chat-ticks,
+    .td-chat-preview-ticks
+  ) :is(span,svg),
+
+  #root .app-shell .td-chat
+  .td-chat-bubble > footer
+  > button :is(span,svg),
+
+  #root .app-shell .td-chat
+  .td-chat-icon > svg {
+
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat
+  :is(
+    .td-chat-ticks,
+    .td-chat-preview-ticks,
+    .td-message-delete
+  ) svg {
+
+    stroke: currentColor !important;
+    filter: none !important;
+  }
+
+  /* Standalone header icons */
+
+  #root .app-shell .td-chat
+  :is(.td-chat-top,.td-chat-room-header)
+  .td-chat-icon {
+
+    color: #ffffff !important;
+  }
+
+  #root .app-shell .td-chat
+  :is(.td-chat-top,.td-chat-room-header)
+  .td-chat-icon:hover {
+
+    background: transparent !important;
+    color: #93c5fd !important;
+  }
+
+  /* Keep keyboard accessibility */
+
+  #root .app-shell .td-chat
+  :is(.td-chat-icon,.td-chat-bubble > footer > button):focus-visible {
+
+    outline: 2px solid #60a5fa !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Preserve mobile touch targets */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .td-chat
+    .td-chat-bubble > footer > button {
+
+      min-width: 36px !important;
+      min-height: 40px !important;
+    }
+  }
+}
+
+/* END TD_CHAT_ICON_CLEANUP_V1 */
+
+
+/* ========================================
+   TD_DYNAMIC_WALLPAPER_V2
+   ======================================== */
+
+@layer td-enterprise {
+
+  #root .app-shell.organised-shell.calm-workspace
+  .td-chat[data-wallpaper-period]
+  :is(.td-chat-feed,.td-chat-welcome) {
+
+    background-color: #243b48 !important;
+
+    background-image:
+      linear-gradient(
+        rgba(8, 20, 32, 0.28),
+        rgba(8, 20, 32, 0.28)
+      ),
+      var(--td-chat-wallpaper, none) !important;
+
+    background-size: cover !important;
+
+    background-position: center !important;
+
+    background-repeat: no-repeat !important;
+
+    background-attachment: scroll !important;
+  }
+
+  #root .app-shell
+  .td-chat[data-wallpaper-period="night"]
+  :is(.td-chat-feed,.td-chat-welcome) {
+
+    background-color: #101d2c !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-wallpaper-credit {
+
+    position: relative !important;
+
+    flex-shrink: 0 !important;
+
+    color: #ffffff !important;
+
+    font-size: 11px !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-wallpaper-credit > summary {
+
+    cursor: pointer !important;
+
+    padding: 8px 5px !important;
+
+    color: inherit !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-wallpaper-credit > div {
+
+    position: absolute !important;
+
+    right: 0 !important;
+
+    top: 100% !important;
+
+    z-index: 30 !important;
+
+    width: min(260px, 75vw) !important;
+
+    padding: 12px !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 7px !important;
+
+    background: #102741 !important;
+
+    color: #ffffff !important;
+
+    border-radius: 7px !important;
+
+    box-shadow: 0 4px 15px #0003 !important;
+
+    overflow-wrap: anywhere !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-wallpaper-credit a {
+
+    color: #93c5fd !important;
+
+    text-decoration: underline !important;
+  }
+
+  #root .app-shell .td-chat
+  .td-wallpaper-credit :is(strong,span,small) {
+
+    color: #ffffff !important;
+  }
+}
+
+/* END TD_DYNAMIC_WALLPAPER_V2 */
+
+
+/* ========================================
+   TD_CHAT_BUBBLE_TAILS_V1
+   WhatsApp-style message bubbles
+   ======================================== */
+
+@layer td-enterprise {
+
+  /* Base message bubble */
+
+  #root .app-shell .td-chat
+  .td-chat-feed .td-chat-message > .td-chat-bubble {
+
+    position: relative !important;
+    overflow: visible !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+
+  }
+
+  /* Received messages */
+
+  #root .app-shell .td-chat
+  .td-chat-message:not(.is-mine)
+  > .td-chat-bubble {
+
+    border-top-left-radius: 0 !important;
+
+  }
+
+  /* Received message pointed edge */
+
+  #root .app-shell .td-chat
+  .td-chat-message:not(.is-mine)
+  > .td-chat-bubble::before {
+
+    content: "" !important;
+    position: absolute !important;
+
+    top: -1px !important;
+    left: -8px !important;
+
+    width: 9px !important;
+    height: 12px !important;
+
+    background: inherit !important;
+
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 100%
+    ) !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+
+  }
+
+  /* Sent messages */
+
+  #root .app-shell .td-chat
+  .td-chat-message.is-mine
+  > .td-chat-bubble {
+
+    border-top-right-radius: 0 !important;
+
+  }
+
+  /* Sent message pointed edge */
+
+  #root .app-shell .td-chat
+  .td-chat-message.is-mine
+  > .td-chat-bubble::before {
+
+    content: "" !important;
+    position: absolute !important;
+
+    top: -1px !important;
+    right: -8px !important;
+
+    width: 9px !important;
+    height: 12px !important;
+
+    background: inherit !important;
+
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      0 100%
+    ) !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+
+  }
+
+  /* Keep the message tails inside the feed */
+
+  #root .app-shell .td-chat .td-chat-feed {
+
+    padding-inline: 18px !important;
+
+  }
+
+  /* Maintain mobile spacing */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .td-chat .td-chat-feed {
+
+      padding-inline: 12px !important;
+
+    }
+
+    #root .app-shell .td-chat
+    .td-chat-message > .td-chat-bubble {
+
+      max-width: 86% !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_CHAT_BUBBLE_TAILS_V1 */
+
+
+/* ==========================================
+   TD_KNOWLEDGE_LAYOUT_V2
+   TECHDEV DOCUMENT MANAGEMENT
+   ========================================== */
+
+@layer td-enterprise {
+
+  /* FULL WIDTH WORKSPACE */
+
+  body #root .app-shell:has(.td-knowledge-compact)
+  :is(.page-content,.workspace-controls) {
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact {
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 70vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+
+    background: #ffffff !important;
+    color: #15283e !important;
+    color-scheme: light !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact [hidden] {
+    display: none !important;
+  }
+
+  /* COMPACT KNOWLEDGE HUB HEADER */
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-heading {
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 16px 22px !important;
+
+    background: #102741 !important;
+    background-image: none !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-heading h1 {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-size: 21px !important;
+    font-weight: 650 !important;
+    letter-spacing: -.02em !important;
+    margin: 0 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-heading p {
+
+    display: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-heading-icon {
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+    color: #ffffff !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    height: 28px !important;
+
+  }
+
+  /* REPLACE SIDEBAR WITH HORIZONTAL TABS */
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-layout {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0,1fr) !important;
+
+    grid-template-rows:
+      auto minmax(0,1fr) !important;
+
+    gap: 0 !important;
+    width: 100% !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-sidebar {
+
+    background: #ffffff !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #dbe2eb !important;
+
+    padding: 0 18px !important;
+    margin: 0 !important;
+
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-sidebar nav {
+
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  :is(
+    .td-knowledge-nav-label,
+    .td-knowledge-help,
+    .td-knowledge-breadcrumb
+  ) {
+
+    display: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-nav-item {
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 8px !important;
+    width: auto !important;
+    min-height: 50px !important;
+    padding: 12px 8px !important;
+
+    background: transparent !important;
+    color: #64748b !important;
+
+    border: 0 !important;
+    border-bottom: 3px solid transparent !important;
+
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-nav-item strong {
+
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-nav-item small,
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-nav-item > svg:last-child {
+
+    display: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-nav-item[aria-current="page"] {
+
+    color: #17477f !important;
+
+    background: transparent !important;
+
+    border-bottom-color: #17477f !important;
+
+    box-shadow: none !important;
+
+  }
+
+  /* MAIN CONTENT */
+
+  #root .app-shell .td-knowledge-compact
+  :is(
+    .td-knowledge-content,
+    .legion-docs
+  ) {
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+
+    background: #ffffff !important;
+    color: #15283e !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  /* REMOVE REPETITIVE SECTION DECORATIONS */
+
+  #root .app-shell .td-knowledge-compact
+  :is(
+    .ld-hero-icon,
+    .ld-hero .ld-eyebrow,
+    .ld-library-heading .ld-eyebrow,
+    .ld-hero p
+  ) {
+
+    display: none !important;
+
+  }
+
+  /* SECTION TITLE AND PRIMARY ACTION */
+
+  #root .app-shell .td-knowledge-compact
+  .ld-hero {
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+
+    padding: 22px 24px 14px !important;
+    gap: 12px !important;
+
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-hero h1 {
+
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.025em !important;
+
+    color: #15283e !important;
+    margin: 0 !important;
+
+  }
+
+  /* BUTTONS */
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs :is(.ld-primary,.td-wiki-save) {
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+
+    background: #17477f !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    min-height: 42px !important;
+    padding: 9px 15px !important;
+
+    border: 1px solid #17477f !important;
+    border-radius: 7px !important;
+
+    box-shadow: none !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs :is(.ld-primary,.td-wiki-save)
+  :is(svg,span) {
+
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs .ld-secondary {
+
+    background: #ffffff !important;
+    color: #475569 !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+
+    min-height: 38px !important;
+    font-size: 13px !important;
+
+  }
+
+  /* WIKI STATISTICS */
+
+  #root .app-shell .td-knowledge-compact
+  .ld-stats {
+
+    display: flex !important;
+    flex-wrap: wrap !important;
+
+    gap: 12px 26px !important;
+    padding: 0 24px 15px !important;
+
+    margin: 0 !important;
+    background: transparent !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 13px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-stats strong {
+
+    font-size: 17px !important;
+    color: #17477f !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs > .lf-summary {
+
+    padding: 0 24px !important;
+    margin: 0 0 14px !important;
+
+    font-size: 12px !important;
+    color: #64748b !important;
+
+  }
+
+  /* LIBRARY */
+
+  #root .app-shell .td-knowledge-compact
+  .ld-library {
+
+    background: #ffffff !important;
+
+    padding: 12px 24px 24px !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-library-heading {
+
+    margin: 0 0 12px !important;
+    gap: 10px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-library-heading h2 {
+
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    color: #15283e !important;
+    margin: 0 !important;
+
+  }
+
+  /* SEARCH AND FILTER BAR */
+
+  #root .app-shell .td-knowledge-compact
+  .ld-filters {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0,1fr) minmax(120px,180px)
+      minmax(120px,180px) !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+    margin: 0 0 12px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-search {
+
+    min-width: 0 !important;
+    width: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 7px !important;
+
+    background: #f7f9fb !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-search input {
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+
+    background: transparent !important;
+    color: #15283e !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 14px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-filters select {
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 7px !important;
+
+    min-height: 44px !important;
+    font-size: 13px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  /* ARCHIVE FILTER */
+
+  #root .app-shell .td-knowledge-compact
+  .td-document-archive-filter {
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+
+    padding: 8px 0 !important;
+    margin: 0 0 8px !important;
+
+    color: #64748b !important;
+    font-size: 12px !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files > .td-document-archive-filter {
+
+    padding-inline: 24px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-document-archive-filter input {
+
+    width: 16px !important;
+    height: 16px !important;
+    min-height: 16px !important;
+
+    accent-color: #17477f !important;
+
+  }
+
+  /* DOCUMENT LIBRARY ROWS */
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files .ld-grid {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0,1fr) !important;
+
+    gap: 0 !important;
+
+    border-top: 1px solid #dbe2eb !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files .td-compact-file {
+
+    display: grid !important;
+
+    grid-template-columns:
+      42px minmax(0,1fr) auto !important;
+
+    grid-template-rows: auto !important;
+
+    align-items: center !important;
+
+    gap: 14px !important;
+    min-height: 78px !important;
+    padding: 12px 6px !important;
+
+    background: #ffffff !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    transform: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files .td-compact-file:hover {
+
+    background: #f7f9fc !important;
+
+  }
+
+  /* FILE TYPE ICONS */
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file >
+  :is(.td-file-type-icon,.td-compact-file-icon) {
+
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 46px !important;
+
+    box-shadow: none !important;
+
+    border-radius: 5px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file-copy {
+
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    min-width: 0 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file-copy h3 {
+
+    margin: 0 0 5px !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    color: #15283e !important;
+
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file-copy p {
+
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px 10px !important;
+
+    margin: 0 !important;
+
+    color: #64748b !important;
+    font-size: 12px !important;
+
+  }
+
+  /* FILE ACTIONS */
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files .td-compact-file > footer {
+
+    display: flex !important;
+
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+
+    gap: 10px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file > footer
+  > .ld-open,
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file > footer
+  .td-file-more-button {
+
+    display: inline-flex !important;
+    align-items: center !important;
+
+    gap: 6px !important;
+
+    min-width: 40px !important;
+    min-height: 40px !important;
+
+    padding: 8px !important;
+
+    background: transparent !important;
+    color: #475569 !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 12px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file > footer
+  :is(.ld-open,.td-file-more-button):hover {
+
+    color: #17477f !important;
+    background: #e8eef6 !important;
+    border-radius: 5px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file > footer
+  .td-document-card-menu {
+
+    display: flex !important;
+    position: static !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+  }
+
+  /* WIKI ARTICLE LIBRARY */
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs:not(.legion-files) .ld-grid {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(auto-fill,minmax(min(100%,290px),1fr))
+      !important;
+
+    gap: 12px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs:not(.legion-files) .ld-card {
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 8px !important;
+    padding: 16px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+    transform: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card::before,
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card::after {
+
+    content: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-document-icon {
+
+    margin: 0 !important;
+    color: #17477f !important;
+
+    width: 23px !important;
+    height: 23px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs:not(.legion-files)
+  .ld-card h3 {
+
+    margin: 0 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card h3 button {
+
+    padding: 0 !important;
+
+    background: transparent !important;
+    color: #15283e !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 16px !important;
+    font-weight: 650 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card .ld-excerpt {
+
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+    color: #64748b !important;
+
+    margin: 0 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card-bottom {
+
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+
+    gap: 6px !important;
+    margin-top: auto !important;
+
+    font-size: 12px !important;
+
+  }
+
+  /* TOPIC AND STATUS LABELS */
+
+  #root .app-shell .td-knowledge-compact
+  :is(.ld-tag,.ld-status,.td-wrs-status) {
+
+    background: #edf2f7 !important;
+    color: #475569 !important;
+
+    border: 0 !important;
+    border-radius: 4px !important;
+
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-wiki-summary {
+
+    padding: 9px 0 !important;
+    margin: 0 !important;
+    gap: 4px !important;
+
+    border: 0 !important;
+    border-top: 1px solid #e2e8f0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+
+    font-size: 12px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs:not(.legion-files)
+  .ld-card footer {
+
+    margin: 0 !important;
+    padding: 8px 0 0 !important;
+
+    border-top: 1px solid #e2e8f0 !important;
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card footer .ld-open {
+
+    background: transparent !important;
+    color: #17477f !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-weight: 600 !important;
+
+  }
+
+  /* WIKI READING AREA */
+
+  #root .app-shell .td-knowledge-compact
+  .ld-reader {
+
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 20px 24px !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #dbe2eb !important;
+
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-paper {
+
+    width: 100% !important;
+    max-width: 940px !important;
+
+    margin: 0 auto !important;
+    padding: 24px 0 !important;
+
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-paper > h2 {
+
+    font-size: clamp(24px,3vw,34px) !important;
+    line-height: 1.3 !important;
+    color: #15283e !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-article-body :is(p,li) {
+
+    font-size: 15px !important;
+    line-height: 1.85 !important;
+
+    color: #334155 !important;
+
+    overflow-wrap: anywhere !important;
+
+  }
+
+  /* ARTICLE REVIEW AND MANAGEMENT */
+
+  #root .app-shell .td-knowledge-compact
+  :is(.td-wiki-review,.ld-management) {
+
+    background: #f7f9fc !important;
+    background-image: none !important;
+
+    color: #15283e !important;
+
+    padding: 16px !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 7px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-wiki-review .td-wr-status {
+
+    background: #e5edf6 !important;
+    color: #17477f !important;
+
+    border: 0 !important;
+
+  }
+
+  /* DOCUMENT UPLOAD AND WIKI EDITORS */
+
+  #root .app-shell .td-knowledge-compact
+  .ld-editor {
+
+    margin: 0 !important;
+    padding: 20px 24px !important;
+
+    background: #f7f9fc !important;
+
+    border: 0 !important;
+    border-block: 1px solid #dbe2eb !important;
+
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-fields {
+
+    background: transparent !important;
+    border: 0 !important;
+    gap: 16px !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-fields label {
+
+    min-width: 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-fields :is(
+    input:not([type=checkbox]):not([type=radio]),
+    select,
+    textarea
+  ) {
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    background: #ffffff !important;
+    color: #15283e !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  /* EMPTY LIBRARY */
+
+  #root .app-shell .td-knowledge-compact
+  .ld-empty {
+
+    padding: 45px 16px !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+    text-align: center !important;
+
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-empty > svg {
+
+    color: #94a3b8 !important;
+
+  }
+
+  /* ACCESSIBILITY */
+
+  #root .app-shell .td-knowledge-compact
+  :is(button,a,input,select,textarea,summary):focus-visible {
+
+    outline: 2px solid #3985d4 !important;
+    outline-offset: 3px !important;
+
+  }
+
+  /* MOBILE RESPONSIVENESS */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .td-knowledge-compact
+    .td-knowledge-heading {
+
+      padding: 14px 12px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .td-knowledge-sidebar {
+
+      padding: 0 !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .td-knowledge-sidebar nav {
+
+      gap: 0 !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .td-knowledge-nav-item {
+
+      flex: 1 1 0 !important;
+
+      min-width: 0 !important;
+      padding: 10px 5px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .td-knowledge-nav-item strong {
+
+      font-size: 12px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    :is(.ld-hero,.ld-library,.ld-editor,.ld-reader) {
+
+      padding: 14px 12px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .ld-hero h1 {
+
+      font-size: 20px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .ld-stats {
+
+      padding: 0 12px 12px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .legion-docs > :is(
+      .lf-summary,
+      .td-document-archive-filter
+    ) {
+
+      padding-inline: 12px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .ld-filters {
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr)) !important;
+
+      gap: 8px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .ld-search {
+
+      grid-column: 1/-1 !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .ld-search input {
+
+      font-size: 16px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .legion-files .td-compact-file {
+
+      grid-template-columns:
+        38px minmax(0,1fr) !important;
+
+      grid-template-rows: auto auto !important;
+
+      gap: 7px 10px !important;
+      padding: 12px 2px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .legion-files .td-compact-file > footer {
+
+      grid-column: 2 !important;
+      grid-row: 2 !important;
+
+      justify-content: flex-start !important;
+
+      gap: 4px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .legion-docs:not(.legion-files) .ld-grid {
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+
+      gap: 10px !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    :is(.ld-fields,.td-wr-fields) {
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+
+    }
+
+    #root .app-shell .td-knowledge-compact
+    .ld-fields :is(input,select,textarea) {
+
+      font-size: 16px !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_KNOWLEDGE_LAYOUT_V2 */
+
+
+/* ========================================
+   TD_MENU_CLOSE_FIX_V1
+   Visible navigation drawer close button
+   ======================================== */
+
+@layer td-enterprise {
+
+  #root .app-shell .navigation-drawer
+  .drawer-header {
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    gap: 12px !important;
+    overflow: visible !important;
+
+  }
+
+  #root .app-shell .navigation-drawer
+  .drawer-header > div {
+
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+
+  }
+
+  #root .app-shell .navigation-drawer
+  .drawer-header > button[aria-label="Close menu"] {
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    position: relative !important;
+    inset: auto !important;
+    z-index: 10 !important;
+
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #ffffff !important;
+    background: transparent !important;
+
+    border: 0 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    transform: none !important;
+
+  }
+
+  #root .app-shell .navigation-drawer
+  .drawer-header > button[aria-label="Close menu"] svg {
+
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 26px !important;
+    height: 26px !important;
+
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    stroke-width: 2.4 !important;
+    fill: none !important;
+
+    background: transparent !important;
+    filter: none !important;
+
+  }
+
+  #root .app-shell .navigation-drawer
+  .drawer-header > button[aria-label="Close menu"]
+  svg :is(path,line) {
+
+    stroke: #ffffff !important;
+
+  }
+
+  #root .app-shell .navigation-drawer
+  .drawer-header > button[aria-label="Close menu"]:hover {
+
+    background: #ffffff18 !important;
+
+  }
+
+  #root .app-shell .navigation-drawer
+  .drawer-header > button[aria-label="Close menu"]:focus-visible {
+
+    outline: 2px solid #93c5fd !important;
+    outline-offset: 2px !important;
+
+  }
+
+}
+
+/* END TD_MENU_CLOSE_FIX_V1 */
+
+
+/* ==========================================
+   TD_MOBILE_DASHBOARD_V3
+   Responsive enterprise mobile dashboard
+   ========================================== */
+
+@layer td-enterprise {
+
+  @media (max-width: 767px) {
+
+    /* MAIN MOBILE WORKSPACE */
+
+    #root .app-shell.organised-shell.calm-workspace.view-overview {
+
+      background: #f3f5f8 !important;
+      color: #15283e !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+
+      min-height: 100dvh !important;
+      overflow-x: clip !important;
+
+    }
+
+    #root .app-shell.view-overview > .main-area {
+
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      background: transparent !important;
+
+    }
+
+    #root .app-shell.organised-shell.calm-workspace.view-overview
+    .page-content {
+
+      display: flex !important;
+      flex-direction: column !important;
+
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+
+      box-sizing: border-box !important;
+
+      margin: 0 !important;
+
+      padding:
+        16px
+        max(12px, env(safe-area-inset-right))
+        calc(100px + env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left))
+        !important;
+
+      gap: 14px !important;
+
+    }
+
+    #root .app-shell.view-overview .workspace-controls {
+
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+
+    }
+
+    /* COMPACT TOP HEADER */
+
+    #root .app-shell.view-overview .topbar {
+
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+
+      height: calc(64px + env(safe-area-inset-top)) !important;
+      min-height: calc(64px + env(safe-area-inset-top)) !important;
+
+      padding:
+        env(safe-area-inset-top)
+        10px
+        0
+        8px !important;
+
+      gap: 6px !important;
+
+      background: #102741 !important;
+      border-bottom: 1px solid #29435f !important;
+      box-shadow: none !important;
+
+      box-sizing: border-box !important;
+
+    }
+
+    #root .app-shell.view-overview .topbar-left {
+
+      display: flex !important;
+      align-items: center !important;
+
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      gap: 6px !important;
+
+    }
+
+    #root .app-shell.view-overview .topbar-right {
+
+      display: flex !important;
+      align-items: center !important;
+
+      flex: 0 0 auto !important;
+      gap: 5px !important;
+      margin: 0 !important;
+
+    }
+
+    /* HAMBURGER */
+
+    #root .app-shell.view-overview
+    .topbar .menu-trigger {
+
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      width: 44px !important;
+      height: 44px !important;
+      flex: 0 0 44px !important;
+
+      background: transparent !important;
+      color: #ffffff !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .topbar .menu-trigger svg {
+
+      color: #ffffff !important;
+      stroke: currentColor !important;
+
+    }
+
+    /* TECHDEV GLOBE AND WORDMARK */
+
+    #root .app-shell.view-overview
+    .topbar .brand {
+
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .topbar .brand-mark {
+
+      display: block !important;
+
+      width: 29px !important;
+      height: 29px !important;
+      flex: 0 0 29px !important;
+
+      animation: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .topbar .brand-wordmark-image {
+
+      display: block !important;
+
+      width: clamp(62px, 23vw, 120px) !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      height: auto !important;
+
+      object-fit: contain !important;
+      filter: none !important;
+
+    }
+
+    /* NOTIFICATION BELL */
+
+    #root .app-shell.view-overview
+    .td-company-notice-trigger {
+
+      min-width: 40px !important;
+      min-height: 44px !important;
+
+      color: #ffffff !important;
+      background: transparent !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-company-notice-trigger > svg {
+
+      color: #ffffff !important;
+      stroke: currentColor !important;
+
+    }
+
+    /* ROUND PROFILE PICTURE */
+
+    #root .app-shell.view-overview
+    .topbar .td-profile-trigger {
+
+      display: grid !important;
+      place-items: center !important;
+
+      position: relative !important;
+
+      width: 42px !important;
+      height: 42px !important;
+
+      min-width: 42px !important;
+      max-width: 42px !important;
+
+      min-height: 42px !important;
+      max-height: 42px !important;
+
+      flex: 0 0 42px !important;
+
+      border-radius: 50% !important;
+      overflow: hidden !important;
+
+      background: #365674 !important;
+      color: #ffffff !important;
+
+      border: 1px solid #ffffff40 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-profile-trigger img {
+
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+
+      border-radius: 50% !important;
+
+    }
+
+    /* DASHBOARD CONTENT */
+
+    #root .app-shell.view-overview .td-dashboard {
+
+      display: grid !important;
+
+      grid-template-columns:
+        minmax(0, 1fr) !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+
+      gap: 14px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-heading {
+
+      background: transparent !important;
+
+      padding: 0 2px 2px !important;
+      margin: 0 !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-heading h1 {
+
+      font-size: 27px !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+
+      letter-spacing: -.025em !important;
+
+      color: #15283e !important;
+      -webkit-text-fill-color: #15283e !important;
+
+      margin: 0 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-heading p {
+
+      color: #64748b !important;
+      -webkit-text-fill-color: #64748b !important;
+
+      font-size: 14px !important;
+      margin: 5px 0 0 !important;
+
+      overflow-wrap: anywhere !important;
+
+    }
+
+    /* WORKDAY CLOCK CARD */
+
+    #root .app-shell.view-overview
+    .td-dashboard > .clock-card {
+
+      display: block !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+
+      box-sizing: border-box !important;
+
+      min-height: 0 !important;
+
+      padding: 18px !important;
+
+      background: #14375c !important;
+
+      border: 1px solid #254b72 !important;
+      border-radius: 10px !important;
+
+      box-shadow: none !important;
+
+      color: #ffffff !important;
+
+      overflow: hidden !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard .clock-card-top {
+
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+
+      flex-wrap: wrap !important;
+
+      gap: 10px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card-top > div {
+
+      flex: 1 1 130px !important;
+      min-width: 0 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-eyebrow {
+
+      color: #bfd0e3 !important;
+      -webkit-text-fill-color: #bfd0e3 !important;
+
+      margin: 0 0 7px !important;
+
+      font-size: 11px !important;
+      letter-spacing: .06em !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-time {
+
+      display: block !important;
+
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+
+      font-size: clamp(32px, 9vw, 48px) !important;
+      font-weight: 700 !important;
+      line-height: 1.15 !important;
+
+      font-variant-numeric: tabular-nums !important;
+      letter-spacing: -.035em !important;
+
+      margin: 0 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-date {
+
+      display: block !important;
+
+      color: #bfd0e3 !important;
+      -webkit-text-fill-color: #bfd0e3 !important;
+
+      font-size: 12px !important;
+      margin-top: 6px !important;
+
+    }
+
+    /* CLOCK-IN STATUS */
+
+    #root .app-shell.view-overview
+    .clock-card .clock-state {
+
+      display: inline-flex !important;
+      align-items: center !important;
+
+      gap: 6px !important;
+
+      font-size: 11px !important;
+
+      color: #dbe7f4 !important;
+
+      background: transparent !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+      padding: 3px 0 !important;
+
+      white-space: nowrap !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-state-live {
+
+      color: #91e9b6 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-state-live i {
+
+      background: #56e0a3 !important;
+
+    }
+
+    /* CLOCK CARD LOWER SECTION */
+
+    #root .app-shell.view-overview
+    .clock-card .clock-card-bottom {
+
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+
+      flex-wrap: wrap !important;
+
+      margin-top: 16px !important;
+      padding-top: 14px !important;
+
+      border-top: 1px solid #ffffff30 !important;
+
+      gap: 12px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-hours-label {
+
+      color: #bfd0e3 !important;
+      -webkit-text-fill-color: #bfd0e3 !important;
+
+      font-size: 11px !important;
+
+      margin-bottom: 5px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-hours {
+
+      display: block !important;
+
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+
+      font-size: clamp(21px, 6vw, 28px) !important;
+      font-weight: 650 !important;
+
+      font-variant-numeric: tabular-nums !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card button.clock-action {
+
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      min-height: 46px !important;
+
+      padding: 11px 14px !important;
+      gap: 7px !important;
+
+      color: #14375c !important;
+      background: #ffffff !important;
+
+      border: 0 !important;
+      border-radius: 7px !important;
+      box-shadow: none !important;
+
+      font-size: 13px !important;
+      font-weight: 700 !important;
+
+    }
+
+    /* REMOVE DECORATIVE CLOCK ANIMATIONS */
+
+    #root .app-shell.view-overview
+    .clock-card :is(.clock-orbit,.clock-action)::before,
+
+    #root .app-shell.view-overview
+    .clock-card .clock-state i::before,
+
+    #root .app-shell.view-overview
+    .clock-card .clock-state i::after {
+
+      animation: none !important;
+      content: none !important;
+
+    }
+
+    /* THREE EQUAL SHORTCUT CARDS */
+
+    #root .app-shell.view-overview
+    .td-dashboard .td-dashboard-cards {
+
+      display: grid !important;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr)) !important;
+
+      gap: 8px !important;
+
+      width: 100% !important;
+      margin: 0 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-cards > button {
+
+      display: flex !important;
+      flex-direction: column !important;
+
+      align-items: center !important;
+      justify-content: center !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+
+      min-height: 92px !important;
+
+      padding: 12px 4px !important;
+      gap: 10px !important;
+
+      background: #ffffff !important;
+      color: #15283e !important;
+
+      border: 1px solid #dbe2eb !important;
+      border-radius: 8px !important;
+
+      box-shadow: none !important;
+
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      text-align: center !important;
+
+      transform: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-cards > button > svg:first-child {
+
+      width: 24px !important;
+      height: 24px !important;
+
+      color: #24558a !important;
+      stroke: currentColor !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-cards > button > svg:last-child {
+
+      display: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-cards > button > span {
+
+      color: #15283e !important;
+      -webkit-text-fill-color: #15283e !important;
+
+      font-size: 12px !important;
+      font-weight: 600 !important;
+
+    }
+
+    /* ATTENDANCE ANALYTICS */
+
+    #root .app-shell.view-overview
+    .td-dashboard .td-work-cycle.td-cycle-clean {
+
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+
+      box-sizing: border-box !important;
+
+      padding: 16px !important;
+      margin: 0 !important;
+
+      background: #ffffff !important;
+      color: #15283e !important;
+
+      border: 1px solid #dbe2eb !important;
+      border-radius: 10px !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean > header {
+
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+
+      flex-wrap: wrap !important;
+
+      gap: 8px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean .td-cycle-eyebrow {
+
+      font-size: 10px !important;
+      letter-spacing: .04em !important;
+
+      color: #64748b !important;
+      -webkit-text-fill-color: #64748b !important;
+
+      margin-bottom: 5px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean h2 {
+
+      color: #15283e !important;
+      font-size: 18px !important;
+      font-weight: 650 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean > header > span {
+
+      background: transparent !important;
+
+      color: #64748b !important;
+      font-size: 11px !important;
+
+      padding: 3px 0 !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean .td-attendance-chart {
+
+      display: grid !important;
+      place-items: center !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+
+      padding: 10px 0 4px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean .td-attendance-wheel {
+
+      position: relative !important;
+
+      width: min(100%, 280px) !important;
+      height: auto !important;
+
+      aspect-ratio: 1 / 1 !important;
+
+      margin: 0 auto !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean .td-attendance-ring-svg {
+
+      display: block !important;
+
+      visibility: visible !important;
+      opacity: 1 !important;
+
+      width: 100% !important;
+      height: 100% !important;
+
+      filter: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean .td-attendance-center {
+
+      inset: 23% !important;
+
+      gap: 8px !important;
+
+      background: transparent !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean .td-attendance-center p {
+
+      font-size: clamp(10px, 3vw, 13px) !important;
+      line-height: 1.5 !important;
+
+      color: #334155 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-cycle-clean .td-attendance-help {
+
+      margin-top: 4px !important;
+      padding-top: 8px !important;
+
+    }
+
+    /* KEEP ATTENDANCE SETTINGS ACCESSIBLE */
+
+    #root .app-shell.view-overview
+    .calm-attendance-tools {
+
+      order: 10 !important;
+
+      margin: 0 !important;
+      padding: 0 4px !important;
+
+      color: #526479 !important;
+      background: transparent !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .calm-attendance-tools > summary {
+
+      min-height: 44px !important;
+
+      padding: 12px 0 !important;
+
+      font-size: 12px !important;
+      color: #526479 !important;
+
+      cursor: pointer !important;
+
+    }
+
+    /* FOUR EVENLY SPACED NAVIGATION BUTTONS */
+
+    #root .app-shell.organised-shell.calm-workspace.view-overview
+    .td-bottom-nav {
+
+      display: grid !important;
+
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr)) !important;
+
+      position: fixed !important;
+      inset: auto 0 0 !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+
+      gap: 3px !important;
+
+      padding:
+        6px
+        max(6px, env(safe-area-inset-right))
+        calc(6px + env(safe-area-inset-bottom))
+        max(6px, env(safe-area-inset-left))
+        !important;
+
+      background: #102741 !important;
+
+      border-top: 1px solid #29435f !important;
+      box-shadow: none !important;
+
+      box-sizing: border-box !important;
+
+      z-index: 50 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-bottom-nav .mobile-nav-item {
+
+      display: flex !important;
+      flex-direction: column !important;
+
+      align-items: center !important;
+      justify-content: center !important;
+
+      gap: 5px !important;
+
+      min-width: 0 !important;
+      min-height: 56px !important;
+
+      margin: 0 !important;
+      padding: 5px 2px !important;
+
+      color: #cad8e8 !important;
+
+      background: transparent !important;
+
+      border: 0 !important;
+      border-radius: 6px !important;
+
+      box-shadow: none !important;
+
+      font-size: 10px !important;
+      line-height: 1.2 !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-bottom-nav .mobile-nav-item > span {
+
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+
+      font-size: 10px !important;
+      text-align: center !important;
+
+      white-space: normal !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-bottom-nav .mobile-nav-item > svg {
+
+      width: 22px !important;
+      height: 22px !important;
+
+      color: inherit !important;
+      stroke: currentColor !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-bottom-nav .mobile-nav-item.active {
+
+      background: #24558a !important;
+      color: #ffffff !important;
+
+    }
+
+    /* KEEP NAVIGATION DRAWER ABOVE BOTTOM BAR */
+
+    #root .app-shell.view-overview .drawer-layer {
+
+      z-index: 100 !important;
+
+    }
+
+  }
+
+  /* SMALL PHONES */
+
+  @media (max-width: 360px) {
+
+    #root .app-shell.view-overview
+    .td-dashboard > .clock-card {
+
+      padding: 14px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card .clock-card-bottom {
+
+      gap: 10px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .clock-card button.clock-action {
+
+      flex: 1 1 auto !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard-cards > button {
+
+      min-height: 84px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard .td-work-cycle {
+
+      padding: 12px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .topbar .brand-mark {
+
+      width: 24px !important;
+      height: 24px !important;
+
+      flex-basis: 24px !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_MOBILE_DASHBOARD_V3 */
+
+
+/* ==========================================
+   TD_MOBILE_DASHBOARD_V4
+   Refined mobile workspace
+   ========================================== */
+
+@layer td-enterprise {
+
+  /* SEARCH CATEGORY BUTTONS */
+
+  #root .app-shell .td-internal-search
+  .td-mobile-search-filters {
+
+    display: flex !important;
+    flex-wrap: wrap !important;
+
+    gap: 8px !important;
+    margin: 10px 0 !important;
+
+  }
+
+  #root .app-shell .td-internal-search
+  .td-mobile-search-filters button {
+
+    background: #e8eef4 !important;
+    color: #334e68 !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 6px !important;
+
+    min-height: 36px !important;
+    padding: 7px 12px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-internal-search
+  .td-mobile-search-filters button[aria-pressed="true"] {
+
+    background: #17477f !important;
+    color: #ffffff !important;
+
+    border-color: #17477f !important;
+
+  }
+
+  @media (min-width: 768px) {
+
+    #root .app-shell .td-internal-search
+    .td-mobile-search-filters[data-scoped="false"] {
+
+      display: none !important;
+
+    }
+
+  }
+
+  @media (max-width: 767px) {
+
+    /* MOBILE DASHBOARD SPACING */
+
+    #root .app-shell.view-overview
+    .td-dashboard.td-mobile-dashboard {
+
+      display: grid !important;
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+
+      gap: 20px !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+
+      margin: 0 !important;
+
+    }
+
+    /* SEARCH SECTION */
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search-area {
+
+      display: grid !important;
+      gap: 10px !important;
+
+      min-width: 0 !important;
+
+      background: transparent !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search {
+
+      display: flex !important;
+      align-items: center !important;
+
+      gap: 10px !important;
+
+      width: 100% !important;
+      min-height: 52px !important;
+      min-width: 0 !important;
+
+      padding: 4px 10px !important;
+
+      box-sizing: border-box !important;
+
+      background: #ffffff !important;
+      color: #526479 !important;
+
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 9px !important;
+
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search > svg {
+
+      flex: 0 0 20px !important;
+      color: #64748b !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search input {
+
+      flex: 1 1 0 !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+
+      min-height: 44px !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      background: transparent !important;
+      color: #15283e !important;
+
+      -webkit-text-fill-color: #15283e !important;
+
+      font-size: 16px !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search input::placeholder {
+
+      color: #64748b !important;
+      -webkit-text-fill-color: #64748b !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search > button {
+
+      display: grid !important;
+      place-items: center !important;
+
+      width: 42px !important;
+      height: 42px !important;
+      flex: 0 0 42px !important;
+
+      background: transparent !important;
+
+      color: #17477f !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    /* SEARCH SHORTCUTS */
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search-chips {
+
+      display: flex !important;
+      flex-wrap: wrap !important;
+
+      gap: 8px !important;
+
+      min-width: 0 !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search-chips > button {
+
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      flex: 1 1 auto !important;
+
+      min-height: 38px !important;
+      padding: 7px 12px !important;
+
+      background: #e5ebf0 !important;
+      color: #334e68 !important;
+
+      border: 1px solid #dbe2eb !important;
+      border-radius: 6px !important;
+
+      font-size: 12px !important;
+      font-weight: 600 !important;
+
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-internal-search
+    .td-search-categories {
+
+      display: none !important;
+
+    }
+
+    /* COMPACT ATTENDANCE SUMMARY */
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance {
+
+      display: grid !important;
+
+      gap: 8px !important;
+      padding: 14px !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+
+      box-sizing: border-box !important;
+
+      background: #ffffff !important;
+      color: #15283e !important;
+
+      border: 1px solid #dbe2eb !important;
+      border-radius: 9px !important;
+
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-main {
+
+      display: grid !important;
+
+      grid-template-columns:
+        86px minmax(0,1fr) !important;
+
+      align-items: center !important;
+
+      gap: 16px !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-ring {
+
+      position: relative !important;
+
+      width: 86px !important;
+      height: 86px !important;
+
+      background: transparent !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-ring svg {
+
+      display: block !important;
+
+      width: 100% !important;
+      height: 100% !important;
+
+      filter: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-ring > strong {
+
+      position: absolute !important;
+      inset: 0 !important;
+
+      display: grid !important;
+      place-items: center !important;
+
+      color: #15283e !important;
+      -webkit-text-fill-color: #15283e !important;
+
+      font-size: 19px !important;
+      font-weight: 700 !important;
+
+      font-variant-numeric: tabular-nums !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy {
+
+      display: grid !important;
+
+      gap: 5px !important;
+      min-width: 0 !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy h2 {
+
+      color: #15283e !important;
+      -webkit-text-fill-color: #15283e !important;
+
+      font-size: 15px !important;
+      font-weight: 650 !important;
+
+      margin: 0 0 4px !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy p {
+
+      display: flex !important;
+      align-items: center !important;
+
+      gap: 8px !important;
+
+      margin: 0 !important;
+
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+
+      color: #334155 !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy p i {
+
+      width: 7px !important;
+      height: 7px !important;
+
+      flex: 0 0 7px !important;
+
+      background: #24558a !important;
+
+      border-radius: 50% !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy p:nth-of-type(2) i {
+
+      background: #d55069 !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy small {
+
+      color: #64748b !important;
+
+      font-size: 11px !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-help {
+
+      margin: 0 !important;
+      padding: 5px 0 0 !important;
+
+      background: transparent !important;
+
+      border: 0 !important;
+      border-top: 1px solid #e2e8f0 !important;
+
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-help summary {
+
+      font-size: 11px !important;
+      color: #64748b !important;
+
+      padding: 6px 0 !important;
+
+      cursor: pointer !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    :is(
+      .td-mobile-attendance-help p,
+      .td-mobile-attendance-error
+    ) {
+
+      font-size: 12px !important;
+      line-height: 1.6 !important;
+      color: #526479 !important;
+
+    }
+
+    /* DISTINCT COLOUR BEHIND THE CLOCK */
+
+    #root .app-shell.view-overview
+    .td-dashboard.td-mobile-dashboard
+    .td-mobile-workday {
+
+      background: #dce9e7 !important;
+
+      padding: 16px 12px !important;
+      margin-inline: -12px !important;
+
+      min-width: 0 !important;
+
+      border: 0 !important;
+      border-radius: 0 !important;
+
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-dashboard.td-mobile-dashboard
+    .td-mobile-workday .clock-card {
+
+      display: block !important;
+
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+
+      min-height: 0 !important;
+
+      padding: 18px !important;
+
+      box-sizing: border-box !important;
+
+      background: #14375c !important;
+      background-image: none !important;
+
+      color: #ffffff !important;
+
+      border: 1px solid #254b72 !important;
+      border-radius: 9px !important;
+
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-mobile-workday .clock-card-top {
+
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+
+      flex-wrap: wrap !important;
+
+      gap: 12px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-mobile-workday .clock-card-bottom {
+
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+
+      flex-wrap: wrap !important;
+
+      gap: 12px !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-mobile-workday .clock-time {
+
+      font-size: clamp(32px,10vw,44px) !important;
+
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+
+    }
+
+    #root .app-shell.view-overview
+    .td-mobile-workday .clock-action {
+
+      min-height: 46px !important;
+
+      background: #ffffff !important;
+      color: #14375c !important;
+
+      border-radius: 7px !important;
+      box-shadow: none !important;
+
+    }
+
+    /* QUICK ACCESS SECTION */
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-access {
+
+      display: grid !important;
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+
+      gap: 12px !important;
+
+      min-width: 0 !important;
+
+      background: transparent !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-access h2 {
+
+      font-size: 17px !important;
+      font-weight: 650 !important;
+
+      color: #15283e !important;
+      -webkit-text-fill-color: #15283e !important;
+
+      margin: 0 0 2px !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    button.td-mobile-quick-row {
+
+      display: grid !important;
+
+      grid-template-columns:
+        28px minmax(0,1fr) 20px !important;
+
+      align-items: center !important;
+
+      gap: 14px !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 74px !important;
+
+      padding: 15px !important;
+
+      box-sizing: border-box !important;
+
+      background: #ffffff !important;
+      color: #15283e !important;
+
+      border: 1px solid #dbe2eb !important;
+      border-radius: 8px !important;
+
+      box-shadow: none !important;
+
+      text-align: left !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-row > svg:first-child {
+
+      color: #24558a !important;
+      stroke: currentColor !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-row > svg:last-child {
+
+      color: #64748b !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-row > span {
+
+      display: grid !important;
+      gap: 5px !important;
+
+      min-width: 0 !important;
+
+      background: transparent !important;
+      border: 0 !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-row strong {
+
+      color: #15283e !important;
+      -webkit-text-fill-color: #15283e !important;
+
+      font-size: 15px !important;
+      font-weight: 650 !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-row small {
+
+      color: #64748b !important;
+      -webkit-text-fill-color: #64748b !important;
+
+      font-size: 11px !important;
+      line-height: 1.5 !important;
+
+      white-space: normal !important;
+
+    }
+
+    /* REMOVE RESIDUAL DECORATIVE BOXES */
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-row::before,
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-quick-row::after {
+
+      content: none !important;
+
+    }
+
+    /* KEYBOARD AND TOUCH ACCESSIBILITY */
+
+    #root .app-shell .td-mobile-dashboard
+    :is(button,input,summary):focus-visible {
+
+      outline: 2px solid #3985d4 !important;
+      outline-offset: 2px !important;
+
+    }
+
+  }
+
+  @media (max-width: 360px) {
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-main {
+
+      grid-template-columns:
+        72px minmax(0,1fr) !important;
+
+      gap: 12px !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-ring {
+
+      width: 72px !important;
+      height: 72px !important;
+
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search-chips > button {
+
+      padding-inline: 9px !important;
+
+      font-size: 11px !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_MOBILE_DASHBOARD_V4 */
+
+
+/* TD_REAL_ATTENDANCE_V5 */
+
+@layer td-enterprise {
+
+  #root .app-shell .td-real-shift-summary {
+
+    display: grid !important;
+
+    gap: 12px !important;
+
+    padding: 12px 0 !important;
+
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-top: 1px solid #dbe2eb !important;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-real-shift-summary > header {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    flex-wrap: wrap !important;
+
+    gap: 8px !important;
+
+    color: #15283e !important;
+
+    font-size: 13px !important;
+
+  }
+
+  #root .app-shell .td-real-shift-summary > header > span {
+
+    color: #526479 !important;
+
+    font-size: 11px !important;
+
+  }
+
+  #root .app-shell .td-real-shift-grid {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(3,minmax(0,1fr)) !important;
+
+    gap: 14px 8px !important;
+
+  }
+
+  #root .app-shell .td-real-shift-grid > div {
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 4px !important;
+
+    min-width: 0 !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell .td-real-shift-grid strong {
+
+    color: #17477f !important;
+
+    -webkit-text-fill-color: #17477f !important;
+
+    font-size: 20px !important;
+
+    font-weight: 650 !important;
+
+    font-variant-numeric: tabular-nums !important;
+
+  }
+
+  #root .app-shell .td-real-shift-grid small {
+
+    color: #64748b !important;
+
+    font-size: 11px !important;
+
+  }
+
+  #root .app-shell
+  .td-real-shift-grid > div:nth-child(3) strong {
+
+    color: #be4057 !important;
+
+    -webkit-text-fill-color: #be4057 !important;
+
+  }
+
+}
+
+
+/* ==========================================
+   TD_NOTIFICATION_CENTER_V8
+   ========================================== */
+
+@layer td-enterprise {
+
+  /* ======================================
+     DESKTOP ATTENDANCE LEGEND
+     ====================================== */
+
+  @media (min-width: 768px) {
+
+    body #root .app-shell
+    .td-cycle-clean .td-attendance-center {
+
+      display: flex !important;
+      flex-direction: column !important;
+
+      align-items: stretch !important;
+      justify-content: center !important;
+
+      inset: 24% 23% !important;
+
+      gap: 12px !important;
+
+      text-align: left !important;
+
+    }
+
+    body #root .app-shell
+    .td-cycle-clean .td-attendance-center p {
+
+      display: grid !important;
+
+      grid-template-columns:
+        9px minmax(0,1fr) !important;
+
+      align-items: start !important;
+
+      justify-content: start !important;
+
+      width: 100% !important;
+
+      gap: 8px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+
+      text-align: left !important;
+
+      font-size:
+        clamp(11px,1vw,14px) !important;
+
+      line-height: 1.5 !important;
+
+    }
+
+    body #root .app-shell
+    .td-cycle-clean .td-attendance-center p > i {
+
+      display: block !important;
+
+      position: static !important;
+
+      width: 8px !important;
+      height: 8px !important;
+
+      min-width: 8px !important;
+
+      margin: .45em 0 0 !important;
+
+      border-radius: 50% !important;
+
+      transform: none !important;
+
+      background: #24558a !important;
+
+      box-shadow: none !important;
+
+    }
+
+    body #root .app-shell .td-cycle-clean
+    .td-attendance-center
+    .td-attendance-unworked > i {
+
+      background: #d55069 !important;
+
+    }
+
+    body #root .app-shell .td-cycle-clean
+    .td-attendance-center p > span {
+
+      min-width: 0 !important;
+
+      white-space: normal !important;
+
+      overflow-wrap: anywhere !important;
+
+    }
+
+  }
+
+  /* ======================================
+     NOTIFICATION BELL
+     ====================================== */
+
+  #root .app-shell .td-company-notice-bell {
+
+    position: relative !important;
+
+    flex-shrink: 0 !important;
+
+  }
+
+  #root .app-shell .td-company-notice-trigger {
+
+    position: relative !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 42px !important;
+    height: 44px !important;
+
+    background: transparent !important;
+
+    color: #ffffff !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    overflow: visible !important;
+
+  }
+
+  #root .app-shell
+  .td-company-notice-trigger > svg {
+
+    stroke: #ffffff !important;
+
+  }
+
+  #root .app-shell .td-company-notice-trigger
+  > .td-notification-badge {
+
+    position: absolute !important;
+
+    top: 0 !important;
+    right: -3px !important;
+
+    min-width: 18px !important;
+    width: auto !important;
+
+    padding: 3px 5px !important;
+
+    border: 1px solid #ffffff !important;
+
+    border-radius: 20px !important;
+
+    background: #bd3549 !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-size: 10px !important;
+    font-weight: 700 !important;
+
+    line-height: 1 !important;
+
+    white-space: nowrap !important;
+
+    font-variant-numeric: tabular-nums !important;
+
+  }
+
+  /* ======================================
+     THREE-NOTIFICATION HOVER PREVIEW
+     ====================================== */
+
+  #root .app-shell .td-notice-hover-preview {
+
+    display: none !important;
+
+    position: absolute !important;
+
+    top: 100% !important;
+    right: -35px !important;
+
+    width: min(340px,calc(100vw - 24px)) !important;
+
+    box-sizing: border-box !important;
+
+    background: #ffffff !important;
+
+    color: #15283e !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: 0 12px 32px #10274122 !important;
+
+    overflow: hidden !important;
+
+    z-index: 240 !important;
+
+    pointer-events: none !important;
+
+  }
+
+  @media (min-width: 768px) and (hover: hover) {
+
+    #root .app-shell
+    .td-company-notice-bell:hover
+    > .td-notice-hover-preview,
+
+    #root .app-shell
+    .td-company-notice-trigger:focus-visible
+    + .td-notice-hover-preview {
+
+      display: block !important;
+
+    }
+
+    #root .app-shell
+    .topbar:has(.td-company-notice-bell:hover),
+
+    #root .app-shell
+    .topbar:has(.td-company-notice-trigger:focus-visible) {
+
+      z-index: 200 !important;
+
+      overflow: visible !important;
+
+    }
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-preview > header {
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 8px !important;
+    padding: 12px 14px !important;
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #dbe2eb !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-preview > header strong {
+
+    color: #15283e !important;
+
+    font-size: 14px !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-preview small {
+
+    color: #64748b !important;
+
+    font-size: 11px !important;
+
+  }
+
+  #root .app-shell .td-notice-hover-row {
+
+    display: grid !important;
+
+    grid-template-columns:
+      32px minmax(0,1fr) 8px !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+    padding: 10px 14px !important;
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #e2e8f0 !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-row .employee-avatar {
+
+    width: 32px !important;
+    height: 32px !important;
+
+    min-width: 32px !important;
+    min-height: 32px !important;
+
+    border-radius: 50% !important;
+
+    overflow: hidden !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-copy {
+
+    min-width: 0 !important;
+
+    display: grid !important;
+
+    gap: 4px !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-copy strong {
+
+    display: block !important;
+
+    color: #15283e !important;
+
+    font-size: 12px !important;
+
+    overflow: hidden !important;
+
+    text-overflow: ellipsis !important;
+
+    white-space: nowrap !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-preview > footer {
+
+    padding: 10px 14px !important;
+
+    background: #f7f9fc !important;
+
+    color: #526479 !important;
+
+    font-size: 11px !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-hover-empty {
+
+    margin: 0 !important;
+    padding: 16px !important;
+
+    color: #64748b !important;
+
+    font-size: 13px !important;
+
+  }
+
+  /* ======================================
+     PROFESSIONAL NOTIFICATION PAGE
+     ====================================== */
+
+  #root .app-shell.view-notices
+  .td-notification-center {
+
+    display: grid !important;
+
+    gap: 18px !important;
+
+    width: 100% !important;
+    max-width: 980px !important;
+
+    min-width: 0 !important;
+
+    margin: 0 auto !important;
+
+    background: transparent !important;
+
+    color: #15283e !important;
+
+    color-scheme: light !important;
+
+  }
+
+  #root .app-shell.view-notices
+  .td-notification-heading {
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex-wrap: wrap !important;
+
+    gap: 12px !important;
+
+    padding: 0 0 4px !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-heading h1 {
+
+    margin: 0 !important;
+
+    color: #15283e !important;
+
+    -webkit-text-fill-color: #15283e !important;
+
+    font-size: clamp(24px,3vw,30px) !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: -.025em !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-heading p {
+
+    margin: 5px 0 0 !important;
+
+    color: #64748b !important;
+
+    font-size: 13px !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-total {
+
+    background: transparent !important;
+
+    color: #24558a !important;
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+  }
+
+  /* One continuous list, not separate bulky cards. */
+
+  #root .app-shell
+  .td-notification-list {
+
+    min-width: 0 !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+    overflow: hidden !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-item {
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-item:last-child {
+
+    border-bottom: 0 !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-item.is-unread {
+
+    background: #edf3fa !important;
+
+    box-shadow: inset 3px 0 #24558a !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-row {
+
+    display: grid !important;
+
+    grid-template-columns:
+      36px minmax(0,1fr) !important;
+
+    align-items: center !important;
+
+    min-height: 66px !important;
+
+    gap: 12px !important;
+
+    padding: 8px 14px !important;
+
+    box-sizing: border-box !important;
+
+  }
+
+  /* Preserve existing sender photograph. */
+
+  #root .app-shell
+  .td-notification-avatar
+  :is(.employee-avatar,.employee-banned-avatar) {
+
+    display: grid !important;
+
+    place-items: center !important;
+
+    width: 36px !important;
+    height: 36px !important;
+
+    min-width: 36px !important;
+    min-height: 36px !important;
+
+    padding: 0 !important;
+
+    border-radius: 50% !important;
+
+    overflow: hidden !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-avatar img {
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover !important;
+
+  }
+
+  /* Individual notification click target. */
+
+  #root .app-shell
+  button.td-notification-open {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0,1fr) auto 18px !important;
+
+    align-items: center !important;
+
+    gap: 12px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    min-height: 48px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    text-align: left !important;
+
+    background: transparent !important;
+
+    color: #15283e !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-open::before,
+
+  #root .app-shell
+  .td-notification-open::after {
+
+    content: none !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-copy {
+
+    display: grid !important;
+
+    gap: 5px !important;
+
+    min-width: 0 !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-copy strong {
+
+    color: #15283e !important;
+
+    -webkit-text-fill-color: #15283e !important;
+
+    font-size: 14px !important;
+
+    font-weight: 550 !important;
+
+    overflow-wrap: anywhere !important;
+
+  }
+
+  #root .app-shell
+  .is-unread .td-notification-copy strong {
+
+    font-weight: 700 !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-copy small {
+
+    color: #64748b !important;
+
+    -webkit-text-fill-color: #64748b !important;
+
+    font-size: 11px !important;
+
+    line-height: 1.5 !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-status {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 6px !important;
+
+    color: #64748b !important;
+
+    font-size: 11px !important;
+
+    font-weight: 500 !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    white-space: nowrap !important;
+
+  }
+
+  #root .app-shell
+  .is-unread .td-notification-status {
+
+    color: #24558a !important;
+
+    font-weight: 650 !important;
+
+  }
+
+  #root .app-shell
+  .td-notice-unread-dot {
+
+    display: block !important;
+
+    width: 7px !important;
+    height: 7px !important;
+
+    flex: 0 0 7px !important;
+
+    background: #24558a !important;
+
+    border-radius: 50% !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-open > svg {
+
+    color: #64748b !important;
+
+    stroke: currentColor !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-open > svg.is-rotated {
+
+    transform: rotate(180deg) !important;
+
+  }
+
+  /* Message body appears only after opening. */
+
+  #root .app-shell
+  .td-notification-body {
+
+    margin: 0 14px 0 62px !important;
+
+    padding: 10px 0 18px !important;
+
+    border-top: 1px solid #e2e8f0 !important;
+
+    background: transparent !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-body > p {
+
+    color: #334155 !important;
+
+    -webkit-text-fill-color: #334155 !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.75 !important;
+
+    white-space: pre-wrap !important;
+
+    overflow-wrap: anywhere !important;
+
+    margin: 0 !important;
+
+  }
+
+  /* Administrator controls */
+
+  #root .app-shell
+  .td-notification-actions {
+
+    display: flex !important;
+
+    justify-content: flex-end !important;
+
+    flex-wrap: wrap !important;
+
+    gap: 10px !important;
+
+    margin-top: 12px !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-actions button {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 6px !important;
+
+    min-height: 38px !important;
+
+    padding: 6px 9px !important;
+
+    background: transparent !important;
+
+    color: #24558a !important;
+
+    border: 0 !important;
+
+    box-shadow: none !important;
+
+    font-size: 12px !important;
+
+    font-weight: 600 !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-actions
+  .td-notification-delete {
+
+    color: #be354b !important;
+
+  }
+
+  /* Edit form */
+
+  #root .app-shell
+  .td-notification-editor {
+
+    display: grid !important;
+
+    gap: 12px !important;
+
+    padding: 16px !important;
+
+    border-top: 1px solid #dbe2eb !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-editor label {
+
+    display: grid !important;
+
+    gap: 6px !important;
+
+    font-size: 13px !important;
+
+    color: #334155 !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-editor
+  :is(input,textarea) {
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    box-sizing: border-box !important;
+
+    background: #ffffff !important;
+
+    color: #15283e !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+    padding: 10px !important;
+
+    font-size: 15px !important;
+
+  }
+
+  /* Empty state */
+
+  #root .app-shell
+  .td-notification-empty {
+
+    display: grid !important;
+
+    justify-items: center !important;
+
+    gap: 10px !important;
+
+    padding: 42px 16px !important;
+
+    text-align: center !important;
+
+    color: #64748b !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-empty strong {
+
+    color: #15283e !important;
+
+    font-size: 16px !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-empty p {
+
+    margin: 0 !important;
+
+    font-size: 13px !important;
+
+    color: #64748b !important;
+
+  }
+
+  /* Load more in groups of 25. */
+
+  #root .app-shell
+  .td-notification-more {
+
+    justify-self: center !important;
+
+    min-height: 42px !important;
+
+    background: transparent !important;
+
+    color: #24558a !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+  }
+
+  /* Keyboard accessibility */
+
+  #root .app-shell
+  .td-notification-center
+  :is(button,input,textarea):focus-visible {
+
+    outline: 2px solid #3985d4 !important;
+
+    outline-offset: 2px !important;
+
+  }
+
+  /* ======================================
+     MOBILE NOTIFICATIONS
+     ====================================== */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell
+    .td-notice-hover-preview {
+
+      display: none !important;
+
+    }
+
+    #root .app-shell.view-notices
+    .td-notification-center {
+
+      gap: 14px !important;
+
+    }
+
+    #root .app-shell
+    .td-notification-row {
+
+      grid-template-columns:
+        32px minmax(0,1fr) !important;
+
+      gap: 8px !important;
+
+      min-height: 68px !important;
+
+      padding: 8px 10px !important;
+
+    }
+
+    #root .app-shell
+    .td-notification-avatar .employee-avatar {
+
+      width: 32px !important;
+      height: 32px !important;
+
+      min-width: 32px !important;
+      min-height: 32px !important;
+
+    }
+
+    #root .app-shell
+    button.td-notification-open {
+
+      grid-template-columns:
+        minmax(0,1fr) auto 14px !important;
+
+      gap: 6px !important;
+
+    }
+
+    #root .app-shell
+    .td-notification-copy strong {
+
+      font-size: 13px !important;
+
+    }
+
+    #root .app-shell
+    .td-notification-copy small {
+
+      font-size: 10px !important;
+
+    }
+
+    #root .app-shell
+    .td-notification-status {
+
+      font-size: 10px !important;
+
+    }
+
+    #root .app-shell
+    .td-notification-body {
+
+      margin: 0 12px 0 12px !important;
+
+      padding: 12px 0 16px !important;
+
+    }
+
+    #root .app-shell
+    .td-notification-editor
+    :is(input,textarea) {
+
+      font-size: 16px !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_NOTIFICATION_CENTER_V8 */
+
+
+/* ==========================================
+   TD_WORKSPACE_REFINEMENT_V9
+   ========================================== */
+
+@layer td-enterprise {
+
+  /* ======================================
+     GLOBAL SCROLLBAR CORNER CLEANUP
+     Includes screens outside the app shell.
+     ====================================== */
+
+  *::-webkit-scrollbar-corner {
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  *::-webkit-scrollbar-track {
+
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  *::-webkit-scrollbar-track-piece {
+
+    background: transparent !important;
+
+  }
+
+  *::-webkit-scrollbar-button {
+
+    display: none !important;
+
+  }
+
+  /* Remove the intro scrollbar visually
+     without blocking normal scrolling. */
+
+  dialog.td-intro-overlay,
+  dialog.td-intro-overlay * {
+
+    scrollbar-width: none !important;
+
+  }
+
+  dialog.td-intro-overlay::-webkit-scrollbar,
+  dialog.td-intro-overlay *::-webkit-scrollbar {
+
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+
+  }
+
+  /* ======================================
+     PROFESSIONAL NOTIFICATION CENTRE
+     ====================================== */
+
+  body #root .app-shell.view-notices
+  .td-notification-center {
+
+    width: 100% !important;
+    max-width: 1100px !important;
+
+    margin: 0 auto !important;
+
+    gap: 10px !important;
+
+  }
+
+  body #root .app-shell.view-notices
+  .td-notification-heading {
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex-wrap: wrap !important;
+
+    gap: 16px !important;
+
+    padding: 24px !important;
+    margin: 0 0 12px !important;
+
+    background: #102741 !important;
+    background-image: none !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #29435f !important;
+    border-radius: 9px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-heading-icon {
+
+    display: block !important;
+
+    width: 26px !important;
+    height: 26px !important;
+
+    flex: 0 0 26px !important;
+
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+
+    background: transparent !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-heading > div {
+
+    flex: 1 1 160px !important;
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-heading h1 {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-size: clamp(22px,3vw,28px) !important;
+    font-weight: 650 !important;
+
+    margin: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-heading p {
+
+    color: #b9cadc !important;
+    -webkit-text-fill-color: #b9cadc !important;
+
+    font-size: 12px !important;
+
+    margin: 6px 0 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-heading
+  .td-notification-total {
+
+    background: #294863 !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    border: 1px solid #46617b !important;
+    border-radius: 5px !important;
+
+    padding: 8px 12px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    white-space: nowrap !important;
+
+  }
+
+  /* Inbox section heading */
+
+  #root .app-shell
+  .td-notification-section-label {
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 10px !important;
+
+    padding: 4px 2px !important;
+
+    color: #64748b !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-section-label strong {
+
+    text-transform: uppercase !important;
+
+    font-size: 11px !important;
+    font-weight: 650 !important;
+
+    letter-spacing: .07em !important;
+
+  }
+
+  #root .app-shell
+  .td-notification-section-label span {
+
+    color: #64748b !important;
+    font-size: 11px !important;
+
+  }
+
+  /* Compact notification rows */
+
+  body #root .app-shell
+  .td-notification-list {
+
+    background: #ffffff !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-item {
+
+    position: relative !important;
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-item:last-child {
+
+    border-bottom: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-item.is-unread {
+
+    background: #f0f5fb !important;
+
+    box-shadow: inset 3px 0 #24558a !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-item.is-expanded {
+
+    background: #ffffff !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-row {
+
+    min-height: 66px !important;
+
+    padding: 8px 18px !important;
+
+    gap: 14px !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-open {
+
+    min-height: 48px !important;
+
+    border-radius: 5px !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-copy strong {
+
+    font-size: 13px !important;
+    font-weight: 550 !important;
+
+  }
+
+  body #root .app-shell
+  .is-unread .td-notification-copy strong {
+
+    font-weight: 700 !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-copy small {
+
+    font-size: 11px !important;
+
+    color: #64748b !important;
+
+  }
+
+  /* Discreet read/unread indicators */
+
+  body #root .app-shell
+  .td-notification-status {
+
+    display: inline-flex !important;
+
+    justify-content: center !important;
+    align-items: center !important;
+
+    gap: 5px !important;
+
+    min-width: 52px !important;
+
+    padding: 5px 8px !important;
+
+    background: #f0f2f5 !important;
+    color: #64748b !important;
+
+    border: 0 !important;
+    border-radius: 4px !important;
+
+    font-size: 10px !important;
+
+  }
+
+  body #root .app-shell
+  .is-unread .td-notification-status {
+
+    background: #dfeaf7 !important;
+    color: #17477f !important;
+
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-status
+  .td-notice-unread-dot {
+
+    width: 5px !important;
+    height: 5px !important;
+
+    flex: 0 0 5px !important;
+
+  }
+
+  /* Opened message area */
+
+  body #root .app-shell
+  .td-notification-body {
+
+    background: #f7f9fc !important;
+
+    margin: 2px 18px 14px 68px !important;
+
+    padding: 14px 16px !important;
+
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 6px !important;
+
+  }
+
+  body #root .app-shell
+  .td-notification-body > p {
+
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+
+    color: #334155 !important;
+
+  }
+
+  @media (hover: hover) {
+
+    body #root .app-shell
+    .td-notification-row:hover {
+
+      background: #e8eff7 !important;
+
+    }
+
+  }
+
+  /* ======================================
+     INTERNAL CHAT RESIZABLE SPLIT VIEW
+     ====================================== */
+
+  /* Hidden on mobile by default. */
+
+  #root .app-shell .td-chat
+  .td-chat-layout-toggle,
+
+  #root .app-shell .td-chat
+  .td-chat-resize-divider {
+
+    display: none !important;
+
+  }
+
+  @media (min-width: 768px) {
+
+    body #root
+    .app-shell.organised-shell.calm-workspace
+    .td-chat[data-td-chat-focus] {
+
+      --td-chat-effective-sidebar:
+
+        clamp(
+          220px,
+          var(--td-chat-sidebar-width,300px),
+          max(220px,calc(100% - 340px))
+        );
+
+      grid-template-columns:
+
+        var(--td-chat-effective-sidebar)
+        minmax(0,1fr) !important;
+
+      gap: 0 !important;
+
+    }
+
+    /* Focus mode expands only the conversation. */
+
+    body #root
+    .app-shell.organised-shell.calm-workspace
+    .td-chat[data-td-chat-focus="true"] {
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+
+    }
+
+    body #root
+    .app-shell.organised-shell.calm-workspace
+    .td-chat[data-td-chat-focus="true"]
+    > .td-chat-sidebar {
+
+      display: none !important;
+
+    }
+
+    body #root
+    .app-shell.organised-shell.calm-workspace
+    .td-chat[data-td-chat-focus="true"]
+    > .td-chat-room {
+
+      grid-column: 1 / -1 !important;
+
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+
+    }
+
+    /* Expand/restore icon */
+
+    body #root .app-shell
+    .td-chat .td-chat-room-header
+    .td-chat-layout-toggle {
+
+      display: inline-flex !important;
+
+      align-items: center !important;
+      justify-content: center !important;
+
+      flex: 0 0 38px !important;
+
+      width: 38px !important;
+      height: 38px !important;
+
+      padding: 0 !important;
+
+      background: transparent !important;
+
+      color: inherit !important;
+
+      border: 0 !important;
+      border-radius: 5px !important;
+
+      box-shadow: none !important;
+
+      cursor: pointer !important;
+
+    }
+
+    body #root .app-shell
+    .td-chat-layout-toggle svg {
+
+      width: 19px !important;
+      height: 19px !important;
+
+      stroke: currentColor !important;
+
+      filter: none !important;
+
+    }
+
+    body #root .app-shell
+    .td-chat-layout-toggle:hover {
+
+      background: #7890ab26 !important;
+
+    }
+
+    /* Invisible drag hit area with a small grip. */
+
+    body #root .app-shell
+    .td-chat > .td-chat-resize-divider {
+
+      display: block !important;
+
+      position: absolute !important;
+
+      top: 64px !important;
+      bottom: 12px !important;
+
+      left:
+        var(--td-chat-effective-sidebar)
+        !important;
+
+      width: 12px !important;
+
+      transform: translateX(-50%) !important;
+
+      background: transparent !important;
+
+      border: 0 !important;
+
+      box-shadow: none !important;
+
+      cursor: col-resize !important;
+
+      touch-action: none !important;
+      user-select: none !important;
+
+      z-index: 12 !important;
+
+    }
+
+    body #root .app-shell
+    .td-chat-resize-divider > span {
+
+      display: block !important;
+
+      position: absolute !important;
+
+      top: 50% !important;
+      left: 50% !important;
+
+      transform:
+        translate(-50%,-50%) !important;
+
+      width: 4px !important;
+      height: 38px !important;
+
+      border-radius: 4px !important;
+
+      background: #91a5ba !important;
+
+      pointer-events: none !important;
+
+    }
+
+    body #root .app-shell
+    .td-chat-resize-divider:hover
+    > span,
+
+    body #root .app-shell
+    .td-chat-resize-divider:active
+    > span {
+
+      background: #24558a !important;
+
+      width: 5px !important;
+
+    }
+
+    body #root .app-shell
+    .td-chat-resize-divider:focus-visible {
+
+      outline: 2px solid #3985d4 !important;
+
+      outline-offset: 1px !important;
+
+    }
+
+  }
+
+  /* ======================================
+     MOBILE NOTIFICATION REFINEMENT
+     ====================================== */
+
+  @media (max-width: 767px) {
+
+    body #root .app-shell
+    .td-notification-heading {
+
+      gap: 10px !important;
+
+      padding: 16px 12px !important;
+
+    }
+
+    body #root .app-shell
+    .td-notification-heading > div {
+
+      flex-basis: 130px !important;
+
+    }
+
+    body #root .app-shell
+    .td-notification-heading h1 {
+
+      font-size: 21px !important;
+
+    }
+
+    body #root .app-shell
+    .td-notification-heading p {
+
+      font-size: 10px !important;
+
+    }
+
+    body #root .app-shell
+    .td-notification-total {
+
+      font-size: 10px !important;
+
+      padding: 6px 9px !important;
+
+    }
+
+    body #root .app-shell
+    .td-notification-row {
+
+      padding: 8px 10px !important;
+
+      gap: 8px !important;
+
+    }
+
+    body #root .app-shell
+    .td-notification-status {
+
+      padding: 4px 5px !important;
+
+      min-width: 35px !important;
+
+      font-size: 9px !important;
+
+    }
+
+    body #root .app-shell
+    .td-notification-body {
+
+      margin: 0 10px 12px !important;
+
+      padding: 12px !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_WORKSPACE_REFINEMENT_V9 */
+
+
+/* ==========================================
+   TD_EMPLOYEE_PICKER_V10
+   Global employee identity selection
+   ========================================== */
+
+@layer td-enterprise {
+
+  /* Original native select remains available
+     for FormData and browser validation. */
+
+  body #root .app-shell
+  .td-employee-picker {
+
+    display: block !important;
+
+    position: relative !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell
+  select.td-picker-native {
+
+    position: absolute !important;
+
+    inset: 0 auto auto 0 !important;
+
+    width: 1px !important;
+    height: 1px !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    opacity: 0 !important;
+
+    overflow: hidden !important;
+
+    pointer-events: none !important;
+
+    border: 0 !important;
+
+  }
+
+  /* Closed employee selection control */
+
+  body #root .app-shell
+  button.td-picker-trigger {
+
+    display: grid !important;
+
+    grid-template-columns:
+      34px minmax(0,1fr) 18px !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 56px !important;
+
+    box-sizing: border-box !important;
+
+    padding: 8px 11px !important;
+
+    background: #ffffff !important;
+    background-image: none !important;
+
+    color: #15283e !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 7px !important;
+
+    box-shadow: none !important;
+
+    text-align: left !important;
+
+    cursor: pointer !important;
+
+  }
+
+  body #root .app-shell
+  button.td-picker-trigger:disabled {
+
+    opacity: .55 !important;
+    cursor: not-allowed !important;
+
+  }
+
+  body #root .app-shell
+  button.td-picker-trigger[aria-invalid="true"] {
+
+    border-color: #be4057 !important;
+
+  }
+
+  body #root .app-shell
+  button.td-picker-trigger::before,
+
+  body #root .app-shell
+  button.td-picker-trigger::after {
+
+    content: none !important;
+
+  }
+
+  /* Shared employee avatar sizing */
+
+  body .td-employee-picker
+  :is(.employee-avatar,.employee-banned-avatar),
+
+  body .td-employee-picker-panel
+  :is(.employee-avatar,.employee-banned-avatar),
+
+  body .td-picker-placeholder {
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 34px !important;
+    height: 34px !important;
+
+    min-width: 34px !important;
+    min-height: 34px !important;
+
+    max-width: 34px !important;
+    max-height: 34px !important;
+
+    padding: 0 !important;
+
+    background: #e3edf6 !important;
+    color: #24558a !important;
+
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    overflow: hidden !important;
+
+    box-shadow: none !important;
+
+    font-size: 12px !important;
+    font-weight: 650 !important;
+
+  }
+
+  body .td-employee-picker img,
+
+  body .td-employee-picker-panel img {
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover !important;
+
+    border-radius: 50% !important;
+
+  }
+
+  /* Names, roles and job titles */
+
+  body .td-picker-identity {
+
+    display: grid !important;
+
+    gap: 3px !important;
+
+    min-width: 0 !important;
+
+    text-align: left !important;
+
+    background: transparent !important;
+
+  }
+
+  body .td-picker-identity strong {
+
+    color: #15283e !important;
+
+    -webkit-text-fill-color:
+      #15283e !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    overflow-wrap: anywhere !important;
+
+    white-space: normal !important;
+
+  }
+
+  body .td-picker-identity small {
+
+    color: #64748b !important;
+
+    -webkit-text-fill-color:
+      #64748b !important;
+
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+
+    white-space: normal !important;
+
+  }
+
+  /* Dropdown dialog uses the top browser
+     layer to avoid clipping inside cards. */
+
+  body dialog.td-employee-picker-panel {
+
+    position: fixed !important;
+
+    right: auto !important;
+    bottom: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    min-width: 0 !important;
+
+    max-width:
+      calc(100vw - 24px) !important;
+
+    box-sizing: border-box !important;
+
+    background: #ffffff !important;
+    background-image: none !important;
+
+    color: #15283e !important;
+
+    color-scheme: light !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 10px !important;
+
+    box-shadow:
+      0 12px 40px #10274124 !important;
+
+    overflow: auto !important;
+
+    animation: none !important;
+    transform: none !important;
+
+    scrollbar-width: thin !important;
+
+  }
+
+  body dialog.td-employee-picker-panel::backdrop {
+
+    background: #10274124 !important;
+
+    backdrop-filter: none !important;
+
+  }
+
+  body .td-picker-panel-inner {
+
+    display: grid !important;
+
+    gap: 10px !important;
+
+    padding: 12px !important;
+
+  }
+
+  body .td-picker-panel-inner > header {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    gap: 10px !important;
+
+    padding: 0 !important;
+
+    background: transparent !important;
+
+  }
+
+  body .td-picker-panel-inner
+  > header > strong {
+
+    font-size: 14px !important;
+
+    color: #15283e !important;
+
+  }
+
+  body .td-picker-panel-inner
+  > header > button {
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 36px !important;
+    height: 36px !important;
+
+    background: transparent !important;
+
+    color: #526479 !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+  }
+
+  /* Employee search */
+
+  body .td-picker-search {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 9px !important;
+
+    min-width: 0 !important;
+
+    padding: 0 10px !important;
+
+    background: #f5f7fa !important;
+
+    color: #64748b !important;
+
+    border: 1px solid #dbe2eb !important;
+
+    border-radius: 6px !important;
+
+  }
+
+  body .td-picker-search input {
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    min-height: 44px !important;
+
+    background: transparent !important;
+
+    color: #15283e !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 14px !important;
+
+    outline-offset: 2px !important;
+
+  }
+
+  /* Compact list of employee choices */
+
+  body .td-picker-results {
+
+    display: grid !important;
+
+    gap: 3px !important;
+
+    max-height: 280px !important;
+
+    overflow-y: auto !important;
+
+    overflow-x: hidden !important;
+
+    scrollbar-width: thin !important;
+
+  }
+
+  body button.td-picker-option {
+
+    display: grid !important;
+
+    grid-template-columns:
+      34px minmax(0,1fr) 18px !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    width: 100% !important;
+
+    min-height: 54px !important;
+
+    padding: 8px !important;
+
+    background: #ffffff !important;
+
+    color: #24558a !important;
+
+    border: 0 !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    text-align: left !important;
+
+  }
+
+  body button.td-picker-option:hover {
+
+    background: #f0f4f8 !important;
+
+  }
+
+  body button.td-picker-option[aria-pressed="true"] {
+
+    background: #e7eff8 !important;
+
+  }
+
+  body button.td-picker-option:disabled {
+
+    opacity: .5 !important;
+    cursor: not-allowed !important;
+
+  }
+
+  body .td-picker-results > p {
+
+    padding: 15px !important;
+
+    font-size: 12px !important;
+
+    color: #64748b !important;
+
+    text-align: center !important;
+
+  }
+
+  body .td-picker-validation {
+
+    display: block !important;
+
+    margin-top: 5px !important;
+
+    color: #be4057 !important;
+
+    font-size: 12px !important;
+
+  }
+
+  body .td-employee-picker
+  button:focus-visible,
+
+  body .td-employee-picker-panel
+  :is(button,input):focus-visible {
+
+    outline: 2px solid #3985d4 !important;
+
+    outline-offset: 2px !important;
+
+  }
+
+  /* Notification sender identity */
+
+  body #root .app-shell
+  .td-notice-sender-role {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    flex-wrap: wrap !important;
+
+    gap: 4px 7px !important;
+
+    margin-top: 5px !important;
+
+    background: transparent !important;
+
+    color: #24558a !important;
+
+  }
+
+  body #root .app-shell
+  .td-notice-sender-role > span {
+
+    font-size: 10px !important;
+
+    line-height: 1.4 !important;
+
+    color: #526479 !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-notice-sender-role > span:first-child {
+
+    color: #17477f !important;
+
+    -webkit-text-fill-color:
+      #17477f !important;
+
+    font-weight: 650 !important;
+
+  }
+
+  /* Mobile optimisation */
+
+  @media (max-width: 767px) {
+
+    body .td-picker-search input {
+
+      font-size: 16px !important;
+
+    }
+
+    body button.td-picker-option {
+
+      min-height: 58px !important;
+
+    }
+
+    body .td-picker-results {
+
+      max-height: min(
+        280px,
+        42dvh
+      ) !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_EMPLOYEE_PICKER_V10 */
+
+
+/* ==========================================
+   TD_TASK_WORKSPACE_V11
+   Professional personal task management
+   ========================================== */
+
+@layer td-enterprise {
+
+  body #root .app-shell.view-tasks
+  .td-task-workspace {
+
+    display: grid !important;
+    gap: 18px !important;
+
+    width: 100% !important;
+    max-width: 1200px !important;
+    min-width: 0 !important;
+
+    margin: 0 auto !important;
+
+    color: #15283e !important;
+    color-scheme: light !important;
+
+  }
+
+  /* PAGE HEADER */
+
+  body #root .app-shell
+  .td-task-workspace .td-task-page-heading {
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 16px !important;
+    padding: 20px 24px !important;
+
+    background: #102741 !important;
+    background-image: none !important;
+
+    border: 0 !important;
+    border-radius: 8px !important;
+
+    color: #ffffff !important;
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-page-heading h1 {
+
+    color: #ffffff !important;
+
+    -webkit-text-fill-color:
+      #ffffff !important;
+
+    font-size: 25px !important;
+    font-weight: 650 !important;
+
+    margin: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-page-heading p {
+
+    color: #b9cadc !important;
+
+    -webkit-text-fill-color:
+      #b9cadc !important;
+
+    font-size: 12px !important;
+
+    margin: 6px 0 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-page-heading > svg {
+
+    color: #b9cadc !important;
+    stroke: currentColor !important;
+
+    flex-shrink: 0 !important;
+
+  }
+
+  /* TASK SUMMARY */
+
+  body #root .app-shell
+  .td-task-summary-grid {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(4,minmax(0,1fr)) !important;
+
+    gap: 12px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-stat {
+
+    display: grid !important;
+    gap: 6px !important;
+
+    min-width: 0 !important;
+
+    padding: 17px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 7px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-stat strong {
+
+    font-size: 27px !important;
+    font-weight: 700 !important;
+
+    font-variant-numeric:
+      tabular-nums !important;
+
+    color: #15283e !important;
+
+    -webkit-text-fill-color:
+      currentColor !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-stat span {
+
+    font-size: 12px !important;
+
+    color: #64748b !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-stat.stat-progress strong {
+
+    color: #24558a !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-stat.stat-overdue strong {
+
+    color: #be4057 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-stat.stat-complete strong {
+
+    color: #24734d !important;
+
+  }
+
+  /* TASK CATEGORY NAVIGATION */
+
+  body #root .app-shell
+  .td-task-workspace .calm-tabs {
+
+    display: flex !important;
+    flex-wrap: wrap !important;
+
+    gap: 8px 20px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #dbe2eb !important;
+
+    overflow: visible !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-tabs button {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 7px !important;
+
+    min-height: 44px !important;
+
+    padding: 8px 5px !important;
+
+    background: transparent !important;
+
+    color: #64748b !important;
+
+    border: 0 !important;
+    border-bottom: 3px solid transparent !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace
+  .calm-tabs button[aria-pressed="true"] {
+
+    color: #17477f !important;
+
+    border-bottom-color:
+      #17477f !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-tabs small {
+
+    padding: 3px 6px !important;
+
+    background: #e8edf3 !important;
+
+    color: #526479 !important;
+
+    border-radius: 4px !important;
+
+    font-size: 10px !important;
+
+  }
+
+  /* SEARCH */
+
+  body #root .app-shell
+  .td-task-search-bar {
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    min-width: 0 !important;
+
+    padding: 4px 12px !important;
+
+    background: #ffffff !important;
+
+    color: #64748b !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 7px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-search-bar > svg {
+
+    flex-shrink: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-search-bar input {
+
+    flex: 1 1 auto !important;
+
+    min-width: 0 !important;
+    width: 100% !important;
+
+    min-height: 42px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    color: #15283e !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 14px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-search-bar button {
+
+    background: transparent !important;
+
+    color: #24558a !important;
+
+    border: 0 !important;
+
+    box-shadow: none !important;
+
+    font-size: 12px !important;
+
+  }
+
+  /* SECTION HEADING */
+
+  body #root .app-shell
+  .td-task-section-heading {
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 10px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-section-heading h2 {
+
+    font-size: 17px !important;
+    font-weight: 650 !important;
+
+    color: #15283e !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-section-heading span {
+
+    font-size: 12px !important;
+
+    color: #64748b !important;
+
+  }
+
+  /* CONTINUOUS TASK LIST */
+
+  body #root .app-shell
+  .td-task-workspace .calm-task-list {
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+    overflow: hidden !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-task {
+
+    min-width: 0 !important;
+
+    padding: 12px 16px !important;
+
+    margin: 0 !important;
+
+    background: #ffffff !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-task:last-child {
+
+    border-bottom: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-task-line {
+
+    gap: 12px !important;
+
+    align-items: center !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-task-open {
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    box-shadow: none !important;
+
+    text-align: left !important;
+
+    min-height: 46px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-task-open strong {
+
+    font-size: 14px !important;
+    font-weight: 650 !important;
+
+    color: #15283e !important;
+
+    line-height: 1.5 !important;
+
+    overflow-wrap: anywhere !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace
+  .calm-task.is-done .calm-task-open strong {
+
+    color: #64748b !important;
+
+    text-decoration: none !important;
+
+  }
+
+  /* TASK COMPLETION BUTTON */
+
+  body #root .app-shell
+  .td-task-workspace .calm-check {
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 38px !important;
+    height: 44px !important;
+
+    flex: 0 0 38px !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace
+  .calm-check[aria-pressed="true"]::before {
+
+    background: #24734d !important;
+
+    border-color: #24734d !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace
+  .calm-check[aria-pressed="true"] svg {
+
+    color: #ffffff !important;
+
+    stroke: #ffffff !important;
+
+  }
+
+  /* CLEAR DEADLINE AND PRIORITY INFORMATION */
+
+  body #root .app-shell
+  .td-task-metadata {
+
+    display: flex !important;
+    flex-wrap: wrap !important;
+
+    align-items: center !important;
+
+    gap: 6px 14px !important;
+
+    margin-top: 3px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-metadata small {
+
+    font-size: 11px !important;
+
+    color: #64748b !important;
+
+    line-height: 1.5 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-deadline.is-overdue,
+
+  body #root .app-shell
+  .td-task-priority.is-high {
+
+    color: #be4057 !important;
+
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-deadline.is-today,
+
+  body #root .app-shell
+  .td-task-state.state-in_progress {
+
+    color: #24558a !important;
+
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-state.state-done {
+
+    color: #24734d !important;
+
+  }
+
+  /* EXPANDED TASK DETAILS */
+
+  body #root .app-shell
+  .td-task-workspace .calm-task-detail {
+
+    display: grid !important;
+    gap: 14px !important;
+
+    margin: 10px 0 0 50px !important;
+
+    padding: 16px !important;
+
+    background: #f7f9fc !important;
+
+    color: #334155 !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-task-detail p {
+
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+
+    color: #334155 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-task-detail select {
+
+    min-height: 44px !important;
+
+    background: #ffffff !important;
+
+    color: #15283e !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-workspace .calm-action {
+
+    background: #17477f !important;
+
+    color: #ffffff !important;
+
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  /* EMPTY STATES */
+
+  body #root .app-shell
+  .td-task-workspace .calm-empty {
+
+    display: grid !important;
+
+    justify-items: center !important;
+
+    gap: 10px !important;
+
+    padding: 36px 16px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+    text-align: center !important;
+
+  }
+
+  /* MANAGER TEAM TASK AREA */
+
+  body #root .app-shell
+  .td-team-task-area {
+
+    display: grid !important;
+    gap: 16px !important;
+
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-team-task-area .calm-manager-create {
+
+    margin: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-team-task-area .calm-manager-create > summary {
+
+    padding: 13px 16px !important;
+
+    background: #17477f !important;
+
+    color: #ffffff !important;
+
+    border-radius: 6px !important;
+
+    font-size: 13px !important;
+
+  }
+
+  body #root .app-shell
+  .td-team-task-area .td-task-board {
+
+    margin-top: 0 !important;
+
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-team-task-area .tdtb-header {
+
+    background: #102741 !important;
+
+    padding: 18px !important;
+
+  }
+
+  body #root .app-shell
+  .td-team-task-area
+  :is(.tdtb-eyebrow,.tdtb-subtitle) {
+
+    display: none !important;
+
+  }
+
+  /* ACCESSIBILITY */
+
+  body #root .app-shell
+  .td-task-workspace
+  :is(button,input,select,summary):focus-visible {
+
+    outline: 2px solid #3985d4 !important;
+
+    outline-offset: 2px !important;
+
+  }
+
+  /* MOBILE TASK WORKSPACE */
+
+  @media (max-width: 767px) {
+
+    body #root .app-shell.view-tasks
+    .td-task-workspace {
+
+      gap: 14px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-page-heading {
+
+      padding: 16px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-page-heading h1 {
+
+      font-size: 22px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-summary-grid {
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr)) !important;
+
+      gap: 10px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-stat {
+
+      padding: 12px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-stat strong {
+
+      font-size: 23px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-workspace .calm-tabs {
+
+      gap: 4px 12px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-workspace .calm-tabs button {
+
+      font-size: 12px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-search-bar input {
+
+      font-size: 16px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-workspace .calm-task {
+
+      padding: 10px 8px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-workspace .calm-task-line {
+
+      gap: 7px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-metadata {
+
+      gap: 4px 9px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-metadata small {
+
+      font-size: 10px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-workspace .calm-task-detail {
+
+      margin: 8px 0 0 !important;
+
+      padding: 12px !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_TASK_WORKSPACE_V11 */
+
+
+/* ==========================================
+   TD_MANAGER_WORKSPACE_V12
+   Professional navy task board
+   and refined manager workspace
+   ========================================== */
+
+@layer td-enterprise {
+
+  /* ======================================
+     TEAM TASK BOARD
+     ====================================== */
+
+  body #root .app-shell .td-task-board {
+
+    --board-navy: #102741;
+    --board-blue: #193958;
+    --board-line: #3a5878;
+    --board-text: #edf5ff;
+    --board-muted: #c1d5e9;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    background: var(--board-navy) !important;
+    color: var(--board-text) !important;
+
+    border: 1px solid var(--board-line) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+
+    color-scheme: dark !important;
+    container-type: inline-size !important;
+
+  }
+
+  /* Navy header */
+
+  body #root .app-shell
+  .td-task-board .tdtb-header {
+
+    background: #102741 !important;
+    background-image: none !important;
+
+    padding: 22px !important;
+    gap: 14px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-header h2 {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-size: 22px !important;
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board
+  :is(.tdtb-eyebrow,.tdtb-subtitle) {
+
+    color: #c1d5e9 !important;
+    -webkit-text-fill-color: #c1d5e9 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-total {
+
+    background: #254b74 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #42688d !important;
+    border-radius: 6px !important;
+
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+
+  }
+
+  /* Completion progress */
+
+  body #root .app-shell
+  .td-task-board .tdtb-progress-area {
+
+    background: #102741 !important;
+    padding: 0 22px 20px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board
+  :is(.tdtb-progress-label,.tdtb-progress-label strong) {
+
+    color: #e0edfa !important;
+    -webkit-text-fill-color: #e0edfa !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-progress {
+
+    height: 7px !important;
+    background: #36516f !important;
+    border-radius: 20px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-progress > span {
+
+    background: #68baff !important;
+    box-shadow: none !important;
+
+  }
+
+  /* Table headings */
+
+  body #root .app-shell
+  .td-task-board .tdtb-columns {
+
+    background: #254b74 !important;
+    color: #e5effb !important;
+
+    padding: 13px 20px !important;
+
+    border-color: #42688d !important;
+
+    font-size: 11px !important;
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-columns > span {
+
+    color: #e5effb !important;
+    -webkit-text-fill-color: #e5effb !important;
+
+  }
+
+  /* Task rows */
+
+  body #root .app-shell
+  .td-task-board .tdtb-list {
+
+    background: #102741 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-row {
+
+    background: #193958 !important;
+    background-image: none !important;
+
+    border-color: #3a5878 !important;
+    color: #edf5ff !important;
+
+    box-shadow: none !important;
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-row:nth-child(even) {
+
+    background: #1e4064 !important;
+
+  }
+
+  @media (hover: hover) {
+
+    body #root .app-shell
+    .td-task-board .tdtb-row:hover {
+
+      background: #274c71 !important;
+
+    }
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-task h3 {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board
+  :is(.tdtb-person,.tdtb-date,.tdtb-label) {
+
+    color: #d7e6f5 !important;
+    -webkit-text-fill-color: #d7e6f5 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-person > span:last-child {
+
+    color: #e0edfa !important;
+
+  }
+
+  /* Expandable task description */
+
+  body #root .app-shell
+  .td-task-board .tdtb-details summary {
+
+    color: #a4d8ff !important;
+    -webkit-text-fill-color: #a4d8ff !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-details p {
+
+    color: #d5e5f5 !important;
+    -webkit-text-fill-color: #d5e5f5 !important;
+
+    line-height: 1.75 !important;
+
+  }
+
+  /* Task completion controls */
+
+  body #root .app-shell
+  .td-task-board .tdtb-check {
+
+    background: #102741 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #8ba9c8 !important;
+    border-radius: 5px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-check.is-done {
+
+    background: #237653 !important;
+    border-color: #7cceaa !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-check svg {
+
+    stroke: #ffffff !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-check > span {
+
+    background: #68d5ff !important;
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-check > span::after {
+
+    animation: none !important;
+    content: none !important;
+
+  }
+
+  /* Readable priorities and statuses */
+
+  body #root .app-shell
+  .td-task-board
+  :is(.tdtb-priority,.tdtb-status) {
+
+    background: #294966 !important;
+    color: #e2ecf8 !important;
+
+    -webkit-text-fill-color: currentColor !important;
+
+    border: 1px solid #52708f !important;
+    border-radius: 5px !important;
+
+    padding: 6px 9px !important;
+
+    font-size: 11px !important;
+    font-weight: 600 !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-priority.is-high {
+
+    background: #603449 !important;
+    border-color: #a4657a !important;
+    color: #ffd1dc !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-status-in_progress {
+
+    background: #245780 !important;
+    border-color: #538cb8 !important;
+    color: #c0ebff !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-status-done {
+
+    background: #20563f !important;
+    border-color: #408969 !important;
+    color: #b6efd0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-overdue {
+
+    color: #ffc0c8 !important;
+    -webkit-text-fill-color: #ffc0c8 !important;
+
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-priority > i {
+
+    display: block !important;
+    background: currentColor !important;
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-priority > i::after {
+
+    animation: none !important;
+    content: none !important;
+
+  }
+
+  /* Status selector and claim button */
+
+  body #root .app-shell
+  .td-task-board .tdtb-select {
+
+    background: #102741 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #7895b3 !important;
+    border-radius: 6px !important;
+
+    min-height: 42px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-select option {
+
+    background: #102741 !important;
+    color: #ffffff !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-claim {
+
+    background: #2867a4 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #6097c7 !important;
+    border-radius: 6px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-footer {
+
+    background: #102741 !important;
+    color: #c1d5e9 !important;
+
+    border-color: #3a5878 !important;
+    padding: 13px 20px !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board
+  :is(.tdtb-empty,.tdtb-empty h3,.tdtb-empty p,.tdtb-saving) {
+
+    color: #dceafa !important;
+
+  }
+
+  body #root .app-shell
+  .td-task-board .tdtb-row-error {
+
+    color: #ffd0d9 !important;
+
+  }
+
+  /* ======================================
+     MANAGER TOOLS WORKSPACE
+     ====================================== */
+
+  body #root .app-shell.view-manager
+  .td-manager-workspace {
+
+    display: grid !important;
+    gap: 20px !important;
+
+    width: 100% !important;
+    max-width: 1440px !important;
+    min-width: 0 !important;
+
+    margin: 0 auto !important;
+
+    color: #15283e !important;
+    color-scheme: light !important;
+
+  }
+
+  /* Manager tools heading */
+
+  body #root .app-shell
+  .td-manager-workspace .page-heading {
+
+    background: #102741 !important;
+    background-image: none !important;
+
+    padding: 20px 24px !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .page-heading h1 {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-size: 26px !important;
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  .page-heading :is(.eyebrow,.page-description) {
+
+    color: #c1d5e9 !important;
+    -webkit-text-fill-color: #c1d5e9 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .live-badge {
+
+    background: #294863 !important;
+    color: #e0edfa !important;
+
+    border: 1px solid #4d6985 !important;
+    border-radius: 5px !important;
+
+  }
+
+  /* Compact statistics */
+
+  body #root .app-shell
+  .td-manager-workspace .stat-grid {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(3,minmax(0,1fr)) !important;
+
+    gap: 14px !important;
+    margin: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .stat-card {
+
+    background: #ffffff !important;
+    background-image: none !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    padding: 18px !important;
+    gap: 6px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .stat-card::before {
+
+    content: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .stat-card > strong {
+
+    color: #17477f !important;
+    -webkit-text-fill-color: #17477f !important;
+
+    font-size: 29px !important;
+    font-weight: 700 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  .stat-card > :is(span,small) {
+
+    color: #526479 !important;
+    -webkit-text-fill-color: #526479 !important;
+
+    font-size: 12px !important;
+
+  }
+
+  /* Manager content columns */
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.manager-grid,.content-columns) {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr)) !important;
+
+    align-items: start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    gap: 18px !important;
+    margin: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .stack-column {
+
+    display: grid !important;
+    gap: 18px !important;
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .spaced-card {
+
+    margin: 0 !important;
+
+  }
+
+  /* White management panels */
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.panel-card,.td-assign-task) {
+
+    min-width: 0 !important;
+
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+
+    color: #15283e !important;
+    color-scheme: light !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.panel-heading,.tdaf-header) {
+
+    background: #f7f9fc !important;
+    background-image: none !important;
+
+    padding: 16px 18px !important;
+
+    border-bottom: 1px solid #dbe2eb !important;
+
+    gap: 10px !important;
+    margin: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.panel-heading,.tdaf-header) h2 {
+
+    color: #15283e !important;
+    -webkit-text-fill-color: #15283e !important;
+
+    font-size: 17px !important;
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.panel-heading,.tdaf-header) p {
+
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+
+    font-size: 12px !important;
+
+  }
+
+  /* Task assignment icon */
+
+  body #root .app-shell
+  .td-manager-workspace .tdaf-icon {
+
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+
+    background: #e7eff8 !important;
+    color: #24558a !important;
+
+    border: 0 !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  /* Task assignment and announcement forms */
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.tdaf-form,.form-grid) {
+
+    gap: 15px !important;
+    padding: 18px !important;
+
+    margin: 0 !important;
+
+    background: #ffffff !important;
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.tdaf-field,.field) {
+
+    min-width: 0 !important;
+    gap: 7px !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.tdaf-field,.field) > span:not(.td-employee-picker) {
+
+    color: #334155 !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.tdaf-field,.field)
+  :is(input,textarea,select):not(.td-picker-native) {
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+
+    box-sizing: border-box !important;
+
+    background: #ffffff !important;
+    color: #15283e !important;
+
+    -webkit-text-fill-color: #15283e !important;
+
+    color-scheme: light !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+
+    font-size: 14px !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.tdaf-field,.field)
+  :is(input,textarea)::placeholder {
+
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+
+    opacity: 1 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .tdaf-field textarea {
+
+    min-height: 110px !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .tdaf-footer {
+
+    padding-top: 12px !important;
+    margin: 0 !important;
+
+    border-top: 1px solid #e2e8f0 !important;
+    background: transparent !important;
+
+  }
+
+  /* Primary action buttons */
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.tdaf-submit,.primary-button.form-action) {
+
+    background: #17477f !important;
+    background-image: none !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    border: 1px solid #17477f !important;
+    border-radius: 6px !important;
+
+    min-height: 45px !important;
+    padding: 11px 17px !important;
+
+    box-shadow: none !important;
+
+    font-size: 13px !important;
+    font-weight: 650 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.metric-chip,.panel-heading .text-action) {
+
+    background: #e7eff8 !important;
+    color: #17477f !important;
+
+    border: 1px solid #d2e0ee !important;
+    border-radius: 5px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  /* Compact management lists */
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(
+    .task-list,
+    .announcement-list,
+    .request-list,
+    .shift-list
+  ) {
+
+    padding: 8px 14px !important;
+    gap: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(
+    .task-row,
+    .announcement-row,
+    .request-row,
+    .shift-row
+  ) {
+
+    background: #ffffff !important;
+    background-image: none !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+
+    border-radius: 0 !important;
+
+    padding: 13px 4px !important;
+    margin: 0 !important;
+
+    box-shadow: none !important;
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(
+    .task-row,
+    .announcement-row,
+    .request-row,
+    .shift-row
+  ):last-child {
+
+    border-bottom: 0 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(
+    .task-copy,
+    .request-copy,
+    .shift-copy,
+    .announcement-row
+  ) strong {
+
+    color: #15283e !important;
+    -webkit-text-fill-color: #15283e !important;
+
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace
+  :is(.task-copy,.request-copy,.shift-copy) > span,
+
+  body #root .app-shell
+  .td-manager-workspace
+  .announcement-row :is(p,time) {
+
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+
+    font-size: 12px !important;
+
+  }
+
+  /* Request statuses */
+
+  body #root .app-shell
+  .td-manager-workspace .request-pending {
+
+    background: #fff4dc !important;
+    border-color: #e8d3a2 !important;
+    color: #795314 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .request-approved {
+
+    background: #e2f3e9 !important;
+    border-color: #b8dfc6 !important;
+    color: #236442 !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .request-declined {
+
+    background: #fae7eb !important;
+    border-color: #eac0cb !important;
+    color: #a2354d !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .request-actions {
+
+    border-top: 1px solid #e2e8f0 !important;
+
+    gap: 8px !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .approve-button {
+
+    background: #24734d !important;
+    color: #ffffff !important;
+
+    border-color: #24734d !important;
+    border-radius: 6px !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .decline-button {
+
+    background: #ffffff !important;
+    color: #a2354d !important;
+
+    border-color: #d7a4b1 !important;
+    border-radius: 6px !important;
+
+  }
+
+  /* Shift date and status */
+
+  body #root .app-shell
+  .td-manager-workspace .shift-date {
+
+    background: #e7eff8 !important;
+    background-image: none !important;
+
+    color: #17477f !important;
+
+    border: 1px solid #d5e3f1 !important;
+    border-radius: 6px !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .shift-label {
+
+    background: #e7eff8 !important;
+    color: #17477f !important;
+
+    border-color: #d5e3f1 !important;
+    border-radius: 5px !important;
+
+  }
+
+  /* Empty states */
+
+  body #root .app-shell
+  .td-manager-workspace .empty-state {
+
+    background: transparent !important;
+    color: #64748b !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    padding: 26px 14px !important;
+
+  }
+
+  body #root .app-shell
+  .td-manager-workspace .empty-state strong {
+
+    color: #15283e !important;
+
+  }
+
+  /* ======================================
+     ADMINISTRATOR ROLE MANAGEMENT
+     ====================================== */
+
+  body #root .app-shell.view-manager .ar-tool {
+
+    background: #ffffff !important;
+    background-image: none !important;
+
+    color: #15283e !important;
+    color-scheme: light !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
+
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+
+    min-width: 0 !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-header {
+
+    background: #102741 !important;
+    color: #ffffff !important;
+
+    padding: 16px !important;
+
+    border-radius: 6px !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-header :is(h2,p) {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-guide p {
+
+    background: #f7f9fc !important;
+
+    color: #526479 !important;
+
+    border: 1px solid #dbe2eb !important;
+    border-radius: 6px !important;
+
+    padding: 12px !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-guide strong {
+
+    color: #15283e !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-person {
+
+    background: #ffffff !important;
+    background-image: none !important;
+
+    border-color: #dbe2eb !important;
+    border-radius: 6px !important;
+
+    padding: 12px !important;
+
+    box-shadow: none !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-person-copy strong {
+
+    color: #15283e !important;
+    -webkit-text-fill-color: #15283e !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-person-copy :is(span,small) {
+
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool :is(.ar-search,select) {
+
+    background: #ffffff !important;
+    color: #15283e !important;
+
+    border-color: #cbd5e1 !important;
+    border-radius: 6px !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool :is(.ar-search input,select option) {
+
+    background: #ffffff !important;
+    color: #15283e !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool .ar-save {
+
+    background: #17477f !important;
+    background-image: none !important;
+
+    color: #ffffff !important;
+
+    border-color: #17477f !important;
+    border-radius: 6px !important;
+
+  }
+
+  body #root .app-shell.view-manager
+  .ar-tool :is(.ar-footer,.ar-empty) {
+
+    color: #64748b !important;
+    border-color: #dbe2eb !important;
+
+  }
+
+  /* ======================================
+     RESPONSIVE LAYOUT
+     ====================================== */
+
+  @container (max-width: 850px) {
+
+    body #root .app-shell
+    .td-task-board .tdtb-list {
+
+      padding: 12px !important;
+      gap: 10px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-board .tdtb-row {
+
+      padding: 14px !important;
+      border-radius: 7px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-board .tdtb-task {
+
+      border-color: #3a5878 !important;
+
+    }
+
+  }
+
+  @media (max-width: 1100px) {
+
+    body #root .app-shell
+    .td-manager-workspace
+    :is(.manager-grid,.content-columns) {
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+
+    }
+
+  }
+
+  @media (max-width: 767px) {
+
+    body #root .app-shell.view-manager
+    .td-manager-workspace {
+
+      gap: 14px !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace .page-heading {
+
+      padding: 16px !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace .stat-grid {
+
+      gap: 8px !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace .stat-card {
+
+      padding: 12px 8px !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace .stat-card > strong {
+
+      font-size: 23px !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace .stat-card > span {
+
+      font-size: 11px !important;
+      overflow-wrap: anywhere !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace .stat-card > small {
+
+      font-size: 10px !important;
+      line-height: 1.5 !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace .tdaf-form {
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace
+    :is(.tdaf-form,.form-grid) {
+
+      padding: 14px !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace
+    :is(.tdaf-field,.field)
+    :is(input,textarea,select):not(.td-picker-native) {
+
+      font-size: 16px !important;
+
+    }
+
+    body #root .app-shell
+    .td-manager-workspace
+    :is(.tdaf-submit,.primary-button.form-action) {
+
+      width: 100% !important;
+
+    }
+
+    body #root .app-shell.view-manager .ar-tool {
+
+      padding: 12px !important;
+
+    }
+
+    body #root .app-shell.view-manager
+    .ar-tool .ar-person {
+
+      grid-template-columns:
+        44px minmax(0,1fr) !important;
+
+    }
+
+    body #root .app-shell.view-manager
+    .ar-tool .ar-person :is(select,.ar-save) {
+
+      grid-column: 1 / -1 !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-board .tdtb-header {
+
+      padding: 16px !important;
+
+    }
+
+    body #root .app-shell
+    .td-task-board .tdtb-progress-area {
+
+      padding: 0 16px 16px !important;
+
+    }
+
+  }
+
+}
+
+/* END TD_MANAGER_WORKSPACE_V12 */
+

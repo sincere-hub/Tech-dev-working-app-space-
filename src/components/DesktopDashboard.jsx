@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import TechDevGlobe from "./TechDevGlobe.jsx";
 
 import {useLayoutEffect,useMemo,useState} from 'react';
@@ -493,7 +494,7 @@ export default function DesktopDashboard({
               <span className="sr-only">
                 Filter task owner
               </span>
-              <select
+              <EmployeeSelect
                 value={person}
                 onChange={event=>
                   selectPerson(event.target.value)
@@ -509,7 +510,7 @@ export default function DesktopDashboard({
                     {row.name}
                   </option>
                 )}
-              </select>
+              </EmployeeSelect>
             </label>
           </header>
 

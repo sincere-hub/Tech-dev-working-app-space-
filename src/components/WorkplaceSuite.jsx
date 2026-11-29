@@ -45,6 +45,8 @@ import OnboardingWorkspace from "./OnboardingWorkspace.jsx";
 import BenefitsWorkspace from "./BenefitsWorkspace.jsx";
 import PerformanceReviews from "./PerformanceReviews.jsx";
 import RecruitingWorkspace from "./RecruitingWorkspace.jsx";
+const SecurityWorkspace = lazy(() => import('./SecurityWorkspace.jsx'));
+
 
 const InternalChat = lazy(() => import("./InternalChat.jsx"));
 const groupIcons = {
@@ -64,6 +66,7 @@ function displayStatus(status) {
 
 export default function WorkplaceSuite({
  initialSearchQuery = "",
+ initialSearchKind = "",
   records,
   interactions,
   onInteract,
@@ -87,6 +90,12 @@ export default function WorkplaceSuite({
 
   const moduleId = initialModuleId;
   const [query, setQuery] = useState(() => initialModuleId === "collaboration.search" ? initialSearchQuery : "");
+  const [searchKind,setSearchKind]=useState(()=>
+    ["person","task","notice","record"].includes(initialSearchKind)
+      ?initialSearchKind
+      :""
+  );
+
   const selectedModule = workplaceModules.find(module => module.id === moduleId);
   const visibleGroups = getWorkplaceGroupsForRole(role).map(group=>({...group,modules:group.modules.filter(module=>!pcSearchLayout || module.id!=="collaboration.search")})).filter(group=>group.modules.length);
 
@@ -109,6 +118,24 @@ if (
     </section>
   );
 }
+if (["security.phishing","security.compliance","security.training","security.devices"].includes(selectedModule?.id)) {
+ return (
+  <Suspense fallback={
+   <section className="td-security">
+    <p role="status">Loading security workspace…</p>
+   </section>
+  }>
+   <SecurityWorkspace
+    key={userId+':'+selectedModule.id}
+    moduleId={selectedModule.id}
+    userId={userId}
+    employees={employees}
+    records={records}
+   />
+  </Suspense>
+ );
+}
+
 if (selectedModule?.id === "platform.code-review") {
   return <CodeReview key={userId} />;
 }
@@ -254,7 +281,9 @@ if (selectedModule?.id === "people.recruiting") {
                         <span className="suite-module-description">{module.description}</span>
                         <span className="suite-module-meta">
                           {module.provider ? <span className="provider-needed">Provider setup needed</span> : <span>{module.nativeView ? "Connected workspace module" : "Supabase-backed records"}</span>}
-                          <span>{module.nativeView === "directory" ? employees.length : module.nativeView === "tasks" ? tasks.length : moduleRecords.length} records</span>
+                          <span>{["security.phishing","security.compliance","security.training","security.devices"].includes(module.id)
+     ?'Open workspace'
+     :(module.nativeView === "directory" ? employees.length : module.nativeView === "tasks" ? tasks.length : moduleRecords.length)+' records'}</span>
                         </span>
                       </button>
                     );
@@ -313,7 +342,10 @@ if (selectedModule?.id === "people.recruiting") {
       kind: "notice",
       type: "Company notice",
       title: item.title,
-      description: item.body,
+      description:
+        "From " +
+        (item.author?.display_name||"Company team") +
+        " · Open Notifications to read.",
       key: `notice-${item.id}`,
     })),
 
@@ -329,10 +361,16 @@ if (selectedModule?.id === "people.recruiting") {
     })),
   ];
 
+  const hasSearch = Boolean(query.trim() || searchKind);
+
   const matches = searchable.filter(item =>
-    `${item.type} ${item.title} ${item.description}`
+
+    (!searchKind || item.kind === searchKind) &&
+
+    (item.type + " " + item.title + " " + (item.description || ""))
       .toLowerCase()
-      .includes(query.toLowerCase()),
+      .includes(query.trim().toLowerCase())
+
   );
 
   const resultIcons = {
@@ -393,12 +431,41 @@ if (selectedModule?.id === "people.recruiting") {
         )}
       </div>
 
+      <div
+        className="td-mobile-search-filters"
+        data-scoped={Boolean(searchKind)}
+        aria-label="Search categories"
+      >
+
+        {[
+          ["","All"],
+          ["person","People"],
+          ["task","Tasks"],
+          ["notice","Notices"],
+          ["record","Records"]
+        ].map(([kind,label])=>
+
+          <button
+            type="button"
+            key={kind}
+            aria-pressed={searchKind===kind}
+            onClick={()=>setSearchKind(kind)}
+          >
+
+            {label}
+
+          </button>
+
+        )}
+
+      </div>
+
       <p className="td-search-scope">
         Results include information available to
         your account in this workspace.
       </p>
 
-      {query && (
+      {hasSearch && (
         <div className="td-search-results-heading">
           <h2>Search results</h2>
 
@@ -412,7 +479,7 @@ if (selectedModule?.id === "people.recruiting") {
       )}
 
       <div className="suite-search-results">
-        {query &&
+        {hasSearch &&
           matches.map(item => {
             const Icon = resultIcons[item.kind];
 
@@ -476,7 +543,7 @@ if (selectedModule?.id === "people.recruiting") {
             );
           })}
 
-        {(!query || !matches.length) && (
+        {(!hasSearch || !matches.length) && (
           <div className="td-search-empty">
             <span>
               <Search
@@ -486,18 +553,18 @@ if (selectedModule?.id === "people.recruiting") {
             </span>
 
             <h2>
-              {query
+              {hasSearch
                 ? "No results found"
                 : "What are you looking for?"}
             </h2>
 
             <p>
-              {query
+              {hasSearch
                 ? "Try a shorter phrase, another name or a different keyword."
                 : "Start typing a name, task, notice or keyword to explore your workspace."}
             </p>
 
-            {!query && (
+            {!hasSearch && (
               <div className="td-search-categories">
                 <span>People</span>
                 <span>Tasks</span>

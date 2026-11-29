@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useRef, useState } from "react";
 import {
   Target,
@@ -457,7 +458,7 @@ export default function OkrWorkspace({
 
               <label>
                 Owner
-                <select
+                <EmployeeSelect
                   value={editor.owner_id}
                   onChange={event =>
                     change("owner_id", event.target.value)
@@ -480,7 +481,7 @@ export default function OkrWorkspace({
                       {person.display_name}
                     </option>
                   ))}
-                </select>
+                </EmployeeSelect>
               </label>
 
               <label>

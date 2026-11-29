@@ -53,11 +53,11 @@ export const workplaceGroups = [
     modules: [
       { id: "security.sso", title: "Single sign-on", description: "Document identity-provider setup and SSO rollout tasks.", action: "Add SSO task", provider: "Company SSO login requires a registered Supabase identity provider and VITE_SSO_DOMAIN configuration." },
       { id: "security.access", title: "Access control", description: "Submit private access requests for manager review; approved access must still be provisioned in the provider.", action: "Submit access request", employeeCreate: true, reviewRequired: true, privateByDefault: true, provider: "Automatic provisioning is not connected." },
-      { id: "security.devices", title: "Device management", description: "Maintain an internal device inventory and lifecycle notes.", action: "Add device record", valueLabel: "Asset tag or device reference", provider: "Device-management provider sync is not connected." },
+      {id: "security.devices",title: "Device management",description: "Maintain an internal device inventory and lifecycle notes.",action: "Add device record",valueLabel: "Asset tag or device reference"},
       { id: "security.network", title: "VPN & endpoint security", description: "Track VPN and endpoint-security coverage and follow-up actions.", action: "Add security record", provider: "VPN and endpoint agents are not connected." },
-      { id: "security.phishing", title: "Phishing simulations", description: "Plan simulation campaigns and record completion outcomes.", action: "Add simulation", provider: "Email simulation delivery is not connected." },
-      { id: "security.compliance", title: "Compliance tracking", description: "Track controls, evidence owners, and review dates.", action: "Add compliance control" },
-      { id: "security.training", title: "Security training", description: "Publish awareness material and track training completion.", action: "Add training item" },
+      {id: "security.phishing",title: "Phishing simulations",description: "Plan simulation campaigns and record completion outcomes.",action: "Add simulation"},
+      {id: "security.compliance",title: "Compliance tracking",description: "Track controls, evidence owners, and review dates.",action: "Add compliance control"},
+      {id: "security.training",title: "Security training",description: "Publish awareness material and track training completion.",action: "Add training item"},
     ],
   },
   {
@@ -95,18 +95,33 @@ export const employeeCreatableModuleIds = workplaceModules
   .filter(module => module.employeeCreate)
   .map(module => module.id);
 
-  const employeeVisibleModules = new Set([
- "platform.internal-platform",
-  "people.performance",
-  "collaboration.chat", "collaboration.docs", "collaboration.activity",
-  "collaboration.search", "collaboration.projects", "collaboration.meetings",
-  "people.onboarding", "people.directory", "people.payroll",
-  "people.benefits", "people.expenses", "people.time-off",
-  "people.feedback", "people.learning",
-  "security.access", "security.training",
-  "culture.recognition", "culture.feedback", "culture.surveys",
-  "culture.wellness", "culture.social", "culture.perks"
-]);
+  const employeeVisibleModules = new Set(["platform.internal-platform",
+"people.performance",
+"collaboration.chat",
+"collaboration.docs",
+"collaboration.activity",
+"collaboration.search",
+"collaboration.projects",
+"collaboration.meetings",
+"people.onboarding",
+"people.directory",
+"people.payroll",
+"people.benefits",
+"people.expenses",
+"people.time-off",
+"people.feedback",
+"people.learning",
+"security.access",
+"security.training",
+"culture.recognition",
+"culture.feedback",
+"culture.surveys",
+"culture.wellness",
+"culture.social",
+"culture.perks",
+"security.phishing",
+"security.compliance",
+"security.devices"]);
 
 const managerExtraModules = new Set([
   "collaboration.okrs", "collaboration.dashboards",

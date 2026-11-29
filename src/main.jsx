@@ -1,3 +1,4 @@
+import "./enterprise-polish.css";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
@@ -35,3 +36,5 @@ import './lib/darkBlueTheme.js';
 import './notice-chat-visibility.css';
 
 import './blue-grey-accents.css';
+
+import './components/chat-status-colours.css';

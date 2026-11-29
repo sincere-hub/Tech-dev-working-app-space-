@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import {
   createContext,
   lazy,
@@ -655,7 +656,7 @@ export default function CallProvider({
                 }
               />
 
-              <select
+              <EmployeeSelect
                 aria-label="Invite colleague"
                 value=""
                 disabled={
@@ -681,7 +682,7 @@ export default function CallProvider({
                     {person.display_name}
                   </option>
                 ))}
-              </select>
+              </EmployeeSelect>
             </div>
 
             {call?.record_state === "off" ? (

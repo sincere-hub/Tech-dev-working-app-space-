@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useState } from "react";
 import { Activity } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
@@ -35,12 +36,12 @@ function People({ employees, name, title, required = false }) {
   return (
     <label className="field">
       <span>{title}</span>
-      <select name={name} required={required} defaultValue="">
+      <EmployeeSelect name={name} required={required} defaultValue="">
         <option value="">{required ? "Choose an employee" : "None"}</option>
         {employees.map(employee => (
           <option value={employee.id} key={employee.id}>{employee.display_name}</option>
         ))}
-      </select>
+      </EmployeeSelect>
     </label>
   );
 }

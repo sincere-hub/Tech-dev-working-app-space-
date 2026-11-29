@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import {
   useCallback,
   useEffect,
@@ -400,7 +401,7 @@ export default function WikiReviewPanel({
                     <label>
                       Maintainer
 
-                      <select
+                      <EmployeeSelect
                         value={owner}
                         disabled={!editable}
                         onChange={event =>
@@ -428,7 +429,7 @@ export default function WikiReviewPanel({
                             {person.display_name}
                           </option>
                         ))}
-                      </select>
+                      </EmployeeSelect>
                     </label>
                   )}
 

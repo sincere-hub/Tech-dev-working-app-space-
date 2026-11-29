@@ -1,3 +1,4 @@
+import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useId } from "react";
 import { ClipboardList, Plus } from "lucide-react";
 import "./task-assignment.css";
@@ -57,7 +58,7 @@ export default function TaskAssignment({
           htmlFor={`${id}-assignee`}
         >
           <span>Assign to</span>
-          <select
+          <EmployeeSelect
             id={`${id}-assignee`}
             name="assignee"
             defaultValue=""
@@ -72,7 +73,7 @@ export default function TaskAssignment({
                 {employee.display_name}
               </option>
             ))}
-          </select>
+          </EmployeeSelect>
         </label>
 
         <label
