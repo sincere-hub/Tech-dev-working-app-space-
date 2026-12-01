@@ -1,3 +1,5 @@
+import DeveloperRoadmap from "./DeveloperRoadmap.jsx";
+/* TD_UNIFIED_NAVIGATION_V1 */
 import EmployeeSelect from "./EmployeeSelect.jsx";
 import TechDevGlobe from "./TechDevGlobe.jsx";
 
@@ -255,20 +257,16 @@ export default function DesktopDashboard({
         : task.due_date&&task.due_date<=model.today
   );
 
-  const shortcuts=[
-    {id:'payslips',label:'Payslips',Icon:FileText},
-    {id:'notices',label:'Notices',Icon:Megaphone},
-    {id:'leave',label:'Shifts',Icon:CalendarDays}
-  ];
+  
 
   const nav=[
     {id:'overview',label:'Dashboard',Icon:LayoutDashboard},
     {id:'tasks',label:'Tasks',Icon:ListTodo},
     {id:'attendance',label:'Time & attendance',Icon:Clock3},
-    {id:'leave',label:'Shifts & leave',Icon:CalendarDays},
+    {id:'leave',label:'Shifts & Leave',Icon:CalendarDays},
     {id:'payslips',label:'Payslips',Icon:FileText},
-    {id:'notices',label:'Notices',Icon:Megaphone},
-    {id:'chat',label:'Internal chat',Icon:MessageCircle}
+    {id:'notices',label:'Company Notices',Icon:Megaphone},
+    {id:'chat',label:'Internal Chat',Icon:MessageCircle}
   ];
 
   function selectPerson(value){
@@ -343,14 +341,7 @@ export default function DesktopDashboard({
           alt="TechDev Solutions"
         /></div>
 
-        <button
-          type="button"
-          className="td-pc-create"
-          onClick={()=>onView('tasks')}
-        >
-          <ListTodo size={17}/>
-          {model.team?'Manage tasks':'Open my tasks'}
-        </button>
+        
 
         <nav>
           {nav.map(({id,label,Icon})=>
@@ -387,7 +378,7 @@ export default function DesktopDashboard({
 
       <header className="td-pc-overview">
         <div>
-          <h1>Overview</h1>
+          <h1>Dashboard</h1>
           <p>
             Welcome, {name}.{' '}
             {model.team
@@ -528,12 +519,7 @@ export default function DesktopDashboard({
                 {summary.map(task=>
                   <tr key={task.id}>
                     <td>
-                      <button
-                        type="button"
-                        onClick={()=>onView('tasks')}
-                      >
-                        {task.title}
-                      </button>
+                      <span>{task.title}</span>
                     </td>
                     <td>
                       {model.nameFor(task.assignee_id)}
@@ -649,12 +635,7 @@ export default function DesktopDashboard({
         <section className="td-pc-panel">
           <header>
             <h2>Today’s tasks</h2>
-            <button
-              type="button"
-              onClick={()=>onView('tasks')}
-            >
-              View all <ArrowRight size={14}/>
-            </button>
+            
           </header>
 
           <div
@@ -699,17 +680,13 @@ export default function DesktopDashboard({
                   <Check size={14}/>
                 </button>
 
-                <button
-                  type="button"
-                  className="td-pc-task-title"
-                  onClick={()=>onView('tasks')}
-                >
+                <div className="td-pc-task-title">
                   {task.title}
                   <small>
                     {model.nameFor(task.assignee_id)}
                     {' · '}{date(task.due_date)}
                   </small>
-                </button>
+                </div>
 
                 <span className={
                   'td-pc-status status-'+task.status
@@ -771,47 +748,17 @@ export default function DesktopDashboard({
           ).join('|')}
         />
 
-        <section className="td-pc-panel">
-          <header><h2>Workspace shortcuts</h2></header>
-
-          <div className="td-pc-shortcuts">
-            {shortcuts.map(({id,label,Icon})=>
-              <button
-                type="button"
-                key={id}
-                onClick={()=>onView(id)}
-              >
-                <Icon size={23}/>
-                <span>{label}</span>
-                <ArrowRight size={16}/>
-              </button>
-            )}
-          </div>
-
-          <h3>Latest notices</h3>
-
-          {(workspace.announcements||[])
-            .slice(0,3)
-            .map(notice=>
-              <button
-                type="button"
-                className="td-pc-notice"
-                key={notice.id}
-                onClick={()=>onView('notices')}
-              >
-                {notice.title}
-                <ArrowRight size={14}/>
-              </button>
-            )
-          }
-
-          {!workspace.announcements?.length&&(
-            <p className="td-pc-caption">
-              No notices to show.
-            </p>
-          )}
-        </section>
+        
       </div>
+
+        {/* TD_DEVELOPER_ROADMAP_DESKTOP */}
+
+        <DeveloperRoadmap
+            role={role}
+            onNavigate={onView}
+        />
+
+        
 
       {data&&(
         <p className="td-pc-caption">

@@ -13131,3 +13131,142 @@ main.app-crash-screen {
   white-space: nowrap;
   margin: 0 0 12px;
 }
+
+/* TD_EMPLOYEE_ATTENDANCE_V1 */
+
+dialog.employee-report-dialog {
+    width: min(1120px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.employee-report,
+.employee-report .work-history-card,
+.employee-report .td-availability-chart {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.employee-report .td-availability-chart {
+    background: #10243b !important;
+    border: 1px solid #294762 !important;
+    border-radius: 14px !important;
+    color: #dce9f6 !important;
+    box-shadow: none !important;
+}
+
+.employee-report .td-availability-chart h4 {
+    color: #f0f6ff !important;
+}
+
+.employee-report .td-availability-heading p,
+.employee-report .td-availability-heading small,
+.employee-report .td-availability-note {
+    color: #b8cde2 !important;
+}
+
+/* Available hours */
+
+.employee-report .td-availability-blue {
+    stroke: #168fff !important;
+    stroke-width: 3 !important;
+}
+
+/* Unavailable hours */
+
+.employee-report .td-availability-red {
+    stroke: #ff4055 !important;
+    stroke-width: 3 !important;
+}
+
+/* Cyan clock-out nodes */
+
+.employee-report .td-availability-chart
+rect[fill="#00e8ff"] {
+    fill: #00e8ff !important;
+    stroke: #ffffff !important;
+    stroke-width: 1 !important;
+}
+
+/* Black absence and leave nodes */
+
+.employee-report .td-availability-chart
+rect[fill="#111"] {
+    fill: #080808 !important;
+    stroke: #ff6677 !important;
+    stroke-width: 1.5 !important;
+}
+
+.employee-report .td-availability-legend
+span:first-child {
+    background: #00d9ff18 !important;
+    color: #54e8ff !important;
+    border: 1px solid #00d9ff44 !important;
+}
+
+.employee-report .td-availability-legend
+span:last-child {
+    background: #ff405518 !important;
+    color: #ff7585 !important;
+    border: 1px solid #ff405544 !important;
+}
+
+.employee-report .td-availability-selection {
+    background: #19334d !important;
+    color: #dbe9f6 !important;
+}
+
+.employee-report .td-availability-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+}
+
+.employee-report .td-availability-scroll
+::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 767px) {
+
+    dialog.employee-report-dialog {
+        width: calc(100vw - 12px) !important;
+        max-width: calc(100vw - 12px) !important;
+        max-height: calc(100dvh - 12px) !important;
+        padding: 12px !important;
+        border-radius: 12px !important;
+    }
+
+    .employee-report .work-history-card {
+        padding: 12px !important;
+    }
+
+    .employee-report .work-session-stats,
+    .employee-report .work-history-filters {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .employee-report .td-availability-chart {
+        padding: 12px !important;
+    }
+
+    .employee-report .work-history-pagination {
+        flex-wrap: wrap !important;
+    }
+
+    .employee-report .work-history-duration {
+        white-space: normal !important;
+    }
+
+    .employee-report .work-history-list button {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+}
+

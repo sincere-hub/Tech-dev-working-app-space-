@@ -153,7 +153,43 @@ export default function NavigationDrawer({
 
   const search = query.trim().toLowerCase();
 
-  const matches = (items.filter(item =>
+  
+  /* TD_DEDUPLICATED_MENU_V1 */
+
+  const primaryDestinations = new Set(
+    phoneMenu
+      ? ["overview", "tasks", "attendance"]
+      : activeView === "overview"
+        ? [
+            "overview",
+            "tasks",
+            "attendance",
+            "leave",
+            "payslips",
+            "notices"
+          ]
+        : []
+  );
+
+  const uniqueDestinations = new Set();
+
+  const uniquePages = items.filter(item => {
+
+    if (primaryDestinations.has(item.id)) {
+        return false;
+    }
+
+    if (uniqueDestinations.has(item.id)) {
+        return false;
+    }
+
+    uniqueDestinations.add(item.id);
+
+    return true;
+  });
+
+  const matches = (uniquePages.filter(item =>
+
     item.id !== "profile" && item.label.toLowerCase().includes(search)
   )).filter(item=>phoneMenu || !["search","internal-search"].includes(item.id));
 
@@ -162,7 +198,7 @@ export default function NavigationDrawer({
       ...group,
 
       modules: group.modules.filter(module =>
-        /* TD_PC_SEARCH_MENU_V1 */ (phoneMenu || module.id !== "collaboration.search") && ((!phoneMenu || module.id !== "collaboration.chat") &&
+        /* TD_PC_SEARCH_MENU_V1 */ (phoneMenu || module.id !== "collaboration.search") && ((!(phoneMenu || activeView === "overview") || module.id !== "collaboration.chat") &&
         (
           !module.nativeView ||
           ["directory", "search"].includes(

@@ -11,12 +11,58 @@ export default function DashboardWorkCycle({
   compact = false
 }) {
   const [snapshot, setSnapshot] = useState(null);
+
+        /* TD_HISTORICAL_ATTENDANCE_V1 */
+
+        const [selection,setSelection] = useState(null);
+
+        const localDate = new Date(
+            Date.now()+7200000
+        );
+
+        const currentYear = localDate.getUTCFullYear();
+
+        const currentMonth = localDate.getUTCMonth();
+
+        const mode = selection?.mode || "month";
+
+        const year = selection?.year ?? currentYear;
+
+        const monthIndex = Math.min(
+
+            selection?.month ?? currentMonth,
+
+            year===currentYear ? currentMonth : 11
+
+        );
+
+        const periodKey = mode+":"+year+":"+
+            (mode==="month" ? monthIndex : "all");
+
+        const monthNames = [
+
+            "January","February","March",
+            "April","May","June",
+            "July","August","September",
+            "October","November","December"
+
+        ];
+
+        function getWindow(y,m) {
+
+            return monthWindow(
+                Date.UTC(y,m,15)
+            );
+
+        }
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   useEffect(() => {
     if (!employeeId) return;
+
+        setError("");
 
     let alive = true;
     let running = false;
@@ -45,8 +91,45 @@ export default function DashboardWorkCycle({
           );
         }
 
-        const now = Date.now();
-        const { from, to } = monthWindow(now);
+        
+
+        /* TD_CUTOFF_STATUS_SOURCE_V1 */
+
+        const {
+            data:attendance,
+            error:attendanceError
+        }=await supabase
+
+            .rpc("td_attendance_status")
+
+            .abortSignal(request.signal);
+
+        if(attendanceError)throw attendanceError;
+
+        if(attendance?.employee_id!==employeeId){
+
+            throw Error("Attendance account verification failed.");
+
+        }
+
+        const now=Date.parse(attendance.server_now);
+
+        if(!Number.isFinite(now)){
+
+            throw Error("Server attendance time unavailable.");
+
+        }
+
+        const cutoffAt=attendance.cutoff_at;
+    
+        const {from,to} = mode==="year"
+
+            ? {
+                from:getWindow(year,0).from,
+                to:getWindow(year+1,0).from
+              }
+
+            : getWindow(year,monthIndex);
 
         async function read(table, columns, apply) {
           const all = [];
@@ -79,7 +162,7 @@ export default function DashboardWorkCycle({
 
             if (all.length + data.length > 10000) {
               throw new Error(
-                "Too many attendance records for this month."
+                "Too many attendance records for the selected period."
               );
             }
 
@@ -100,7 +183,7 @@ export default function DashboardWorkCycle({
         const { data: profile, error: profileError } =
           await supabase
             .from("employees")
-            .select("created_at")
+            .select("created_at,role")
             .eq("id", employeeId)
             .single()
             .abortSignal(request.signal);
@@ -113,7 +196,46 @@ export default function DashboardWorkCycle({
           );
         }
 
-        const [sessions, shifts] = await Promise.all([
+        /* TD_COMPANY_CALENDAR_V1 */
+
+        const firstDate = new Date(from + 7200000)
+            .toISOString().slice(0, 10);
+
+        const lastDate = new Date(to + 7200000 - 1)
+            .toISOString().slice(0, 10);
+
+        async function readCompanyDays() {
+
+            const rows = [];
+
+            for (let offset = 0; offset < 10000; offset += 500) {
+
+                const { data, error } = await supabase
+                    .from("company_days_off")
+                    .select("id,start_date,end_date,reason")
+                    .gte("end_date", firstDate)
+                    .order("start_date")
+                    .order("id")
+                    .range(offset, offset + 499)
+                    .abortSignal(request.signal);
+
+                if (error) throw error;
+
+                rows.push(...data);
+
+                if (data.length < 500) return rows;
+            }
+
+            throw new Error(
+                "Company calendar could not load completely."
+            );
+        }
+
+        const [sessions, shifts, leaves, companyDays] =
+            await Promise.all([
+
+            
+
           read(
             "time_entries",
             "id,employee_id,clocked_in_at,clocked_out_at",
@@ -130,17 +252,75 @@ export default function DashboardWorkCycle({
             q => q
               .lt("starts_at", new Date(to).toISOString())
               .gt("ends_at", start)
-          )
+          ),
+
+          read(
+              "leave_requests",
+              "id,employee_id,start_date,end_date,status",
+              q => q
+                  .eq("status", "approved")
+                  .lte("start_date", lastDate)
+                  .gte("end_date", firstDate)
+          ),
+
+          readCompanyDays()
         ]);
 
         if (alive && !request.signal.aborted) {
+          const monthly = mode==="year"
+
+            ? monthNames.map((name,index)=>{
+
+                const range = getWindow(year,index);
+
+                if (
+                    range.from > now
+                ) {
+
+                    return null;
+
+                }
+
+                return {
+
+                    name,
+                    index,
+
+                    ...dashboardWorkdayCycle({ cutoffAt,
+
+                        createdAt:profile.created_at,
+
+                        sessions,
+                        shifts,
+                        now,
+
+                        ...range
+
+                    })
+
+                };
+
+            }).filter(Boolean)
+
+            : [];
+
           setSnapshot({
+
+            periodKey,
+
+            createdAt:profile.created_at,
+
+            monthly,
             employeeId,
             now,
-            ...dashboardWorkdayCycle({
+            role: profile.role,
+            companyDays,
+            ...dashboardWorkdayCycle({ cutoffAt,
               createdAt: profile.created_at,
               sessions,
               shifts,
+              leaves,
+              companyDays,
               now,
               from,
               to
@@ -184,19 +364,305 @@ export default function DashboardWorkCycle({
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("online", wake);
     };
-  }, [employeeId, refreshKey, retry]);
+  }, [employeeId, refreshKey, retry, periodKey]);
 
-    const data = snapshot?.employeeId === employeeId ? snapshot : null;
+    
+
+        const data =
+
+            snapshot?.employeeId === employeeId &&
+            snapshot?.periodKey === periodKey
+
+            ? snapshot
+
+            : null;
+
+        const firstYear =
+
+            snapshot?.employeeId === employeeId &&
+            snapshot?.createdAt
+
+            ? new Date(
+                Date.parse(snapshot.createdAt)+7200000
+              ).getUTCFullYear()
+
+            : currentYear;
+
+        const availableYears = Array.from({
+
+            length:Math.max(
+                1,currentYear-firstYear+1
+            )
+
+        },(_,index)=>currentYear-index);
+
+    
   
   
 
   
 
-  const month = new Intl.DateTimeFormat("en-ZA", {
-    timeZone: "Africa/Johannesburg",
-    month: "long",
-    year: "numeric"
-  }).format(data?.now || Date.now());
+  
+
+        const month = mode==="year"
+
+            ? String(year)
+
+            : monthNames[monthIndex]+" "+year;
+
+        const heading = mode==="year"
+
+            ? "Annual workday coverage"
+
+            : "Monthly workday coverage";
+
+        const controls = (
+
+            <div className="td-history-controls">
+
+                <label>
+
+                    <span>Period</span>
+
+                    <select
+
+                        value={mode}
+
+                        onChange={event=>setSelection({
+
+                            mode:event.target.value,
+
+                            year,
+                            month:monthIndex
+
+                        })}
+
+                    >
+
+                        <option value="month">
+                            Monthly
+                        </option>
+
+                        <option value="year">
+                            Yearly
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <label>
+
+                    <span>Year</span>
+
+                    <select
+
+                        value={year}
+
+                        onChange={event=>{
+
+                            const nextYear =
+                                Number(event.target.value);
+
+                            setSelection({
+
+                                mode,
+
+                                year:nextYear,
+
+                                month:Math.min(
+
+                                    monthIndex,
+
+                                    nextYear===currentYear
+                                        ?currentMonth
+                                        :11
+
+                                )
+
+                            });
+
+                        }}
+
+                    >
+
+                        {availableYears.map(value=>(
+
+                            <option key={value} value={value}>
+
+                                {value}
+
+                            </option>
+
+                        ))}
+
+                    </select>
+
+                </label>
+
+                {mode==="month"&&(
+
+                    <label>
+
+                        <span>Month</span>
+
+                        <select
+
+                            value={monthIndex}
+
+                            onChange={event=>setSelection({
+
+                                mode,
+
+                                year,
+
+                                month:Number(event.target.value)
+
+                            })}
+
+                        >
+
+                            {monthNames.map((name,index)=>(
+
+                                <option
+
+                                    key={name}
+
+                                    value={index}
+
+                                    disabled={
+                                        year===currentYear &&
+                                        index>currentMonth
+                                    }
+
+                                >
+
+                                    {name}
+
+                                </option>
+
+                            ))}
+
+                        </select>
+
+                    </label>
+
+                )}
+
+                <button
+
+                    type="button"
+
+                    className="td-history-current"
+
+                    onClick={()=>setSelection(null)}
+
+                >
+
+                    Current month
+
+                </button>
+
+            </div>
+
+        );
+
+        const breakdown = mode==="year" &&
+
+            data?.monthly?.length>0 && (
+
+            <section
+
+                className="td-history-breakdown"
+
+                aria-label="Monthly attendance breakdown"
+
+            >
+
+                <h3>Monthly breakdown</h3>
+
+                <p>Select a month to view its attendance cycle.</p>
+
+                <div className="td-history-months">
+
+                    {data.monthly.map(item=>{
+
+                        const percentage = item.total>0
+
+                            ?item.worked/item.total*100
+
+                            :0;
+
+                        return (
+
+                            <button
+
+                                type="button"
+
+                                key={item.index}
+
+                                className="td-history-month"
+
+                                onClick={()=>setSelection({
+
+                                    mode:"month",
+
+                                    year,
+
+                                    month:item.index
+
+                                })}
+
+                            >
+
+                                <strong>{item.name}</strong>
+
+                                <div
+
+                                    className="td-history-track"
+
+                                    aria-hidden="true"
+
+                                    data-empty={!item.total}
+
+                                >
+
+                                    <i style={{
+
+                                        width:percentage+"%"
+
+                                    }}/>
+
+                                </div>
+
+                                <div className="td-history-values">
+
+                                    <span>
+
+                                        {item.worked} worked
+
+                                    </span>
+
+                                    <span>
+
+                                        {item.notWorked} not worked
+
+                                    </span>
+
+                                </div>
+
+                            </button>
+
+                        );
+
+                    })}
+
+                </div>
+
+            </section>
+
+        );
+    
 
 
 
@@ -214,64 +680,12 @@ export default function DashboardWorkCycle({
         aria-busy={!data&&!error}
       >
 
+        {controls}
+
         <div className="td-mobile-attendance-main">
 
           <div className="td-mobile-ring">
-
-            <svg
-              viewBox="0 0 100 100"
-              aria-hidden="true"
-            >
-
-              <circle
-                cx="50"
-                cy="50"
-                r="40"
-                fill="none"
-                stroke="#e2e8f0"
-                strokeWidth="8"
-              />
-
-              {data?.total>0&&(
-
-                <g transform="rotate(-90 50 50)">
-
-                  {data.worked>0&&(
-
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="40"
-                      pathLength="100"
-                      fill="none"
-                      stroke="#24558a"
-                      strokeWidth="8"
-                      strokeDasharray={worked+" 100"}
-                    />
-
-                  )}
-
-                  {data.notWorked>0&&(
-
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="40"
-                      pathLength="100"
-                      fill="none"
-                      stroke="#d55069"
-                      strokeWidth="8"
-                      strokeDasharray={(100-worked)+" 100"}
-                      strokeDashoffset={-worked}
-                    />
-
-                  )}
-
-                </g>
-
-              )}
-
-            </svg>
+<CycleRing data={data} id={id+"-mobile"} />
 
             <strong
               aria-label={
@@ -281,19 +695,18 @@ export default function DashboardWorkCycle({
               }
             >
 
-              {data?.total>0
-                ?Math.round(worked)+"%"
-                :"—"}
-
-            </strong>
+              {data
+            ? data.total > 0
+                ? Math.round(worked)+"%"
+                : "0"
+            : "—"}
+        </strong>
 
           </div>
 
           <div className="td-mobile-attendance-copy">
 
-            <h2 id={id+"-compact"}>
-              Monthly workday coverage
-            </h2>
+            <h2 id={id+"-compact"}>{heading}</h2>
 
             {data?(
 
@@ -301,7 +714,11 @@ export default function DashboardWorkCycle({
 
                 <p><i/>{data.worked} days worked</p>
 
-                <p><i/>{data.notWorked} days without recorded work</p>
+                <p><i/>{data.notWorked} days not worked</p>
+
+         <p className="td-attendance-leave">
+             <i/>{data.leave} days on leave
+         </p>
 
               </>
 
@@ -315,7 +732,12 @@ export default function DashboardWorkCycle({
 
             )}
 
-            <small>{month}</small>
+            <small>
+          {data?.total === 0
+            ? "Awaiting attendance · "
+            : ""}
+          {month}
+        </small>
 
           </div>
 
@@ -345,7 +767,44 @@ export default function DashboardWorkCycle({
 
         
 
-      <ShiftCycleSummary data={data}/>
+      {breakdown}
+
+        {data?.pending>0&&(
+
+            <div className="td-attendance-pending">
+
+                <span/>
+
+                <strong>Today's attendance is pending.</strong>
+
+                <small>
+
+                    The day will count as not worked
+                    if no clock-in is recorded before
+                    the final cutoff.
+
+                </small>
+
+            </div>
+
+        )}
+
+        <ShiftCycleSummary data={data}/>
+
+        {data && (
+            <p className="td-cycle-holiday-count">
+                {data.excludedDays} public/company days off excluded
+            </p>
+        )}
+
+        {["admin","manager"].includes(data?.role) && (
+
+            <CompanyDaysOff
+                rows={data.companyDays}
+                onChanged={() => setRetry(v => v + 1)}
+            />
+
+        )}
 
       <details className="td-mobile-attendance-help">
 
@@ -353,21 +812,23 @@ export default function DashboardWorkCycle({
 
         <p>
 
-          Workday coverage counts completed weekdays
-          since account creation, together with assigned
-          weekend workdays and recorded attendance days.
+        The cycle counts all Monday-to-Friday working
+        days within the selected calendar period,
+        excluding South African public holidays and
+        future dates.
 
-          Days without recorded work are not necessarily
-          unauthorised absences. Leave and unscheduled
-          weekdays may be included.
+        A working day with recorded attendance counts
+        as worked. Multiple clock-ins on the same day
+        count only once.
 
-          Shift attendance is measured separately using
-          actual recorded clock-in sessions overlapping
-          published shifts.
+        Days without attendance records are not
+        necessarily unauthorised absences. Historical
+        periods may include dates before registration.
 
-          Future shifts are not counted as missed.
+        Weekend and public holiday shifts are measured
+        separately under Assigned shifts.
 
-        </p>
+    </p>
 
       </details>
 
@@ -389,10 +850,13 @@ export default function DashboardWorkCycle({
       <header>
         <div>
           <p className="td-cycle-eyebrow">ATTENDANCE ANALYTICS</p>
-          <h2 id={id + "-heading"}>Monthly workday coverage</h2>
+          <h2 id={id + "-heading"}>{heading}</h2>
         </div>
         <span>{month}</span>
+
       </header>
+
+      {controls}
 
       {error && (
         <p role="status">
@@ -415,111 +879,93 @@ export default function DashboardWorkCycle({
       
 <div className="td-attendance-chart">
   <div className="td-attendance-wheel">
-    <svg
-      className="td-attendance-ring-svg"
-      width="320"
-      height="320"
-      viewBox="0 0 320 320"
-      role="img"
-      aria-label={
-        data
-          ? month+": "+data.worked+" days worked; "+
-            data.notWorked+" scheduled days without recorded work"
-          : "Attendance cycle awaiting data"
-      }
-    >
-      <defs>
-        <linearGradient
-          id={id+"-clean-work"}
-          x1="0" y1="0" x2="1" y2="1"
-        >
-          <stop offset="0" stopColor="#082d78"/>
-          <stop offset=".5" stopColor="#0841b4"/>
-          <stop offset="1" stopColor="#36d9ec"/>
-        </linearGradient>
-        <linearGradient
-          id={id+"-clean-unworked"}
-          x1="0" y1="0" x2="1" y2="1"
-        >
-          <stop offset="0" stopColor="#b63555"/>
-          <stop offset=".55" stopColor="#e76076"/>
-          <stop offset="1" stopColor="#ff9a7a"/>
-        </linearGradient>
-      </defs>
+    <CycleRing data={data} id={id+"-desktop"} />
 
-      <circle
-        cx="160" cy="160" r="128"
-        fill="none"
-        stroke="#dfe3ea"
-        strokeWidth="36"
-      />
+    
+        <div className="td-attendance-center">
 
-      {data?.total>0&&(
-        <g transform="rotate(-90 160 160)">
-          {data.worked>0&&(
-            <circle
-              cx="160" cy="160" r="128"
-              pathLength="1"
-              fill="none"
-              stroke={"url(#"+id+"-clean-work)"}
-              strokeWidth="36"
-              strokeLinecap="butt"
-              strokeDasharray={(data.worked/data.total)+" 1"}
-            />
-          )}
+            {data ? (
 
-          {data.notWorked>0&&(
-            <circle
-              cx="160" cy="160" r="128"
-              pathLength="1"
-              fill="none"
-              stroke={"url(#"+id+"-clean-unworked)"}
-              strokeWidth="36"
-              strokeLinecap="butt"
-              strokeDasharray={(data.notWorked/data.total)+" 1"}
-              strokeDashoffset={-data.worked/data.total}
-            />
-          )}
-        </g>
-      )}
-    </svg>
+                data.total > 0 ? (
 
-    <div className="td-attendance-center" aria-hidden="true">
-      {data?(
-        data.total>0?(
-          <>
-            <p>
-              <i/>
-              <span>
-                <strong>
-                  {data.worked} {data.worked===1?"day":"days"}
-                </strong>{" "}worked
-              </span>
-            </p>
+                    <>
+                        <p>
+                            <i/>
+                            <span><strong>{data.worked}</strong> days worked</span>
+                        </p>
 
-            <p className="td-attendance-unworked">
-              <i/>
-              <span>
-                <strong>
-                  {data.notWorked} {data.notWorked===1?"day":"days"}
-                </strong>{" "}without recorded work
-              </span>
-            </p>
-          </>
-        ):(
-          <p>No counted days yet this month</p>
-        )
-      ):(
-        <p>{error?"Attendance unavailable":"Loading attendance…"}</p>
-      )}
+                        <p className="td-attendance-unworked">
+                            <i/>
+                            <span><strong>{data.notWorked}</strong> days not worked</span>
+                        </p>
+
+                        <p className="td-attendance-leave">
+                            <i/>
+                            <span><strong>{data.leave}</strong> days on leave</span>
+                        </p>
+                    </>
+
+                ) : (
+
+                    <div className="td-cycle-zero">
+                        <strong>0</strong>
+                        <span>Days counted</span>
+                        <small>Awaiting attendance</small>
+                    </div>
+
+                )
+
+            ) : (
+
+                <p>{error ? "Unavailable" : "Loading…"}</p>
+
+            )}
+
+        </div>
+      </div>
     </div>
-  </div>
-</div>
 
       
 
 
-      <ShiftCycleSummary data={data}/>
+      {breakdown}
+
+        {data?.pending>0&&(
+
+            <div className="td-attendance-pending">
+
+                <span/>
+
+                <strong>Today's attendance is pending.</strong>
+
+                <small>
+
+                    The day will count as not worked
+                    if no clock-in is recorded before
+                    the final cutoff.
+
+                </small>
+
+            </div>
+
+        )}
+
+        <ShiftCycleSummary data={data}/>
+
+        {data && (
+            <p className="td-cycle-holiday-count">
+                {data.excludedDays} public/company days off excluded
+            </p>
+        )}
+
+        {["admin","manager"].includes(data?.role) && (
+
+            <CompanyDaysOff
+                rows={data.companyDays}
+                onChanged={() => setRetry(v => v + 1)}
+            />
+
+        )}
 
       <details className="td-attendance-help">
 
@@ -527,21 +973,23 @@ export default function DashboardWorkCycle({
 
         <p>
 
-          Workday coverage counts completed weekdays
-          since account creation, together with assigned
-          weekend workdays and recorded attendance days.
+        The cycle counts all Monday-to-Friday working
+        days within the selected calendar period,
+        excluding South African public holidays and
+        future dates.
 
-          Days without recorded work are not necessarily
-          unauthorised absences. Leave and unscheduled
-          weekdays may be included.
+        A working day with recorded attendance counts
+        as worked. Multiple clock-ins on the same day
+        count only once.
 
-          Shift attendance is measured separately using
-          actual recorded clock-in sessions overlapping
-          published shifts.
+        Days without attendance records are not
+        necessarily unauthorised absences. Historical
+        periods may include dates before registration.
 
-          Future shifts are not counted as missed.
+        Weekend and public holiday shifts are measured
+        separately under Assigned shifts.
 
-        </p>
+    </p>
 
       </details>
 
@@ -596,6 +1044,7 @@ function ShiftCycleSummary({data}) {
           ["Assigned",stats.assigned],
           ["Attended",stats.attended],
           ["No clock-in",stats.missed],
+         ["Excused",stats.excused],
           ["Upcoming",stats.upcoming],
           ["In progress",stats.inProgress]
 
@@ -617,5 +1066,285 @@ function ShiftCycleSummary({data}) {
 
   );
 
+}
+
+
+
+function CycleRing({data, id}) {
+
+    const total = data?.total || 0;
+
+    const segments = [
+        { key: "work", value: data?.worked || 0 },
+        { key: "absent", value: data?.notWorked || 0 },
+        { key: "leave", value: data?.leave || 0 }
+    ];
+
+    let offset = 0;
+
+    return (
+
+        <svg
+            className="td-attendance-ring-svg"
+            viewBox="0 0 320 320"
+            role="img"
+            aria-label={
+                total
+                    ? data.worked+" worked, "+
+                      data.notWorked+" not worked, "+
+                      data.leave+" approved leave"
+                    : "No counted attendance days"
+            }
+        >
+
+            <defs>
+
+                <linearGradient id={id+"-work"}>
+                    <stop offset="0" stopColor="#082d78"/>
+                    <stop offset=".55" stopColor="#1675cb"/>
+                    <stop offset="1" stopColor="#36d9ec"/>
+                </linearGradient>
+
+                <linearGradient id={id+"-absent"}>
+                    <stop offset="0" stopColor="#a52542"/>
+                    <stop offset="1" stopColor="#ff657a"/>
+                </linearGradient>
+
+                <linearGradient id={id+"-leave"}>
+                    <stop offset="0" stopColor="#626b77"/>
+                    <stop offset="1" stopColor="#b7c0cb"/>
+                </linearGradient>
+
+                <linearGradient id={id+"-neutral"}>
+                    <stop offset="0" stopColor="#8798ad"/>
+                    <stop offset="1" stopColor="#dfe5ed"/>
+                </linearGradient>
+
+            </defs>
+
+            <circle
+                cx="160"
+                cy="160"
+                r="128"
+                fill="none"
+                stroke={"url(#"+id+"-neutral)"}
+                strokeWidth="36"
+            />
+
+            {total > 0 && (
+
+                <g transform="rotate(-90 160 160)">
+
+                    {segments.map(segment => {
+
+                        const fraction =
+                            segment.value / total;
+
+                        const start = offset;
+
+                        offset += fraction;
+
+                        if (!fraction) return null;
+
+                        return (
+
+                            <circle
+                                key={segment.key}
+                                cx="160"
+                                cy="160"
+                                r="128"
+                                pathLength="1"
+                                fill="none"
+                                stroke={"url(#"+id+"-"+segment.key+")"}
+                                strokeWidth="36"
+                                strokeDasharray={
+                                    fraction+" "+(1-fraction)
+                                }
+                                strokeDashoffset={-start}
+                            />
+
+                        );
+                    })}
+
+                </g>
+
+            )}
+
+        </svg>
+
+    );
+}
+
+
+function CompanyDaysOff({rows = [], onChanged}) {
+
+    const [busy, setBusy] = useState(false);
+    const [message, setMessage] = useState("");
+
+    async function save(event) {
+
+        event.preventDefault();
+
+        if (busy) return;
+
+        const form = event.currentTarget;
+        const values = new FormData(form);
+
+        const payload = {
+            start_date: values.get("start_date"),
+            end_date: values.get("end_date"),
+            reason: String(values.get("reason") || "").trim()
+        };
+
+        if (
+            !payload.reason ||
+            payload.end_date < payload.start_date
+        ) {
+
+            setMessage("Enter a valid date range and reason.");
+            return;
+        }
+
+        setBusy(true);
+        setMessage("");
+
+        try {
+
+            const { error } = await supabase
+                .from("company_days_off")
+                .insert(payload);
+
+            if (error) throw error;
+
+            form.reset();
+
+            setMessage("Company day off declared.");
+
+            onChanged();
+
+        } catch (error) {
+
+            setMessage(error.message);
+
+        } finally {
+
+            setBusy(false);
+        }
+    }
+
+    async function remove(id) {
+
+        if (busy) return;
+
+        if (!window.confirm(
+            "Remove this company day off? Attendance counts may change."
+        )) return;
+
+        setBusy(true);
+
+        try {
+
+            const { error } = await supabase
+                .from("company_days_off")
+                .delete()
+                .eq("id", id)
+                .select("id")
+                .single();
+
+            if (error) throw error;
+
+            setMessage("Company day off removed.");
+
+            onChanged();
+
+        } catch (error) {
+
+            setMessage(error.message);
+
+        } finally {
+
+            setBusy(false);
+        }
+    }
+
+    return (
+
+        <details className="td-company-calendar">
+
+            <summary>Manage company days off</summary>
+
+            <p>
+                Declared dates are excluded from all employee
+                attendance cycles unless actual work is recorded.
+            </p>
+
+            <form onSubmit={save}>
+
+                <label>
+                    Start date
+                    <input
+                        name="start_date"
+                        type="date"
+                        required
+                    />
+                </label>
+
+                <label>
+                    End date
+                    <input
+                        name="end_date"
+                        type="date"
+                        required
+                    />
+                </label>
+
+                <label>
+                    Reason
+                    <input
+                        name="reason"
+                        maxLength="200"
+                        placeholder="Company holiday or day off"
+                        required
+                    />
+                </label>
+
+                <button disabled={busy} type="submit">
+                    {busy ? "Processing…" : "Declare day off"}
+                </button>
+
+            </form>
+
+            {message && (
+                <p role="status">{message}</p>
+            )}
+
+            <div className="td-company-calendar-records">
+
+                {rows.map(row => (
+
+                    <article key={row.id}>
+
+                        <strong>{row.reason}</strong>
+
+                        <small>
+                            {row.start_date} — {row.end_date}
+                        </small>
+
+                        <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => remove(row.id)}
+                        >
+                            Remove
+                        </button>
+
+                    </article>
+
+                ))}
+
+            </div>
+
+        </details>
+    );
 }
 

@@ -1,3 +1,6 @@
+import "./components/developer-roadmap.css";
+import OperationsPager from "./components/OperationsPager.jsx";
+import {captureOperationsError} from "./lib/operationsErrors.js";
 import "./enterprise-polish.css";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -12,6 +15,13 @@ import "./components/motion-performance.css";
 import "./components/desktop-dashboard.css";
 
 class AppBoundary extends React.Component {
+
+    /* TD_OPERATIONS_ERROR_TRACKING */
+
+    componentDidCatch() {
+        captureOperationsError("react_boundary");
+    }
+
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   render() {
@@ -19,7 +29,7 @@ class AppBoundary extends React.Component {
     return this.props.children;
   }
 }
-createRoot(document.getElementById("root")).render(<AppBoundary><MotionPerformance /><App /></AppBoundary>);
+createRoot(document.getElementById("root")).render(<AppBoundary><MotionPerformance /><App /><OperationsPager /></AppBoundary>);
 registerOfflineShell();
 import "./pc-forest-theme.css";
 

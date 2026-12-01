@@ -164,6 +164,22 @@ function localDate(value = Date.now()) {
   return `${pick("year")}-${pick("month")}-${pick("day")}`;
 }
 
+/* TD_MONTHLY_ATTENDANCE_V1 */
+
+function calendarMonthRange(value) {
+
+    const [year, month] = value
+        .split("-")
+        .map(Number);
+
+    const offset = 7200000;
+
+    return {
+        from: Date.UTC(year, month - 1, 1) - offset,
+        to: Date.UTC(year, month, 1) - offset
+    };
+}
+
 const initialFilters = () => ({
   date: localDate(),
   days: 7,
@@ -174,6 +190,7 @@ const initialFilters = () => ({
 export default function EmployeeWorkGraph({
   employeeId,
   viewerId,
+  reportRefresh = 0,
 }) {
   const [draft, setDraft] = useState(initialFilters);
   const [filters, setFilters] = useState(initialFilters);
@@ -201,6 +218,7 @@ export default function EmployeeWorkGraph({
     filters,
     cursor,
     refreshVersion,
+    reportRefresh,
   ]);
 
   const current = snapshot?.key === key
@@ -282,7 +300,7 @@ export default function EmployeeWorkGraph({
           .rpc("get_employee_work_history", {
             p_employee_id: employeeId,
             p_date: filters.date,
-            p_days: filters.days,
+            p_days: filters.days === 31 ? 7 : filters.days,
             p_from: filters.from || "00:00:00",
             p_to: filters.to || "23:59:59",
             p_before_in:
@@ -327,7 +345,7 @@ export default function EmployeeWorkGraph({
           !Array.isArray(data.sessions) ||
           !Number.isFinite(weekStart) ||
           weekEnd - weekStart !==
-            filters.days * 86400000 ||
+            (filters.days === 31 ? 7 : filters.days) * 86400000 ||
           data.sessions.length > 25 ||
           typeof data.has_more !== "boolean" ||
           (
@@ -562,6 +580,17 @@ export default function EmployeeWorkGraph({
     };
   }, [key]);
 
+  const monthlyView = filters.days === 31;
+
+  const chartRange = monthlyView
+    ? calendarMonthRange(filters.date)
+    : current
+      ? {
+          from: Date.parse(current.week_start),
+          to: Date.parse(current.week_end)
+        }
+      : null;
+
   const entry = current?.latest;
 
   const open = Boolean(
@@ -569,11 +598,11 @@ export default function EmployeeWorkGraph({
   );
 
   useEffect(() => {
-    if (!open || !online) return;
+    if (!online) return;
 
     const timer = window.setInterval(
       () => { if (!document.hidden) setTick(performance.now()); },
-      1000
+      open ? 1000 : 5000
     );
 
     return () =>
@@ -761,6 +790,10 @@ export default function EmployeeWorkGraph({
               }))
             }
           >
+            <option value={31}>
+              Entire month containing this date
+            </option>
+
             <option value={7}>
               Week containing this date
             </option>
@@ -868,9 +901,9 @@ export default function EmployeeWorkGraph({
           <AttendanceAvailabilityChart
             employeeId={employeeId}
             viewerId={viewerId}
-            from={Date.parse(current.week_start)}
-            to={Date.parse(current.week_end)}
-            serverNow={Math.floor(serverNow / 5000) * 5000} live={active} refreshKey={current.receivedAt}
+            from={chartRange.from}
+            to={chartRange.to}
+            serverNow={serverNow} live={fresh} refreshKey={current.receivedAt}
           />
 
           <p className="work-session-caption">
@@ -951,7 +984,11 @@ export default function EmployeeWorkGraph({
           )}
 
           <div className="work-history-list-header">
-            <h4>Recorded sessions</h4>
+            <h4>
+          {monthlyView
+            ? "Recorded sessions — selected week"
+            : "Recorded sessions"}
+        </h4>
 
             <span>
               Page {cursors.length}
@@ -959,7 +996,9 @@ export default function EmployeeWorkGraph({
             </span>
           </div>
 
-          <p className="work-history-hint">Select a recorded session to inspect its clock-in, clock-out and duration. Filters and pagination apply to this list.</p>
+          <p className="work-history-hint">
+          {monthlyView &&
+            "The graph covers the entire calendar month. The session list covers the week containing your selected date. "}Select a recorded session to inspect its clock-in, clock-out and duration. Filters and pagination apply to this list.</p>
 
           {current.sessions.length ? (
             <ol className="work-history-list">

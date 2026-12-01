@@ -1,0 +1,175 @@
+
+#root .td-ci-execution {
+
+    display: grid;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background: #ffffff !important;
+    color: #172d45 !important;
+
+    border: 1px solid #d5e0ec;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+#root .td-ci-execution header,
+#root .td-ci-execution-command,
+#root .td-ci-execution-run,
+#root .td-ci-execution-actions {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#root .td-ci-execution header > div,
+#root .td-ci-execution-command > div,
+#root .td-ci-execution-run > div:first-child {
+
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+#root .td-ci-execution h3 {
+
+    font-size: 16px !important;
+    color: #172d45 !important;
+}
+
+#root .td-ci-execution :is(p,small,label) {
+
+    font-size: 12px !important;
+    color: #60748a !important;
+    line-height: 1.6;
+}
+
+#root .td-ci-execution label {
+
+    display: grid;
+    gap: 6px;
+}
+
+#root .td-ci-execution select {
+
+    min-height: 42px;
+    width: 100%;
+    min-width: 0;
+
+    color: #172d45 !important;
+    background: #ffffff !important;
+
+    border: 1px solid #bdcddd !important;
+    border-radius: 7px !important;
+
+    box-shadow: none !important;
+}
+
+#root .td-ci-execution-command {
+
+    background: #10243c !important;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+#root .td-ci-execution-command strong {
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+#root .td-ci-execution-command :is(small,a) {
+
+    color: #c6dbef !important;
+    -webkit-text-fill-color: #c6dbef !important;
+}
+
+#root .td-ci-execution button.td-ci-start {
+
+    background: #128660 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-weight: 700 !important;
+    min-height: 44px;
+    opacity: 1 !important;
+}
+
+#root .td-ci-execution button.td-ci-start:disabled {
+
+    background: #526779 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+#root .td-ci-execution details {
+
+    background: #f8fafc;
+    border: 1px solid #d5e0ec;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+#root .td-ci-execution summary {
+
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    color: #214a70 !important;
+}
+
+#root .td-ci-execution-run {
+
+    padding: 13px 0;
+    border-top: 1px solid #d5e0ec;
+    margin-top: 10px;
+}
+
+#root .td-ci-execution a {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 12px;
+    color: #24598c !important;
+}
+
+#root .td-ci-execution button.td-ci-cancel {
+
+    background: #fff1f2 !important;
+    color: #b42337 !important;
+    -webkit-text-fill-color: #b42337 !important;
+    border-color: #e6bac1 !important;
+}
+
+#root .td-ci-execution [role="alert"] {
+
+    background: #fff0f2 !important;
+    color: #a72b40 !important;
+
+    padding: 12px;
+    border-radius: 7px;
+}
+
+@media(max-width:767px) {
+
+    #root .td-ci-execution {
+        padding: 12px;
+    }
+
+    #root .td-ci-execution-command {
+        display: grid;
+    }
+
+    #root .td-ci-execution-actions {
+        flex-basis: 100%;
+    }
+}
+

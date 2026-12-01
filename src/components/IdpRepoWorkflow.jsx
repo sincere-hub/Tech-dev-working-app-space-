@@ -5,7 +5,31 @@ async function call(action,body={},fn='idp-repositories'){
  const {data,error}=await supabase.functions.invoke(fn,{body:{action,...body}});
  if(error){
   const detail=await error.context?.json?.().catch(()=>null);
-  throw Error(detail?.error||error.message);
+  const status = error.context?.status;
+
+  const message =
+      detail?.error ||
+      error.message ||
+      "Connection failed.";
+
+  if (status === 401) {
+      throw Error("Session expired. Sign in again.");
+  }
+
+  if (status === 404) {
+      throw Error(
+          fn + " is unavailable. Check its deployment in Supabase."
+      );
+  }
+
+  if (status === 403) {
+      throw Error(message);
+  }
+
+  throw Error(
+      message +
+      (status ? " (HTTP " + status + ")" : "")
+  );
  }
  return data;
 }
@@ -31,9 +55,21 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
   call('list').then(data=>{
    if(active){
     setList(data);
-    setProvider(
-     data.policy.default_provider||
-     data.providers.find(p=>p.tested_at)?.id||''
+    /* TD_IDP_REPAIR_V1 */
+
+    const available = (data.providers || [])
+        .filter(p => p.tested_at);
+
+    const preferred = available.find(
+        p => p.id === data.policy?.default_provider
+    );
+
+    setProvider(previous =>
+        available.some(p => p.id === previous)
+            ? previous
+            : preferred?.id ||
+              available[0]?.id ||
+              ""
     );
    }
   }).catch(e=>{if(active)setError(e.message);});
@@ -43,7 +79,14 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
  useEffect(()=>{
   let active=true;
   setInfo(null);setSettings({});
-  if(!repo)return()=>{active=false;};
+  if (!repo) {
+
+      setLoading(false);
+
+      return () => {
+          active = false;
+      };
+  }
   setLoading(true);setError('');
   call('inspect',{
    repo,
@@ -76,7 +119,33 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
 
  async function submit(event){
   event.preventDefault();
-  if(locked.current)return;
+  if (locked.current || loading) return;
+
+  if (!repo || !info?.config ||
+      !settings.build_command ||
+      !settings.publish_dir) {
+
+      setError(
+          "Select a repository and complete project inspection first."
+      );
+
+      return;
+  }
+
+  if (
+      mode === "environment" &&
+      !list?.providers?.some(
+          p => p.id === provider && p.tested_at
+      )
+  ) {
+
+      setError(
+          "Select a tested environment provider first."
+      );
+
+      return;
+  }
+
   locked.current=true;setBusy(true);setError('');
   try{
    const payload={
@@ -124,8 +193,18 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
    'Enable '+repo+' as a reusable GitHub template? '+
    'This changes that repository’s template setting.'
   ))return;
-  if(locked.current)return;
-  locked.current=true;setBusy(true);setError('');
+  /* TD_IDP_COMPACT_WORKFLOW_V3 */
+
+        if (
+            locked.current ||
+            loading ||
+            !repo ||
+            !info?.config ||
+            !settings.build_command ||
+            !settings.publish_dir
+        ) return;
+
+        locked.current=true;setBusy(true);setError('');
   try{
    await call('template',{repo});
    setReload(v=>v+1);
@@ -173,12 +252,28 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
    {list.notice}
   </p>}
 
+  {list?.repositories?.length === 0 && (
+
+      <p role="status" className="td-idp-v2-wide">
+          No repositories are available to this account.
+          Ask an administrator to check the existing
+          GitHub connection and its repository access.
+      </p>
+
+  )}
+
   {list&&<>
    <label>
     <span>{mode==='scaffold'?'Starter repository':'GitHub repository'}</span>
     <select required value={repo} disabled={busy}
      onChange={e=>{
-      setRepo(e.target.value);setBranch('');setRoot(null);
+      setInfo(null);
+      setSettings({});
+      setError("");
+      setRepo(e.target.value);
+      setBranch("");
+      setRoot(null);
+      setLoading(Boolean(e.target.value));
      }}>
      <option value="">Select repository</option>
      {list.repositories.map(p=>
@@ -190,7 +285,13 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
    {info&&<label>
     <span>Branch</span>
     <select value={info.branch} disabled={busy||mode==='scaffold'}
-     onChange={e=>{setBranch(e.target.value);setRoot(null);}}>
+     onChange={e=>{
+        setInfo(null);
+        setSettings({});
+        setLoading(true);
+        setBranch(e.target.value);
+        setRoot(null);
+    }}>
      {info.branches.map(b=><option key={b}>{b}</option>)}
     </select>
    </label>}
@@ -199,7 +300,12 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
     <span>Project folder</span>
     <select required disabled={busy}
      value={root??info.config?.root_dir??'__choose__'}
-     onChange={e=>setRoot(e.target.value)}>
+     onChange={e=>{
+        setInfo(null);
+        setSettings({});
+        setLoading(true);
+        setRoot(e.target.value);
+    }}>
      <option value="__choose__" disabled>Select project folder</option>
      {info.roots.map(p=>
       <option key={p} value={p}>{p||'Repository root'}</option>
@@ -209,7 +315,7 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
 
    {loading&&<p role="status">Inspecting project settings…</p>}
 
-   {mode==='environment'&&tested.length>1&&<label>
+   {mode==='environment'&&tested.length>0&&<label>
     <span>Provider</span>
     <select required value={provider} disabled={busy}
      onChange={e=>setProvider(e.target.value)}>
@@ -220,9 +326,7 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
     </select>
    </label>}
 
-   {mode==='environment'&&tested.length===1&&
-    <p>Provider: <strong>{tested[0].name}</strong></p>
-   }
+   
 
    {mode==='environment'&&!tested.length&&<p role="status">
     No tested provider is available. An admin can check the existing

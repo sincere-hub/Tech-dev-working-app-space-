@@ -1,0 +1,199 @@
+
+@layer td-ci-advanced-polish;
+
+@layer td-ci-advanced-polish {
+
+    #root .td-ci-advanced {
+        min-width: 0;
+        background: #ffffff !important;
+        color: #172d45 !important;
+        border: 1px solid #d5e0ec;
+        border-radius: 10px;
+    }
+
+    #root .td-ci-advanced summary {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
+        font-size: 14px;
+        font-weight: 650;
+        color: #214a70 !important;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    #root .td-ci-advanced summary::-webkit-details-marker {
+        display: none;
+    }
+
+    #root .td-ci-advanced summary::after {
+        content: "⌄";
+        margin-left: auto;
+    }
+
+    #root .td-ci-advanced details[open] > summary::after {
+        transform: rotate(180deg);
+    }
+
+    #root .td-ci-advanced-content {
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+        border-top: 1px solid #d5e0ec;
+    }
+
+    #root .td-ci-advanced fieldset {
+        display: grid;
+        gap: 10px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    #root .td-ci-advanced fieldset > details {
+        border: 1px solid #d5e0ec;
+        background: #f8fafc !important;
+        border-radius: 8px;
+        padding: 10px 14px;
+        min-width: 0;
+    }
+
+    #root .td-ci-advanced fieldset > details > summary {
+        padding: 8px 0;
+    }
+
+    #root .td-ci-advanced fieldset > details[open] {
+        display: grid;
+        gap: 12px;
+    }
+
+    #root .td-ci-advanced label {
+        display: grid;
+        gap: 6px;
+        color: #526b84 !important;
+        font-size: 12px;
+    }
+
+    #root .td-ci-advanced label.td-ci-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #root .td-ci-advanced :is(
+        input:not([type="checkbox"]), select, textarea
+    ) {
+        min-height: 42px;
+        width: 100%;
+        min-width: 0;
+        padding: 10px;
+
+        color: #172d45 !important;
+        -webkit-text-fill-color: #172d45 !important;
+        background: #ffffff !important;
+
+        border: 1px solid #b9c9da !important;
+        border-radius: 7px !important;
+        box-shadow: none !important;
+        box-sizing: border-box;
+    }
+
+    #root .td-ci-advanced textarea {
+        resize: vertical;
+    }
+
+    #root .td-ci-advanced .td-ci-yaml-editor,
+    #root .td-ci-advanced .td-ci-log-console {
+        background: #101d30 !important;
+        color: #d1e6f7 !important;
+        -webkit-text-fill-color: #d1e6f7 !important;
+
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.7;
+        tab-size: 2;
+
+        border: 1px solid #344b63 !important;
+        border-radius: 8px;
+        padding: 14px;
+    }
+
+    #root .td-ci-yaml-editor {
+        min-height: 300px !important;
+    }
+
+    #root .td-ci-log-console {
+        max-height: 420px;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    #root .td-ci-advanced button.td-ci-advanced-primary {
+        background: #146b50 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 700;
+        opacity: 1 !important;
+    }
+
+    #root .td-ci-advanced button.td-ci-rollback {
+        background: #fff1f2 !important;
+        color: #a82c40 !important;
+        -webkit-text-fill-color: #a82c40 !important;
+    }
+
+    #root .td-ci-advanced button:disabled {
+        opacity: 1 !important;
+        background: #dce5ee !important;
+        color: #53677b !important;
+        -webkit-text-fill-color: #53677b !important;
+        cursor: not-allowed;
+    }
+
+    #root .td-ci-advanced-record {
+        display: grid;
+        gap: 7px;
+        padding: 12px;
+        background: #ffffff !important;
+        border: 1px solid #d5e0ec;
+        border-radius: 7px;
+    }
+
+    #root .td-ci-advanced [role="alert"] {
+        padding: 11px;
+        background: #fff1f2 !important;
+        color: #a82c40 !important;
+        border-radius: 7px;
+        overflow-wrap: anywhere;
+    }
+
+    #root .td-ci-advanced button:disabled
+    svg.lucide-refresh-cw {
+        animation: tdCiAdvancedSpin 1.1s linear infinite;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        #root .td-ci-advanced button svg {
+            animation: none !important;
+        }
+    }
+
+    @media(max-width:767px) {
+        #root .td-ci-advanced-content {
+            padding: 9px;
+        }
+
+        #root .td-ci-advanced fieldset > details {
+            padding: 10px;
+        }
+    }
+}
+
+@keyframes tdCiAdvancedSpin {
+    to { transform: rotate(360deg); }
+}
+

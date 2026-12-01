@@ -1,0 +1,60 @@
+name: TechDev Build System
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: techdev-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build application
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run application tests
+        run: npm test
+
+      - name: Compile application
+        run: npm run build
+
+      - name: Verify build output
+        run: test -f dist/index.html
+
+      - name: Generate build metadata
+        run: |
+          mkdir -p build-output
+          node --version > build-output/node-version.txt
+          npm --version > build-output/npm-version.txt
+          git rev-parse HEAD > build-output/commit.txt
+          sha256sum package-lock.json > build-output/dependencies.sha256
+          tar -czf build-output/application.tar.gz dist
+          cd build-output
+          sha256sum application.tar.gz > application.sha256
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: techdev-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build-output/
+          retention-days: 14
+          if-no-files-found: error

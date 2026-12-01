@@ -1,0 +1,520 @@
+
+@layer td-release-polish;
+
+@layer td-release-polish {
+
+    #root .td-release-workspace {
+
+        --release-ink:#172d45;
+        --release-muted:#60748a;
+        --release-border:#d5e0ec;
+
+        width:100%;
+        max-width:1120px;
+        min-width:0;
+
+        margin:12px auto 32px;
+        padding:14px;
+
+        display:grid;
+        gap:12px;
+
+        background:#eef3f8 !important;
+        color:var(--release-ink) !important;
+
+        border:1px solid var(--release-border);
+        border-radius:14px;
+
+        box-sizing:border-box;
+        color-scheme:light;
+    }
+
+    #root .td-release-workspace * {
+        box-sizing:border-box;
+    }
+
+    #root .td-release-header {
+
+        display:flex;
+        align-items:center;
+        gap:13px;
+
+        padding:18px;
+
+        background:#10243c !important;
+        color:#76ddec !important;
+
+        border-radius:10px;
+    }
+
+    #root .td-release-header > div,
+    #root .td-release-copy {
+
+        display:grid;
+        gap:5px;
+
+        flex:1;
+        min-width:0;
+
+        overflow-wrap:anywhere;
+    }
+
+    #root .td-release-workspace :is(h2,h3,p) {
+        margin:0;
+    }
+
+    #root .td-release-header h2 {
+
+        font-size:21px !important;
+
+        color:#ffffff !important;
+        -webkit-text-fill-color:#ffffff !important;
+    }
+
+    #root .td-release-header p {
+
+        color:#b7cce0 !important;
+        -webkit-text-fill-color:#b7cce0 !important;
+
+        font-size:12px;
+    }
+
+    #root .td-release-panel {
+
+        display:grid;
+        gap:12px;
+
+        min-width:0;
+        padding:16px;
+
+        background:#ffffff !important;
+
+        color:var(--release-ink) !important;
+
+        border:1px solid var(--release-border);
+        border-radius:10px;
+    }
+
+    #root .td-release-panel h3 {
+
+        display:flex;
+        align-items:center;
+        gap:9px;
+
+        font-size:16px !important;
+        color:var(--release-ink) !important;
+    }
+
+    #root .td-release-workspace strong {
+
+        color:var(--release-ink) !important;
+        -webkit-text-fill-color:var(--release-ink) !important;
+
+        overflow-wrap:anywhere;
+    }
+
+    #root .td-release-panel :is(p,small) {
+
+        color:var(--release-muted) !important;
+
+        font-size:12px;
+        line-height:1.6;
+    }
+
+    #root .td-release-production,
+    #root .td-release-row,
+    #root .td-release-flag,
+    #root .td-release-actions {
+
+        display:flex;
+        align-items:center;
+        gap:12px;
+        flex-wrap:wrap;
+    }
+
+    #root .td-release-production,
+    #root .td-release-flag {
+
+        justify-content:space-between;
+
+        padding:14px;
+
+        background:#f8fafc;
+
+        border:1px solid var(--release-border);
+        border-radius:8px;
+    }
+
+    #root .td-release-production > div {
+
+        display:grid;
+        gap:6px;
+    }
+
+    #root .td-release-metrics {
+
+        display:grid;
+
+        grid-template-columns:repeat(4,minmax(0,1fr));
+
+        gap:10px;
+    }
+
+    #root .td-release-metrics > div {
+
+        display:grid;
+        gap:10px;
+
+        min-width:0;
+        padding:14px;
+
+        background:#f8fafc;
+
+        border:1px solid var(--release-border);
+        border-radius:8px;
+    }
+
+    #root .td-release-metrics strong {
+
+        font-size:19px !important;
+        color:#183b5e !important;
+    }
+
+    #root .td-release-workspace button {
+
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:7px;
+
+        min-height:40px;
+        padding:9px 13px;
+
+        background:#e7eef6 !important;
+
+        color:#214a70 !important;
+        -webkit-text-fill-color:#214a70 !important;
+
+        border:1px solid #c5d4e3 !important;
+        border-radius:7px !important;
+
+        box-shadow:none !important;
+
+        font-size:12px;
+        font-weight:650;
+
+        cursor:pointer;
+    }
+
+    #root .td-release-header button {
+
+        background:#29465f !important;
+
+        color:#ffffff !important;
+        -webkit-text-fill-color:#ffffff !important;
+
+        border-color:#496782 !important;
+    }
+
+    #root .td-release-workspace button.td-release-primary {
+
+        background:#146b50 !important;
+
+        color:#ffffff !important;
+        -webkit-text-fill-color:#ffffff !important;
+
+        border-color:#146b50 !important;
+    }
+
+    #root .td-release-workspace button.td-release-danger {
+
+        background:#fff1f2 !important;
+
+        color:#b42337 !important;
+        -webkit-text-fill-color:#b42337 !important;
+
+        border-color:#e6bac1 !important;
+    }
+
+    #root .td-release-workspace button:disabled {
+
+        background:#dce5ee !important;
+
+        color:#526779 !important;
+        -webkit-text-fill-color:#526779 !important;
+
+        opacity:1 !important;
+        cursor:not-allowed !important;
+    }
+
+    #root .td-release-deployment {
+
+        display:grid;
+        gap:10px;
+        min-width:0;
+
+        padding:14px;
+
+        border:1px solid var(--release-border);
+        border-radius:8px;
+    }
+
+    #root .td-release-deployment > button {
+
+        justify-self:end;
+    }
+
+    #root .td-release-row {
+        justify-content:space-between;
+    }
+
+    #root .td-release-workspace [data-state] {
+
+        padding:6px 9px;
+
+        background:#e7eef6;
+        color:#47617b !important;
+
+        font-size:11px;
+        font-weight:650;
+        border-radius:6px;
+        text-transform:capitalize;
+    }
+
+    #root .td-release-workspace [data-state="live"] {
+
+        background:#e0f4e9;
+
+        color:#18754e !important;
+        -webkit-text-fill-color:#18754e !important;
+    }
+
+    #root .td-release-workspace
+    :is(
+        [data-state="build_failed"],
+        [data-state="update_failed"],
+        [data-state="pre_deploy_failed"]
+    ) {
+
+        background:#fce8ec;
+
+        color:#b42337 !important;
+        -webkit-text-fill-color:#b42337 !important;
+    }
+
+    #root .td-release-workspace
+    :is(
+        [data-state="build_in_progress"],
+        [data-state="update_in_progress"],
+        [data-state="queued"]
+    ) {
+
+        background:#fff0d5;
+
+        color:#936515 !important;
+        -webkit-text-fill-color:#936515 !important;
+    }
+
+    #root .td-release-toggle-group {
+
+        display:grid;
+        justify-items:center;
+        gap:6px;
+    }
+
+    #root .td-release-workspace button.td-release-toggle {
+
+        position:relative;
+
+        width:48px !important;
+        min-width:48px !important;
+
+        height:27px !important;
+        min-height:27px !important;
+
+        padding:0 !important;
+
+        background:#889bad !important;
+
+        border:0 !important;
+        border-radius:30px !important;
+
+        transition:background .2s ease;
+    }
+
+    #root .td-release-toggle > span {
+
+        position:absolute;
+
+        width:21px;
+        height:21px;
+
+        left:3px;
+        top:3px;
+
+        background:#ffffff !important;
+        border-radius:50%;
+
+        transition:transform .2s ease;
+    }
+
+    #root .td-release-workspace
+    button.td-release-toggle[aria-checked="true"] {
+
+        background:#16805b !important;
+    }
+
+    #root .td-release-toggle[aria-checked="true"] > span {
+
+        transform:translateX(21px);
+    }
+
+    #root .td-release-workspace select {
+
+        min-height:40px;
+        min-width:0;
+        max-width:100%;
+
+        padding:9px 12px;
+
+        background:#ffffff !important;
+
+        color:var(--release-ink) !important;
+        -webkit-text-fill-color:var(--release-ink) !important;
+
+        border:1px solid #b9c9da !important;
+        border-radius:7px !important;
+
+        box-shadow:none !important;
+    }
+
+    #root .td-release-workspace summary {
+
+        color:#214a70 !important;
+        -webkit-text-fill-color:#214a70 !important;
+
+        font-size:14px;
+        font-weight:700;
+
+        cursor:pointer;
+    }
+
+    #root .td-release-panel details,
+    #root .td-release-panel .td-code-catalog {
+
+        width:100%;
+        min-width:0;
+
+        color:var(--release-ink) !important;
+        background:#f8fafc !important;
+
+        margin:8px 0;
+        padding:12px;
+
+        border:1px solid var(--release-border);
+        border-radius:8px;
+    }
+
+    #root .td-release-workspace a {
+
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+
+        font-size:12px;
+        color:#24598c !important;
+    }
+
+    #root .td-release-workspace [role="alert"] {
+
+        padding:12px;
+
+        background:#fff0f2 !important;
+
+        color:#a72b40 !important;
+        -webkit-text-fill-color:#a72b40 !important;
+
+        border-radius:7px;
+        overflow-wrap:anywhere;
+    }
+
+    #root .td-release-paused {
+
+        margin:16px auto;
+        padding:35px 20px;
+        max-width:680px;
+
+        display:grid;
+        justify-items:center;
+        gap:12px;
+
+        background:#ffffff !important;
+        color:#172d45 !important;
+
+        border:1px solid #d5e0ec;
+        border-radius:12px;
+
+        text-align:center;
+    }
+
+    #root .td-release-paused :is(h2,p) {
+
+        color:#172d45 !important;
+        -webkit-text-fill-color:#172d45 !important;
+    }
+
+    #root .td-release-spin {
+
+        animation:tdReleaseSpin 1.1s linear infinite;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+        #root .td-release-spin {
+            animation:none;
+        }
+
+        #root .td-release-toggle > span {
+            transition:none;
+        }
+    }
+
+    @media(max-width:767px) {
+
+        #root .td-release-workspace {
+
+            padding:10px;
+            gap:10px;
+
+            margin:0 auto 90px;
+        }
+
+        #root .td-release-header {
+            padding:12px;
+        }
+
+        #root .td-release-header h2 {
+            font-size:17px !important;
+        }
+
+        #root .td-release-metrics {
+
+            grid-template-columns:
+                repeat(2,minmax(0,1fr));
+        }
+
+        #root .td-release-panel {
+            padding:12px;
+        }
+
+        #root .td-release-actions button {
+            width:100%;
+        }
+    }
+}
+
+@keyframes tdReleaseSpin {
+
+    to {transform:rotate(360deg);}
+}
+

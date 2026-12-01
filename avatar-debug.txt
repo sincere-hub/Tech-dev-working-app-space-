@@ -1,0 +1,1331 @@
+src/App.jsx-37-import NavigationDrawer from "./components/NavigationDrawer.jsx";
+src/App.jsx-38-import DashboardWorkCycle from "./components/DashboardWorkCycle.jsx";
+src/App.jsx-39-import InsightsView from "./components/InsightsView.jsx";
+src/App.jsx-40-import { safeExternalUrl } from "./lib/reporting.js";
+src/App.jsx-41-import {workplaceModules,canAccessWorkplaceModule,} from "./lib/workplaceModules.js";
+src/App.jsx-42-import NotificationSettings from "./components/NotificationSettings.jsx";
+src/App.jsx-43-import { disableDeviceNotifications } from "./lib/pushNotifications.js";
+src/App.jsx-44-import usePushNavigation from "./lib/usePushNavigation.js";
+src/App.jsx:45:import EmployeeAvatar, {EmployeeProfilesProvider} from "./components/EmployeeAvatar.jsx";
+src/App.jsx-46-import OfflineWorkspace from "./components/OfflineWorkspace.jsx";
+src/App.jsx-47-import {
+src/App.jsx-48-  saveOfflineWorkspace,
+src/App.jsx-49-  clearOfflineWorkspace,
+src/App.jsx-50-} from "./lib/offlineWorkspace.js";
+src/App.jsx-51-import { clockMessage } from "./lib/clockMessage.js";
+src/App.jsx-52-import DevAppTest from "./components/DevAppTest.jsx";
+src/App.jsx-53-import TechDevGlobe from "./components/TechDevGlobe.jsx";
+--
+src/App.jsx-2731-
+src/App.jsx-2732-
+src/App.jsx-2733-function TaskRow({ task, employee, onChange, onClaim, managerMode = false }) {
+src/App.jsx-2734-  const statusLabel = task.status === "done" ? "Done" : task.status === "in_progress" ? "In progress" : "To do";
+src/App.jsx-2735-  const canClaim = !managerMode && !task.assignee_id;
+src/App.jsx-2736-  return <div className={`task-row${task.status === "done" ? " task-done" : ""}`}>
+src/App.jsx-2737-    <button className={`task-status-icon status-${task.status}`} aria-label={`Set ${task.title} status`} disabled={canClaim} onClick={() => onChange(task, task.status === "done" ? "todo" : "done")}>{task.status === "done" ? <Check size={13} /> : task.status === "in_progress" ? <span className="status-dot" /> : null}</button>
+src/App.jsx-2738-    {task.assignee_id && (
+src/App.jsx:2739:  <EmployeeAvatar employeeId={task.assignee_id} />
+src/App.jsx-2740-)}
+src/App.jsx-2741-    <div className="task-copy"><strong>{task.title}</strong><span>{task.due_date ? `Due ${formatDate(task.due_date)}` : "No due date"}{managerMode ? ` · ${employee?.display_name || "Open task pool"}` : ""}</span></div>
+src/App.jsx-2742-    {managerMode && <span className={`priority-pill${task.priority === "high" ? " priority-high" : ""}`}>{task.priority}</span>}
+src/App.jsx-2743-    {canClaim && <button className="outline-button task-claim" onClick={() => onClaim(task)}>Claim task <ArrowRight size={13} /></button>}
+src/App.jsx-2744-    {!managerMode && !canClaim && <label className="task-select"><span className="sr-only">Task status</span><select aria-label={`Progress for ${task.title}`} value={task.status} onChange={event => onChange(task, event.target.value)}><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select><span>{statusLabel}</span></label>}
+src/App.jsx-2745-  </div>;
+src/App.jsx-2746-}
+src/App.jsx-2747-
+--
+src/App.jsx-2774-      body: String(values.get("body") || ""),
+src/App.jsx-2775-    });
+src/App.jsx-2776-
+src/App.jsx-2777-    if (result) setEditing(false);
+src/App.jsx-2778-  }
+src/App.jsx-2779-
+src/App.jsx-2780-  return (
+src/App.jsx-2781-    <article className="announcement-row">
+src/App.jsx:2782:<EmployeeAvatar
+src/App.jsx-2783-  employeeId={announcement.author_id}
+src/App.jsx-2784-  name="Company team"
+src/App.jsx-2785-/>
+src/App.jsx-2786-
+src/App.jsx-2787-      <div style={{ flex: 1 }}>
+src/App.jsx-2788-        {editing ? (
+src/App.jsx-2789-          <form className="form-stack" onSubmit={save}>
+src/App.jsx-2790-            <label className="field">
+--
+src/App.jsx-2876-function ActivityFeedView({ records, onOpen }) {
+src/App.jsx-2877-  return (
+src/App.jsx-2878-    <>
+src/App.jsx-2879-      <PageHeading eyebrow="WORKSPACE ACTIVITY" title="Company activity" description="A shared, database-recorded history of employee, task, time, schedule, leave, announcement, and payslip changes." />
+src/App.jsx-2880-      <Card className="activity-feed-card"title="Recent activity"subtitle={`${records.length} recent events`}>
+src/App.jsx-2881-        {records.length ? (
+src/App.jsx-2882-          <div className="suite-record-list">
+src/App.jsx-2883-            {records.map(record => <article className="suite-record-row" key={record.id}>
+src/App.jsx:2884:              {record.metadata?.actor_id ? (<EmployeeAvatar employeeId={record.metadata.actor_id} />) : (<span className="suite-record-icon"><Bell size={16} /></span>)}
+src/App.jsx-2885-              <div className="suite-record-copy"><strong>{record.title}</strong><p>{record.description}</p><small>{record.metadata?.source_table?.replaceAll("_", " ") || "Workspace"} · {new Date(record.created_at).toLocaleString()}</small></div>
+src/App.jsx-2886-              {record.metadata?.source_id &&
+src/App.jsx-2887-  record.metadata?.operation !== "DELETE" && (
+src/App.jsx-2888-    <button
+src/App.jsx-2889-      className="outline-button activity-open-button"
+src/App.jsx-2890-      onClick={() => onOpen(record)}
+src/App.jsx-2891-    >
+src/App.jsx-2892-      <ArrowRight size={14} />
+--
+src/components/AdminBans.jsx-1-import {
+src/components/AdminBans.jsx-2-  createElement as h,
+src/components/AdminBans.jsx-3-  useEffect,
+src/components/AdminBans.jsx-4-  useRef,
+src/components/AdminBans.jsx-5-  useState,
+src/components/AdminBans.jsx-6-} from "react";
+src/components/AdminBans.jsx-7-import { Ban, ArrowLeft } from "lucide-react";
+src/components/AdminBans.jsx-8-
+src/components/AdminBans.jsx:9:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/AdminBans.jsx-10-import { accessRequest } from "../lib/employeeAccess.js";
+src/components/AdminBans.jsx-11-
+src/components/AdminBans.jsx-12-import "./admin-roles.css";
+src/components/AdminBans.jsx-13-import "./employee-access.css";
+src/components/AdminBans.jsx-14-
+src/components/AdminBans.jsx-15-export default function AdminBans({
+src/components/AdminBans.jsx-16-  userId,
+src/components/AdminBans.jsx-17-  onBack,
+--
+src/components/AdminBans.jsx-283-        "article",
+src/components/AdminBans.jsx-284-        {
+src/components/AdminBans.jsx-285-          className: "ar-person ab-person",
+src/components/AdminBans.jsx-286-          key: person.id,
+src/components/AdminBans.jsx-287-        },
+src/components/AdminBans.jsx-288-        h(
+src/components/AdminBans.jsx-289-          "span",
+src/components/AdminBans.jsx-290-          { className: "ar-avatar" },
+src/components/AdminBans.jsx:291: h(EmployeeAvatar, {
+src/components/AdminBans.jsx-292-  employeeId: person.id,
+src/components/AdminBans.jsx-293-  banned: person.is_banned,
+src/components/AdminBans.jsx-294-})
+src/components/AdminBans.jsx-295-        ),
+src/components/AdminBans.jsx-296-        h(
+src/components/AdminBans.jsx-297-          "div",
+src/components/AdminBans.jsx-298-          { className: "ar-person-copy" },
+src/components/AdminBans.jsx-299-          h("strong", null, person.display_name),
+--
+src/components/AdminRoles.jsx-8-
+src/components/AdminRoles.jsx-9-import {
+src/components/AdminRoles.jsx-10-  ShieldCheck,
+src/components/AdminRoles.jsx-11-  Search,
+src/components/AdminRoles.jsx-12-  RefreshCw,
+src/components/AdminRoles.jsx-13-} from "lucide-react";
+src/components/AdminRoles.jsx-14-
+src/components/AdminRoles.jsx-15-import { supabase } from "../lib/supabase.js";
+src/components/AdminRoles.jsx:16:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/AdminRoles.jsx-17-import "./admin-roles.css";
+src/components/AdminRoles.jsx-18-
+src/components/AdminRoles.jsx-19-const roles = {
+src/components/AdminRoles.jsx-20-  employee: "Employee",
+src/components/AdminRoles.jsx-21-  manager: "Manager",
+src/components/AdminRoles.jsx-22-  admin: "Admin",
+src/components/AdminRoles.jsx-23-};
+src/components/AdminRoles.jsx-24-
+--
+src/components/AdminRoles.jsx-109-
+src/components/AdminRoles.jsx-110-  return h(
+src/components/AdminRoles.jsx-111-    "article",
+src/components/AdminRoles.jsx-112-    { className: "ar-person" },
+src/components/AdminRoles.jsx-113-
+src/components/AdminRoles.jsx-114-    h(
+src/components/AdminRoles.jsx-115-      "span",
+src/components/AdminRoles.jsx-116-      { className: "ar-avatar" },
+src/components/AdminRoles.jsx:117:      h(EmployeeAvatar, {
+src/components/AdminRoles.jsx-118-        employeeId: person.id,
+src/components/AdminRoles.jsx-119-      }),
+src/components/AdminRoles.jsx-120-    ),
+src/components/AdminRoles.jsx-121-
+src/components/AdminRoles.jsx-122-    h(
+src/components/AdminRoles.jsx-123-      "div",
+src/components/AdminRoles.jsx-124-      { className: "ar-person-copy" },
+src/components/AdminRoles.jsx-125-
+--
+src/components/AttendanceAvailabilityChart.jsx-106-        data: auth,
+src/components/AttendanceAvailabilityChart.jsx-107-        error: problem
+src/components/AttendanceAvailabilityChart.jsx-108-      } = await supabase.auth.getSession();
+src/components/AttendanceAvailabilityChart.jsx-109-
+src/components/AttendanceAvailabilityChart.jsx-110-      if (problem) throw problem;
+src/components/AttendanceAvailabilityChart.jsx-111-
+src/components/AttendanceAvailabilityChart.jsx-112-      if (auth.session?.user.id !== viewerId) {
+src/components/AttendanceAvailabilityChart.jsx-113-        throw new Error(
+src/components/AttendanceAvailabilityChart.jsx:114:          "Account changed. Reopen the employee report."
+src/components/AttendanceAvailabilityChart.jsx-115-        );
+src/components/AttendanceAvailabilityChart.jsx-116-      }
+src/components/AttendanceAvailabilityChart.jsx-117-
+src/components/AttendanceAvailabilityChart.jsx-118-      const a = new Date(from).toISOString();
+src/components/AttendanceAvailabilityChart.jsx-119-      const b = new Date(to).toISOString();
+src/components/AttendanceAvailabilityChart.jsx-120-
+src/components/AttendanceAvailabilityChart.jsx-121-      const day = t =>
+src/components/AttendanceAvailabilityChart.jsx-122-        new Date(t + 7200000).toISOString().slice(0, 10);
+--
+src/components/BenefitAllowances.jsx-1-import EmployeeSelect from "./EmployeeSelect.jsx";
+src/components/BenefitAllowances.jsx-2-import { useEffect, useRef, useState } from "react";
+src/components/BenefitAllowances.jsx-3-import { Wallet, RefreshCw } from "lucide-react";
+src/components/BenefitAllowances.jsx-4-import { supabase } from "../lib/supabase.js";
+src/components/BenefitAllowances.jsx:5:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/BenefitAllowances.jsx-6-
+src/components/BenefitAllowances.jsx-7-const money = cents =>
+src/components/BenefitAllowances.jsx-8-  new Intl.NumberFormat("en-ZA", {
+src/components/BenefitAllowances.jsx-9-    style: "currency",
+src/components/BenefitAllowances.jsx-10-    currency: "ZAR",
+src/components/BenefitAllowances.jsx-11-  }).format(Number(cents) / 100);
+src/components/BenefitAllowances.jsx-12-
+src/components/BenefitAllowances.jsx-13-const available = row =>
+--
+src/components/BenefitAllowances.jsx-352-
+src/components/BenefitAllowances.jsx-353-          return (
+src/components/BenefitAllowances.jsx-354-            <article
+src/components/BenefitAllowances.jsx-355-              className="bf-panel bf-allowance-card"
+src/components/BenefitAllowances.jsx-356-              key={row.id}
+src/components/BenefitAllowances.jsx-357-            >
+src/components/BenefitAllowances.jsx-358-              {isManager && (
+src/components/BenefitAllowances.jsx-359-                <div className="bf-person">
+src/components/BenefitAllowances.jsx:360:                  <EmployeeAvatar
+src/components/BenefitAllowances.jsx-361-                    employeeId={row.employee_id}
+src/components/BenefitAllowances.jsx-362-                    interactive={false}
+src/components/BenefitAllowances.jsx-363-                  />
+src/components/BenefitAllowances.jsx-364-                  <strong>{name(row.employee_id)}</strong>
+src/components/BenefitAllowances.jsx-365-                </div>
+src/components/BenefitAllowances.jsx-366-              )}
+src/components/BenefitAllowances.jsx-367-
+src/components/BenefitAllowances.jsx-368-              <h4>{row.benefit_title}</h4>
+--
+src/components/BenefitsWorkspace.jsx-1-import { useEffect, useRef, useState } from "react";
+src/components/BenefitsWorkspace.jsx-2-import { Gift, RefreshCw, ArrowUpRight } from "lucide-react";
+src/components/BenefitsWorkspace.jsx-3-import { supabase } from "../lib/supabase.js";
+src/components/BenefitsWorkspace.jsx-4-import { safeExternalUrl } from "../lib/reporting.js";
+src/components/BenefitsWorkspace.jsx:5:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/BenefitsWorkspace.jsx-6-import "./benefits-workspace.css";
+src/components/BenefitsWorkspace.jsx-7-import BenefitAllowances from "./BenefitAllowances.jsx";
+src/components/BenefitsWorkspace.jsx-8-
+src/components/BenefitsWorkspace.jsx-9-const categories = {
+src/components/BenefitsWorkspace.jsx-10-  health: "Health",
+src/components/BenefitsWorkspace.jsx-11-  learning: "Learning",
+src/components/BenefitsWorkspace.jsx-12-  wellbeing: "Wellbeing",
+src/components/BenefitsWorkspace.jsx-13-  retirement: "Retirement",
+--
+src/components/BenefitsWorkspace.jsx-609-              </p>
+src/components/BenefitsWorkspace.jsx-610-            </div>
+src/components/BenefitsWorkspace.jsx-611-          )}
+src/components/BenefitsWorkspace.jsx-612-
+src/components/BenefitsWorkspace.jsx-613-          {requests.map(request => (
+src/components/BenefitsWorkspace.jsx-614-            <article className="bf-panel bf-request" key={request.id}>
+src/components/BenefitsWorkspace.jsx-615-              <header>
+src/components/BenefitsWorkspace.jsx-616-                <div className="bf-person">
+src/components/BenefitsWorkspace.jsx:617:                  <EmployeeAvatar
+src/components/BenefitsWorkspace.jsx-618-                    employeeId={request.employee_id}
+src/components/BenefitsWorkspace.jsx-619-                    interactive={false}
+src/components/BenefitsWorkspace.jsx-620-                  />
+src/components/BenefitsWorkspace.jsx-621-                  <div>
+src/components/BenefitsWorkspace.jsx-622-                    <strong>{person(request.employee_id)}</strong>
+src/components/BenefitsWorkspace.jsx-623-                    <small>{date(request.created_at)}</small>
+src/components/BenefitsWorkspace.jsx-624-                  </div>
+src/components/BenefitsWorkspace.jsx-625-                </div>
+--
+src/components/CalmWorkspace.jsx-1-import { useEffect, useRef, useState } from "react";
+src/components/CalmWorkspace.jsx-2-import {
+src/components/CalmWorkspace.jsx-3-  ArrowRight,
+src/components/CalmWorkspace.jsx-4-  Check,
+src/components/CalmWorkspace.jsx-5-  CheckCheck,
+src/components/CalmWorkspace.jsx-6-  ChevronDown,
+src/components/CalmWorkspace.jsx-7-  FileText,
+src/components/CalmWorkspace.jsx-8-} from "lucide-react";
+src/components/CalmWorkspace.jsx:9:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/CalmWorkspace.jsx-10-
+src/components/CalmWorkspace.jsx-11-const statuses = {
+src/components/CalmWorkspace.jsx-12-  todo: "To do",
+src/components/CalmWorkspace.jsx-13-  in_progress: "In progress",
+src/components/CalmWorkspace.jsx-14-  done: "Completed",
+src/components/CalmWorkspace.jsx-15-};
+src/components/CalmWorkspace.jsx-16-
+src/components/CalmWorkspace.jsx-17-function partsFor(now, options) {
+--
+src/components/CalmWorkspace.jsx-243-      </div>
+src/components/CalmWorkspace.jsx-244-
+src/components/CalmWorkspace.jsx-245-      {open && (
+src/components/CalmWorkspace.jsx-246-        <div className="calm-task-detail">
+src/components/CalmWorkspace.jsx-247-          {task.description && <p>{task.description}</p>}
+src/components/CalmWorkspace.jsx-248-
+src/components/CalmWorkspace.jsx-249-          {employee && (
+src/components/CalmWorkspace.jsx-250-            <div className="calm-task-person">
+src/components/CalmWorkspace.jsx:251:              <EmployeeAvatar
+src/components/CalmWorkspace.jsx-252-                employeeId={employee.id}
+src/components/CalmWorkspace.jsx-253-                interactive={false}
+src/components/CalmWorkspace.jsx-254-              />
+src/components/CalmWorkspace.jsx-255-              <span>{employee.display_name}</span>
+src/components/CalmWorkspace.jsx-256-            </div>
+src/components/CalmWorkspace.jsx-257-          )}
+src/components/CalmWorkspace.jsx-258-
+src/components/CalmWorkspace.jsx-259-          <small>
+--
+src/components/ChatSharing.jsx-6-  ImagePlus,
+src/components/ChatSharing.jsx-7-  Paperclip,
+src/components/ChatSharing.jsx-8-  Plus,
+src/components/ChatSharing.jsx-9-  RefreshCw,
+src/components/ChatSharing.jsx-10-  Trash2,
+src/components/ChatSharing.jsx-11-  X,
+src/components/ChatSharing.jsx-12-} from "lucide-react";
+src/components/ChatSharing.jsx-13-
+src/components/ChatSharing.jsx:14:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/ChatSharing.jsx-15-import { MentionText } from "./ChatTools.jsx";
+src/components/ChatSharing.jsx-16-import { supabase } from "../lib/supabase.js";
+src/components/ChatSharing.jsx-17-import { chatCall, chatId } from "../lib/companyChat.js";
+src/components/ChatSharing.jsx-18-import {
+src/components/ChatSharing.jsx-19-  checkChatMedia,
+src/components/ChatSharing.jsx-20-  mediaAccept,
+src/components/ChatSharing.jsx-21-  mediaBucket,
+src/components/ChatSharing.jsx-22-  splitChatLinks,
+--
+src/components/ChatSharing.jsx-772-                            onChange={event =>
+src/components/ChatSharing.jsx-773-                              setAudience(previous =>
+src/components/ChatSharing.jsx-774-                                event.target.checked
+src/components/ChatSharing.jsx-775-                                  ? [...previous, person.id]
+src/components/ChatSharing.jsx-776-                                  : previous.filter(id => id !== person.id)
+src/components/ChatSharing.jsx-777-                              )
+src/components/ChatSharing.jsx-778-                            }
+src/components/ChatSharing.jsx-779-                          />
+src/components/ChatSharing.jsx:780:                          <EmployeeAvatar
+src/components/ChatSharing.jsx-781-                            employeeId={person.id}
+src/components/ChatSharing.jsx-782-                            interactive={false}
+src/components/ChatSharing.jsx-783-                          />
+src/components/ChatSharing.jsx-784-                          <span>{person.display_name}</span>
+src/components/ChatSharing.jsx-785-                        </label>
+src/components/ChatSharing.jsx-786-                      ))}
+src/components/ChatSharing.jsx-787-                  </div>
+src/components/ChatSharing.jsx-788-                )}
+--
+src/components/ChatSharing.jsx-810-                    Cancel
+src/components/ChatSharing.jsx-811-                  </button>
+src/components/ChatSharing.jsx-812-                </div>
+src/components/ChatSharing.jsx-813-              </fieldset>
+src/components/ChatSharing.jsx-814-            </form>
+src/components/ChatSharing.jsx-815-          ) : post ? (
+src/components/ChatSharing.jsx-816-            <>
+src/components/ChatSharing.jsx-817-              <div className="td-status-person">
+src/components/ChatSharing.jsx:818:                <EmployeeAvatar
+src/components/ChatSharing.jsx-819-                  employeeId={post.employee_id}
+src/components/ChatSharing.jsx-820-                  interactive={false}
+src/components/ChatSharing.jsx-821-                />
+src/components/ChatSharing.jsx-822-                <div>
+src/components/ChatSharing.jsx-823-                  <strong>
+src/components/ChatSharing.jsx-824-                    {post.employee_id === userId
+src/components/ChatSharing.jsx-825-                      ? "My status"
+src/components/ChatSharing.jsx-826-                      : name(post.employee_id)}
+--
+src/components/ChatSharing.jsx-1005-                      onClick={() => {
+src/components/ChatSharing.jsx-1006-                        setError("");
+src/components/ChatSharing.jsx-1007-                        setSelected(
+src/components/ChatSharing.jsx-1008-                          (updates.find(row => !row.viewed) || updates[0]).id
+src/components/ChatSharing.jsx-1009-                        );
+src/components/ChatSharing.jsx-1010-                      }}
+src/components/ChatSharing.jsx-1011-                    >
+src/components/ChatSharing.jsx-1012-                      <span className="td-status-ring">
+src/components/ChatSharing.jsx:1013:                        <EmployeeAvatar
+src/components/ChatSharing.jsx-1014-                          employeeId={id}
+src/components/ChatSharing.jsx-1015-                          interactive={false}
+src/components/ChatSharing.jsx-1016-                        />
+src/components/ChatSharing.jsx-1017-                      </span>
+src/components/ChatSharing.jsx-1018-
+src/components/ChatSharing.jsx-1019-                      <span>
+src/components/ChatSharing.jsx-1020-                        <strong>
+src/components/ChatSharing.jsx-1021-                          {id === userId ? "My status" : name(id)}
+--
+src/components/ChatSignals.jsx-5-} from "react";
+src/components/ChatSignals.jsx-6-import {
+src/components/ChatSignals.jsx-7-  Check,
+src/components/ChatSignals.jsx-8-  CheckCheck,
+src/components/ChatSignals.jsx-9-  Clock3,
+src/components/ChatSignals.jsx-10-  X,
+src/components/ChatSignals.jsx-11-} from "lucide-react";
+src/components/ChatSignals.jsx-12-
+src/components/ChatSignals.jsx:13:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/ChatSignals.jsx-14-import { messageStatus } from "../lib/companyChat.js";
+src/components/ChatSignals.jsx-15-import {
+src/components/ChatSignals.jsx-16-  useOnlineEmployees,
+src/components/ChatSignals.jsx-17-} from "../lib/chatPresence.js";
+src/components/ChatSignals.jsx-18-
+src/components/ChatSignals.jsx-19-import "./chat-signals.css";
+src/components/ChatSignals.jsx-20-
+src/components/ChatSignals.jsx-21-const Signals = createContext({
+--
+src/components/ChatSignals.jsx-75-
+src/components/ChatSignals.jsx-76-  return (
+src/components/ChatSignals.jsx-77-    <span
+src/components/ChatSignals.jsx-78-      className="td-chat-person-avatar"
+src/components/ChatSignals.jsx-79-      style={{
+src/components/ChatSignals.jsx-80-        "--td-presence-size": `${size}px`,
+src/components/ChatSignals.jsx-81-      }}
+src/components/ChatSignals.jsx-82-    >
+src/components/ChatSignals.jsx:83:      <EmployeeAvatar
+src/components/ChatSignals.jsx-84-        {...props}
+src/components/ChatSignals.jsx-85-        employeeId={employeeId}
+src/components/ChatSignals.jsx-86-        size={size}
+src/components/ChatSignals.jsx-87-      />
+src/components/ChatSignals.jsx-88-
+src/components/ChatSignals.jsx-89-      <span
+src/components/ChatSignals.jsx-90-        className={`td-chat-presence-dot is-${state}`}
+src/components/ChatSignals.jsx-91-        role="img"
+--
+src/components/CompanyNoticeBell.jsx-1-import { NoticeSenderRole } from "./EmployeeSelect.jsx";
+src/components/CompanyNoticeBell.jsx-2-
+src/components/CompanyNoticeBell.jsx-3-import { Bell } from "lucide-react";
+src/components/CompanyNoticeBell.jsx-4-
+src/components/CompanyNoticeBell.jsx:5:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/CompanyNoticeBell.jsx-6-
+src/components/CompanyNoticeBell.jsx-7-import useNoticeReadState
+src/components/CompanyNoticeBell.jsx-8-  from "../lib/useNoticeReadState.js";
+src/components/CompanyNoticeBell.jsx-9-
+src/components/CompanyNoticeBell.jsx-10-import "../notice-chat-visibility.css";
+src/components/CompanyNoticeBell.jsx-11-
+src/components/CompanyNoticeBell.jsx-12-export default function CompanyNoticeBell({
+src/components/CompanyNoticeBell.jsx-13-
+--
+src/components/CompanyNoticeBell.jsx-93-
+src/components/CompanyNoticeBell.jsx-94-          previews.map(notice=>(
+src/components/CompanyNoticeBell.jsx-95-
+src/components/CompanyNoticeBell.jsx-96-            <div
+src/components/CompanyNoticeBell.jsx-97-              key={notice.id}
+src/components/CompanyNoticeBell.jsx-98-              className="td-notice-hover-row"
+src/components/CompanyNoticeBell.jsx-99-            >
+src/components/CompanyNoticeBell.jsx-100-
+src/components/CompanyNoticeBell.jsx:101:              <EmployeeAvatar
+src/components/CompanyNoticeBell.jsx-102-                employeeId={notice.author_id}
+src/components/CompanyNoticeBell.jsx-103-                name={
+src/components/CompanyNoticeBell.jsx-104-                  notice.author?.display_name ||
+src/components/CompanyNoticeBell.jsx-105-                  "Company team"
+src/components/CompanyNoticeBell.jsx-106-                }
+src/components/CompanyNoticeBell.jsx-107-                interactive={false}
+src/components/CompanyNoticeBell.jsx-108-              />
+src/components/CompanyNoticeBell.jsx-109-
+--
+src/components/DocsWiki.jsx-8-  LoaderCircle,
+src/components/DocsWiki.jsx-9-  LockKeyhole,
+src/components/DocsWiki.jsx-10-  Plus,
+src/components/DocsWiki.jsx-11-  Search,
+src/components/DocsWiki.jsx-12-  Trash2,
+src/components/DocsWiki.jsx-13-  X,
+src/components/DocsWiki.jsx-14-} from "lucide-react";
+src/components/DocsWiki.jsx-15-
+src/components/DocsWiki.jsx:16:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/DocsWiki.jsx-17-import RecordInteraction from "./RecordInteraction.jsx";
+src/components/DocsWiki.jsx-18-import { safeExternalUrl } from "../lib/reporting.js";
+src/components/DocsWiki.jsx-19-import WikiArticleTools from "./WikiArticleTools.jsx";
+src/components/DocsWiki.jsx-20-import useKnowledgeSearch from "../lib/useKnowledgeSearch.js";
+src/components/DocsWiki.jsx-21-import WikiReviewPanel from "./WikiReviewPanel.jsx";
+src/components/DocsWiki.jsx-22-import WikiReviewSummary, {
+src/components/DocsWiki.jsx-23-  useWikiReviewSummaries,
+src/components/DocsWiki.jsx-24-} from "./WikiReviewSummary.jsx";
+--
+src/components/DocsWiki.jsx-563-          <div className="ld-paper">
+src/components/DocsWiki.jsx-564-            <span className="ld-eyebrow">
+src/components/DocsWiki.jsx-565-              KNOWLEDGE ARTICLE
+src/components/DocsWiki.jsx-566-            </span>
+src/components/DocsWiki.jsx-567-
+src/components/DocsWiki.jsx-568-            <h2>{selected.title}</h2>
+src/components/DocsWiki.jsx-569-
+src/components/DocsWiki.jsx-570-            <div className="ld-byline">
+src/components/DocsWiki.jsx:571:              <EmployeeAvatar
+src/components/DocsWiki.jsx-572-                employeeId={selected.created_by}
+src/components/DocsWiki.jsx-573-                name={author(selected.created_by)}
+src/components/DocsWiki.jsx-574-              />
+src/components/DocsWiki.jsx-575-
+src/components/DocsWiki.jsx-576-              <span>
+src/components/DocsWiki.jsx-577-                {author(selected.created_by)}
+src/components/DocsWiki.jsx-578-                <small>
+src/components/DocsWiki.jsx-579-                  Updated{" "}
+--
+src/components/EmployeeAvatar.jsx-3-  createContext,
+src/components/EmployeeAvatar.jsx-4-  useContext,
+src/components/EmployeeAvatar.jsx-5-  useMemo,
+src/components/EmployeeAvatar.jsx-6-} from "react";
+src/components/EmployeeAvatar.jsx-7-import { Ban } from "lucide-react";
+src/components/EmployeeAvatar.jsx-8-
+src/components/EmployeeAvatar.jsx-9-import BaseAvatar, {
+src/components/EmployeeAvatar.jsx-10-  EmployeeProfilesProvider as BaseProvider,
+src/components/EmployeeAvatar.jsx:11:} from "./EmployeeAvatarBase.jsx";
+src/components/EmployeeAvatar.jsx-12-
+src/components/EmployeeAvatar.jsx:13:export * from "./EmployeeAvatarBase.jsx";
+src/components/EmployeeAvatar.jsx-14-
+src/components/EmployeeAvatar.jsx-15-import "./employee-access.css";
+src/components/EmployeeAvatar.jsx-16-
+src/components/EmployeeAvatar.jsx-17-const BannedEmployees = createContext(new Map());
+src/components/EmployeeAvatar.jsx-18-
+src/components/EmployeeAvatar.jsx-19-export function EmployeeProfilesProvider({
+src/components/EmployeeAvatar.jsx-20-  employees = [],
+src/components/EmployeeAvatar.jsx-21-  children,
+--
+src/components/EmployeeAvatar.jsx-31-
+src/components/EmployeeAvatar.jsx-32-  return h(
+src/components/EmployeeAvatar.jsx-33-    BannedEmployees.Provider,
+src/components/EmployeeAvatar.jsx-34-    { value: flags },
+src/components/EmployeeAvatar.jsx-35-    h(BaseProvider, { ...props, employees }, children)
+src/components/EmployeeAvatar.jsx-36-  );
+src/components/EmployeeAvatar.jsx-37-}
+src/components/EmployeeAvatar.jsx-38-
+src/components/EmployeeAvatar.jsx:39:export default function EmployeeAvatar({ banned, ...props }) {
+src/components/EmployeeAvatar.jsx-40-  const flags = useContext(BannedEmployees);
+src/components/EmployeeAvatar.jsx-41-
+src/components/EmployeeAvatar.jsx-42-  const blocked = typeof banned === "boolean"
+src/components/EmployeeAvatar.jsx-43-    ? banned
+src/components/EmployeeAvatar.jsx-44-    : flags.get(props.employeeId) === true;
+src/components/EmployeeAvatar.jsx-45-
+src/components/EmployeeAvatar.jsx-46-  if (!blocked) return h(BaseAvatar, props);
+src/components/EmployeeAvatar.jsx-47-
+--
+src/components/EmployeeAvatarBase.jsx-1-import {
+src/components/EmployeeAvatarBase.jsx-2-  createContext, useContext, useEffect,
+src/components/EmployeeAvatarBase.jsx-3-  useMemo, useRef, useState
+src/components/EmployeeAvatarBase.jsx-4-} from "react";
+src/components/EmployeeAvatarBase.jsx-5-import { createPortal } from "react-dom";
+src/components/EmployeeAvatarBase.jsx-6-import { X } from "lucide-react";
+src/components/EmployeeAvatarBase.jsx-7-import { supabase } from "../lib/supabase.js";
+src/components/EmployeeAvatarBase.jsx:8:import EmployeeReport from "./EmployeeReport.jsx";
+src/components/EmployeeAvatarBase.jsx-9-import EmployeeWorkGraph from "./EmployeeWorkGraph.jsx";
+src/components/EmployeeAvatarBase.jsx-10-
+src/components/EmployeeAvatarBase.jsx-11-const ProfilesContext = createContext(null);
+src/components/EmployeeAvatarBase.jsx-12-
+src/components/EmployeeAvatarBase.jsx-13-export function useEmployeeDirectory() {
+src/components/EmployeeAvatarBase.jsx-14-
+src/components/EmployeeAvatarBase.jsx-15-  return useContext(ProfilesContext)?.byId;
+src/components/EmployeeAvatarBase.jsx-16-
+--
+src/components/EmployeeAvatarBase.jsx-179-          onClose={() => setSelection(null)}
+src/components/EmployeeAvatarBase.jsx-180-        />,
+src/components/EmployeeAvatarBase.jsx-181-        document.body
+src/components/EmployeeAvatarBase.jsx-182-      )}
+src/components/EmployeeAvatarBase.jsx-183-    </ProfilesContext.Provider>
+src/components/EmployeeAvatarBase.jsx-184-  );
+src/components/EmployeeAvatarBase.jsx-185-}
+src/components/EmployeeAvatarBase.jsx-186-
+src/components/EmployeeAvatarBase.jsx:187:export default function EmployeeAvatar({
+src/components/EmployeeAvatarBase.jsx-188-  employeeId, name, interactive = true
+src/components/EmployeeAvatarBase.jsx-189-}) {
+src/components/EmployeeAvatarBase.jsx-190-  const context = useContext(ProfilesContext);
+src/components/EmployeeAvatarBase.jsx-191-  const employee = context?.byId.get(employeeId);
+src/components/EmployeeAvatarBase.jsx-192-  const label = employee?.display_name || name || "Employee";
+src/components/EmployeeAvatarBase.jsx-193-  const src = context?.photos[employeeId] || "";
+src/components/EmployeeAvatarBase.jsx-194-  const [failed, setFailed] = useState("");
+src/components/EmployeeAvatarBase.jsx-195-
+--
+src/components/EmployeeAvatarBase.jsx-247-  useEffect(() => {
+src/components/EmployeeAvatarBase.jsx-248-    if (!isAdmin) setShowReport(false);
+src/components/EmployeeAvatarBase.jsx-249-  }, [isAdmin]);
+src/components/EmployeeAvatarBase.jsx-250-
+src/components/EmployeeAvatarBase.jsx-251-  function backToPhoto() {
+src/components/EmployeeAvatarBase.jsx-252-    setShowReport(false);
+src/components/EmployeeAvatarBase.jsx-253-    window.requestAnimationFrame(() => {
+src/components/EmployeeAvatarBase.jsx-254-      dialog.current
+src/components/EmployeeAvatarBase.jsx:255:        ?.querySelector(".employee-report-launch")
+src/components/EmployeeAvatarBase.jsx-256-        ?.focus();
+src/components/EmployeeAvatarBase.jsx-257-    });
+src/components/EmployeeAvatarBase.jsx-258-  }
+src/components/EmployeeAvatarBase.jsx-259-
+src/components/EmployeeAvatarBase.jsx-260-  return (
+src/components/EmployeeAvatarBase.jsx-261-    <dialog
+src/components/EmployeeAvatarBase.jsx-262-      ref={dialog}
+src/components/EmployeeAvatarBase.jsx:263:      className={`employee-photo-dialog${reportOpen ? " employee-report-dialog" : ""}`}
+src/components/EmployeeAvatarBase.jsx:264:      aria-label={`${employee.display_name}'s ${reportOpen ? "employee report" : "profile photo"}`}
+src/components/EmployeeAvatarBase.jsx-265-      onCancel={event => {
+src/components/EmployeeAvatarBase.jsx-266-        event.preventDefault();
+src/components/EmployeeAvatarBase.jsx-267-        onClose();
+src/components/EmployeeAvatarBase.jsx-268-      }}
+src/components/EmployeeAvatarBase.jsx-269-      onClick={event => {
+src/components/EmployeeAvatarBase.jsx-270-        if (event.target === dialog.current) onClose();
+src/components/EmployeeAvatarBase.jsx-271-      }}
+src/components/EmployeeAvatarBase.jsx-272-    >
+--
+src/components/EmployeeAvatarBase.jsx-278-          aria-label="Close employee profile"
+src/components/EmployeeAvatarBase.jsx-279-          onClick={onClose}
+src/components/EmployeeAvatarBase.jsx-280-        >
+src/components/EmployeeAvatarBase.jsx-281-          <X size={20} />
+src/components/EmployeeAvatarBase.jsx-282-        </button>
+src/components/EmployeeAvatarBase.jsx-283-      </header>
+src/components/EmployeeAvatarBase.jsx-284-
+src/components/EmployeeAvatarBase.jsx-285-      {reportOpen ? (
+src/components/EmployeeAvatarBase.jsx:286:        <EmployeeReport
+src/components/EmployeeAvatarBase.jsx-287-          employee={employee}
+src/components/EmployeeAvatarBase.jsx-288-          viewerId={viewerId}
+src/components/EmployeeAvatarBase.jsx-289-          employees={employees}
+src/components/EmployeeAvatarBase.jsx-290-          onBack={backToPhoto}
+src/components/EmployeeAvatarBase.jsx-291-        />
+src/components/EmployeeAvatarBase.jsx-292-      ) : (
+src/components/EmployeeAvatarBase.jsx-293-        <>
+src/components/EmployeeAvatarBase.jsx-294-          {src && failed !== src ? (
+--
+src/components/EmployeeAvatarBase.jsx-311-
+src/components/EmployeeAvatarBase.jsx-312-          <footer className="employee-photo-footer">
+src/components/EmployeeAvatarBase.jsx-313-            <strong>{employee.display_name}</strong>
+src/components/EmployeeAvatarBase.jsx-314-            <span>{employee.job_title || "Employee"}</span>
+src/components/EmployeeAvatarBase.jsx-315-
+src/components/EmployeeAvatarBase.jsx-316-            {isAdmin && (
+src/components/EmployeeAvatarBase.jsx-317-              <button
+src/components/EmployeeAvatarBase.jsx-318-                type="button"
+src/components/EmployeeAvatarBase.jsx:319:                className="employee-report-launch"
+src/components/EmployeeAvatarBase.jsx-320-                onClick={() => setShowReport(true)}
+src/components/EmployeeAvatarBase.jsx-321-              >
+src/components/EmployeeAvatarBase.jsx:322:                EMPLOYEE REPORT
+src/components/EmployeeAvatarBase.jsx-323-              </button>
+src/components/EmployeeAvatarBase.jsx-324-            )}
+src/components/EmployeeAvatarBase.jsx-325-          </footer>
+src/components/EmployeeAvatarBase.jsx-326-          {isManager && (<EmployeeWorkGraph employeeId={employee.id}viewerId={viewerId}/>
+src/components/EmployeeAvatarBase.jsx-327-   )}
+src/components/EmployeeAvatarBase.jsx-328-        </>
+src/components/EmployeeAvatarBase.jsx-329-      )}
+src/components/EmployeeAvatarBase.jsx-330-    </dialog>
+--
+src/components/EmployeeReport.jsx-103-    }
+src/components/EmployeeReport.jsx-104-  }
+src/components/EmployeeReport.jsx-105-
+src/components/EmployeeReport.jsx-106-  return String(value);
+src/components/EmployeeReport.jsx-107-}
+src/components/EmployeeReport.jsx-108-
+src/components/EmployeeReport.jsx-109-function Fields({ values, people }) {
+src/components/EmployeeReport.jsx-110-  return (
+src/components/EmployeeReport.jsx:111:    <dl className="employee-report-fields">
+src/components/EmployeeReport.jsx-112-      {Object.entries(values)
+src/components/EmployeeReport.jsx-113-        .filter(([key]) => key !== "photo_path")
+src/components/EmployeeReport.jsx-114-        .map(([key, value]) => (
+src/components/EmployeeReport.jsx:115:          <div className="employee-report-field" key={key}>
+src/components/EmployeeReport.jsx-116-            <dt>{labels[key] || humanize(key)}</dt>
+src/components/EmployeeReport.jsx-117-            <dd>{displayValue(key, value, people)}</dd>
+src/components/EmployeeReport.jsx-118-          </div>
+src/components/EmployeeReport.jsx-119-        ))}
+src/components/EmployeeReport.jsx-120-    </dl>
+src/components/EmployeeReport.jsx-121-  );
+src/components/EmployeeReport.jsx-122-}
+src/components/EmployeeReport.jsx-123-
+src/components/EmployeeReport.jsx:124:export default function EmployeeReport({
+src/components/EmployeeReport.jsx-125-  employee,
+src/components/EmployeeReport.jsx-126-  viewerId,
+src/components/EmployeeReport.jsx-127-  employees = [],
+src/components/EmployeeReport.jsx-128-  onBack
+src/components/EmployeeReport.jsx-129-}) {
+src/components/EmployeeReport.jsx-130-  const [section, setSection] = useState("profile");
+src/components/EmployeeReport.jsx-131-  const [page, setPage] = useState(0);
+src/components/EmployeeReport.jsx-132-  const [refresh, setRefresh] = useState(0);
+--
+src/components/EmployeeReport.jsx-175-        const { data: auth, error: authError } =
+src/components/EmployeeReport.jsx-176-          await supabase.auth.getSession();
+src/components/EmployeeReport.jsx-177-
+src/components/EmployeeReport.jsx-178-        if (!live || controller.signal.aborted) return;
+src/components/EmployeeReport.jsx-179-        if (authError) throw authError;
+src/components/EmployeeReport.jsx-180-
+src/components/EmployeeReport.jsx-181-        if (!viewerId || auth.session?.user.id !== viewerId) {
+src/components/EmployeeReport.jsx-182-          throw new Error(
+src/components/EmployeeReport.jsx:183:            "Your account changed. Reopen the employee report."
+src/components/EmployeeReport.jsx-184-          );
+src/components/EmployeeReport.jsx-185-        }
+src/components/EmployeeReport.jsx-186-
+src/components/EmployeeReport.jsx-187-        const { data, error: reportError } = await supabase
+src/components/EmployeeReport.jsx-188-          .rpc("get_employee_report", {
+src/components/EmployeeReport.jsx-189-            p_employee_id: employee.id,
+src/components/EmployeeReport.jsx-190-            p_section: section,
+src/components/EmployeeReport.jsx-191-            p_page: page
+--
+src/components/EmployeeReport.jsx-205-            "The report response was invalid. Press Retry."
+src/components/EmployeeReport.jsx-206-          );
+src/components/EmployeeReport.jsx-207-        }
+src/components/EmployeeReport.jsx-208-
+src/components/EmployeeReport.jsx-209-        setResult({ key, data });
+src/components/EmployeeReport.jsx-210-      } catch (problem) {
+src/components/EmployeeReport.jsx-211-        if (live && !controller.signal.aborted) {
+src/components/EmployeeReport.jsx-212-          setError(
+src/components/EmployeeReport.jsx:213:            problem.message || "Could not load the employee report."
+src/components/EmployeeReport.jsx-214-          );
+src/components/EmployeeReport.jsx-215-        }
+src/components/EmployeeReport.jsx-216-      } finally {
+src/components/EmployeeReport.jsx-217-        window.clearTimeout(timer);
+src/components/EmployeeReport.jsx-218-
+src/components/EmployeeReport.jsx-219-        if (live && !controller.signal.aborted) {
+src/components/EmployeeReport.jsx-220-          setBusy(false);
+src/components/EmployeeReport.jsx-221-        }
+--
+src/components/EmployeeReport.jsx-227-    return () => {
+src/components/EmployeeReport.jsx-228-      live = false;
+src/components/EmployeeReport.jsx-229-      window.clearTimeout(timer);
+src/components/EmployeeReport.jsx-230-      controller.abort();
+src/components/EmployeeReport.jsx-231-    };
+src/components/EmployeeReport.jsx-232-  }, [key]);
+src/components/EmployeeReport.jsx-233-
+src/components/EmployeeReport.jsx-234-  return (
+src/components/EmployeeReport.jsx:235:    <section className="employee-report">
+src/components/EmployeeReport.jsx:236:      <div className="employee-report-actions">
+src/components/EmployeeReport.jsx-237-        <button type="button" onClick={onBack}>
+src/components/EmployeeReport.jsx-238-          <ArrowLeft size={16} /> Back to photo
+src/components/EmployeeReport.jsx-239-        </button>
+src/components/EmployeeReport.jsx-240-
+src/components/EmployeeReport.jsx-241-        <button
+src/components/EmployeeReport.jsx-242-          type="button"
+src/components/EmployeeReport.jsx-243-          disabled={busy}
+src/components/EmployeeReport.jsx-244-          onClick={() => setRefresh(value => value + 1)}
+src/components/EmployeeReport.jsx-245-        >
+src/components/EmployeeReport.jsx-246-          <RefreshCw size={16} /> Refresh
+src/components/EmployeeReport.jsx-247-        </button>
+src/components/EmployeeReport.jsx-248-      </div>
+src/components/EmployeeReport.jsx-249-
+src/components/EmployeeReport.jsx:250:      <p className="employee-report-eyebrow">
+src/components/EmployeeReport.jsx-251-        ADMINISTRATION · CONFIDENTIAL
+src/components/EmployeeReport.jsx-252-      </p>
+src/components/EmployeeReport.jsx-253-
+src/components/EmployeeReport.jsx:254:      <h2 ref={title} tabIndex={-1}>Employee report</h2>
+src/components/EmployeeReport.jsx-255-
+src/components/EmployeeReport.jsx:256:      <label className="employee-report-select">
+src/components/EmployeeReport.jsx-257-        <span>Report section</span>
+src/components/EmployeeReport.jsx-258-        <select
+src/components/EmployeeReport.jsx-259-          value={section}
+src/components/EmployeeReport.jsx-260-          disabled={busy}
+src/components/EmployeeReport.jsx-261-          onChange={event => {
+src/components/EmployeeReport.jsx-262-            setSection(event.target.value);
+src/components/EmployeeReport.jsx-263-            setPage(0);
+src/components/EmployeeReport.jsx-264-          }}
+--
+src/components/EmployeeReport.jsx-271-{section === "attendance" && (
+src/components/EmployeeReport.jsx-272-  <EmployeeWorkGraph
+src/components/EmployeeReport.jsx-273-    employeeId={employee.id}
+src/components/EmployeeReport.jsx-274-    viewerId={viewerId}
+src/components/EmployeeReport.jsx-275-  />
+src/components/EmployeeReport.jsx-276-)}
+src/components/EmployeeReport.jsx-277-
+src/components/EmployeeReport.jsx-278-      {busy && (
+src/components/EmployeeReport.jsx:279:        <p className="employee-report-loading" role="status">
+src/components/EmployeeReport.jsx-280-          <LoaderCircle className="spin" size={17} />
+src/components/EmployeeReport.jsx-281-          Loading employee records…
+src/components/EmployeeReport.jsx-282-        </p>
+src/components/EmployeeReport.jsx-283-      )}
+src/components/EmployeeReport.jsx-284-
+src/components/EmployeeReport.jsx-285-      {error && (
+src/components/EmployeeReport.jsx:286:        <div className="employee-report-error" role="alert">
+src/components/EmployeeReport.jsx-287-          <p>{error}</p>
+src/components/EmployeeReport.jsx-288-          <button
+src/components/EmployeeReport.jsx-289-            type="button"
+src/components/EmployeeReport.jsx-290-            onClick={() => setRefresh(value => value + 1)}
+src/components/EmployeeReport.jsx-291-          >
+src/components/EmployeeReport.jsx-292-            Retry
+src/components/EmployeeReport.jsx-293-          </button>
+src/components/EmployeeReport.jsx-294-        </div>
+src/components/EmployeeReport.jsx-295-      )}
+src/components/EmployeeReport.jsx-296-
+src/components/EmployeeReport.jsx-297-      {!busy && !error && report && (
+src/components/EmployeeReport.jsx-298-        section === "profile" ? (
+src/components/EmployeeReport.jsx-299-          <Fields values={report.employee} people={people} />
+src/components/EmployeeReport.jsx-300-        ) : (
+src/components/EmployeeReport.jsx-301-          <>
+src/components/EmployeeReport.jsx:302:            <p className="employee-report-count">
+src/components/EmployeeReport.jsx-303-              {sectionName} · {report.total} records related to this employee
+src/components/EmployeeReport.jsx-304-            </p>
+src/components/EmployeeReport.jsx-305-
+src/components/EmployeeReport.jsx-306-            {!report.records.length && (
+src/components/EmployeeReport.jsx:307:              <p className="employee-report-empty">
+src/components/EmployeeReport.jsx-308-                No records on this page.
+src/components/EmployeeReport.jsx-309-              </p>
+src/components/EmployeeReport.jsx-310-            )}
+src/components/EmployeeReport.jsx-311-
+src/components/EmployeeReport.jsx:312:            <div className="employee-report-records">
+src/components/EmployeeReport.jsx-313-              {report.records.map(record => (
+src/components/EmployeeReport.jsx-314-                <article
+src/components/EmployeeReport.jsx:315:                  className="employee-report-record"
+src/components/EmployeeReport.jsx-316-                  key={record.id}
+src/components/EmployeeReport.jsx-317-                >
+src/components/EmployeeReport.jsx:318:                  <div className="employee-report-record-heading">
+src/components/EmployeeReport.jsx-319-                    <strong>
+src/components/EmployeeReport.jsx-320-                      {record.title ||
+src/components/EmployeeReport.jsx-321-                        record.record_title ||
+src/components/EmployeeReport.jsx-322-                        humanize(
+src/components/EmployeeReport.jsx-323-                          record.leave_type ||
+src/components/EmployeeReport.jsx-324-                          record.kind ||
+src/components/EmployeeReport.jsx-325-                          sectionName
+src/components/EmployeeReport.jsx-326-                        )}
+src/components/EmployeeReport.jsx-327-                    </strong>
+src/components/EmployeeReport.jsx-328-
+src/components/EmployeeReport.jsx-329-                    {record.status && (
+src/components/EmployeeReport.jsx:330:                      <span className="employee-report-status">
+src/components/EmployeeReport.jsx-331-                        {humanize(record.status)}
+src/components/EmployeeReport.jsx-332-                      </span>
+src/components/EmployeeReport.jsx-333-                    )}
+src/components/EmployeeReport.jsx-334-                  </div>
+src/components/EmployeeReport.jsx-335-
+src/components/EmployeeReport.jsx-336-                  <small>
+src/components/EmployeeReport.jsx-337-                    {displayValue(
+src/components/EmployeeReport.jsx-338-                      "date",
+--
+src/components/EmployeeReport.jsx-343-                      people
+src/components/EmployeeReport.jsx-344-                    )}
+src/components/EmployeeReport.jsx-345-                  </small>
+src/components/EmployeeReport.jsx-346-
+src/components/EmployeeReport.jsx-347-                  {(record.description ||
+src/components/EmployeeReport.jsx-348-                    record.body ||
+src/components/EmployeeReport.jsx-349-                    record.note ||
+src/components/EmployeeReport.jsx-350-                    record.reason) && (
+src/components/EmployeeReport.jsx:351:                    <p className="employee-report-preview">
+src/components/EmployeeReport.jsx-352-                      {record.description ||
+src/components/EmployeeReport.jsx-353-                        record.body ||
+src/components/EmployeeReport.jsx-354-                        record.note ||
+src/components/EmployeeReport.jsx-355-                        record.reason}
+src/components/EmployeeReport.jsx-356-                    </p>
+src/components/EmployeeReport.jsx-357-                  )}
+src/components/EmployeeReport.jsx-358-
+src/components/EmployeeReport.jsx-359-                  <details>
+src/components/EmployeeReport.jsx-360-                    <summary>Full record</summary>
+src/components/EmployeeReport.jsx-361-                    <Fields values={record} people={people} />
+src/components/EmployeeReport.jsx-362-                  </details>
+src/components/EmployeeReport.jsx-363-                </article>
+src/components/EmployeeReport.jsx-364-              ))}
+src/components/EmployeeReport.jsx-365-            </div>
+src/components/EmployeeReport.jsx-366-
+src/components/EmployeeReport.jsx:367:            <div className="employee-report-pagination">
+src/components/EmployeeReport.jsx-368-              <button
+src/components/EmployeeReport.jsx-369-                type="button"
+src/components/EmployeeReport.jsx-370-                disabled={page === 0}
+src/components/EmployeeReport.jsx-371-                onClick={() => setPage(value => value - 1)}
+src/components/EmployeeReport.jsx-372-              >
+src/components/EmployeeReport.jsx-373-                Previous
+src/components/EmployeeReport.jsx-374-              </button>
+src/components/EmployeeReport.jsx-375-
+--
+src/components/EmployeeReport.jsx-387-                Next
+src/components/EmployeeReport.jsx-388-              </button>
+src/components/EmployeeReport.jsx-389-            </div>
+src/components/EmployeeReport.jsx-390-          </>
+src/components/EmployeeReport.jsx-391-        )
+src/components/EmployeeReport.jsx-392-      )}
+src/components/EmployeeReport.jsx-393-
+src/components/EmployeeReport.jsx-394-      {!busy && !error && report && (
+src/components/EmployeeReport.jsx:395:        <p className="employee-report-updated">
+src/components/EmployeeReport.jsx-396-          Updated {displayValue("date", report.generated_at, people)}
+src/components/EmployeeReport.jsx-397-        </p>
+src/components/EmployeeReport.jsx-398-      )}
+src/components/EmployeeReport.jsx-399-    </section>
+src/components/EmployeeReport.jsx-400-  );
+src/components/EmployeeReport.jsx-401-}
+--
+src/components/EmployeeSelect.jsx-14-import {
+src/components/EmployeeSelect.jsx-15-  Search,
+src/components/EmployeeSelect.jsx-16-  Check,
+src/components/EmployeeSelect.jsx-17-  ChevronDown,
+src/components/EmployeeSelect.jsx-18-  UserRound,
+src/components/EmployeeSelect.jsx-19-  X
+src/components/EmployeeSelect.jsx-20-} from "lucide-react";
+src/components/EmployeeSelect.jsx-21-
+src/components/EmployeeSelect.jsx:22:import EmployeeAvatar, {
+src/components/EmployeeSelect.jsx-23-  useEmployeeDirectory
+src/components/EmployeeSelect.jsx:24:} from "./EmployeeAvatar.jsx";
+src/components/EmployeeSelect.jsx-25-
+src/components/EmployeeSelect.jsx-26-export function employeeRoleLabel(role) {
+src/components/EmployeeSelect.jsx-27-
+src/components/EmployeeSelect.jsx-28-  const roles = {
+src/components/EmployeeSelect.jsx-29-
+src/components/EmployeeSelect.jsx-30-    admin:"Administrator",
+src/components/EmployeeSelect.jsx-31-
+src/components/EmployeeSelect.jsx-32-    manager:"Manager",
+--
+src/components/EmployeeSelect.jsx-515-        </span>
+src/components/EmployeeSelect.jsx-516-
+src/components/EmployeeSelect.jsx-517-      );
+src/components/EmployeeSelect.jsx-518-
+src/components/EmployeeSelect.jsx-519-    }
+src/components/EmployeeSelect.jsx-520-
+src/components/EmployeeSelect.jsx-521-    return (
+src/components/EmployeeSelect.jsx-522-
+src/components/EmployeeSelect.jsx:523:      <EmployeeAvatar
+src/components/EmployeeSelect.jsx-524-
+src/components/EmployeeSelect.jsx-525-        employeeId={choice.employeeId}
+src/components/EmployeeSelect.jsx-526-
+src/components/EmployeeSelect.jsx-527-        name={choice.label}
+src/components/EmployeeSelect.jsx-528-
+src/components/EmployeeSelect.jsx-529-        interactive={false}
+src/components/EmployeeSelect.jsx-530-
+src/components/EmployeeSelect.jsx-531-      />
+--
+src/components/InternalChat.jsx-30-  Send,
+src/components/InternalChat.jsx-31-  ShieldCheck,
+src/components/InternalChat.jsx-32-  Smile,
+src/components/InternalChat.jsx-33-  Trash2,
+src/components/InternalChat.jsx-34-  X,
+src/components/InternalChat.jsx-35-} from "lucide-react";
+src/components/InternalChat.jsx-36-
+src/components/InternalChat.jsx-37-import {
+src/components/InternalChat.jsx:38:  ChatAvatar as EmployeeAvatar,
+src/components/InternalChat.jsx-39-  ChatSignalsProvider,
+src/components/InternalChat.jsx-40-  ChatPreviewTicks,
+src/components/InternalChat.jsx-41-} from "./ChatSignals.jsx";
+src/components/InternalChat.jsx-42-import ChatTools, {
+src/components/InternalChat.jsx-43-  MentionText,
+src/components/InternalChat.jsx-44-  useChatTools,
+src/components/InternalChat.jsx-45-} from "./ChatTools.jsx";
+src/components/InternalChat.jsx-46-import ChatRoomSettings, {
+--
+src/components/InternalChat.jsx-801-          )}
+src/components/InternalChat.jsx-802-
+src/components/InternalChat.jsx-803-          {tab === "people"
+src/components/InternalChat.jsx-804-            ? contacts.map(person => (
+src/components/InternalChat.jsx-805-                <article
+src/components/InternalChat.jsx-806-                  className="td-chat-contact"
+src/components/InternalChat.jsx-807-                  key={person.id}
+src/components/InternalChat.jsx-808-                >
+src/components/InternalChat.jsx:809:                  <EmployeeAvatar
+src/components/InternalChat.jsx-810-                    employeeId={person.id}
+src/components/InternalChat.jsx-811-                    name={person.display_name}
+src/components/InternalChat.jsx-812-                  />
+src/components/InternalChat.jsx-813-
+src/components/InternalChat.jsx-814-                  <button
+src/components/InternalChat.jsx-815-                    type="button"
+src/components/InternalChat.jsx-816-                    className="td-chat-contact-main"
+src/components/InternalChat.jsx-817-                    disabled={opening}
+--
+src/components/InternalChat.jsx-856-                    className={`td-chat-contact${
+src/components/InternalChat.jsx-857-                      selected === item.room_id
+src/components/InternalChat.jsx-858-                        ? " is-active"
+src/components/InternalChat.jsx-859-                        : ""
+src/components/InternalChat.jsx-860-                    }`}
+src/components/InternalChat.jsx-861-                    key={item.room_id}
+src/components/InternalChat.jsx-862-                  >
+src/components/InternalChat.jsx-863-                    {other ? (
+src/components/InternalChat.jsx:864:                      <EmployeeAvatar
+src/components/InternalChat.jsx-865-                        employeeId={other}
+src/components/InternalChat.jsx-866-                        name={
+src/components/InternalChat.jsx-867-                          people.get(other)
+src/components/InternalChat.jsx-868-                            ?.display_name
+src/components/InternalChat.jsx-869-                        }
+src/components/InternalChat.jsx-870-                      />
+src/components/InternalChat.jsx-871-                    ) : (
+src/components/InternalChat.jsx-872-                      <ChatGroupIcon room={item} />
+--
+src/components/InternalChat.jsx-1015-      </header>
+src/components/InternalChat.jsx-1016-
+src/components/InternalChat.jsx-1017-          <div className="td-chat-feed">
+src/components/InternalChat.jsx-1018-            {legacy.map(message => (
+src/components/InternalChat.jsx-1019-              <article
+src/components/InternalChat.jsx-1020-                className="td-chat-message"
+src/components/InternalChat.jsx-1021-                key={message.id}
+src/components/InternalChat.jsx-1022-              >
+src/components/InternalChat.jsx:1023:                <EmployeeAvatar
+src/components/InternalChat.jsx-1024-                  employeeId={message.sender_id}
+src/components/InternalChat.jsx-1025-                />
+src/components/InternalChat.jsx-1026-                <div className="td-chat-bubble">
+src/components/InternalChat.jsx-1027-                  <strong>
+src/components/InternalChat.jsx-1028-                    {people.get(message.sender_id)
+src/components/InternalChat.jsx-1029-                      ?.display_name ||
+src/components/InternalChat.jsx-1030-                      "Former employee"}
+src/components/InternalChat.jsx-1031-                  </strong>
+--
+src/components/InternalChat.jsx-1409-          className="td-chat-icon td-chat-back"
+src/components/InternalChat.jsx-1410-          aria-label="Back to chats"
+src/components/InternalChat.jsx-1411-          onClick={onBack}
+src/components/InternalChat.jsx-1412-        >
+src/components/InternalChat.jsx-1413-          <ArrowLeft size={19} />
+src/components/InternalChat.jsx-1414-        </button>
+src/components/InternalChat.jsx-1415-
+src/components/InternalChat.jsx-1416-        {other ? (
+src/components/InternalChat.jsx:1417:          <EmployeeAvatar
+src/components/InternalChat.jsx-1418-            employeeId={other}
+src/components/InternalChat.jsx-1419-            name={people.get(other)?.display_name}
+src/components/InternalChat.jsx-1420-          />
+src/components/InternalChat.jsx-1421-        ) : (
+src/components/InternalChat.jsx-1422-          <ChatGroupIcon room={room} />
+src/components/InternalChat.jsx-1423-        )}
+src/components/InternalChat.jsx-1424-
+src/components/InternalChat.jsx-1425-<button
+--
+src/components/InternalChat.jsx-1713-      : undefined
+src/components/InternalChat.jsx-1714-  }
+src/components/InternalChat.jsx-1715-  className={`td-chat-message${
+src/components/InternalChat.jsx-1716-    mine ? " is-mine" : ""
+src/components/InternalChat.jsx-1717-  }`}
+src/components/InternalChat.jsx-1718-  data-chat-message={message.id}
+src/components/InternalChat.jsx-1719->
+src/components/InternalChat.jsx-1720-                    {!mine && (
+src/components/InternalChat.jsx:1721:                      <EmployeeAvatar
+src/components/InternalChat.jsx-1722-                        employeeId={message.sender_id}
+src/components/InternalChat.jsx-1723-                        name={author}
+src/components/InternalChat.jsx-1724-                      />
+src/components/InternalChat.jsx-1725-                    )}
+src/components/InternalChat.jsx-1726-
+src/components/InternalChat.jsx-1727-                    <div
+src/components/InternalChat.jsx-1728-                      className={`td-chat-bubble${
+src/components/InternalChat.jsx-1729-                        message.deleted_at
+--
+src/components/InternalChat.jsx-2201-                    search.toLowerCase(),
+src/components/InternalChat.jsx-2202-                  ),
+src/components/InternalChat.jsx-2203-            )
+src/components/InternalChat.jsx-2204-            .map(person => (
+src/components/InternalChat.jsx-2205-              <div
+src/components/InternalChat.jsx-2206-                className="td-chat-member"
+src/components/InternalChat.jsx-2207-                key={person.id}
+src/components/InternalChat.jsx-2208-              >
+src/components/InternalChat.jsx:2209:                <EmployeeAvatar
+src/components/InternalChat.jsx-2210-                  employeeId={person.id}
+src/components/InternalChat.jsx-2211-                  name={person.display_name}
+src/components/InternalChat.jsx-2212-                />
+src/components/InternalChat.jsx-2213-
+src/components/InternalChat.jsx-2214-                <label>
+src/components/InternalChat.jsx-2215-                  <strong>
+src/components/InternalChat.jsx-2216-                    {person.display_name}
+src/components/InternalChat.jsx-2217-                  </strong>
+--
+src/components/InternalChat.jsx-2409-</p>
+src/components/InternalChat.jsx-2410-
+src/components/InternalChat.jsx-2411-          <div className="td-chat-member-list">
+src/components/InternalChat.jsx-2412-            {room.member_ids.map(id => (
+src/components/InternalChat.jsx-2413-              <div
+src/components/InternalChat.jsx-2414-                className="td-chat-member"
+src/components/InternalChat.jsx-2415-                key={id}
+src/components/InternalChat.jsx-2416-              >
+src/components/InternalChat.jsx:2417:                <EmployeeAvatar
+src/components/InternalChat.jsx-2418-                  employeeId={id}
+src/components/InternalChat.jsx-2419-                  name={
+src/components/InternalChat.jsx-2420-                    people.get(id)?.display_name
+src/components/InternalChat.jsx-2421-                  }
+src/components/InternalChat.jsx-2422-                />
+src/components/InternalChat.jsx-2423-                <div>
+src/components/InternalChat.jsx-2424-                  <strong>
+src/components/InternalChat.jsx-2425-                    {people.get(id)
+--
+src/components/InternalChat.jsx-2465-              </p>
+src/components/InternalChat.jsx-2466-
+src/components/InternalChat.jsx-2467-              <div className="td-chat-member-list">
+src/components/InternalChat.jsx-2468-                {receipts.map(row => (
+src/components/InternalChat.jsx-2469-                  <div
+src/components/InternalChat.jsx-2470-                    className="td-chat-member"
+src/components/InternalChat.jsx-2471-                    key={row.employee_id}
+src/components/InternalChat.jsx-2472-                  >
+src/components/InternalChat.jsx:2473:                    <EmployeeAvatar
+src/components/InternalChat.jsx-2474-                      employeeId={row.employee_id}
+src/components/InternalChat.jsx-2475-                      name={
+src/components/InternalChat.jsx-2476-                        people.get(
+src/components/InternalChat.jsx-2477-                          row.employee_id,
+src/components/InternalChat.jsx-2478-                        )?.display_name
+src/components/InternalChat.jsx-2479-                      }
+src/components/InternalChat.jsx-2480-                    />
+src/components/InternalChat.jsx-2481-
+--
+src/components/InternalDeveloperPlatform.jsx-1-import IdpSelfService from "./IdpSelfService.jsx";
+src/components/InternalDeveloperPlatform.jsx-2-import { useId, useRef, useState } from "react";
+src/components/InternalDeveloperPlatform.jsx-3-import {
+src/components/InternalDeveloperPlatform.jsx-4-  Check, ChevronDown, ExternalLink, Layers3, Search,
+src/components/InternalDeveloperPlatform.jsx-5-  Server, Terminal, Trash2, UserRound,
+src/components/InternalDeveloperPlatform.jsx-6-} from "lucide-react";
+src/components/InternalDeveloperPlatform.jsx:7:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/InternalDeveloperPlatform.jsx-8-import "./internal-developer-platform.css";
+src/components/InternalDeveloperPlatform.jsx-9-import DeveloperToolHeading from "./DeveloperToolHeading.jsx";
+src/components/InternalDeveloperPlatform.jsx-10-import RecordInteraction from "./RecordInteraction.jsx";
+src/components/InternalDeveloperPlatform.jsx-11-import { safeExternalUrl } from "../lib/reporting.js";
+src/components/InternalDeveloperPlatform.jsx-12-import StagingPreview from "./StagingPreview.jsx";
+src/components/InternalDeveloperPlatform.jsx-13-import DeveloperCatalog from "./DeveloperCatalog.jsx";
+src/components/InternalDeveloperPlatform.jsx-14-
+src/components/InternalDeveloperPlatform.jsx-15-const types = ["Service", "Environment request", "Scaffolding template"];
+--
+src/components/InternalDeveloperPlatform.jsx-90-        className="td-idp-owner-trigger"
+src/components/InternalDeveloperPlatform.jsx-91-        disabled={disabled}
+src/components/InternalDeveloperPlatform.jsx-92-        aria-label={`Assigned owner: ${owner?.display_name || (ownerId ? "Previous owner" : "Unassigned")}`}
+src/components/InternalDeveloperPlatform.jsx-93-        aria-expanded={open}
+src/components/InternalDeveloperPlatform.jsx-94-        aria-controls={panelId}
+src/components/InternalDeveloperPlatform.jsx-95-        onClick={() => { setOpen(!open); setQuery(""); }}
+src/components/InternalDeveloperPlatform.jsx-96-      >
+src/components/InternalDeveloperPlatform.jsx-97-        {owner ? (
+src/components/InternalDeveloperPlatform.jsx:98:          <EmployeeAvatar employeeId={owner.id} name={owner.display_name} interactive={false} />
+src/components/InternalDeveloperPlatform.jsx-99-        ) : (
+src/components/InternalDeveloperPlatform.jsx-100-          <UserRound size={20} aria-hidden="true" />
+src/components/InternalDeveloperPlatform.jsx-101-        )}
+src/components/InternalDeveloperPlatform.jsx-102-        <span>{owner?.display_name || (ownerId ? "Previous owner" : "Choose an employee")}</span>
+src/components/InternalDeveloperPlatform.jsx-103-        <ChevronDown size={17} aria-hidden="true" />
+src/components/InternalDeveloperPlatform.jsx-104-      </button>
+src/components/InternalDeveloperPlatform.jsx-105-
+src/components/InternalDeveloperPlatform.jsx-106-      {open && (
+--
+src/components/InternalDeveloperPlatform.jsx-122-              <UserRound size={20} aria-hidden="true" />
+src/components/InternalDeveloperPlatform.jsx-123-              <span>Unassigned</span>
+src/components/InternalDeveloperPlatform.jsx-124-              {!ownerId && <Check size={17} aria-hidden="true" />}
+src/components/InternalDeveloperPlatform.jsx-125-            </button>
+src/components/InternalDeveloperPlatform.jsx-126-
+src/components/InternalDeveloperPlatform.jsx-127-            {choices.map(person => (
+src/components/InternalDeveloperPlatform.jsx-128-              <button key={person.id} type="button" className="td-idp-option"
+src/components/InternalDeveloperPlatform.jsx-129-                aria-pressed={ownerId === person.id} onClick={() => choose(person.id)}>
+src/components/InternalDeveloperPlatform.jsx:130:                <EmployeeAvatar
+src/components/InternalDeveloperPlatform.jsx-131-                  employeeId={person.id}
+src/components/InternalDeveloperPlatform.jsx-132-                  name={person.display_name}
+src/components/InternalDeveloperPlatform.jsx-133-                  interactive={false}
+src/components/InternalDeveloperPlatform.jsx-134-                />
+src/components/InternalDeveloperPlatform.jsx-135-                <span>
+src/components/InternalDeveloperPlatform.jsx-136-                  <strong>{person.display_name}</strong>
+src/components/InternalDeveloperPlatform.jsx-137-                  {person.job_title && <small>{person.job_title}</small>}
+src/components/InternalDeveloperPlatform.jsx-138-                </span>
+--
+src/components/InternalDeveloperPlatform.jsx-373-                    {statuses[row.status] || row.status}
+src/components/InternalDeveloperPlatform.jsx-374-                    </span>
+src/components/InternalDeveloperPlatform.jsx-375-                   </div>
+src/components/InternalDeveloperPlatform.jsx-376-                    {detail?.environment && <p>Environment: {detail.environment}</p>}
+src/components/InternalDeveloperPlatform.jsx-377-                    {detail?.reference && <p>{detail.reference}</p>}
+src/components/InternalDeveloperPlatform.jsx-378-                    {row.metadata?.field_value && <p>{row.metadata.field_value}</p>}
+src/components/InternalDeveloperPlatform.jsx-379-                    <div className="td-idp-saved-owner">
+src/components/InternalDeveloperPlatform.jsx-380-                      {detail?.owner_id && (
+src/components/InternalDeveloperPlatform.jsx:381:                        <EmployeeAvatar
+src/components/InternalDeveloperPlatform.jsx-382-                          employeeId={detail.owner_id}
+src/components/InternalDeveloperPlatform.jsx-383-                          name={owners.get(detail.owner_id)}
+src/components/InternalDeveloperPlatform.jsx-384-                          interactive={false}
+src/components/InternalDeveloperPlatform.jsx-385-                        />
+src/components/InternalDeveloperPlatform.jsx-386-                      )}
+src/components/InternalDeveloperPlatform.jsx-387-                      <small>
+src/components/InternalDeveloperPlatform.jsx-388-                        {owners.get(detail?.owner_id) ||
+src/components/InternalDeveloperPlatform.jsx-389-                          (detail?.owner_id ? "Previous owner" : "Unassigned")}
+--
+src/components/NotificationCenter.jsx-5-import {
+src/components/NotificationCenter.jsx-6-  Bell,
+src/components/NotificationCenter.jsx-7-  ChevronDown,
+src/components/NotificationCenter.jsx-8-  Pencil,
+src/components/NotificationCenter.jsx-9-  Trash2,
+src/components/NotificationCenter.jsx-10-  Check
+src/components/NotificationCenter.jsx-11-} from "lucide-react";
+src/components/NotificationCenter.jsx-12-
+src/components/NotificationCenter.jsx:13:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/NotificationCenter.jsx-14-
+src/components/NotificationCenter.jsx-15-import useNoticeReadState
+src/components/NotificationCenter.jsx-16-  from "../lib/useNoticeReadState.js";
+src/components/NotificationCenter.jsx-17-
+src/components/NotificationCenter.jsx-18-function noticeDate(value) {
+src/components/NotificationCenter.jsx-19-
+src/components/NotificationCenter.jsx-20-  const date = new Date(value);
+src/components/NotificationCenter.jsx-21-
+--
+src/components/NotificationCenter.jsx-342-              }
+src/components/NotificationCenter.jsx-343-
+src/components/NotificationCenter.jsx-344-            >
+src/components/NotificationCenter.jsx-345-
+src/components/NotificationCenter.jsx-346-              <div className="td-notification-row">
+src/components/NotificationCenter.jsx-347-
+src/components/NotificationCenter.jsx-348-                <div className="td-notification-avatar">
+src/components/NotificationCenter.jsx-349-
+src/components/NotificationCenter.jsx:350:                  <EmployeeAvatar
+src/components/NotificationCenter.jsx-351-
+src/components/NotificationCenter.jsx-352-                    employeeId={notice.author_id}
+src/components/NotificationCenter.jsx-353-
+src/components/NotificationCenter.jsx-354-                    name={
+src/components/NotificationCenter.jsx-355-                      notice.author?.display_name||
+src/components/NotificationCenter.jsx-356-                      "Company team"
+src/components/NotificationCenter.jsx-357-                    }
+src/components/NotificationCenter.jsx-358-
+--
+src/components/OnboardingActions.jsx-1-import { useState } from "react";
+src/components/OnboardingActions.jsx-2-import { ArrowRight, LifeBuoy } from "lucide-react";
+src/components/OnboardingActions.jsx:3:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/OnboardingActions.jsx-4-import { supabase } from "../lib/supabase.js";
+src/components/OnboardingActions.jsx-5-
+src/components/OnboardingActions.jsx-6-const businessDate = () => {
+src/components/OnboardingActions.jsx-7-  const parts = new Intl.DateTimeFormat("en", {
+src/components/OnboardingActions.jsx-8-    timeZone: "Africa/Johannesburg",
+src/components/OnboardingActions.jsx-9-    year: "numeric",
+src/components/OnboardingActions.jsx-10-    month: "2-digit",
+src/components/OnboardingActions.jsx-11-    day: "2-digit",
+--
+src/components/OnboardingActions.jsx-205-            {(expanded ? visible : visible.slice(0, 6)).map(row => (
+src/components/OnboardingActions.jsx-206-              <button
+src/components/OnboardingActions.jsx-207-                type="button"
+src/components/OnboardingActions.jsx-208-                className="ob-journey-button"
+src/components/OnboardingActions.jsx-209-                key={row.plan.id}
+src/components/OnboardingActions.jsx-210-                aria-pressed={row.plan.id === plan?.id}
+src/components/OnboardingActions.jsx-211-                onClick={() => onSelect(row.plan.id)}
+src/components/OnboardingActions.jsx-212-              >
+src/components/OnboardingActions.jsx:213:                <EmployeeAvatar
+src/components/OnboardingActions.jsx-214-                  employeeId={row.plan.employee_id}
+src/components/OnboardingActions.jsx-215-                  size={36}
+src/components/OnboardingActions.jsx-216-                />
+src/components/OnboardingActions.jsx-217-
+src/components/OnboardingActions.jsx-218-                <span>
+src/components/OnboardingActions.jsx-219-                  <strong>{name(row.plan.employee_id)}</strong>
+src/components/OnboardingActions.jsx-220-                  <small>
+src/components/OnboardingActions.jsx-221-                    {row.done}/{row.total} tasks ·{" "}
+--
+src/components/OnboardingWorkspace.jsx-2-import { useEffect, useRef, useState } from "react";
+src/components/OnboardingWorkspace.jsx-3-import {
+src/components/OnboardingWorkspace.jsx-4-  ArrowUpRight,
+src/components/OnboardingWorkspace.jsx-5-  CheckCircle2,
+src/components/OnboardingWorkspace.jsx-6-  RefreshCw,
+src/components/OnboardingWorkspace.jsx-7-  UserPlus,
+src/components/OnboardingWorkspace.jsx-8-} from "lucide-react";
+src/components/OnboardingWorkspace.jsx-9-import { supabase } from "../lib/supabase.js";
+src/components/OnboardingWorkspace.jsx:10:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/OnboardingWorkspace.jsx-11-import "./onboarding-workspace.css";
+src/components/OnboardingWorkspace.jsx-12-import OnboardingActions from "./OnboardingActions.jsx";
+src/components/OnboardingWorkspace.jsx-13-
+src/components/OnboardingWorkspace.jsx-14-const stages = {
+src/components/OnboardingWorkspace.jsx-15-  prepare: "Before day one",
+src/components/OnboardingWorkspace.jsx-16-  day1: "Day one",
+src/components/OnboardingWorkspace.jsx-17-  week1: "First week",
+src/components/OnboardingWorkspace.jsx-18-  month1: "First month",
+--
+src/components/OnboardingWorkspace.jsx-677-      setShowArchived(false);
+src/components/OnboardingWorkspace.jsx-678-    }}
+src/components/OnboardingWorkspace.jsx-679-    onRefresh={refresh}
+src/components/OnboardingWorkspace.jsx-680-  />
+src/components/OnboardingWorkspace.jsx-681-)}
+src/components/OnboardingWorkspace.jsx-682-      {plan && (
+src/components/OnboardingWorkspace.jsx-683-        <>
+src/components/OnboardingWorkspace.jsx-684-          <div className="ob-panel ob-person">
+src/components/OnboardingWorkspace.jsx:685:            <EmployeeAvatar
+src/components/OnboardingWorkspace.jsx-686-              employeeId={plan.employee_id}
+src/components/OnboardingWorkspace.jsx-687-              size={52}
+src/components/OnboardingWorkspace.jsx-688-            />
+src/components/OnboardingWorkspace.jsx-689-
+src/components/OnboardingWorkspace.jsx-690-            <div>
+src/components/OnboardingWorkspace.jsx-691-              <p className="ob-eyebrow">
+src/components/OnboardingWorkspace.jsx-692-                {plan.archived
+src/components/OnboardingWorkspace.jsx-693-                  ? "ARCHIVED JOURNEY"
+--
+src/components/PerformanceReviews.jsx-1-import EmployeeSelect from "./EmployeeSelect.jsx";
+src/components/PerformanceReviews.jsx-2-import { useEffect, useRef, useState } from "react";
+src/components/PerformanceReviews.jsx-3-import { ClipboardCheck, Plus, RefreshCw } from "lucide-react";
+src/components/PerformanceReviews.jsx-4-import { supabase } from "../lib/supabase.js";
+src/components/PerformanceReviews.jsx:5:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/PerformanceReviews.jsx-6-import "./performance-reviews.css";
+src/components/PerformanceReviews.jsx-7-
+src/components/PerformanceReviews.jsx-8-const questions = {
+src/components/PerformanceReviews.jsx-9-  self: {
+src/components/PerformanceReviews.jsx-10-    achievements: "What did you deliver? Include specific examples.",
+src/components/PerformanceReviews.jsx-11-    challenges: "What challenges affected your work?",
+src/components/PerformanceReviews.jsx-12-    support: "What support or learning would help you?",
+src/components/PerformanceReviews.jsx-13-    goals: "What should your next priorities be?",
+--
+src/components/PerformanceReviews.jsx-582-                <label>
+src/components/PerformanceReviews.jsx-583-                  Feedback due
+src/components/PerformanceReviews.jsx-584-                  <input name="due" type="date" required />
+src/components/PerformanceReviews.jsx-585-                </label>
+src/components/PerformanceReviews.jsx-586-              </div>
+src/components/PerformanceReviews.jsx-587-
+src/components/PerformanceReviews.jsx-588-              {employeeChoice && (
+src/components/PerformanceReviews.jsx-589-                <div className="pr-person">
+src/components/PerformanceReviews.jsx:590:                  <EmployeeAvatar
+src/components/PerformanceReviews.jsx-591-                    employeeId={employeeChoice}
+src/components/PerformanceReviews.jsx-592-                    interactive={false}
+src/components/PerformanceReviews.jsx-593-                  />
+src/components/PerformanceReviews.jsx-594-                  <span>{name(employeeChoice)}</span>
+src/components/PerformanceReviews.jsx-595-                </div>
+src/components/PerformanceReviews.jsx-596-              )}
+src/components/PerformanceReviews.jsx-597-
+src/components/PerformanceReviews.jsx-598-              <div className="pr-actions">
+--
+src/components/PerformanceReviews.jsx-684-          {review && (
+src/components/PerformanceReviews.jsx-685-            <section
+src/components/PerformanceReviews.jsx-686-              className="pr-detail"
+src/components/PerformanceReviews.jsx-687-              aria-label="Selected review"
+src/components/PerformanceReviews.jsx-688-            >
+src/components/PerformanceReviews.jsx-689-              <section className="pr-panel">
+src/components/PerformanceReviews.jsx-690-                <div className="pr-toolbar">
+src/components/PerformanceReviews.jsx-691-                  <div className="pr-person">
+src/components/PerformanceReviews.jsx:692:                    <EmployeeAvatar
+src/components/PerformanceReviews.jsx-693-                      employeeId={review.employee_id}
+src/components/PerformanceReviews.jsx-694-                      interactive={false}
+src/components/PerformanceReviews.jsx-695-                    />
+src/components/PerformanceReviews.jsx-696-                    <div>
+src/components/PerformanceReviews.jsx-697-                      <h3>{name(review.employee_id)}</h3>
+src/components/PerformanceReviews.jsx-698-                      <small>
+src/components/PerformanceReviews.jsx-699-                        Reviewer: {name(review.reviewer_id)}
+src/components/PerformanceReviews.jsx-700-                      </small>
+--
+src/components/RecruitingWorkspace.jsx-3-import {
+src/components/RecruitingWorkspace.jsx-4-  BriefcaseBusiness,
+src/components/RecruitingWorkspace.jsx-5-  Plus,
+src/components/RecruitingWorkspace.jsx-6-  RefreshCw,
+src/components/RecruitingWorkspace.jsx-7-  Search,
+src/components/RecruitingWorkspace.jsx-8-  ExternalLink,
+src/components/RecruitingWorkspace.jsx-9-} from "lucide-react";
+src/components/RecruitingWorkspace.jsx-10-import { supabase } from "../lib/supabase.js";
+src/components/RecruitingWorkspace.jsx:11:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/RecruitingWorkspace.jsx-12-import "./recruiting-workspace.css";
+src/components/RecruitingWorkspace.jsx-13-
+src/components/RecruitingWorkspace.jsx-14-const stages = {
+src/components/RecruitingWorkspace.jsx-15-  applied: "Applied",
+src/components/RecruitingWorkspace.jsx-16-  screening: "Screening",
+src/components/RecruitingWorkspace.jsx-17-  interview: "Interview",
+src/components/RecruitingWorkspace.jsx-18-  offer: "Offer",
+src/components/RecruitingWorkspace.jsx-19-  hired: "Hired",
+--
+src/components/RecruitingWorkspace.jsx-811-                >
+src/components/RecruitingWorkspace.jsx-812-                  <Plus size={16} />
+src/components/RecruitingWorkspace.jsx-813-                  Add candidate
+src/components/RecruitingWorkspace.jsx-814-                </button>
+src/components/RecruitingWorkspace.jsx-815-              </div>
+src/components/RecruitingWorkspace.jsx-816-            </div>
+src/components/RecruitingWorkspace.jsx-817-
+src/components/RecruitingWorkspace.jsx-818-            <div className="rc-owner">
+src/components/RecruitingWorkspace.jsx:819:              <EmployeeAvatar
+src/components/RecruitingWorkspace.jsx-820-                employeeId={job.owner_id}
+src/components/RecruitingWorkspace.jsx-821-                interactive={false}
+src/components/RecruitingWorkspace.jsx-822-              />
+src/components/RecruitingWorkspace.jsx-823-              <span>
+src/components/RecruitingWorkspace.jsx-824-                Hiring owner:{" "}
+src/components/RecruitingWorkspace.jsx-825-                <strong>{personName(job.owner_id)}</strong>
+src/components/RecruitingWorkspace.jsx-826-              </span>
+src/components/RecruitingWorkspace.jsx-827-            </div>
+--
+src/components/TeamTaskBoard.jsx-3-  ArrowRight,
+src/components/TeamTaskBoard.jsx-4-  CalendarDays,
+src/components/TeamTaskBoard.jsx-5-  Check,
+src/components/TeamTaskBoard.jsx-6-  CheckCheck,
+src/components/TeamTaskBoard.jsx-7-  LoaderCircle,
+src/components/TeamTaskBoard.jsx-8-  Users,
+src/components/TeamTaskBoard.jsx-9-} from "lucide-react";
+src/components/TeamTaskBoard.jsx-10-
+src/components/TeamTaskBoard.jsx:11:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/TeamTaskBoard.jsx-12-import "./team-task-board.css";
+src/components/TeamTaskBoard.jsx-13-
+src/components/TeamTaskBoard.jsx-14-const statuses = {
+src/components/TeamTaskBoard.jsx-15-  todo: "To do",
+src/components/TeamTaskBoard.jsx-16-  in_progress: "In progress",
+src/components/TeamTaskBoard.jsx-17-  done: "Done",
+src/components/TeamTaskBoard.jsx-18-};
+src/components/TeamTaskBoard.jsx-19-
+--
+src/components/TeamTaskBoard.jsx-137-      </div>
+src/components/TeamTaskBoard.jsx-138-
+src/components/TeamTaskBoard.jsx-139-      <div className="tdtb-cell">
+src/components/TeamTaskBoard.jsx-140-        <span className="tdtb-label">Assigned to</span>
+src/components/TeamTaskBoard.jsx-141-
+src/components/TeamTaskBoard.jsx-142-        <div className="tdtb-person">
+src/components/TeamTaskBoard.jsx-143-          <span className="tdtb-avatar">
+src/components/TeamTaskBoard.jsx-144-            {task.assignee_id ? (
+src/components/TeamTaskBoard.jsx:145:              <EmployeeAvatar
+src/components/TeamTaskBoard.jsx-146-                employeeId={task.assignee_id}
+src/components/TeamTaskBoard.jsx-147-              />
+src/components/TeamTaskBoard.jsx-148-            ) : (
+src/components/TeamTaskBoard.jsx-149-              <Users size={17} aria-hidden="true" />
+src/components/TeamTaskBoard.jsx-150-            )}
+src/components/TeamTaskBoard.jsx-151-          </span>
+src/components/TeamTaskBoard.jsx-152-
+src/components/TeamTaskBoard.jsx-153-          <span>
+--
+src/components/WorkplaceSuite.jsx-19-  Search,
+src/components/WorkplaceSuite.jsx-20-  Shield,
+src/components/WorkplaceSuite.jsx-21-  Trash2,
+src/components/WorkplaceSuite.jsx-22-  Users,
+src/components/WorkplaceSuite.jsx-23-} from "lucide-react";
+src/components/WorkplaceSuite.jsx-24-import RecordInteraction from "./RecordInteraction.jsx";
+src/components/WorkplaceSuite.jsx-25-import { safeExternalUrl } from "../lib/reporting.js";
+src/components/WorkplaceSuite.jsx-26-import {workplaceModules,canAccessWorkplaceModule,getWorkplaceGroupsForRole,} from "../lib/workplaceModules.js";
+src/components/WorkplaceSuite.jsx:27:import EmployeeAvatar from "./EmployeeAvatar.jsx";
+src/components/WorkplaceSuite.jsx-28-import DocsWorkspace from "./DocsWorkspace.jsx";
+src/components/WorkplaceSuite.jsx-29-import OkrWorkspace from "./OkrWorkspace.jsx";
+src/components/WorkplaceSuite.jsx-30-import MeetingWorkspace from "./MeetingWorkspace.jsx";
+src/components/WorkplaceSuite.jsx-31-import DesignWorkroom from "./DesignWorkroom.jsx";
+src/components/WorkplaceSuite.jsx-32-import DeveloperToolHeading, {
+src/components/WorkplaceSuite.jsx-33-  DeveloperToolIcon,
+src/components/WorkplaceSuite.jsx-34-} from "./DeveloperToolHeading.jsx";
+src/components/WorkplaceSuite.jsx-35-import "./internal-search.css";
+--
+src/components/WorkplaceSuite.jsx-303-    );
+src/components/WorkplaceSuite.jsx-304-    return (
+src/components/WorkplaceSuite.jsx-305-      <section className="suite-detail">
+src/components/WorkplaceSuite.jsx-306-        <SuiteModuleHeading module={selectedModule} />
+src/components/WorkplaceSuite.jsx-307-        <label className="suite-search"><Search size={16} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search employees" /></label>
+src/components/WorkplaceSuite.jsx-308-        <div className="suite-directory-grid">
+src/components/WorkplaceSuite.jsx-309-          {matches.map(employee => (
+src/components/WorkplaceSuite.jsx-310-            <article className="suite-directory-card card" key={employee.id}>
+src/components/WorkplaceSuite.jsx:311:              <EmployeeAvatar employeeId={employee.id} />
+src/components/WorkplaceSuite.jsx-312-              <strong>{employee.display_name}</strong>
+src/components/WorkplaceSuite.jsx-313-              <span>{employee.job_title}</span>
+src/components/WorkplaceSuite.jsx-314-              <small>{displayStatus(employee.role)}</small>
+src/components/WorkplaceSuite.jsx-315-            </article>
+src/components/WorkplaceSuite.jsx-316-          ))}
+src/components/WorkplaceSuite.jsx-317-          {!matches.length && <SuiteEmpty title="No employees found" text="Try a different name, title, or role." />}
+src/components/WorkplaceSuite.jsx-318-        </div>
+src/components/WorkplaceSuite.jsx-319-      </section>

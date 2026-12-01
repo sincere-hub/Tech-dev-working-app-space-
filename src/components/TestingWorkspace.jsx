@@ -1,248 +1,740 @@
-import RepositoryTestTarget from "./RepositoryTestTarget.jsx";
-import { useState } from "react";
-import { FlaskConical } from "lucide-react";
-import "./developer-catalog.css";
-import PreviewRunner from "./PreviewRunner.jsx";
-import ReleaseWorkspace, { TestingFeatureGate } from "./ReleaseWorkspace.jsx";
+import {useEffect,useRef,useState} from "react";
 
-const checklists = {
-  "Core workspace": [
-    "Sign in and open the dashboard",
-    "Open the menu and navigate back",
-    "Open assigned tasks",
-    "Open the clock-in page and verify your status",
-    "Open company notices",
-  ],
-  "Developer tools": [
-    "Open Internal Developer Platform and check repository results",
-    "Open CI/CD and check recent workflow runs",
-    "Open Build Systems and check build jobs",
-    "Open Code Review and check pull requests",
-    "Search for a known source file or code term",
-  ],
+import {
+    ShieldCheck, Github, RefreshCw,
+    CheckCircle2, XCircle, AlertTriangle,
+    Clock3, FileText, Trash2,
+    ArrowUpRight, Printer
+} from "lucide-react";
+
+import {supabase} from "../lib/supabase.js";
+
+import "./automatic-qa.css";
+
+async function request(testAction,extra={}) {
+
+    const {data,error} =
+        await supabase.functions.invoke(
+
+            "developer-catalog",
+
+            {
+
+                body:{
+                    view:"test-target",
+                    testAction,
+                    ...extra
+                }
+
+            }
+        );
+
+    if (error) {
+
+        const detail = await error.context
+            ?.json?.().catch(()=>null);
+
+        throw Error(detail?.error || error.message);
+    }
+
+    if (data?.detailError) {
+        throw Error(data.detailError);
+    }
+
+    return data;
+}
+
+const severityRank = {
+
+    critical:4,
+    high:3,
+    moderate:2,
+    low:1,
+    info:0
+
 };
 
 const labels = {
-  "not-run": "Not run",
-  pass: "Pass",
-  fail: "Fail",
-  blocked: "Blocked",
+
+    pass:"Passed",
+    fail:"Failed",
+    review:"Needs review",
+    skipped:"Not tested"
+
 };
 
-const recordLabels = {
-  done: "Completed",
-  blocked: "Needs follow-up",
-  in_progress: "In progress",
-};
+export default function TestingWorkspace({
 
-function summariseTestRun(checks, results) {
-  const values = checks.map((_, index) => results[index] || "not-run");
-  const passed = values.filter(result => result === "pass").length;
-  const failed = values.filter(result => result === "fail").length;
-  const blocked = values.filter(result => result === "blocked").length;
-  const notRun = values.length - passed - failed - blocked;
+    records=[],
+    canCreate,
+    onDelete
 
-  return {
-    values,
-    passed,
-    failed,
-    blocked,
-    notRun,
-    status: failed || blocked ? "blocked" : notRun ? "in_progress" : "done",
-  };
-}
+}) {
 
-export default function TestingWorkspace({ records, canCreate, onCreate }) {
-  const [checklist, setChecklist] = useState("Core workspace");
-  const [results, setResults] = useState({});
-  const [environment, setEnvironment] = useState("");
-  const [device, setDevice] = useState("");
-  const [notes, setNotes] = useState("");
-  const [target, setTarget] = useState(null);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
+    const [repositories,setRepositories] = useState([]);
+    const [repo,setRepo] = useState("");
 
-  const checks = checklists[checklist];
-  const summary = summariseTestRun(checks, results);
-  const history = records.filter(record => record.module_id === "platform.testing");
+    const [assessment,setAssessment] = useState(null);
+    const [loading,setLoading] = useState(false);
+    const [error,setError] = useState("");
 
-  const description = [
-    ...(target ? [
-      "Repository: " + target.slug,
-      "Branch: " + target.branch,
-      "Commit: " + target.commit,
-      "",
-    ] : []),
-    "Checklist: " + checklist,
-    ...checks.map((check, index) => labels[summary.values[index]] + " — " + check),
-    ...(notes.trim() ? ["", "Notes: " + notes.trim()] : []),
-  ].join("\n");
+    const [filter,setFilter] = useState("all");
 
-  async function submit(event) {
-    event.preventDefault();
-    if (!canCreate || saving) return;
+    const sequence = useRef(0);
 
-    const title = String(new FormData(event.currentTarget).get("title") || "").trim();
+    async function loadRepositories() {
 
-    if (!title) {
-      setError("Enter a name for this test run.");
-      return;
+        setLoading(true);
+        setError("");
+
+        try {
+
+            const data = await request("inventory");
+
+            setRepositories(data.repositories || []);
+
+        } catch(error) {
+
+            setError(error.message);
+
+        } finally {
+
+            setLoading(false);
+        }
     }
 
-    if (summary.notRun === checks.length) {
-      setError("Mark at least one check as Pass, Fail or Blocked.");
-      return;
+    useEffect(()=>{
+
+        void loadRepositories();
+
+        return ()=>{
+            sequence.current++;
+        };
+
+    },[]);
+
+    async function selectRepository(value) {
+
+        const current = ++sequence.current;
+
+        setRepo(value);
+        setAssessment(null);
+        setError("");
+        setFilter("all");
+
+        if (!value) return;
+
+        setLoading(true);
+
+        try {
+
+            const data = await request(
+                "automatic-start",
+                {repo:value}
+            );
+
+            if (sequence.current === current) {
+
+                setAssessment(data);
+            }
+
+        } catch(error) {
+
+            if (sequence.current === current) {
+
+                setError(error.message);
+            }
+
+        } finally {
+
+            if (sequence.current === current) {
+
+                setLoading(false);
+            }
+        }
     }
 
-    setSaving(true);
-    setError("");
+    const active =
+        assessment &&
+        !["ready","completed","unavailable"]
+            .includes(assessment.status);
 
-    try {
-      const saved = await onCreate(event);
+    useEffect(()=>{
 
-      if (saved) {
-        setResults({});
-        setEnvironment("");
-        setDevice("");
-        setNotes("");
-      } else {
-        setError("Could not save the run. Your results are still here.");
-      }
-    } catch {
-      setError("Could not save the run. Your results are still here.");
-    } finally {
-      setSaving(false);
-    }
-  }
+        if (!active || !repo) return;
 
-  return (
-    <section className="td-code-catalog" aria-labelledby="td-testing-title">
-      <header className="td-code-header">
-        <div>
-          <p className="td-code-kicker">
-            <FlaskConical size={15} aria-hidden="true" /> MANUAL TESTING
-          </p>
-          <h2 id="td-testing-title">Testing</h2>
-          <p>Run through a checklist, record the results, and save notes for follow-up.</p>
-        </div>
-      </header>
+        let cancelled = false;
 
-      <RepositoryTestTarget onTargetChange={setTarget} />
- {canCreate && import.meta.env.DEV && (
-        <PreviewRunner selectedRepo={target?.slug} onCreate={onCreate} />
-      )}
-      {canCreate && (
-        <form className="form-grid" onSubmit={submit}>
-          <label className="field wide-field">
-            <span>Test run name</span>
-            <input name="title" required maxLength={180}
-              placeholder="e.g. Mobile sign-in before release" />
-          </label>
+        const current = sequence.current;
 
-          <label className="field">
-            <span>Environment</span>
-            <select required value={environment}
-              onChange={event => setEnvironment(event.target.value)}>
-              <option value="">Choose an environment</option>
-              <option>Local</option>
-              <option>Staging</option>
-              <option>Production</option>
-            </select>
-          </label>
+        const timer = setTimeout(async()=>{
 
-          <label className="field">
-            <span>Device (optional)</span>
-            <select value={device} onChange={event => setDevice(event.target.value)}>
-              <option value="">Choose a device</option>
-              <option>Desktop or laptop</option>
-              <option>Android</option>
-              <option>iPhone or iPad</option>
-              <option>Other</option>
-            </select>
-          </label>
+            try {
 
-          <label className="field wide-field">
-            <span>Checklist</span>
-            <select value={checklist} onChange={event => {
-              setChecklist(event.target.value);
-              setResults({});
-              setError("");
-            }}>
-              {Object.keys(checklists).map(name => <option key={name}>{name}</option>)}
-            </select>
-          </label>
+                const data = await request(
 
-          {checks.map((check, index) => (
-            <label className="field wide-field" key={check}>
-              <span>{check}</span>
-              <select value={summary.values[index]} onChange={event => {
-                const value = event.target.value;
-                setResults(previous => ({ ...previous, [index]: value }));
-              }}>
-                {Object.entries(labels).map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
-                ))}
-              </select>
-            </label>
-          ))}
+                    "automatic-status",
 
-          <p className="wide-field" role="status">
-            {summary.passed} passed · {summary.failed} failed ·{" "}
-            {summary.blocked} blocked · {summary.notRun} not run
-          </p>
+                    {
+                        repo,
+                        commit:assessment.commit
+                    }
+                );
 
-          <label className="field wide-field">
-            <span>Notes or steps to reproduce (optional)</span>
-            <textarea value={notes} maxLength={2000}
-              onChange={event => setNotes(event.target.value)}
-              placeholder="What did you expect? What happened instead?" />
-          </label>
+                if (
+                    !cancelled &&
+                    sequence.current === current
+                ) {
 
-          <input type="hidden" name="status" value={summary.status} />
-          <input type="hidden" name="visibility" value="private" />
-          <input type="hidden" name="description" value={description} />
-          <input type="hidden" name="module_value"
-            value={[environment, device].filter(Boolean).join(" · ")} />
+                    setAssessment(data);
+                    setError("");
+                }
 
-          {error && <p className="wide-field" role="alert">{error}</p>}
+            } catch(error) {
 
-          <button className="primary-button form-action" type="submit" disabled={saving}>
-            {saving ? "Saving…" : "Save test run"}
-          </button>
-        </form>
-      )}
+                if (
+                    !cancelled &&
+                    sequence.current === current
+                ) {
 
-      <h3>Saved test runs</h3>
-      {!history.length && <p>No saved test runs yet.</p>}
+                    setError(error.message);
 
-      {!!history.length && (
-        <ul className="td-code-items">
-          {history.map(record => (
-            <li key={record.id} id={`workplace-${record.id}`}>
-              <div>
-                <strong>{record.title}</strong>
-                <small>{[
-                  new Date(record.created_at).toLocaleDateString("en-ZA", {
-                    timeZone: "Africa/Johannesburg",
-                  }),
-                  record.metadata?.field_value,
-                ].filter(Boolean).join(" · ")}</small>
+                    setAssessment(previous=>({
 
-                {record.description && (
-                  <details>
-                    <summary>View results and notes</summary>
-                    <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                      {record.description}
+                        ...previous,
+                        status:"unavailable"
+
+                    }));
+                }
+            }
+
+        },15000);
+
+        return ()=>{
+
+            cancelled = true;
+            clearTimeout(timer);
+        };
+
+    },[assessment,repo,active]);
+
+    const report = assessment?.report;
+
+    const findings = report?.findings || [];
+
+    const metrics = [
+
+        ["pass","Passed checks",CheckCircle2],
+
+        ["fail","Failed checks",XCircle],
+
+        ["review","Needs review",AlertTriangle],
+
+        ["skipped","Not tested",Clock3]
+
+    ].map(([state,label,Icon])=>({
+
+        state,label,Icon,
+
+        count:findings.filter(
+            finding=>finding.state===state
+        ).length
+
+    }));
+
+    const visible = findings.filter(finding=>
+
+        filter==="all" ||
+        finding.state===filter
+
+    ).sort((a,b)=>
+
+        (severityRank[b.severity] || 0) -
+        (severityRank[a.severity] || 0)
+
+    );
+
+    const categories = [...new Set(
+
+        visible.map(finding=>finding.category)
+
+    )];
+
+    const legacyPreviews = records.filter(record=>
+
+        record.module_id === "platform.testing" &&
+
+        /^Preview:/i.test(record.title || "")
+
+    );
+
+    return (
+
+        <section className="td-qa-workspace">
+
+            <header className="td-qa-header">
+
+                <ShieldCheck size={29}/>
+
+                <div>
+
+                    <h2>Automatic Testing</h2>
+
+                    <p>
+                        Quality assurance, security and
+                        application diagnostics
                     </p>
-                  </details>
-                )}
-              </div>
 
-              <span className="td-code-kind">{recordLabels[record.status] || "Saved"}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
+                </div>
+
+                <button
+                    type="button"
+                    disabled={loading}
+                    onClick={loadRepositories}
+                    aria-label="Refresh repositories"
+                >
+
+                    <RefreshCw
+                        size={18}
+                        className={loading?"td-qa-spin":""}
+                    />
+
+                </button>
+
+            </header>
+
+            <label className="td-qa-repository">
+
+                <Github size={21}/>
+
+                <div>
+
+                    <strong>Select repository</strong>
+
+                    <select
+                        value={repo}
+                        disabled={loading}
+                        onChange={e=>
+                            selectRepository(e.target.value)
+                        }
+                    >
+
+                        <option value="">
+                            Choose an application
+                        </option>
+
+                        {repositories.map(item=>(
+
+                            <option
+                                key={item.slug}
+                                value={item.slug}
+                            >
+                                {item.slug}
+                            </option>
+
+                        ))}
+
+                    </select>
+
+                    <small>
+                        Testing begins automatically after selection.
+                    </small>
+
+                </div>
+
+            </label>
+
+            {loading && (
+
+                <p role="status">
+                    Contacting GitHub…
+                </p>
+
+            )}
+
+            {error && (
+
+                <div className="td-qa-error" role="alert">
+
+                    {error}
+
+                    {repo && (
+
+                        <button
+                            type="button"
+                            onClick={()=>selectRepository(repo)}
+                        >
+                            Retry
+                        </button>
+
+                    )}
+
+                </div>
+
+            )}
+
+            {!repo && !loading && (
+
+                <div className="td-qa-empty">
+
+                    <ShieldCheck size={40}/>
+
+                    <h3>Ready to assess your application</h3>
+
+                    <p>
+                        Select a repository to automatically
+                        check its code, dependencies, tests,
+                        build and browser compatibility.
+                    </p>
+
+                </div>
+
+            )}
+
+            {assessment && (
+
+                <section className="td-qa-revision">
+
+                    <strong>{assessment.repository}</strong>
+
+                    <small>
+
+                        {assessment.branch} ·
+                        {" "}{assessment.commit?.slice(0,12)}
+
+                    </small>
+
+                    {active && (
+
+                        <div className="td-qa-running">
+
+                            <RefreshCw
+                                size={20}
+                                className="td-qa-spin"
+                            />
+
+                            <div>
+
+                                <strong>
+
+                                    {assessment.status==="queued"
+                                        ? "Assessment queued"
+                                        : "Automatic assessment running"}
+
+                                </strong>
+
+                                <p>
+                                    Testing takes place on an isolated runner.
+                                    Results refresh automatically.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    )}
+
+                    {assessment.message && (
+                        <p role="alert">{assessment.message}</p>
+                    )}
+
+                    {assessment.url && (
+
+                        <a
+                            href={assessment.url}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+
+                            View execution details
+                            <ArrowUpRight size={14}/>
+
+                        </a>
+
+                    )}
+
+                </section>
+
+            )}
+
+            {report && (
+
+                <section className="td-qa-report">
+
+                    <header>
+
+                        <FileText size={24}/>
+
+                        <div>
+
+                            <h3>Application assessment report</h3>
+
+                            <small>
+
+                                {new Date(report.generatedAt)
+                                    .toLocaleString("en-ZA",{
+
+                                        timeZone:"Africa/Johannesburg"
+
+                                    })} SAST
+
+                            </small>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={()=>window.print()}
+                        >
+
+                            <Printer size={16}/>
+                            Print / PDF
+
+                        </button>
+
+                    </header>
+
+                    <div className="td-qa-metrics">
+
+                        {metrics.map(metric=>(
+
+                            <button
+
+                                type="button"
+
+                                key={metric.state}
+
+                                data-state={metric.state}
+
+                                aria-pressed={filter===metric.state}
+
+                                onClick={()=>setFilter(
+
+                                    filter===metric.state
+                                        ? "all"
+                                        : metric.state
+
+                                )}
+
+                            >
+
+                                <metric.Icon size={21}/>
+
+                                <strong>{metric.count}</strong>
+
+                                <small>{metric.label}</small>
+
+                            </button>
+
+                        ))}
+
+                    </div>
+
+                    <div className="td-qa-conclusion">
+
+                        <strong>
+
+                            {metrics[1].count
+
+                                ? "Improvement required"
+
+                                : metrics[2].count || metrics[3].count
+
+                                    ? "Review and further testing required"
+
+                                    : "All executed checks passed"}
+
+                        </strong>
+
+                        <p>
+
+                            This assessment reports measured
+                            findings within its testing scope.
+                            It is not a security certification.
+
+                        </p>
+
+                    </div>
+
+                    {report.omitted>0 && (
+
+                        <p role="alert">
+
+                            {report.omitted} additional findings
+                            exceeded the report display limit.
+
+                        </p>
+
+                    )}
+
+                    <div className="td-qa-filter">
+
+                        <strong>Detailed findings</strong>
+
+                        <select
+                            value={filter}
+                            onChange={e=>setFilter(e.target.value)}
+                        >
+
+                            <option value="all">All findings</option>
+                            <option value="fail">Failed checks</option>
+                            <option value="review">Needs review</option>
+                            <option value="pass">Passed checks</option>
+                            <option value="skipped">Not tested</option>
+
+                        </select>
+
+                    </div>
+
+                    {categories.map(category=>(
+
+                        <details
+                            className="td-qa-category"
+                            key={category}
+                            open
+                        >
+
+                            <summary>
+
+                                {category}
+
+                                <small>
+
+                                    {visible.filter(
+                                        row=>row.category===category
+                                    ).length} findings
+
+                                </small>
+
+                            </summary>
+
+                            {visible.filter(
+                                row=>row.category===category
+                            ).map((finding,index)=>(
+
+                                <article
+                                    key={index}
+                                    className="td-qa-finding"
+                                    data-state={finding.state}
+                                >
+
+                                    <header>
+
+                                        <strong>{finding.title}</strong>
+
+                                        <span>
+
+                                            {labels[finding.state] ||
+                                                finding.state}
+
+                                            {finding.severity!=="info" &&
+                                                " · "+finding.severity}
+
+                                        </span>
+
+                                    </header>
+
+                                    <small>
+
+                                        Affected area: {finding.location}
+
+                                    </small>
+
+                                    <p>{finding.evidence}</p>
+
+                                    <div className="td-qa-recommendation">
+
+                                        <strong>
+
+                                            {finding.state==="pass"
+                                                ? "Maintain"
+                                                : "Recommended improvement"}
+
+                                        </strong>
+
+                                        <p>{finding.recommendation}</p>
+
+                                    </div>
+
+                                </article>
+
+                            ))}
+
+                        </details>
+
+                    ))}
+
+                    {!visible.length && (
+                        <p>No findings in this category.</p>
+                    )}
+
+                    <details className="td-qa-category">
+
+                        <summary>Assessment scope and limitations</summary>
+
+                        {(report.scope || []).map(item=>(
+                            <p key={item}>✓ {item}</p>
+                        ))}
+
+                        {(report.limitations || []).map(item=>(
+                            <p key={item}>{item}</p>
+                        ))}
+
+                    </details>
+
+                </section>
+
+            )}
+
+            {!!legacyPreviews.length && (
+
+                <details className="td-qa-category td-qa-legacy">
+
+                    <summary>
+
+                        Previous preview records
+
+                        <small>{legacyPreviews.length}</small>
+
+                    </summary>
+
+                    {legacyPreviews.map(record=>(
+
+                        <div
+                            className="td-qa-legacy-row"
+                            key={record.id}
+                        >
+
+                            <strong>{record.title}</strong>
+
+                            {canCreate && onDelete && (
+
+                                <button
+
+                                    type="button"
+
+                                    aria-label={"Delete "+record.title}
+
+                                    onClick={()=>onDelete(record)}
+
+                                >
+
+                                    <Trash2 size={16}/>
+
+                                    Delete
+
+                                </button>
+
+                            )}
+
+                        </div>
+
+                    ))}
+
+                </details>
+
+            )}
+
+        </section>
+    );
 }

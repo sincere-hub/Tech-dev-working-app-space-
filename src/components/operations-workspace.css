@@ -247,3 +247,16 @@
 .td-code-catalog.td-operations .primary-button:hover:not(:disabled) {
   background: linear-gradient(125deg, #173464 0%, #1b5091 100%);
 }
+#root .td-operations input.td-ops-fixed-service {
+
+    background: #e4edf6 !important;
+    color: #172d45 !important;
+    -webkit-text-fill-color: #172d45 !important;
+
+    border: 1px solid #b9c9da !important;
+
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    cursor: default !important;
+}
+

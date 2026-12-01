@@ -1,0 +1,52 @@
+name: TechDev Automatic QA
+
+run-name: TechDev QA ${{ inputs.commit }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Expected repository revision
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: techdev-qa-${{ inputs.commit }}
+  cancel-in-progress: false
+
+jobs:
+  assessment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Verify requested revision
+        env:
+          EXPECTED_COMMIT: ${{ inputs.commit }}
+        run: |
+          test "$GITHUB_SHA" = "$EXPECTED_COMMIT"
+
+      - name: Checkout application
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure assessment environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Execute automatic quality assessment
+        run: node Scripts/automatic-qa.mjs
+
+      - name: Store professional assessment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: techdev-qa-report
+          path: ${{ runner.temp }}/techdev-qa-report.json
+          retention-days: 14
+          if-no-files-found: error

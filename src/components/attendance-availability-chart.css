@@ -96,3 +96,194 @@
 :root[data-techdev-theme=dark] .td-report-status.is-live{
   background:#114d50;color:#9fbbf4;
 }
+
+/* TD_RED_GRAPH_VISIBILITY_V2 */
+
+.td-availability-chart svg path.td-availability-red {
+    stroke: #ff3048 !important;
+    stroke-width: 3.5px !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    fill: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    vector-effect: non-scaling-stroke;
+}
+
+.td-availability-chart svg rect[fill="#111"] {
+    fill: #080808 !important;
+    stroke: #ff4055 !important;
+    stroke-width: 2px !important;
+    opacity: 1 !important;
+}
+
+.td-daily-attendance {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.td-daily-attendance-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #8299b344;
+    border-radius: 8px;
+}
+
+.td-daily-attendance-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.td-daily-worked {
+    color: #00a9e8 !important;
+    font-weight: 700;
+}
+
+.td-daily-unavailable {
+    color: #ff4055 !important;
+    font-weight: 700;
+}
+
+.td-daily-no-shift {
+    color: #8295ab;
+    font-size: 12px;
+}
+
+@media (max-width: 767px) {
+
+    .td-daily-attendance-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* TD_MONTHLY_GRAPH_SCROLL_V1 */
+
+.td-availability-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+}
+
+.td-availability-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.td-availability-scroll svg {
+    flex-shrink: 0;
+    max-width: none !important;
+}
+
+.td-availability-chart {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+/* TD_GREY_LEAVE_STYLING_V1 */
+
+.td-availability-chart svg .td-availability-grey {
+    fill: none !important;
+    stroke: #9299a5 !important;
+    stroke-width: 3.5px !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    vector-effect: non-scaling-stroke;
+}
+
+.td-availability-leave-node {
+    fill: #9299a5 !important;
+    stroke: #e2e5e9 !important;
+    stroke-width: 1.5px;
+    cursor: pointer;
+}
+
+.td-availability-leave-node:focus-visible {
+    outline: 2px solid #9299a5;
+    outline-offset: 4px;
+}
+
+.td-availability-chart .td-availability-legend
+span.td-legend-worked,
+
+.employee-report .td-availability-chart
+.td-availability-legend span.td-legend-worked {
+    background: #168fff20 !important;
+    color: #168fff !important;
+    border: 1px solid #168fff55 !important;
+}
+
+.td-availability-chart .td-availability-legend
+span.td-legend-absent,
+
+.employee-report .td-availability-chart
+.td-availability-legend span.td-legend-absent {
+    background: #ff405520 !important;
+    color: #ff4055 !important;
+    border: 1px solid #ff405555 !important;
+}
+
+.td-availability-chart .td-availability-legend
+span.td-legend-leave,
+
+.employee-report .td-availability-chart
+.td-availability-legend span.td-legend-leave {
+    background: #9299a525 !important;
+    color: #9299a5 !important;
+    border: 1px solid #9299a555 !important;
+}
+
+.td-daily-leave {
+    color: #9299a5 !important;
+    font-weight: 700;
+}
+
+
+
+/* TD_HOLIDAY_REPORT_STYLE_V1 */
+
+.td-attendance-day {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.td-public-holiday {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #c68c2418;
+    border: 1px solid #c68c2440;
+    color: #c68c24 !important;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.td-additional-work {
+    color: #00a9e8 !important;
+    font-weight: 700;
+}
+
+.td-daily-attendance-values {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+

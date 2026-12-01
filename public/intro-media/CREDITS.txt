@@ -1,0 +1,27 @@
+flowers
+Author: YouTube Editor
+Source: https://commons.wikimedia.org/wiki/File:Purple_flowers.webm
+License: CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+Changes: resized, compressed, muted and excerpted
+
+lightning
+Author: Bill
+Source: https://commons.wikimedia.org/wiki/File:Lightning_Strike_(video).webm
+License: CC BY 2.0
+https://creativecommons.org/licenses/by/2.0/
+Changes: resized, compressed, muted and excerpted, darkened
+
+bloom
+Author: Ajith Samuel
+Source: https://commons.wikimedia.org/wiki/File:Time-lapse_of_a_flower_blooming.webm
+License: CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+Changes: resized, compressed, muted and excerpted
+
+waves
+Author: MGA Photography
+Source: https://commons.wikimedia.org/wiki/File:Overhead_view_of_waves_on_the_shore.webm
+License: CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+Changes: resized, compressed, muted and excerpted

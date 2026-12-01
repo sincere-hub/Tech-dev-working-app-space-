@@ -1,0 +1,349 @@
+
+#root .td-personal-idp {
+    width: 100%;
+    max-width: 980px;
+    min-width: 0;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+    color: #182b42;
+    color-scheme: light;
+}
+
+#root .td-personal-idp > section,
+#root .td-personal-panel,
+#root .td-personal-environment,
+#root .td-personal-empty {
+    background: #ffffff !important;
+    border: 1px solid #d5dfe9;
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#root .td-personal-heading,
+#root .td-personal-title,
+#root .td-personal-connected,
+#root .td-personal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#root .td-personal-heading {
+    justify-content: space-between;
+}
+
+#root .td-personal-idp h2 {
+    color: #182b42 !important;
+    font-size: 20px !important;
+    margin: 0 0 6px;
+}
+
+#root .td-personal-idp h3 {
+    color: #182b42 !important;
+    font-size: 15px !important;
+    margin: 0;
+}
+
+#root .td-personal-idp :is(p,small,label) {
+    color: #627286 !important;
+    font-size: 12px !important;
+    line-height: 1.65;
+}
+
+#root .td-personal-idp form {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#root .td-personal-idp label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#root .td-personal-idp :is(input,select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 9px 12px;
+    background: #f8fafc !important;
+    color: #182b42 !important;
+    -webkit-text-fill-color: #182b42 !important;
+    border: 1px solid #bdcddd !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+#root .td-personal-idp input:focus {
+    border-color: #548ac0 !important;
+    box-shadow: none !important;
+}
+
+#root .td-personal-idp button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 13px;
+    border: 1px solid #214a70 !important;
+    border-radius: 7px !important;
+    color: #ffffff !important;
+    background: #214a70 !important;
+    box-shadow: none !important;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#root .td-personal-idp button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#root .td-personal-idp a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #245b8c !important;
+    font-size: 12px;
+}
+
+#root .td-personal-panel > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #214a70 !important;
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+}
+
+#root .td-personal-panel > summary::after {
+    content: "⌄";
+    margin-left: auto;
+}
+
+#root .td-personal-connected {
+    margin: 12px 0;
+    flex-wrap: wrap;
+    color: #17805c !important;
+    font-size: 13px;
+}
+
+#root .td-personal-connected button {
+    margin-left: auto;
+}
+
+#root .td-personal-environment {
+    display: grid;
+    gap: 10px;
+}
+
+#root .td-personal-environment .td-personal-title {
+    flex-wrap: wrap;
+}
+
+#root .td-personal-actions {
+    flex-wrap: wrap;
+}
+
+#root .td-personal-status {
+    margin-left: auto;
+    padding: 4px 8px;
+    background: #e6edf4;
+    border-radius: 5px;
+    color: #47617b !important;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+#root .td-personal-status[data-status="ready"] {
+    background: #e0f4e9;
+    color: #18754e !important;
+}
+
+#root .td-personal-status:is(
+    [data-status="building"],
+    [data-status="provisioning"],
+    [data-status="unknown"]
+) {
+    background: #fff1d4;
+    color: #956716 !important;
+}
+
+#root .td-personal-status[data-status="failed"] {
+    background: #ffe5e8;
+    color: #ad263a !important;
+}
+
+#root .td-personal-idp .td-personal-delete {
+    background: #fff1f2 !important;
+    color: #b42337 !important;
+    border-color: #e9bcc4 !important;
+}
+
+#root .td-personal-wide {
+    grid-column: 1 / -1;
+}
+
+#root .td-personal-empty {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+#root .td-personal-idp [role="alert"] {
+    padding: 12px;
+    background: #fff1f2 !important;
+    color: #aa273c !important;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 767px) {
+    #root .td-personal-idp form {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    #root .td-personal-idp > section,
+    #root .td-personal-panel,
+    #root .td-personal-environment {
+        padding: 12px;
+    }
+}
+
+
+/* TD_AUTOMATED_CATALOG_STYLE_V2 */
+
+#root .td-auto-catalog {
+
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+
+    padding: 16px;
+
+    background: #ffffff !important;
+    border: 1px solid #d5dfe9;
+    border-radius: 10px;
+}
+
+#root .td-auto-repositories {
+
+    display: grid;
+
+    gap: 5px;
+
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+#root .td-auto-repositories > button {
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    gap: 12px;
+    width: 100%;
+
+    padding: 12px !important;
+
+    background: #f8fafc !important;
+    color: #182b42 !important;
+
+    border: 1px solid #d5dfe9 !important;
+    border-radius: 8px !important;
+
+    text-align: left;
+}
+
+#root .td-auto-repositories > button:hover {
+
+    background: #e7eff8 !important;
+}
+
+#root .td-auto-repositories button > span {
+
+    display: grid;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+#root .td-auto-repositories strong {
+
+    color: #182b42 !important;
+    -webkit-text-fill-color: #182b42 !important;
+
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+#root .td-auto-repositories small {
+
+    color: #65768a !important;
+    -webkit-text-fill-color: #65768a !important;
+}
+
+#root .td-auto-catalog form {
+
+    background: #f8fafc;
+    padding: 14px;
+
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+}
+
+#root .td-discovered-service,
+#root .td-deployment-record {
+
+    display: grid;
+    gap: 5px;
+
+    padding: 12px 0;
+
+    color: #182b42;
+    border-bottom: 1px solid #dce4ed;
+}
+
+#root .td-deployment-history {
+
+    display: grid;
+    gap: 8px;
+
+    padding: 12px;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+#root .td-deployment-record span {
+
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+#root .td-auto-catalog .td-personal-panel {
+
+    box-shadow: none !important;
+}
+
+@media(max-width:767px) {
+
+    #root .td-auto-catalog {
+        padding: 12px;
+    }
+
+    #root .td-auto-catalog form {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+

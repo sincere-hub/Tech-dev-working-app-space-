@@ -272,6 +272,7 @@ export default function EmployeeReport({
   <EmployeeWorkGraph
     employeeId={employee.id}
     viewerId={viewerId}
+    reportRefresh={refresh}
   />
 )}
 

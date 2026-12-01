@@ -39,7 +39,7 @@ import PipelineRuns from "./PipelineRuns.jsx";
 import BuildSystems from "./BuildSystems.jsx";
 import CodeReview from "./CodeReview.jsx";
 import TestingWorkspace from "./TestingWorkspace.jsx";
-import ReleaseWorkspace, { TestingFeatureGate } from "./ReleaseWorkspace.jsx";
+import ReleaseWorkspace, { TestingFeatureGate, ReleaseFeatureGate } from "./ReleaseWorkspace.jsx";
 import OperationsWorkspace from "./OperationsWorkspace.jsx";
 import OnboardingWorkspace from "./OnboardingWorkspace.jsx";
 import BenefitsWorkspace from "./BenefitsWorkspace.jsx";
@@ -85,6 +85,7 @@ export default function WorkplaceSuite({
   onStatus,
   onDelete,
   onNavigate,
+  onRegisterLocalBack,
 }) {
  const pcSearchLayout=usePCSearchLayout();
 
@@ -137,7 +138,13 @@ if (["security.phishing","security.compliance","security.training","security.dev
 }
 
 if (selectedModule?.id === "platform.code-review") {
-  return <CodeReview key={userId} />;
+  /* TD_RELEASE_GATES_V2 */
+
+        return (
+            <ReleaseFeatureGate key="review" flagKey="code_review_workspace">
+                <CodeReview key={userId}/>
+            </ReleaseFeatureGate>
+        );
 }
     if (selectedModule?.id === "platform.testing") {
     return (
@@ -146,6 +153,7 @@ if (selectedModule?.id === "platform.code-review") {
           records={records}
           canCreate={isManager}
           onCreate={event => onCreate(selectedModule, event)}
+          onDelete={onDelete}
         />
       </TestingFeatureGate>
     );
@@ -157,6 +165,7 @@ if (selectedModule?.id === "platform.code-review") {
   if (selectedModule?.id === "platform.operations") {
     return (
       <OperationsWorkspace
+            onRegisterLocalBack={onRegisterLocalBack}
         key={userId}
         records={records}
         employees={employees}
@@ -192,10 +201,18 @@ if (selectedModule?.id === "platform.code-review") {
     );
   }
 if (selectedModule?.id === "platform.cicd") {
-  return <PipelineRuns />;
+  return (
+            <ReleaseFeatureGate key="cicd" flagKey="cicd_workspace">
+                <PipelineRuns/>
+            </ReleaseFeatureGate>
+        );
 }
 if (selectedModule?.id === "platform.build-systems") {
-  return <BuildSystems key={userId} />;
+  return (
+            <ReleaseFeatureGate key="build" flagKey="build_systems_workspace">
+                <BuildSystems key={userId}/>
+            </ReleaseFeatureGate>
+        );
 }
   if (selectedModule?.id === "platform.internal-platform") {
     return (

@@ -1,0 +1,184 @@
+
+#root .td-build-toolbox {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+
+    background: #ffffff !important;
+    color: #172d45 !important;
+
+    border: 1px solid #d5e0ec;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+#root .td-build-toolbox > header,
+#root .td-build-execute,
+#root .td-build-record,
+#root .td-build-record-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#root .td-build-toolbox > header > div,
+#root .td-build-execute > div,
+#root .td-build-record > div:first-child {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 5px;
+}
+
+#root .td-build-toolbox h3 {
+    color: #172d45 !important;
+    font-size: 16px !important;
+    margin: 0;
+}
+
+#root .td-build-toolbox :is(p,small) {
+    color: #60748a !important;
+    font-size: 12px !important;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#root .td-build-execute {
+    padding: 16px;
+
+    background: #10243c !important;
+    border-radius: 8px;
+}
+
+#root .td-build-execute strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+#root .td-build-execute p {
+    color: #b7cce0 !important;
+}
+
+#root .td-build-toolbox button.td-build-start {
+    background: #197052 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #197052 !important;
+}
+
+#root .td-build-toolbox button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#root .td-build-record {
+    padding: 12px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+}
+
+#root .td-build-toolbox details {
+    min-width: 0;
+    background: #f8fafc !important;
+    border: 1px solid #d5e0ec;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+#root .td-build-toolbox details summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #214a70 !important;
+    font-weight: 650;
+    font-size: 13px;
+    cursor: pointer;
+    list-style: none;
+}
+
+#root .td-build-toolbox summary::-webkit-details-marker {
+    display: none;
+}
+
+#root .td-build-toolbox summary::after {
+    content: "⌄";
+    margin-left: auto;
+    font-size: 17px;
+}
+
+#root .td-build-toolbox details[open] summary {
+    margin-bottom: 14px;
+}
+
+#root .td-build-output {
+    display: grid;
+    gap: 6px;
+    padding: 12px 0;
+    border-top: 1px solid #dce4ed;
+    overflow-wrap: anywhere;
+}
+
+#root .td-build-output code {
+    font-size: 10px;
+    color: #546c85;
+    overflow-wrap: anywhere;
+}
+
+#root .td-build-toolbox strong {
+    overflow-wrap: anywhere;
+}
+
+#root .td-build-toolbox a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #24598c !important;
+    font-size: 12px;
+}
+
+#root .td-build-cache-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#root .td-build-cache-grid > div {
+    display: grid;
+    gap: 6px;
+    padding: 14px;
+
+    background: #ffffff;
+    border: 1px solid #dce4ed;
+    border-radius: 7px;
+}
+
+#root .td-build-cache-grid strong {
+    font-size: 22px;
+    color: #214a70 !important;
+}
+
+#root .td-build-toolbox [role="alert"] {
+    padding: 10px;
+    background: #fff0f2 !important;
+    color: #a72b40 !important;
+    border-radius: 7px;
+}
+
+@media(max-width:767px) {
+    #root .td-build-toolbox {
+        padding: 12px;
+    }
+
+    #root .td-build-execute {
+        display: grid;
+    }
+
+    #root .td-build-record-actions {
+        flex-basis: 100%;
+    }
+}
+

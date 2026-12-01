@@ -100,6 +100,7 @@ export async function loadBuildJobs(slug, token, github) {
 
         jobs.push({
           id: job.id,
+          runId: run.id,
           name: text(job.name) || "Build job",
           workflow: text(run.name),
           branch: text(run.head_branch),
@@ -116,7 +117,8 @@ export async function loadBuildJobs(slug, token, github) {
           ),
           failedStep: text(failedStep?.name),
 
-          buildSteps: buildSteps.map(step => ({
+          /* TD_COMPLETE_BUILD_STEPS_V1 */
+          buildSteps: steps.map(step => ({
             name: text(step.name),
             status:
               text(step.conclusion) ||

@@ -579,7 +579,7 @@ export function CalmTasks({
 
         <div>
 
-          <h1>My tasks</h1>
+          <h1>Tasks</h1>
 
           <p>Manage your assigned work</p>
 

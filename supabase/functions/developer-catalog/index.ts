@@ -25,7 +25,18 @@ async function loadPipelineRuns(slug: string, token: string) {
   }
 
   return workflow_runs.map(run => ({
-    id: run.id,
+    
+
+        /* TD_CI_RUN_METADATA_V1 */
+
+        id: run.id,
+
+        workflowId: run.workflow_id,
+        startedAt: run.run_started_at,
+        updatedAt: run.updated_at,
+        attempt: run.run_attempt,
+        sourceRepository: run.head_repository?.full_name,
+    
     name: run.name || "GitHub workflow",
     branch: run.head_branch || "",
     commit: run.head_sha?.slice(0, 7) || "",
@@ -184,18 +195,45 @@ Deno.serve(async (req: Request) => {
     const rawBody = await req.text();
     let selection: unknown;
     let pipelineView = false;
+        let pipelineRunId: unknown;
 
     if (rawBody.trim()) {
       try {
         const body = JSON.parse(rawBody);
         selection = body?.repo;
         pipelineView = body?.view === "pipelines";
+        pipelineRunId = body?.runId;
       } catch {
         return response(400, { error: "Invalid catalog request." });
       }
     }
 
-    if (selection !== undefined && typeof selection !== "string") {
+    
+
+        /* TD_PIPELINE_FLAG_ENFORCEMENT_V1 */
+
+        if (pipelineView) {
+
+            const feature = await db.rpc(
+                "td_release_feature_enabled",
+                {p_key:"cicd_workspace"}
+            );
+
+            if (feature.error) {
+                return response(503,{
+                    error:"Feature availability could not be verified."
+                });
+            }
+
+            if (feature.data !== true) {
+                return response(403,{
+                    error:"CI/CD Pipelines is paused."
+                });
+            }
+        }
+
+        if (selection !== undefined && typeof selection !== "string") {
+    
       return response(400, { error: "Invalid repository selection." });
     }
 
@@ -213,6 +251,56 @@ Deno.serve(async (req: Request) => {
 
     try {
       if (pipelineView) {
+
+        /* TD_PIPELINE_JOBS_V1 */
+
+        if (pipelineRunId !== undefined) {
+
+            const id = Number(pipelineRunId);
+
+            if (!Number.isSafeInteger(id) || id <= 0) {
+                return response(400, {
+                    error: "Invalid workflow run."
+                });
+            }
+
+            const result = await github(
+                "/repos/" + selected.slug +
+                "/actions/runs/" + id +
+                "/jobs?filter=latest&per_page=100",
+                githubToken
+            );
+
+            if (!Array.isArray(result.jobs)) {
+                throw Error("Invalid workflow jobs response.");
+            }
+
+            return response(200, {
+
+                jobs: result.jobs.map(job => ({
+
+                    id: job.id,
+                    name: job.name,
+                    status: job.status,
+                    conclusion: job.conclusion,
+
+                    startedAt: job.started_at,
+                    completedAt: job.completed_at,
+
+                    steps: (job.steps || []).map(step => ({
+                        number: step.number,
+                        name: step.name,
+                        status: step.status,
+                        conclusion: step.conclusion
+                    }))
+
+                })),
+
+                truncated: result.total_count > result.jobs.length
+
+            });
+        }
+
         const runs = await loadPipelineRuns(selected.slug, githubToken);
         return response(200, { slug: selected.slug, repositories, runs });
       }

@@ -75,129 +75,371 @@ function measure(ranges) {
   };
 }
 
+
+/* TD_PUBLIC_HOLIDAYS_V1 */
+
+const holidayCache = new Map();
+
+// Government-declared additional public holidays.
+// Add future special declarations here.
+
+const specialHolidays = {
+    "2026-11-04": "Local Government Elections"
+};
+
+function tdPublicHolidays(year) {
+
+    if (holidayCache.has(year)) {
+        return holidayCache.get(year);
+    }
+
+    const holidays = new Map();
+
+    function add(time, name, observed = true) {
+
+        const key = new Date(time)
+            .toISOString().slice(0, 10);
+
+        holidays.set(key, name);
+
+        // South African Sunday substitution rule.
+
+        if (
+            observed &&
+            new Date(time).getUTCDay() === 0
+        ) {
+            const monday = new Date(time + DAY)
+                .toISOString().slice(0, 10);
+
+            holidays.set(
+                monday,
+                name + " (observed)"
+            );
+        }
+    }
+
+    const fixed = [
+        [1, 1, "New Year's Day"],
+        [3, 21, "Human Rights Day"],
+        [4, 27, "Freedom Day"],
+        [5, 1, "Workers' Day"],
+        [6, 16, "Youth Day"],
+        [8, 9, "National Women's Day"],
+        [9, 24, "Heritage Day"],
+        [12, 16, "Day of Reconciliation"],
+        [12, 25, "Christmas Day"],
+        [12, 26, "Day of Goodwill"]
+    ];
+
+    for (const [month, day, name] of fixed) {
+        add(Date.UTC(year, month - 1, day), name);
+    }
+
+    // Gregorian Easter calculation.
+
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+
+    const m = Math.floor(
+        (a + 11 * h + 22 * l) / 451
+    );
+
+    const month = Math.floor(
+        (h + l - 7 * m + 114) / 31
+    );
+
+    const day =
+        (h + l - 7 * m + 114) % 31 + 1;
+
+    const easter = Date.UTC(
+        year, month - 1, day
+    );
+
+    add(easter - 2 * DAY, "Good Friday");
+    add(easter + DAY, "Family Day");
+
+    for (const [date, name] of
+        Object.entries(specialHolidays)) {
+
+        if (date.startsWith(String(year) + "-")) {
+            holidays.set(date, name);
+        }
+    }
+
+    holidayCache.set(year, holidays);
+
+    return holidays;
+}
+
+function tdHolidayForDay(day) {
+
+    const local = new Date(day + OFFSET);
+    const key = local.toISOString().slice(0, 10);
+
+    return tdPublicHolidays(
+        local.getUTCFullYear()
+    ).get(key) || "";
+}
+
 export function availabilitySeries({
-  sessions = [],
-  shifts = [],
-  leaves = [],
-  from,
-  to,
-  now,
-  live = false
+    sessions = [],
+    shifts = [],
+    leaves = [],
+    from,
+    to,
+    now,
+    live = false
 }) {
-  const end = Math.min(to,now);
-  const blue = [];
-  const red = [];
-  const outs = [];
-  const unavailableNodes = [];
 
-  const worked = mergeRanges(
-    sessions.map(s => [
-      stamp(s.clocked_in_at),
-      s.clocked_out_at ? stamp(s.clocked_out_at) : end
-    ])
-  );
+    const end = Math.min(to, now);
 
-  const scheduled = mergeRanges(
-    shifts.map(s => [stamp(s.starts_at), stamp(s.ends_at)])
-  );
+    const blue = [];
+    const red = [];
+    const grey = [];
 
-  const leave = mergeRanges(
-    leaves
-      .filter(l => l.status === "approved")
-      .map(l => [
-        stamp(l.start_date + "T00:00:00+02:00"),
-        stamp(l.end_date + "T00:00:00+02:00") + DAY
-      ])
-  );
+    const outs = [];
+    const unavailableNodes = [];
+    const leaveNodes = [];
+    const dailyStatus = [];
 
-  for (let day = dayStart(from); day < end; day += DAY) {
-    const a = Math.max(day,from);
-    const b = Math.min(day + DAY,end);
-
-    const w = clip(worked,a,b);
-    const s = clip(scheduled,a,b);
-    const l = clip(leave,a,b);
-
-    const missing = subtractRanges(
-      s,
-      mergeRanges([...w,...l])
+    const worked = mergeRanges(
+        sessions.map(s => [
+            stamp(s.clocked_in_at),
+            s.clocked_out_at
+                ? stamp(s.clocked_out_at)
+                : end
+        ])
     );
 
-    const absent = subtractRanges(
-      mergeRanges([...missing,...l]),
-      w
+    
+    /* TD_WEEKDAY_ABSENCE_V3 */
+
+    const publishedShifts = mergeRanges(
+        shifts.map(s => [
+            stamp(s.starts_at),
+            stamp(s.ends_at)
+        ])
     );
 
-    const blueHours = measure(w);
-    const redHours = measure(absent);
+    const expectedShifts = [...publishedShifts];
 
-    const daily = sessions.filter(row =>
-      stamp(row.clocked_in_at) < b &&
-      (!row.clocked_out_at || stamp(row.clocked_out_at) > a)
-    );
+    // Default working hours in South African time.
+    const WORK_START = 8;
+    const WORK_END = 16;
 
-    const times = new Set([a]);
+    for (
+        let day = dayStart(from);
+        day < to;
+        day += DAY
+    ) {
 
-    for (const row of daily) {
-      times.add(Math.max(a,stamp(row.clocked_in_at)));
+        const weekday = new Date(
+            day + OFFSET
+        ).getUTCDay();
 
-      if (row.clocked_out_at) {
-        times.add(Math.min(b,stamp(row.clocked_out_at)));
-      } else {
-        times.add(b);
-      }
+        const holiday = tdHolidayForDay(day);
+
+        const workingDay =
+            weekday >= 1 &&
+            weekday <= 5 &&
+            !holiday;
+
+        const hasPublishedShift =
+            publishedShifts.some(([start, end]) =>
+                start < day + DAY && end > day
+            );
+
+        // Published shifts take priority.
+        if (hasPublishedShift) continue;
+
+        // Automatically expect work Monday to Friday.
+        if (workingDay) {
+
+            expectedShifts.push([
+                day + WORK_START * HOUR,
+                day + WORK_END * HOUR
+            ]);
+        }
     }
 
-    if (w.length) {
-      for (const time of [...times].sort((x,y) => x-y)) {
-        blue.push({time, hours: blueHours(time)});
-      }
+    const scheduled = mergeRanges(expectedShifts);
+
+
+    const leave = mergeRanges(
+        leaves
+            .filter(l => l.status === "approved")
+            .map(l => [
+                stamp(l.start_date + "T00:00:00+02:00"),
+                stamp(l.end_date + "T00:00:00+02:00") + DAY
+            ])
+    );
+
+    function drawSeries(target, ranges, a, b) {
+
+        if (!ranges.length) return;
+
+        const hours = measure(ranges);
+        const times = new Set([a, b]);
+
+        for (const [start, end] of ranges) {
+            times.add(start);
+            times.add(end);
+        }
+
+        [...times]
+            .sort((x, y) => x - y)
+            .forEach((time, index) => {
+
+                target.push({
+                    time,
+                    hours: hours(time),
+                    newDay: index === 0
+                });
+            });
     }
 
-    for (const row of daily) {
-      const time = stamp(row.clocked_out_at);
+    for (
+        let day = dayStart(from);
+        day < to;
+        day += DAY
+    ) {
 
-      if (Number.isFinite(time) && time >= a && time <= b) {
-        outs.push({
-          time,
-          hours: blueHours(time),
-          id: row.id,
-          auto: row.auto_clocked_out === true
+        const a = Math.max(day, from);
+        const plannedEnd = Math.min(day + DAY, to);
+        const b = Math.max(a, Math.min(plannedEnd, end));
+
+        const planned = clip(scheduled, a, plannedEnd);
+
+        const w = clip(worked, a, b);
+        const s = clip(scheduled, a, b);
+
+        // Approved leave during scheduled working hours.
+        const approved = mergeRanges(
+            s.flatMap(([start, finish]) =>
+                clip(leave, start, finish)
+            )
+        );
+
+        // GREY: approved leave, excluding actual worked hours.
+        const l = subtractRanges(approved, w);
+
+        // RED: missed scheduled time, excluding approved leave.
+        const missing = subtractRanges(
+            s,
+            mergeRanges([...w, ...approved])
+        );
+
+        const blueHours = measure(w);
+        const redHours = measure(missing);
+        const greyHours = measure(l);
+
+        // Actual work outside expected working hours.
+        // Includes recorded extended sessions, weekend
+        // work and work performed on public holidays.
+
+        const additionalWork = subtractRanges(w, s);
+
+        const additionalHours =
+            measure(additionalWork)(b);
+
+        const holidayName = tdHolidayForDay(day);
+
+        // All calendar days remain in the monthly breakdown.
+        dailyStatus.push({
+            date: new Date(day + OFFSET)
+                .toISOString().slice(0, 10),
+
+            plannedHours: measure(planned)(plannedEnd),
+            scheduledHours: measure(s)(b),
+            workedHours: blueHours(b),
+
+            additionalHours,
+
+            publicHoliday: Boolean(holidayName),
+            holidayName,
+            unavailableHours: redHours(b),
+            missedHours: redHours(b),
+            leaveHours: greyHours(b)
         });
-      }
+
+        if (b <= a) continue;
+
+        drawSeries(blue, w, a, b);
+        drawSeries(red, missing, a, b);
+        drawSeries(grey, l, a, b);
+
+        // Cyan nodes: actual employee clock-outs.
+
+        for (const row of sessions) {
+
+            const time = stamp(row.clocked_out_at);
+
+            if (
+                Number.isFinite(time) &&
+                time > a &&
+                time <= b
+            ) {
+                outs.push({
+                    time,
+                    hours: blueHours(time),
+                    id: row.id,
+                    auto: row.auto_clocked_out === true
+                });
+            }
+        }
+
+        // Black nodes: missed working hours.
+
+        for (const [start, finish] of missing) {
+
+            unavailableNodes.push({
+                time: finish,
+                hours: redHours(finish),
+                leave: false,
+                missed: true
+            });
+        }
+
+        // Grey nodes: approved leave.
+
+        for (const [start, finish] of l) {
+
+            leaveNodes.push({
+                time: finish,
+                hours: greyHours(finish)
+            });
+        }
     }
 
-    const redTimes = new Set([a,b]);
+    const last = blue.at(-1);
 
-    for (const [x,y] of absent) {
-      redTimes.add(x);
-      redTimes.add(y);
-    }
+    const livePoint =
+        live &&
+        sessions.some(s =>
+            !s.clocked_out_at &&
+            stamp(s.clocked_in_at) <= end
+        ) &&
+        last?.time === end
+            ? last
+            : null;
 
-    for (const time of [...redTimes].sort((x,y) => x-y)) {
-      red.push({time, hours: redHours(time)});
-    }
-
-    if (absent.length) {
-      unavailableNodes.push({
-        time: b,
-        hours: redHours(b),
-        leave: l.length > 0,
-        missed: missing.length > 0
-      });
-    }
-  }
-
-  const last = blue.at(-1);
-
-  const livePoint =
-    live &&
-    sessions.some(s =>
-      !s.clocked_out_at && stamp(s.clocked_in_at) <= end
-    ) &&
-    last?.time === end
-      ? last
-      : null;
-
-  return {blue,red,outs,unavailableNodes,livePoint};
+    return {
+        blue,
+        red,
+        grey,
+        outs,
+        unavailableNodes,
+        leaveNodes,
+        livePoint,
+        dailyStatus
+    };
 }

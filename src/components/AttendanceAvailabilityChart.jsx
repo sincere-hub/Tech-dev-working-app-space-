@@ -189,7 +189,7 @@ function AttendanceAvailabilityChart({
     );
   }
 
-  const peak = [series.blue, series.red].reduce(
+  const peak = [series.blue, series.red, series.grey].reduce(
     (max, points) => points.reduce(
       (n, point) => Math.max(n, point.hours),
       max
@@ -202,23 +202,58 @@ function AttendanceAvailabilityChart({
     Math.max(8, Math.ceil(peak / 4) * 4)
   );
 
-  const x = t => 58 + (t - from) / (to - from) * 860;
+  /* TD_MONTHLY_GRAPH_V1 */
+
+  const DAY = 86400000;
+
+  const days = Math.max(
+      1,
+      Math.round((to - from) / DAY)
+  );
+
+  const monthly = days > 7;
+
+  const plotWidth = monthly
+      ? days * 48
+      : 860;
+
+  const graphWidth = plotWidth + 100;
+
+  const x = t =>
+      58 + (t - from) / (to - from) * plotWidth;
   const y = hours =>
     286 - Math.min(maxHours, Math.max(0, hours)) /
     maxHours * 220;
 
   const line = points => points.map(
     (point, index) =>
-      (index ? "L" : "M") +
+      (index && !point.newDay ? "L" : "M") +
       x(point.time).toFixed(2) + "," +
       y(point.hours).toFixed(2)
   ).join(" ");
 
-  const area = points => points.length
-    ? line(points) +
-      " L" + x(points.at(-1).time) +
-      ",286 L" + x(points[0].time) + ",286 Z"
-    : "";
+
+
+  const area = points => {
+
+    const segments = [];
+
+    for (const point of points) {
+
+      if (!segments.length || point.newDay) {
+        segments.push([]);
+      }
+
+      segments.at(-1).push(point);
+    }
+
+    return segments.map(segment =>
+      line(segment) +
+      " L" + x(segment.at(-1).time) +
+      ",286 L" + x(segment[0].time) +
+      ",286 Z"
+    ).join(" ");
+  };
 
   const focus = text => () => setSelected(text);
 
@@ -229,10 +264,7 @@ function AttendanceAvailabilityChart({
     }
   };
 
-  const days = Math.min(
-    7,
-    Math.max(1, Math.round((to - from) / 86400000))
-  );
+
 
   return (
     <section
@@ -265,9 +297,18 @@ function AttendanceAvailabilityChart({
       </header>
 
       <div className="td-availability-legend">
-        <span>Available · Worked hours</span>
-        <span>Unavailable · Leave / missed time</span>
-      </div>
+          <span className="td-legend-worked">
+            Available · Worked hours
+          </span>
+
+          <span className="td-legend-absent">
+            Absent · Missed working hours
+          </span>
+
+          <span className="td-legend-leave">
+            Leave · Approved leave
+          </span>
+        </div>
 
       {error && (
         <p role="status">
@@ -278,12 +319,17 @@ function AttendanceAvailabilityChart({
 
       <div className="td-availability-scroll">
         <svg
-          viewBox="0 0 960 340"
+          viewBox={`0 0 ${graphWidth} 340`}
+          style={{
+              minWidth: monthly
+                  ? graphWidth + "px"
+                  : undefined
+          }}
           role="group"
           aria-labelledby={id + "-title"}
         >
           <title id={id + "-title"}>
-            Daily worked hours and unavailable hours;
+            Daily worked hours, missed hours and approved leave;
             cyan nodes identify clock-outs.
           </title>
 
@@ -321,6 +367,26 @@ function AttendanceAvailabilityChart({
             </linearGradient>
           </defs>
 
+          {Array.from(
+            { length: days + 1 },
+            (_, index) => {
+
+              const position = x(from + index * DAY);
+
+              return (
+                <line
+                  key={`day-grid-${index}`}
+                  x1={position}
+                  x2={position}
+                  y1="66"
+                  y2="286"
+                  stroke="currentColor"
+                  opacity=".09"
+                />
+              );
+            }
+          )}
+
           {[0, 1, 2, 3, 4].map(index => {
             const hours = index * maxHours / 4;
 
@@ -328,7 +394,7 @@ function AttendanceAvailabilityChart({
               <g key={hours}>
                 <line
                   x1="58"
-                  x2="918"
+                  x2={58 + plotWidth}
                   y1={y(hours)}
                   y2={y(hours)}
                   stroke="currentColor"
@@ -365,6 +431,40 @@ function AttendanceAvailabilityChart({
               (series.livePoint ? " is-live" : "")
             }
           />
+
+          {/* TD_GREY_LEAVE_GRAPH_V1 */}
+
+          <path
+            d={line(series.grey)}
+            className="td-availability-grey"
+          />
+
+          {series.leaveNodes.map((point, index) => {
+
+            const text =
+              date(point.time) +
+              " · " +
+              point.hours.toFixed(2) +
+              " hours of approved leave";
+
+            return (
+              <circle
+                key={"leave-" + index}
+                cx={x(point.time)}
+                cy={y(point.hours)}
+                r="4.5"
+                className="td-availability-leave-node"
+                tabIndex="0"
+                role="button"
+                aria-label={text}
+                onClick={focus(text)}
+                onFocus={focus(text)}
+                onKeyDown={activate(text)}
+              >
+                <title>{text}</title>
+              </circle>
+            );
+          })}
 
           {series.outs.map(point => {
             const text =
@@ -445,21 +545,18 @@ function AttendanceAvailabilityChart({
             </g>
           )}
 
-          {Array.from({ length: days + 1 }, (_, index) => {
-            const time = from + index * (to - from) / days;
+          
+          {Array.from({ length: days }, (_, index) => {
+
+            const time = from + index * DAY;
+            const center = time + DAY / 2;
 
             return (
               <text
                 key={index}
-                x={x(time)}
+                x={x(center)}
                 y="312"
-                textAnchor={
-                  index === 0
-                    ? "start"
-                    : index === days
-                      ? "end"
-                      : "middle"
-                }
+                textAnchor="middle"
               >
                 {dayFormatter.format(new Date(time))}
               </text>
@@ -476,15 +573,116 @@ function AttendanceAvailabilityChart({
           "Select a node for its recorded time and details."}
       </p>
 
-      <p className="td-availability-note">
-        Hours reset at midnight, South African time.
-        Blue: recorded work. Red: approved leave or time outside
-        clocked sessions during published shifts; overlapping
-        intervals count once. Approved leave covers its calendar
-        dates. No schedule means no inferred absence.
-        Chart covers the full period; the clock-in filters and
-        pagination below apply to the session list.
-      </p>
+      
+      {/* TD_DAILY_ATTENDANCE_V2 */}
+
+      <section className="td-daily-attendance">
+
+        <h4>Daily attendance breakdown</h4>
+
+        {series.dailyStatus.map(day => (
+
+          <article
+            key={day.date}
+            className="td-daily-attendance-row"
+          >
+
+            <div className="td-attendance-day">
+
+            {/* TD_HOLIDAY_REPORT_V1 */}
+
+            <strong>{day.date}</strong>
+
+            {day.publicHoliday && (
+                <span className="td-public-holiday">
+                    {day.holidayName}
+                </span>
+            )}
+
+        </div>
+
+            <div className="td-daily-attendance-values">
+
+              <span className="td-daily-worked">
+                Worked: {day.workedHours.toFixed(2)}h
+              </span>
+
+              {day.additionalHours > 0 && (
+
+            <span className="td-additional-work">
+
+                Outside scheduled hours:
+                {" "}
+                {day.additionalHours.toFixed(2)}h
+
+            </span>
+        )}
+
+        {day.leaveHours > 0 && (
+            <span className="td-daily-leave">
+              Approved leave: {day.leaveHours.toFixed(2)}h
+            </span>
+        )}
+
+        {day.unavailableHours > 0 ? (
+
+                <span className="td-daily-unavailable">
+                  Absent: {" "}
+                  {day.unavailableHours.toFixed(2)}h
+                </span>
+
+              ) : day.plannedHours === 0 ? (
+
+                <span className="td-daily-no-shift">
+                  {day.publicHoliday ? "Public holiday" : "Rest day / no expected shift"}
+                </span>
+
+              ) : day.scheduledHours === 0 ? (
+
+                <span>Shift not started</span>
+
+              ) : (
+
+                <span className="td-daily-worked">
+                  No missed scheduled hours
+                </span>
+
+              )}
+
+            </div>
+
+            <small>
+              Scheduled: {day.plannedHours.toFixed(2)}h
+            </small>
+
+          </article>
+        ))}
+
+      </section>
+
+      {/* TD_EXPECTED_SCHEDULE_NOTE */}
+
+            <p className="td-availability-note">
+                Where no shift is published, Monday to Friday,
+        08:00–16:00 SAST, is assumed, excluding public
+        holidays. Red hours under this default schedule
+        represent inferred absence.
+
+        Actual extended working sessions are included
+        in worked hours. An extended clock-out cutoff
+        alone does not create additional worked or
+        required hours.
+            </p>
+
+            <p className="td-availability-note">
+          Blue: actual worked hours.
+          Red: missed scheduled working hours.
+          Grey: approved leave during scheduled shifts.
+          Approved leave is excluded from absence.
+          Unscheduled days and future hours do not count
+          as absence.
+          Hours reset at midnight, South African time.
+        </p>
 
       {!data.sessions.length && (
         <p>No recorded work sessions in this period.</p>

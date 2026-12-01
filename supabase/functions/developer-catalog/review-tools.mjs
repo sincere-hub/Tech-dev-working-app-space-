@@ -1,3 +1,12 @@
+import { automaticQA } from "./automatic-qa.mjs";
+import { loadTestResults } from "./test-results.mjs";
+import { reviewWorkspace } from "./review-workspace.mjs";
+import { handleAdvancedPipeline } from "./pipeline-advanced.mjs";
+import { handlePipelineAction } from "./pipeline-actions.mjs";
+import {
+            loadBuildToolbox,
+            executeBuildAction
+        } from "./build-toolbox.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 import {
@@ -159,6 +168,8 @@ export async function handleReviewRequest(req) {
     ![
       "code-review",
       "code-search",
+      "pipeline-advanced",
+      "pipeline-control",
       "test-target",
       "build-systems",
     ].includes(body.view)
@@ -245,8 +256,46 @@ export async function handleReviewRequest(req) {
       }
     }
 
-    if (
-      body.repo !== undefined &&
+    
+
+        /* TD_RELEASE_FLAG_ENFORCEMENT_V1 */
+
+        const flags = {
+
+            "code-review":"code_review_workspace",
+            "code-search":"code_review_workspace",
+            "build-systems":"build_systems_workspace",
+            "test-target":"testing_workspace",
+            "pipeline-control":"cicd_workspace",
+            "pipeline-advanced":"cicd_workspace"
+
+        };
+
+        const flagKey = flags[body.view];
+
+        if (flagKey) {
+
+            const feature = await db.rpc(
+                "td_release_feature_enabled",
+                {p_key:flagKey}
+            );
+
+            if (feature.error) {
+                return send(503,{
+                    error:"Feature availability could not be verified."
+                });
+            }
+
+            if (feature.data !== true) {
+                return send(403,{
+                    error:"This feature is paused."
+                });
+            }
+        }
+
+        if (
+            body.repo !== undefined &&
+    
       typeof body.repo !== "string"
     ) {
       return send(400, {
@@ -272,7 +321,24 @@ export async function handleReviewRequest(req) {
       token,
     } = await accessibleRepositories();
 
+    
+
+    /* TD_INDEPENDENT_REPO_INVENTORY_V1 */
+
+    if (
+        body.view === "code-review" &&
+        body.reviewAction === "inventory"
+    ) {
+
+        return send(200, {
+            repositories,
+            slug: repositories[0]?.slug || null,
+            empty: repositories.length === 0
+        });
+    }
+
     const selected =
+    
       body.repo === undefined
         ? repositories[0]
         : repositories.find(repo =>
@@ -296,7 +362,135 @@ export async function handleReviewRequest(req) {
     }
 
     try {
-      if (body.view === "build-systems") {
+      
+
+      /* TD_BUILD_TOOLBOX_V1 */
+
+      
+
+        /* TD_CI_EXECUTION_V1 */
+
+        if (body.view === "pipeline-control") {
+
+            const allowedRepo =
+                (Deno.env.get("TD_CI_EXECUTION_REPO") || "")
+                    .toLowerCase();
+
+            const authorized =
+                employee.role === "admin" &&
+                allowedRepo === selected.slug.toLowerCase();
+
+            if (
+                body.pipelineAction !== "inspect" &&
+                !authorized
+            ) {
+
+                return send(403, {
+                    error: "Pipeline execution access denied."
+                });
+            }
+
+            try {
+
+                const result = await handlePipelineAction(
+                    selected.slug,
+                    token,
+                    requestGitHub,
+                    body,
+                    authorized
+                );
+
+                return send(200, result);
+
+            } catch (error) {
+
+                return send(400, {
+                    error: error.message ||
+                        "Pipeline operation failed."
+                });
+            }
+        }
+
+        
+
+        /* TD_CI_ADVANCED_V1 */
+
+        if (body.view === "pipeline-advanced") {
+            if (employee.role !== "admin") {
+                return send(403, {
+                    error: "Advanced CI/CD requires administrator access."
+                });
+            }
+
+            try {
+                const result = await handleAdvancedPipeline(
+                    selected.slug,
+                    token,
+                    requestGitHub,
+                    body,
+                    employee
+                );
+
+                return send(200, result);
+
+            } catch (error) {
+                return send(400, {
+                    error: error.message ||
+                        "Advanced pipeline operation failed."
+                });
+            }
+        }
+
+        if (body.view === "build-systems") {
+    
+    
+
+        const executionRepo =
+            (Deno.env.get("TD_BUILD_EXECUTION_REPO") || "")
+                .toLowerCase();
+
+        const canExecute =
+            employee.role === "admin" &&
+            executionRepo === selected.slug.toLowerCase();
+
+        if (body.buildAction) {
+
+            if (body.buildAction === "inspect") {
+
+                return send(200, await loadBuildToolbox(
+                    selected.slug,
+                    token,
+                    requestGitHub,
+                    canExecute
+                ));
+            }
+
+            if (!canExecute) {
+                return send(403, {
+                    error: "Build execution is not enabled for your role or repository."
+                });
+            }
+
+            try {
+
+                const result = await executeBuildAction(
+                    selected.slug,
+                    token,
+                    requestGitHub,
+                    body
+                );
+
+                return send(200, result);
+
+            } catch (error) {
+
+                return send(400, {
+                    error: error.message ||
+                        "Build action failed."
+                });
+            }
+        }
+    
         const results = await loadBuildJobs(
           selected.slug,
           token,
@@ -310,7 +504,98 @@ export async function handleReviewRequest(req) {
         });
       }
 
-      if (body.view === "test-target") {
+      
+
+        /* TD_AUTOMATED_TEST_RESULTS_V1 */
+
+        if (
+            body.view === "test-target" &&
+            body.testAction === "results"
+        ) {
+
+            try {
+
+                const target = await loadTestTarget(
+                    selected.slug,
+                    token,
+                    requestGitHub
+                );
+
+                if (body.commit !== target.commit) {
+                    return send(409, {
+                        error: "Repository revision changed. Refresh the repository first."
+                    });
+                }
+
+                const results = await loadTestResults(
+                    selected.slug,
+                    token,
+                    requestGitHub,
+                    target
+                );
+
+                return send(200, results);
+
+            } catch(error) {
+
+                return send(400, {
+                    error: error.message ||
+                        "Could not retrieve automated tests."
+                });
+            }
+        }
+
+        
+
+        /* TD_AUTOMATIC_QA_V1 */
+
+        if (
+            body.view === "test-target" &&
+            body.testAction === "inventory"
+        ) {
+
+            return send(200, {repositories});
+        }
+
+        if (
+            body.view === "test-target" &&
+
+            ["automatic-start","automatic-status"]
+                .includes(body.testAction)
+        ) {
+
+            try {
+
+                const target = await loadTestTarget(
+                    selected.slug,
+                    token,
+                    requestGitHub
+                );
+
+                const result = await automaticQA(
+                    selected.slug,
+                    token,
+                    requestGitHub,
+                    body,
+                    target
+                );
+
+                return send(200,result);
+
+            } catch(error) {
+
+                return send(400,{
+
+                    error:error.message ||
+                        "Automatic testing failed."
+
+                });
+            }
+        }
+
+        if (body.view === "test-target") {
+    
+    
         const target = await loadTestTarget(
           selected.slug,
           token,
@@ -324,7 +609,41 @@ export async function handleReviewRequest(req) {
         });
       }
 
-      if (body.view === "code-review") {
+      
+
+        /* TD_REVIEW_WORKSPACE_V2 */
+
+        if (
+            body.view === "code-review" &&
+            body.reviewAction
+        ) {
+
+            try {
+
+                const result = await reviewWorkspace(
+                    selected.slug,
+                    token,
+                    requestGitHub,
+                    body
+                );
+
+                return send(200, {
+                    slug: selected.slug,
+                    repositories,
+                    ...result
+                });
+
+            } catch (error) {
+
+                return send(400, {
+                    error: error.message ||
+                        "Code workspace request failed."
+                });
+            }
+        }
+
+        if (body.view === "code-review") {
+    
         const pulls = await loadPullRequests(
           selected.slug,
           token,

@@ -1,6 +1,9 @@
+import { supabase } from "../lib/supabase.js";
 import {
   createContext,
   useContext,
+  useEffect,
+  useState,
   useMemo,
 } from "react";
 import {
@@ -20,6 +23,7 @@ import "./chat-signals.css";
 
 const Signals = createContext({
   online: new Set(),
+  clockedIn: new Set(),
   blocked: new Set(),
 });
 
@@ -29,6 +33,135 @@ export function ChatSignalsProvider({
   children,
 }) {
   const online = useOnlineEmployees(userId);
+
+  /* TD_CLOCKED_IN_PRESENCE_V1 */
+
+  const [clockStatus, setClockStatus] = useState({
+      owner: "",
+      ids: new Set()
+  });
+
+  const clockedIn = clockStatus.owner === userId
+      ? clockStatus.ids
+      : new Set();
+
+  useEffect(() => {
+
+      if (!userId) return;
+
+      let active = true;
+      let busy = false;
+      let timer;
+
+      async function refreshClockStatus() {
+
+          if (!active || busy || document.hidden) {
+              return;
+          }
+
+          if (!navigator.onLine) return;
+
+          busy = true;
+
+          try {
+
+              const { data, error } = await supabase
+                  .rpc("td_chat_clocked_in_employees");
+
+              if (!active) return;
+
+              if (error) throw error;
+
+              setClockStatus({
+                  owner: userId,
+                  ids: new Set(
+                      (data || []).map(
+                          row => row.employee_id
+                      )
+                  )
+              });
+
+          } catch (error) {
+
+              if (active) {
+                  setClockStatus({
+                      owner: userId,
+                      ids: new Set()
+                  });
+              }
+
+              console.warn(
+                  "Clock-in status unavailable:",
+                  error.message
+              );
+
+          } finally {
+              busy = false;
+          }
+      }
+
+      function clearStatus() {
+          setClockStatus({
+              owner: userId,
+              ids: new Set()
+          });
+      }
+
+      void refreshClockStatus();
+
+      timer = window.setInterval(
+          refreshClockStatus,
+          10000
+      );
+
+      window.addEventListener(
+          "focus",
+          refreshClockStatus
+      );
+
+      window.addEventListener(
+          "online",
+          refreshClockStatus
+      );
+
+      window.addEventListener(
+          "offline",
+          clearStatus
+      );
+
+      document.addEventListener(
+          "visibilitychange",
+          refreshClockStatus
+      );
+
+      return () => {
+
+          active = false;
+
+          window.clearInterval(timer);
+
+          window.removeEventListener(
+              "focus",
+              refreshClockStatus
+          );
+
+          window.removeEventListener(
+              "online",
+              refreshClockStatus
+          );
+
+          window.removeEventListener(
+              "offline",
+              clearStatus
+          );
+
+          document.removeEventListener(
+              "visibilitychange",
+              refreshClockStatus
+          );
+      };
+
+  }, [userId]);
 
   const blocked = useMemo(
     () => new Set(
@@ -48,7 +181,7 @@ export function ChatSignalsProvider({
   );
 
   return (
-    <Signals.Provider value={{ online, blocked }}>
+    <Signals.Provider value={{ online, blocked, clockedIn }}>
       {children}
     </Signals.Provider>
   );
@@ -59,16 +192,20 @@ export function ChatAvatar({
   size = 40,
   ...props
 }) {
-  const { online, blocked } = useContext(Signals);
+  const { online, blocked, clockedIn } = useContext(Signals);
 
   const state = blocked.has(employeeId)
     ? "blocked"
+    : clockedIn.has(employeeId)
+      ? "clocked-in"
     : online.has(employeeId)
       ? "online"
       : "offline";
 
   const label = state === "blocked"
     ? "Blocked by this person"
+    : state === "clocked-in"
+      ? "Clocked in"
     : state === "online"
       ? "Online"
       : "Offline";

@@ -1,3 +1,9 @@
+import DeveloperRoadmap from "./components/DeveloperRoadmap.jsx";
+import {
+        useDayOffClockAccess,
+        DayOffClockAdmin
+    } from "./components/DayOffClockAccess.jsx";
+
 import EmployeeSelect from "./components/EmployeeSelect.jsx";
 import NotificationCenter from "./components/NotificationCenter.jsx";
 import CompanyNoticeBell from './components/CompanyNoticeBell.jsx';
@@ -64,6 +70,7 @@ import { watchWorkspaceChanges } from "./lib/workspaceRefresh.js";
 import "./mobile-account-fix.css";
 import {
   StartupWordmark,
+  StartupBackdrop,
   useStartupAvatar,
   clearStartupAvatarCache,
 } from "./startup-experience.jsx";
@@ -74,12 +81,12 @@ import { CalmTasks } from "./components/CalmWorkspace.jsx";
 const navigation = [
   { id: "overview", label: "Dashboard", icon: LayoutDashboard },
   { id: "profile", label: "Profile", icon: UserRound },
-  { id: "tasks", label: "My tasks", icon: CheckCheck },
-  { id: "attendance", label: "Time & attendance", icon: Clock3 },
-  { id: "leave", label: "Leave & schedule", icon: CalendarDays },
+  { id: "tasks", label: "Tasks", icon: CheckCheck },
+  { id: "attendance", label: "Time & Attendance", icon: Clock3 },
+  { id: "leave", label: "Shifts & Leave", icon: CalendarDays },
   { id: "suite", label: "Workplace suite", icon: Boxes },
   { id: "payslips", label: "Payslips", icon: FileText },
-  { id: "notices", label: "Company notices", icon: Megaphone },
+  { id: "notices", label: "Company Notices", icon: Megaphone },
   { id: "activity", label: "Company activity", icon: Bell },
   { id: "insights", label: "Reports & insights", icon: LayoutDashboard },
 ];
@@ -350,9 +357,10 @@ function WorkspaceContentLoading({ isOnline }) {
   );
 }
 
-function StartupScreen({ isOnline, onSkip }) {
+function StartupScreen({ isOnline, onSkip, cinematic = false }) {
   return (
-    <main className={`startup-screen${isOnline ? "" : " startup-offline"}`}>
+    <main className={`startup-screen${isOnline ? "" : " startup-offline"}${cinematic ? " td-cinematic-startup" : ""}`}>
+      {cinematic && <StartupBackdrop />}
       <div className="startup-emblem">
         <BrandMark animated />
       </div>
@@ -706,7 +714,34 @@ useEffect(() => {
     setToast("This tool is not available for your role."),
 });
 
-function openProfile() { navigate("profile"); }
+/* TD_LOCAL_BACK_NAVIGATION_V1 */
+
+        const localBackRef = useRef(null);
+
+        const registerLocalBack = useCallback(handler=>{
+
+            localBackRef.current = handler;
+
+            return ()=>{
+
+                if (localBackRef.current === handler) {
+                    localBackRef.current = null;
+                }
+
+            };
+
+        },[]);
+
+        function handlePageBack() {
+
+            if (localBackRef.current?.()) {
+                return;
+            }
+
+            goBack();
+        }
+
+        function openProfile() { navigate("profile"); }
   function openChat() { navigate("suite", "collaboration.chat"); }
 
 usePushNavigation({
@@ -1197,7 +1232,12 @@ function openActivityItem(activity) {
   }, [loadWorkspace, session?.user]);
 
   const openEntry = data.timeEntries.find(entry => entry.employee_id === userId && !entry.clocked_out_at);
-  const personalTasks = data.tasks.filter(task => task.assignee_id === userId);
+  /* TD_DAYOFF_CLOCK_LOCK_V1 */
+
+    const clockGate =
+        useDayOffClockAccess(userId, activeView);
+
+    const personalTasks = data.tasks.filter(task => task.assignee_id === userId);
   const todaySeconds = data.timeEntries
     .filter(entry => entry.employee_id === userId && entry.clocked_out_at && dateKey(new Date(entry.clocked_in_at)) === today)
     .reduce((sum, entry) => sum + Math.max(0, Math.floor((new Date(entry.clocked_out_at).getTime() - new Date(entry.clocked_in_at).getTime()) / 1000)), 0);
@@ -1209,6 +1249,16 @@ function openActivityItem(activity) {
   const completedPercent = personalTasks.length ? Math.round(completedTasks / personalTasks.length * 100) : 0;
 
 async function toggleClock() {
+
+    if (!openEntry && !clockGate.allowed) {
+
+        setError(
+            clockGate.reason ||
+            "Clock-in authorization required."
+        );
+
+        return;
+    }
   const result = await mutate(() =>
     supabase.rpc("td_attendance_clock", {
       p_clock_in: !openEntry,
@@ -2203,8 +2253,12 @@ if (!session) return <AuthScreen />;
         </header>
 <div className="page-content">
 
- {["overview", "attendance"].includes(activeView) && profile?.id === userId && (
-  <details className="calm-attendance-tools">
+ {profile?.id === userId && (
+  <details
+            className="calm-attendance-tools"
+            data-global-attendance="TD_GLOBAL_ATTENDANCE_REMINDERS"
+            hidden={!["overview","attendance"].includes(activeView)}
+        >
     <summary>Attendance settings &amp; status</summary>
 
     <AttendanceAutomation
@@ -2214,6 +2268,14 @@ if (!session) return <AuthScreen />;
       openEntryId={openEntry?.id || ""}
       onChanged={() => loadWorkspace(session.user)}
     />
+
+    <DayOffClockAdmin
+        userId={userId}
+        role={profile.role}
+        employees={data.employees}
+        today={clockGate.day}
+    />
+
   </details>
 )}
 
@@ -2222,7 +2284,7 @@ if (!session) return <AuthScreen />;
     <button
       type="button"
       className="page-back-button"
-      onClick={goBack}
+      onClick={handlePageBack}
       disabled={!canGoBack}
       aria-label="Go back to the previous page"
     >
@@ -2251,13 +2313,13 @@ if (!session) return <AuthScreen />;
             announcements={announcements.slice(0, 3)}
             payslips={data.payslips.filter(slip => slip.employee_id === userId).slice(0, 1)}
             timeEntries={data.timeEntries.filter(entry => entry.employee_id === userId)}
-            onClock={toggleClock}
+            onClock={toggleClock} clockGate={clockGate}
             onTask={updateTask}
             onView={navigate}
             onDownload={downloadPayslip}
            onSearch={(query,kind="")=>{setDesktopSearch({owner:userId,query,kind});navigate("suite","collaboration.search");}}  onOpenMenu={toggleNavigation}  displayName={displayName}  role={profile?.role || "employee"}  workspace={data} />}
           {activeView === "tasks" && <TasksView tasks={taskSections} isManager={isManager} employees={data.employees} employeeId={userId} onTask={updateTask} onClaim={claimTask} onSubmit={submitTask} />}
-          {activeView === "attendance" && <AttendanceView entries={isManager ? data.timeEntries : data.timeEntries.filter(entry => entry.employee_id === userId)} employees={data.employees} employeeId={userId} openEntry={openEntry} seconds={todaySeconds} onClock={toggleClock} />}
+          {activeView === "attendance" && <AttendanceView entries={isManager ? data.timeEntries : data.timeEntries.filter(entry => entry.employee_id === userId)} employees={data.employees} employeeId={userId} openEntry={openEntry} seconds={todaySeconds} onClock={toggleClock} clockGate={clockGate} />}
           {activeView === "leave" && <LeaveView isManager={isManager} employeeId={userId} requests={employeeRequests} shiftRequests={employeeShiftRequests} shifts={upcomingShifts} employees={data.employees} onLeave={submitLeave} onShiftRequest={submitShiftRequest} onReview={reviewRequest} onShift={submitShift} />}
           {activeView === "payslips" && <PayslipsView isManager={isManager} payslips={data.payslips.filter(slip => isManager || slip.employee_id === userId)} employees={data.employees} employeeId={userId} onDownload={downloadPayslip} onCreate={submitPayslip} />}
 {activeView === "manager" &&
@@ -2282,7 +2344,7 @@ if (!session) return <AuthScreen />;
     )
   )}
           {activeView === "manager" && isManager && suiteModule !== "employee-bans" && <ManagerView tasks={data.tasks} announcements={announcements} employees={data.employees} requests={data.leaveRequests} shiftRequests={data.shiftRequests} shifts={data.shifts} onTask={submitTask} onUpdateTask={updateTask} onAnnouncement={submitAnnouncement} onReview={reviewRequest} onShift={submitShift} onView={navigate} />}
-          {activeView === "suite" && <WorkplaceSuite key={suiteModule || "all"} initialModuleId={suiteModule} interactions={data.interactions} onInteract={recordInteraction} records={data.workplaceRecords} employees={data.employees} tasks={data.tasks} announcements={announcements} isManager={isManager} userId={userId} onCreate={submitWorkplaceRecord} onSaveOkr={saveOkr} onSaveMeeting={saveMeeting} onSaveDesignReference={saveDesignReference} onRefreshDesign={() => loadWorkspace(session.user)} onStatus={updateWorkplaceRecord} onDelete={deleteWorkplaceRecord} onNavigate={navigate}role={profile?.role || "employee"}  initialSearchQuery={desktopSearch.owner===userId?desktopSearch.query:""} initialSearchKind={desktopSearch.owner===userId?desktopSearch.kind||"":""} />}
+          {activeView === "suite" && <WorkplaceSuite onRegisterLocalBack={registerLocalBack} key={suiteModule || "all"} initialModuleId={suiteModule} interactions={data.interactions} onInteract={recordInteraction} records={data.workplaceRecords} employees={data.employees} tasks={data.tasks} announcements={announcements} isManager={isManager} userId={userId} onCreate={submitWorkplaceRecord} onSaveOkr={saveOkr} onSaveMeeting={saveMeeting} onSaveDesignReference={saveDesignReference} onRefreshDesign={() => loadWorkspace(session.user)} onStatus={updateWorkplaceRecord} onDelete={deleteWorkplaceRecord} onNavigate={navigate}role={profile?.role || "employee"}  initialSearchQuery={desktopSearch.owner===userId?desktopSearch.query:""} initialSearchKind={desktopSearch.owner===userId?desktopSearch.kind||"":""} />}
           
 
   {activeView === "notices" && (
@@ -2545,15 +2607,250 @@ function useVisibleClock(intervalMs) {
   return now;
 }
 
-function ClockCard({ openEntry, seconds, onClock, compact = false }) {
+function ClockCard({
+            openEntry,
+            seconds,
+            onClock,
+            clockGate,
+            compact = false
+        }) {
+
+        /* TD_CLOCK_BUTTON_LOCK_V2 */
+
+        const [tdRestriction,setTdRestriction]=useState(null);
+
+        useVisibleClock(1000);
+
+        useEffect(()=>{
+
+            let alive=true;
+            let running=false;
+
+            async function refreshAttendance(){
+
+                if(running)return;
+
+                running=true;
+
+                try{
+
+                    const {data,error}=await supabase.rpc(
+                        "td_attendance_status"
+                    );
+
+                    if(!alive)return;
+
+                    if(error || !data?.server_now){
+
+                        setTdRestriction(null);
+                        return;
+                    }
+
+                    setTdRestriction({
+
+                        ...data,
+
+                        receivedAt:performance.now()
+
+                    });
+
+                }catch{
+
+                    if(alive)setTdRestriction(null);
+
+                }finally{
+
+                    running=false;
+
+                }
+            }
+
+            refreshAttendance();
+
+            const timer=setInterval(
+                refreshAttendance,10000
+            );
+
+            window.addEventListener(
+                "focus",refreshAttendance
+            );
+
+            window.addEventListener(
+                "online",refreshAttendance
+            );
+
+            document.addEventListener(
+                "visibilitychange",refreshAttendance
+            );
+
+            return ()=>{
+
+                alive=false;
+
+                clearInterval(timer);
+
+                window.removeEventListener(
+                    "focus",refreshAttendance
+                );
+
+                window.removeEventListener(
+                    "online",refreshAttendance
+                );
+
+                document.removeEventListener(
+                    "visibilitychange",refreshAttendance
+                );
+
+            };
+
+        },[openEntry?.id]);
+
+        const tdElapsed=tdRestriction
+
+            ?performance.now()-tdRestriction.receivedAt
+
+            :Infinity;
+
+        const tdServerNow=tdRestriction
+
+            ?Date.parse(tdRestriction.server_now)+tdElapsed
+
+            :0;
+
+        const tdLate=tdRestriction?.lateness;
+
+        const tdUnavailable=
+
+            !tdRestriction ||
+
+            !Number.isFinite(tdServerNow) ||
+
+            tdElapsed>30000;
+
+        const tdEarly=Boolean(
+
+            tdRestriction?.clock_in_opens_at &&
+
+            tdServerNow<Date.parse(
+                tdRestriction.clock_in_opens_at
+            )
+
+        );
+
+        const tdClosed=Boolean(
+
+            tdRestriction?.cutoff_at &&
+
+            tdServerNow>=Date.parse(
+                tdRestriction.cutoff_at
+            )
+
+        );
+
+        const tdLateLocked=Boolean(
+
+            tdLate?.lock_at &&
+
+            tdServerNow>=Date.parse(tdLate.lock_at) &&
+
+            !tdLate.approved &&
+
+            !tdLate.has_worked
+
+        );
+
+        const tdClockBlocked=!openEntry && (
+
+            tdUnavailable ||
+
+            tdEarly ||
+
+            tdClosed ||
+
+            tdLateLocked ||
+
+            tdRestriction?.can_clock_in!==true
+
+        );
+
+        const tdClockLabel=
+
+            tdUnavailable
+
+            ?"Attendance unavailable"
+
+            :tdClosed
+
+            ?"Attendance closed"
+
+            :tdEarly
+
+            ?"Clock-in not open"
+
+            :"Clock-in locked";
+
+        const tdClockMessage=
+
+            tdUnavailable
+
+            ?"Checking attendance permissions. Verify your connection."
+
+            :tdClosed
+
+            ?"The final attendance cutoff has passed."
+
+            :tdEarly
+
+            ?"Your scheduled clock-in time has not arrived."
+
+            :"Contact an administrator to authorise late clock-in.";
+
+        
   const now = useVisibleClock(openEntry ? 1_000 : 60_000);
   const currentSeconds = seconds + (openEntry ? Math.max(0, Math.floor((now - new Date(openEntry.clocked_in_at).getTime()) / 1000)) : 0);
-  return <section className={`clock-card${openEntry ? " is-clocked-in" : ""}${compact ? " clock-card-compact" : ""}`}><div className="clock-orbit" /><div className="clock-card-top"><div><p className="clock-eyebrow">YOUR WORKDAY</p><strong className="clock-time">{formatTime(now)}</strong><span className="clock-date">{formatDate(new Date(now), { weekday: "long", month: "long", day: "numeric" })}</span></div><span className={`clock-state${openEntry ? " clock-state-live" : ""}`}><i />{openEntry ? "Clocked in" : "Not clocked in"}</span></div><div className="clock-card-bottom"><div><span className="clock-hours-label">Hours worked today</span><strong className="clock-hours">{formatDuration(currentSeconds)}</strong></div><button className="clock-action" onClick={onClock}>{openEntry ? "Clock out" : "Clock in"} <ArrowRight size={15} /></button></div></section>;
+  return <section className={`clock-card${openEntry ? " is-clocked-in" : ""}${compact ? " clock-card-compact" : ""}`}><div className="clock-orbit" /><div className="clock-card-top"><div><p className="clock-eyebrow">YOUR WORKDAY</p><strong className="clock-time">{formatTime(now)}</strong><span className="clock-date">{formatDate(new Date(now), { weekday: "long", month: "long", day: "numeric" })}</span></div><span className={`clock-state${openEntry ? " clock-state-live" : ""}`}><i />{openEntry ? "Clocked in" : "Not clocked in"}</span></div><div className="clock-card-bottom"><div><span className="clock-hours-label">Hours worked today</span><strong className="clock-hours">{formatDuration(currentSeconds)}</strong></div><button
+            className="clock-action"
+            disabled={tdClockBlocked || (!openEntry && !clockGate?.allowed)}
+            onClick={onClock}
+            title={tdClockBlocked ? tdClockMessage : (!openEntry ? clockGate?.reason || "" : "")}
+         type="button" data-attendance-lock={tdClockBlocked ? "true" : "false"}>
+
+            {tdClockBlocked
+
+                ? tdClockLabel
+
+                : <>{openEntry
+            ? "Clock out"
+            : clockGate?.allowed
+                ? "Clock in"
+                : "Clock in locked"}
+
+            <ArrowRight size={15} />
+        </>
+
+            }
+        </button>
+
+        {!openEntry && clockGate?.reason && (
+
+            <p
+                role="status"
+                className={
+                    "td-clock-permission-reason" +
+                    (clockGate.allowed ? " is-authorized" : "")
+                }
+            >
+                {clockGate.reason}
+            </p>
+
+        )}
+
+        </div></section>;
 }
 
 function Overview(props) {
  /* TD_PC_DASHBOARD_V1 */
- const { name, employeeId, timeEntries = [], openEntry, seconds, onClock, onView }=props;
+ const { name, employeeId, timeEntries = [], openEntry, seconds, onClock, onView, clockGate }=props;
  const desktop=useDesktopMode();
  const [mobileQuery,setMobileQuery]=useState("");
 
@@ -2572,7 +2869,7 @@ function Overview(props) {
     <ClockCard
      openEntry={openEntry}
      seconds={seconds}
-     onClock={onClock}
+     onClock={onClock} clockGate={clockGate}
     />
    }
   />
@@ -2638,8 +2935,8 @@ function Overview(props) {
 
         {[
           ["person","People"],
-          ["task","Tasks"],
-          ["notice","Notices"],
+          ["task","Find tasks"],
+          ["notice","Find notices"],
           ["record","Records"]
         ].map(([kind,label])=>
 
@@ -2674,7 +2971,7 @@ function Overview(props) {
       <ClockCard
         openEntry={openEntry}
         seconds={seconds}
-        onClock={onClock}
+        onClock={onClock} clockGate={clockGate}
       />
 
     </div>
@@ -2695,7 +2992,7 @@ function Overview(props) {
         },
         {
           id:"leave",
-          label:"Shifts & schedule",
+          label:"Shifts & Leave",
           description:"View shifts and leave requests",
           Icon:CalendarDays
         }
@@ -2722,6 +3019,12 @@ function Overview(props) {
       )}
 
     </section>
+
+        {/* TD_DEVELOPER_ROADMAP_MOBILE */}
+
+        
+
+        
 
   </section>
 
@@ -2950,7 +3253,7 @@ function TasksView({
   );
 }
 
-function AttendanceView({ entries, employees, employeeId, openEntry, seconds, onClock }) {
+function AttendanceView({ entries, employees, employeeId, openEntry, seconds, onClock, clockGate }) {
   const now = useVisibleClock(
     entries.some(entry => !entry.clocked_out_at) ? 1_000 : 60_000
   );
@@ -2971,7 +3274,7 @@ function AttendanceView({ entries, employees, employeeId, openEntry, seconds, on
   }, 0);
   return <>
     <PageHeading eyebrow="TIME & ATTENDANCE" title="Your time" description="Record your workday and review your hours." action={<span className="metric-chip">{formatDuration(weeklySeconds)} this week</span>} />
-    <ClockCard openEntry={openEntry} seconds={seconds} onClock={onClock} compact />
+    <ClockCard openEntry={openEntry} seconds={seconds} onClock={onClock} clockGate={clockGate} compact />
     <Card className="spaced-card td-time-records" title={employees.length > 1 && entries.length > mine.length ? "Team time records" : "Your recent time records"} subtitle="Clock events are stored securely in your company workspace." action={<span className="metric-chip">{entries.length} records</span>}>
       {entries.length ? <div className="table-wrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Clock in</th><th>Clock out</th><th>Duration</th></tr></thead><tbody>{entries.slice(0, 40).map(entry => { const employee = employees.find(person => person.id === entry.employee_id); const end = entry.clocked_out_at ? new Date(entry.clocked_out_at) : new Date(); const duration = Math.max(0, Math.floor((end - new Date(entry.clocked_in_at)) / 1000)); return <tr key={entry.id}><td>{employee?.display_name || "Employee"}</td><td>{formatDate(entry.clocked_in_at, { month: "short", day: "numeric", year: "numeric" })}</td><td>{formatTime(entry.clocked_in_at)}</td> <td>
   {entry.clocked_out_at ? (
@@ -3188,14 +3491,61 @@ function IntroOverlay() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const timer = window.setTimeout(() => {
-      dialog.close();
-      setVisible(false);
-    }, reducedMotion ? 600 : 7200);
+
+    const tagline = dialog.querySelector(
+        ".td-startup-tagline"
+    );
+
+    let holdTimer;
+    let fallbackTimer;
+    let fadeTimer;
+    let holding = false;
+
+    function beginHold() {
+        if (holding) return;
+
+        holding = true;
+
+        window.clearTimeout(fallbackTimer);
+
+        holdTimer = window.setTimeout(() => {
+
+            dialog.classList.add("td-intro-leaving");
+
+            fadeTimer = window.setTimeout(() => {
+                if (dialog.open) dialog.close();
+                setVisible(false);
+            }, reducedMotion ? 0 : 350);
+
+        }, 8000);
+    }
+
+    if (reducedMotion) {
+        beginHold();
+    } else {
+        tagline?.addEventListener(
+            "animationend",
+            beginHold,
+            { once: true }
+        );
+
+        fallbackTimer = window.setTimeout(
+            beginHold,
+            7500
+        );
+    }
 
     return () => {
-      window.clearTimeout(timer);
-      if (dialog.open) dialog.close();
+        tagline?.removeEventListener(
+            "animationend",
+            beginHold
+        );
+
+        window.clearTimeout(holdTimer);
+        window.clearTimeout(fallbackTimer);
+        window.clearTimeout(fadeTimer);
+
+        if (dialog.open) dialog.close();
     };
   }, []);
 
@@ -3208,7 +3558,7 @@ function IntroOverlay() {
       aria-label="Tech Dev startup"
       onCancel={event => event.preventDefault()}
     >
-      <StartupScreen isOnline={navigator.onLine} />
+      <StartupScreen isOnline={navigator.onLine} cinematic />
     </dialog>
   );
 }

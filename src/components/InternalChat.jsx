@@ -73,7 +73,7 @@ import ChatAiReview, {
   ChatAiAdminButton,
   ChatAiNotice,
 } from "./ChatAiReview.jsx";
-import { ChatCallButtons } from "./CallProvider.jsx";
+import { ChatCallButtons, ChatCallHistoryItem } from "./CallProvider.jsx";
 import {
   useChatViewport,
   useReplyContext,
@@ -927,7 +927,7 @@ const room = inbox.rooms.find(
             )}
         </div>
 
-        <footer className="td-chat-sidebar-footer">
+        <footer className="td-chat-sidebar-footer"><div className="td-mobile-wallpaper-credit"><WallpaperCredit photo={wallpaperPhoto} /></div>
           <span
             className={
               inbox.live ? "td-chat-live" : ""
@@ -1456,9 +1456,14 @@ useEffect(() => {
 />
 
         </button>
-      <ChatCallButtons room={room} />
+      {/* TD_COMPACT_CHAT_HEADER_V1 */}
+
+        <div className="td-chat-header-actions">
+
+            <ChatCallButtons room={room} />
         <details
           ref={menu}
+         name="td-conversation-header-menu"
           className="td-chat-menu"
         >
           <summary
@@ -1469,6 +1474,16 @@ useEffect(() => {
           </summary>
 
           <div>
+
+            <ChatCallHistoryItem
+                room={room}
+                onSelect={() => {
+                    if (menu.current) {
+                        menu.current.open = false;
+                    }
+                }}
+            />
+
 {room.kind === "direct" && room.is_member && (
   <button
     type="button"
@@ -1529,10 +1544,14 @@ useEffect(() => {
             >
               Refresh conversation
             </button>
-          </div>
+          <WallpaperCredit photo={wallpaperPhoto} />
+
+</div>
         </details>
-      <WallpaperCredit photo={wallpaperPhoto} />
-      </header>
+      
+      
+</div>
+</header>
 
       {searchOpen && (
         <div className="td-chat-message-search">

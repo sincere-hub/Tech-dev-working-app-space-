@@ -47,7 +47,7 @@ function loadPhoto(url) {
       image.onerror = null;
       image.src = "";
       resolve(false);
-    }, 15000);
+    }, 8000);
 
     image.onload = () => {
       clearTimeout(timer);
@@ -65,114 +65,112 @@ function loadPhoto(url) {
 
 
 
+
 function wallpaperCandidates(photo) {
-
-  const original = new URL(photo.url);
-
-  const allowedHosts = [
-    "upload.wikimedia.org",
-    "thumb.wikimedia.org"
-  ];
-
-  if (
-    original.protocol !== "https:" ||
-    !allowedHosts.includes(original.hostname)
-  ) {
-    return [];
-  }
-
-  const mobile = window.matchMedia(
-    "(max-width: 767px)"
-  ).matches;
-
-  const connection = navigator.connection;
-
-  const reducedData =
-    connection?.saveData === true ||
-    /^(slow-2g|2g|3g)$/.test(
-      connection?.effectiveType || ""
-    );
-
-  const maximum = reducedData
-    ? 960
-    : mobile
-      ? 1920
-      : 3840;
-
-  const nativeWidth = Number(photo.originalWidth);
-
-  // Preserve older catalogue entries until their
-  // original dimensions have been verified.
-
-  if (
-    !Number.isFinite(nativeWidth) ||
-    nativeWidth <= 0
-  ) {
-    return [photo.url];
-  }
-
-  const sizes = [
-    3840,
-    1920,
-    1280,
-    960,
-    500
-  ].filter(size =>
-    size <= maximum &&
-    size <= nativeWidth
-  );
-
-  const candidates = [];
-
-  for (const width of sizes) {
-
-    const url = new URL(photo.url);
-
-    // Only modify recognised Wikimedia
-    // thumbnail URLs.
+    const original = new URL(photo.url);
 
     if (
-      url.pathname.includes("/thumb/") &&
-      /\/\d+px-[^/]+$/.test(url.pathname)
-    ) {
+        original.protocol !== "https:" ||
+        !["upload.wikimedia.org", "thumb.wikimedia.org"]
+            .includes(original.hostname)
+    ) return [];
 
-      url.pathname = url.pathname.replace(
-        /\/\d+px-([^/]+)$/,
-        "/" + width + "px-$1"
-      );
+    const mobile = window.matchMedia(
+        "(max-width: 767px)"
+    ).matches;
 
-      candidates.push(url.href);
+    const connection = navigator.connection;
+
+    const reducedData =
+        connection?.saveData ||
+        /^(slow-2g|2g|3g)$/.test(
+            connection?.effectiveType || ""
+        );
+
+    const maximum = reducedData ? 500 : mobile ? 960 : 3840;
+
+    const current = original.pathname.match(
+        /\/(\d+)px-[^/]+$/
+    );
+
+    const nativeWidth =
+        Number(photo.originalWidth) ||
+        Number(current?.[1]) || 0;
+
+    const candidates = [];
+
+    function add(value) {
+        const url = new URL(value);
+        url.search = "";
+        candidates.push(url.href);
+
+        url.hostname =
+            url.hostname === "thumb.wikimedia.org"
+            ? "upload.wikimedia.org"
+            : "thumb.wikimedia.org";
+
+        candidates.push(url.href);
     }
-  }
 
-  const currentSize = original.pathname.match(
-    /\/(\d+)px-[^/]+$/
-  );
+    if (current && original.pathname.includes("/thumb/")) {
+        for (const width of [3840,1920,1280,960,500,330,250]) {
+            if (width > maximum) continue;
+            if (nativeWidth && width > nativeWidth) continue;
 
-  if (
-    !currentSize ||
-    Number(currentSize[1]) <= maximum
-  ) {
-    candidates.push(photo.url);
-  }
+            const url = new URL(original);
+            url.pathname = url.pathname.replace(
+                /\/\d+px-([^/]+)$/,
+                "/" + width + "px-$1"
+            );
 
-  return [...new Set(candidates)];
+            add(url.href);
+        }
+
+        if (Number(current[1]) <= maximum) {
+            add(original.href);
+        }
+    } else {
+        const match = original.pathname.match(
+            /^\/wikipedia\/commons\/([a-f0-9]\/[a-f0-9]{2})\/([^/]+)$/i
+        );
+
+        if (
+            match &&
+            nativeWidth > maximum &&
+            /\.(jpe?g|png|webp)$/i.test(match[2])
+        ) {
+            const url = new URL(original);
+
+            url.pathname =
+                "/wikipedia/commons/thumb/" +
+                match[1] + "/" + match[2] + "/" +
+                maximum + "px-" + match[2];
+
+            add(url.href);
+        } else {
+            add(original.href);
+        }
+    }
+
+    return [...new Set(candidates)];
 }
 
 async function loadBestWallpaper(photo) {
+    const urls = wallpaperCandidates(photo);
 
-  for (const url of wallpaperCandidates(photo)) {
+    for (let i = 0; i < urls.length; i += 2) {
+        const result = await Promise.any(
+            urls.slice(i, i + 2).map(async url => {
+                if (await loadPhoto(url)) return url;
+                throw new Error("Wallpaper unavailable");
+            })
+        ).catch(() => null);
 
-    if (await loadPhoto(url)) {
-      return url;
+        if (result) return result;
     }
-  }
 
-  return null;
+    return null;
 }
-
-
-
 
 // TD_UNIQUE_WALLPAPERS_V7
 

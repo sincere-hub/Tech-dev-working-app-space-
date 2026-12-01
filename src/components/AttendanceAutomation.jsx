@@ -79,14 +79,16 @@ function Dialog({
       <header>
         <h2>{title}</h2>
 
-        <button
-          type="button"
-          className="td-att-icon"
-          aria-label="Close"
-          onClick={onClose}
-        >
-          <X size={20} />
-        </button>
+        {onClose && (
+          <button
+            type="button"
+            className="td-att-icon"
+            aria-label="Close"
+            onClick={onClose}
+          >
+            <X size={20}/>
+          </button>
+        )}
       </header>
 
       {children}
@@ -101,6 +103,10 @@ function AdminSettings({ onClose, onSaved }) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState(null);
+
+        /* TD_LATE_ATTENDANCE_UI_V1 */
+
+        const [unlockReason,setUnlockReason]=useState("");
 
   const [employeeTime, setEmployeeTime] =
     useState("18:00");
@@ -169,6 +175,9 @@ function AdminSettings({ onClose, onSaved }) {
          cutoff: value.settings.cutoff.slice(0, 5),
          clockInFrom: value.settings.clock_in_from?.slice(0, 5) || "",
          revision: value.settings.revision,
+
+        maxLateMinutes:
+            value.settings.max_late_minutes ?? "",
           });
         }
       } catch (failure) {
@@ -228,7 +237,12 @@ function AdminSettings({ onClose, onSaved }) {
     }
 
    const opening = action === "opening";
-   if (!opening && action !== "company" && !selected) return;
+   if (
+            !opening &&
+            action !== "company" &&
+            action !== "lateness" &&
+            !selected
+        ) return;
 
     if (
       action === "company" &&
@@ -256,7 +270,33 @@ function AdminSettings({ onClose, onSaved }) {
     );
 
     try {
-      const result = opening
+      const result = action==="lateness"
+
+        ? await request(
+            "td_attendance_save_lateness",
+            {
+                p_expected_revision:company.revision,
+
+                p_minutes:company.maxLateMinutes===""
+
+                    ?null
+                    :Number(company.maxLateMinutes)
+            },
+            controller.signal
+        )
+
+        : action==="unlock"
+
+        ? await request(
+            "td_attendance_unlock_today",
+            {
+                p_employee:selected.id,
+                p_reason:unlockReason.trim()
+            },
+            controller.signal
+        )
+
+        : opening
   ? await request("td_attendance_save_opening", {
       p_expected_revision: company.revision,
       p_clock_in_from: company.clockInFrom || null,
@@ -284,7 +324,15 @@ function AdminSettings({ onClose, onSaved }) {
       setSelected(null);
 
   setNotice(
-    opening ? "Daily clock-in time saved."
+    action==="lateness"
+
+        ? "Maximum lateness settings saved."
+
+        : action==="unlock"
+
+        ? "Employee clock-in unlocked for today."
+
+        : opening ? "Daily clock-in time saved."
     : action === "company" ? "Company attendance settings saved."
     : action === "clear" ? "Employee will follow the company cutoff on this date."
     : "Employee cutoff saved for the selected date."
@@ -434,6 +482,73 @@ function AdminSettings({ onClose, onSaved }) {
   </button>
 </fieldset>}
 
+        {company && (
+
+            <fieldset disabled={saving||loading}>
+
+                <legend>
+
+                    <ShieldCheck size={18}/>
+
+                    Clock-in restrictions
+
+                </legend>
+
+                <label className="td-att-field">
+
+                    Maximum permitted lateness
+
+                    <input
+
+                        type="number"
+
+                        min="0"
+                        max="720"
+                        step="1"
+
+                        placeholder="Disabled"
+
+                        value={company.maxLateMinutes}
+
+                        onChange={event=>setCompany(value=>({
+
+                            ...value,
+
+                            maxLateMinutes:event.target.value
+
+                        }))}
+
+                    />
+
+                </label>
+
+                <p className="td-att-muted">
+
+                    Enter minutes after the opening time.
+                    For example, 120 means two hours.
+                    Leave blank to disable late-arrival locking.
+
+                </p>
+
+                <button
+
+                    type="button"
+
+                    className="td-att-primary"
+
+                    onClick={()=>save("lateness")}
+
+                >
+
+                    Save clock-in restriction
+
+                </button>
+
+            </fieldset>
+
+        )}
+
+        
         {context && (
           <fieldset disabled={saving}>
             <legend>
@@ -491,6 +606,7 @@ function AdminSettings({ onClose, onSaved }) {
                   }
                   onClick={() => {
                     setSelected(person);
+        setUnlockReason("");
 
                     setEmployeeTime(
                       person.override_cutoff ||
@@ -549,6 +665,70 @@ function AdminSettings({ onClose, onSaved }) {
 
             {selected && (
               <div className="td-att-selected">
+
+        {(day||context.work_date)===context.today && (
+
+            <div className="td-late-unlock">
+
+                <strong>
+
+                    Authorise late arrival
+
+                </strong>
+
+                <label className="td-att-field">
+
+                    Reason for unlocking
+
+                    <input
+
+                        type="text"
+
+                        maxLength={500}
+
+                        value={unlockReason}
+
+                        placeholder="Reason for approval"
+
+                        onChange={event=>
+                            setUnlockReason(event.target.value)
+                        }
+
+                    />
+
+                </label>
+
+                <button
+
+                    type="button"
+
+                    className="td-att-primary"
+
+                    disabled={
+                        saving||
+                        loading||
+                        unlockReason.trim().length<3
+                    }
+
+                    onClick={()=>save("unlock")}
+
+                >
+
+                    Unlock clock-in for today
+
+                </button>
+
+                <p className="td-att-muted">
+
+                    Applies only to the selected employee
+                    for today. The final cutoff still applies.
+
+                </p>
+
+            </div>
+
+        )}
+        
                 <strong>
                   {selected.display_name || "Employee"}
                 </strong>
@@ -616,6 +796,54 @@ export default function AttendanceAutomation({
   const [error, setError] = useState("");
   const [adminOpen, setAdminOpen] = useState(false);
   const [dismissed, setDismissed] = useState("");
+
+        /* TD_URGENT_ATTENDANCE_ALERT_V1 */
+
+        const audioRef=useRef(null);
+
+        const [soundEnabled,setSoundEnabled]=useState(false);
+
+        async function toggleReminderSound(){
+
+            if(soundEnabled){
+
+                setSoundEnabled(false);
+                return;
+            }
+
+            const Audio=
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if(!Audio)return;
+
+            try{
+
+                if(!audioRef.current){
+
+                    audioRef.current=new Audio();
+
+                }
+
+                await audioRef.current.resume();
+
+                setSoundEnabled(
+                    audioRef.current.state==="running"
+                );
+
+            }catch{
+
+                setSoundEnabled(false);
+
+            }
+        }
+
+        useEffect(()=>()=>{
+
+            audioRef.current?.close().catch(()=>{});
+            audioRef.current=null;
+
+        },[]);
 
   const callbacks = useRef(onChanged);
   const signature = useRef(null);
@@ -781,7 +1009,11 @@ const scheduleMessage = !status
   ? "Checking attendance…"
   : pastCutoff
     ? "Attendance is closed for today. You can still use the app."
-    : waitingToOpen
+    : status?.lateness?.locked && !status?.open_entry
+
+        ? "Clock-in locked. Contact an administrator to authorise late arrival."
+
+        : waitingToOpen
       ? `Clock-in is not open yet. You can clock in from ${attendanceTime(openingAt)} SAST.`
       : status.enabled
         ? `Automatic clock-out: ${attendanceTime(status.cutoff_at)} SAST`
@@ -832,7 +1064,135 @@ const scheduleMessage = !status
     status?.server_now,
   ]);
 
-  function acknowledge() {
+  const warningActive=Boolean(
+
+            key && !acknowledged
+
+        );
+
+        const urgent=key?.endsWith(":30");
+
+        useEffect(()=>{
+
+            if(!warningActive || !urgent)return;
+
+            const originalTitle=document.title;
+            const urgentTitle="Attendance warning | TechDev";
+
+            document.title=urgentTitle;
+
+            function pulse(){
+
+                if(document.hidden)return;
+
+                // Physical vibration on supported phones.
+
+                try{
+
+                    navigator.vibrate?.([
+                        700,250,700,250,700
+                    ]);
+
+                }catch{}
+
+                // Optional desktop/mobile sound.
+
+                const audio=audioRef.current;
+
+                if(
+                    !soundEnabled ||
+                    !audio ||
+                    audio.state!=="running"
+                )return;
+
+                try{
+
+                    const now=audio.currentTime;
+
+                    [0,0.35].forEach(offset=>{
+
+                        const tone=audio.createOscillator();
+                        const volume=audio.createGain();
+
+                        const start=now+offset;
+
+                        tone.type="sine";
+                        tone.frequency.value=660;
+
+                        volume.gain.setValueAtTime(
+                            0,start
+                        );
+
+                        volume.gain.linearRampToValueAtTime(
+                            0.09,start+0.03
+                        );
+
+                        volume.gain.exponentialRampToValueAtTime(
+                            0.001,start+0.24
+                        );
+
+                        tone.connect(volume);
+                        volume.connect(audio.destination);
+
+                        tone.start(start);
+                        tone.stop(start+0.25);
+
+                        tone.onended=()=>{
+
+                            tone.disconnect();
+                            volume.disconnect();
+
+                        };
+                    });
+
+                }catch{}
+            }
+
+            pulse();
+
+            const timer=setInterval(pulse,5000);
+
+            const visibility=()=>{
+
+                if(document.hidden){
+
+                    navigator.vibrate?.(0);
+
+                }else{
+
+                    pulse();
+
+                }
+            };
+
+            document.addEventListener(
+                "visibilitychange",
+                visibility
+            );
+
+            return ()=>{
+
+                clearInterval(timer);
+
+                navigator.vibrate?.(0);
+
+                document.removeEventListener(
+                    "visibilitychange",
+                    visibility
+                );
+
+                if(document.title===urgentTitle){
+
+                    document.title=originalTitle;
+
+                }
+            };
+
+        },[key,warningActive,urgent,soundEnabled]);
+
+        function acknowledge() {
+
+            navigator.vibrate?.(0);
     try {
       sessionStorage.setItem(key, "seen");
     } catch {
@@ -851,6 +1211,21 @@ const scheduleMessage = !status
         <Clock3 size={17} />
 
         <span role="status">{scheduleMessage}</span>
+
+        <button
+            type="button"
+            className="td-att-secondary"
+            aria-pressed={soundEnabled}
+            onClick={toggleReminderSound}
+        >
+
+            <Bell size={15}/>
+
+            {soundEnabled
+                ?"Reminder sound on"
+                :"Enable reminder sound"}
+
+        </button>
 
         {role === "admin" && (
           <button
@@ -881,12 +1256,15 @@ const scheduleMessage = !status
         )}
       </div>
 
-      {key &&
-        !acknowledged &&
-        !adminOpen && (
+      {warningActive && (
           <Dialog
-            title="Your workday is ending soon"
-            onClose={acknowledge}
+            key={key}
+            title={urgent
+                ?"Automatic clock-out approaching"
+                :"Your workday is ending soon"}
+            className={urgent
+                ?"td-clockout-reminder td-clockout-urgent"
+                :"td-clockout-reminder"}
           >
             <div className="td-att-warning">
               <span className="td-att-warning-icon">
@@ -894,8 +1272,25 @@ const scheduleMessage = !status
               </span>
 
               <p className="td-att-eyebrow">
-                AUTOMATIC CLOCK-OUT
+
+                {urgent
+                    ?"FINAL 30-MINUTE WARNING"
+                    :"60-MINUTE REMINDER"}
+
               </p>
+
+              <div className="td-cutoff-countdown">
+
+                {Math.max(
+                    0,
+                    Math.ceil(
+                        (Date.parse(openCutoff)-serverNow)/60000
+                    )
+                )}
+
+                <small>minutes remaining</small>
+
+              </div>
 
               <h3>
                 Clock-out at{" "}
@@ -924,7 +1319,7 @@ const scheduleMessage = !status
                 className="td-att-primary"
                 onClick={acknowledge}
               >
-                Understood, continue working
+                OK, I understand
               </button>
             </div>
           </Dialog>

@@ -1,3 +1,4 @@
+import {deliverOperationsPages} from "./paging.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const headers = {
@@ -12,7 +13,18 @@ const reply = (status: number, data: unknown) => Response.json(data, { status, h
 function targets(raw: string): { name: string; url: URL }[] {
   const value = JSON.parse(raw);
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
-  const entries = Object.entries(value);
+  
+
+        /* TD_WORKFORCE_ONLY_MONITORING */
+
+        const entries = Object.entries(value).filter(
+            ([name]) => name === "TechDev Workforce"
+        );
+
+        if (entries.length !== 1) {
+            throw Error("TechDev Workforce endpoint is not configured.");
+        }
+    
   if (entries.length > 10) throw new Error();
 
   return entries.map(([name, input]) => {
@@ -59,7 +71,107 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return reply(405, { error: "Use POST." });
 
-  const auth = req.headers.get("Authorization") || "";
+  
+
+        /* TD_SCHEDULED_MONITORING_V1 */
+
+        if (req.headers.has("x-td-monitor-secret")) {
+
+            const expected = env("TD_MONITOR_CRON_SECRET");
+
+            const provided =
+                req.headers.get("x-td-monitor-secret") || "";
+
+            if (expected.length < 32 || provided !== expected) {
+
+                return reply(403,{
+                    error:"Invalid monitoring authorization."
+                });
+
+            }
+
+            try {
+
+                const config = env("TD_MONITOR_TARGETS");
+
+                if (!config) {
+
+                    return reply(503,{
+                        error:"No monitoring targets configured."
+                    });
+
+                }
+
+                const list = targets(config);
+
+                if (!list.length) {
+
+                    return reply(503,{
+                        error:"No monitoring targets configured."
+                    });
+
+                }
+
+                const checks = await Promise.all(
+                    list.map(probe)
+                );
+
+                const admin = createClient(
+                    env("SUPABASE_URL"),
+                    env("SUPABASE_SERVICE_ROLE_KEY"),
+                    {
+                        auth:{
+                            persistSession:false,
+                            autoRefreshToken:false
+                        }
+                    }
+                );
+
+                const {error} = await admin.rpc(
+                    "td_ops_record_checks",
+                    {p_checks:checks}
+                );
+
+                if (error) {
+
+                    console.error(
+                        "Monitoring persistence failed",
+                        error.code
+                    );
+
+                    return reply(500,{
+                        error:"Could not save monitoring results."
+                    });
+
+                }
+
+                
+
+        /* TD_EXTERNAL_PAGING_V1 */
+
+        await admin.rpc("td_ops_escalate");
+
+        await deliverOperationsPages(admin).catch(()=>{
+            console.error("Operational paging request failed");
+        });
+
+        return reply(200,{
+                    recorded:checks.length,
+    
+                    checkedAt:new Date().toISOString()
+                });
+
+            } catch {
+
+                return reply(502,{
+                    error:"Scheduled monitoring failed."
+                });
+
+            }
+        }
+
+        const auth = req.headers.get("Authorization") || "";
+    
   const jwt = /^Bearer (\S+)$/i.exec(auth)?.[1];
   if (!jwt) return reply(401, { error: "Sign in again." });
 

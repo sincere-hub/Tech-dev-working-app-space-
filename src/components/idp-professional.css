@@ -1,3 +1,5 @@
+@layer td-compact-idp;
+@layer td-idp-repair;
 /* TechDev IDP — shared desktop and mobile theme. */
 
 body #root .app-shell .td-idp-v2 {
@@ -580,3 +582,836 @@ body #root .app-shell .td-idp-v2 .td-idp-v2-controls > p {
     transition:none!important;
   }
 }
+
+
+/* TD_IDP_PROFESSIONAL_REPAIR_V1 */
+
+@layer td-idp-repair {
+
+    body #root .app-shell .td-idp-v2 {
+
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+
+        gap: 0 !important;
+        margin: 0 !important;
+
+        background: #f1f5f9 !important;
+        color: #172b43 !important;
+    }
+
+    /* Navy platform header */
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-hero {
+
+        background: #102741 !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+
+        padding: 24px !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-hero :is(h1,p) {
+
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    /* Navigation tabs */
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-tabs {
+
+        background: #19354f !important;
+
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-tabs button {
+
+        background: #19354f !important;
+        color: #d9e8f5 !important;
+
+        border-radius: 0 !important;
+        border: 0 !important;
+
+        min-height: 52px !important;
+
+        box-shadow: none !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-tabs button[aria-pressed="true"] {
+
+        background: #234e75 !important;
+        color: #ffffff !important;
+
+        box-shadow:
+            inset 0 -3px #00dfff !important;
+    }
+
+    /* Full-width content */
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-controls {
+
+        width: 100% !important;
+        min-width: 0 !important;
+
+        padding: 0 !important;
+        margin: 0 !important;
+
+        background: #ffffff !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-card {
+
+        background: #ffffff !important;
+        color: #172b43 !important;
+
+        margin: 0 !important;
+
+        border: 0 !important;
+        border-radius: 0 !important;
+        border-bottom: 1px solid #d4dfeb !important;
+
+        box-shadow: none !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-card[hidden] {
+
+        display: none !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-card :is(h2,h3,p,label,span,strong,summary,li,code) {
+
+        color: #172b43 !important;
+        -webkit-text-fill-color: #172b43 !important;
+    }
+
+    /* Clearly visible form fields */
+
+    body #root .app-shell .td-idp-v2
+    :is(input,select,textarea) {
+
+        background: #f8fafc !important;
+        color: #172b43 !important;
+
+        -webkit-text-fill-color: #172b43 !important;
+
+        border: 1px solid #aebfd1 !important;
+        border-radius: 7px !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 46px !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    select option {
+
+        background: #ffffff !important;
+        color: #172b43 !important;
+    }
+
+    /* Primary buttons */
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-card button {
+
+        background: #214a70 !important;
+        color: #ffffff !important;
+
+        border: 1px solid #315e86 !important;
+        border-radius: 7px !important;
+
+        min-height: 44px !important;
+        box-shadow: none !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-card button span {
+
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    button:disabled {
+
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+    }
+
+    /* Destructive actions */
+
+    body #root .app-shell .td-idp-v2
+    button.td-idp-delete-button {
+
+        background: #fff1f2 !important;
+        color: #b42337 !important;
+        border: 1px solid #e6a9b3 !important;
+    }
+
+    /* Visible connection and provider errors */
+
+    body #root .app-shell .td-idp-v2
+    [role="alert"] {
+
+        background: #fff1f2 !important;
+        color: #a71930 !important;
+        -webkit-text-fill-color: #a71930 !important;
+
+        padding: 14px !important;
+
+        border: 1px solid #e8b8c1 !important;
+        border-radius: 7px !important;
+
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Responsive repository forms */
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-form {
+
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(2,minmax(0,1fr)) !important;
+
+        gap: 16px !important;
+    }
+
+    body #root .app-shell .td-idp-v2
+    .td-idp-v2-grid {
+
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(auto-fit,minmax(min(100%,320px),1fr))
+            !important;
+
+        gap: 0 !important;
+    }
+
+    @media (max-width: 767px) {
+
+        body #root .app-shell .td-idp-v2 {
+
+            padding-bottom:
+                calc(90px + env(safe-area-inset-bottom))
+                !important;
+        }
+
+        body #root .app-shell .td-idp-v2
+        .td-idp-v2-form,
+
+        body #root .app-shell .td-idp-v2
+        .td-idp-v2-grid {
+
+            grid-template-columns:
+                minmax(0,1fr) !important;
+        }
+
+        body #root .app-shell .td-idp-v2
+        .td-idp-v2-tabs {
+
+            display: grid !important;
+
+            grid-template-columns:
+                repeat(2,minmax(0,1fr)) !important;
+        }
+
+        body #root .app-shell .td-idp-v2
+        .td-idp-v2-card {
+
+            padding: 16px !important;
+        }
+
+        body #root .app-shell .td-idp-v2
+        .td-idp-v2-hero {
+
+            padding: 18px !important;
+        }
+    }
+}
+
+
+
+/* TD_COMPACT_IDP_STYLE_V3 */
+
+@layer td-compact-idp {
+
+    /* Restore normal application spacing */
+
+    body #root .app-shell:has(.td-idp-compact)
+    .page-content {
+
+        padding: clamp(12px, 2vw, 26px) !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Compact workspace, not a full-page dashboard */
+
+    body #root .app-shell .td-idp-v2.td-idp-compact {
+
+        --idp-ink: #182b42;
+        --idp-muted: #637287;
+        --idp-line: #dce4ed;
+
+        width: 100% !important;
+        max-width: 1060px !important;
+        min-width: 0 !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin: 12px auto 28px !important;
+        padding: 14px !important;
+
+        display: grid !important;
+        gap: 14px !important;
+
+        background: #f1f5f9 !important;
+        color: #182b42 !important;
+
+        border: 1px solid #cdd8e4 !important;
+        border-radius: 15px !important;
+
+        box-sizing: border-box !important;
+        color-scheme: light;
+    }
+
+    /* Small navy heading */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-hero {
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        gap: 12px !important;
+        padding: 16px !important;
+
+        background: #10243c !important;
+        border-radius: 10px !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-heading {
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-heading-icon {
+
+        display: grid;
+        place-items: center;
+
+        width: 43px;
+        height: 43px;
+        flex: 0 0 43px;
+
+        background: #294864 !important;
+        color: #66dcf1 !important;
+        border-radius: 9px;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-hero h1 {
+
+        font-size: 20px !important;
+        font-weight: 700 !important;
+
+        margin: 0 0 4px !important;
+
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-hero p {
+
+        color: #adc1d7 !important;
+        font-size: 12px !important;
+        margin: 0 !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-hero button {
+
+        background: #294864 !important;
+        color: #ffffff !important;
+        border: 1px solid #405b75 !important;
+        border-radius: 7px !important;
+
+        min-height: 40px !important;
+        flex-shrink: 0;
+    }
+
+    /* Actual platform statistics */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-metrics {
+
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-metric {
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding: 15px;
+
+        background: #ffffff !important;
+        border: 1px solid #dce4ed;
+        border-radius: 9px;
+        min-width: 0;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-metric svg {
+
+        color: #517391 !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-metric strong {
+
+        font-size: 28px !important;
+        line-height: 1;
+        font-weight: 720;
+
+        color: #18344f !important;
+        -webkit-text-fill-color: #18344f !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-metric span {
+
+        font-size: 11px !important;
+        color: #637287 !important;
+    }
+
+    /* Navigation */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-tabs {
+
+        display: flex !important;
+        flex-wrap: wrap !important;
+
+        gap: 4px !important;
+        padding: 4px !important;
+
+        background: #e2e9f1 !important;
+        border: 0 !important;
+        border-radius: 9px !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-tabs button {
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        flex: 1 1 auto !important;
+        gap: 7px !important;
+
+        min-height: 43px !important;
+
+        background: transparent !important;
+        color: #465c74 !important;
+
+        border: 0 !important;
+        border-radius: 7px !important;
+
+        box-shadow: none !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-tabs button[aria-pressed="true"] {
+
+        background: #183d64 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    /* Search */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-search {
+
+        padding: 0 !important;
+        background: transparent !important;
+        color: #465c74 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* Main content */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-controls {
+
+        display: grid !important;
+
+        min-width: 0 !important;
+        width: 100% !important;
+
+        gap: 12px !important;
+        padding: 0 !important;
+
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-grid {
+
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(auto-fit,minmax(min(100%,290px),1fr))
+            !important;
+
+        gap: 10px !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-card {
+
+        min-width: 0 !important;
+        padding: 16px !important;
+
+        background: #ffffff !important;
+        color: #182b42 !important;
+
+        border: 1px solid #dce4ed !important;
+        border-radius: 9px !important;
+
+        box-shadow: none !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-card[hidden] {
+
+        display: none !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-card :is(h2,h3,strong) {
+
+        color: #182b42 !important;
+        -webkit-text-fill-color: #182b42 !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-card :is(p,label,li) {
+
+        color: #637287 !important;
+        font-size: 12px !important;
+        line-height: 1.65;
+    }
+
+    /* Expandable workflows */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-disclosure {
+
+        background: #ffffff !important;
+        color: #182b42 !important;
+
+        border: 1px solid #cad8e6;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-disclosure > summary {
+
+        display: flex !important;
+        align-items: center;
+
+        gap: 12px;
+        padding: 15px;
+
+        color: #183d64 !important;
+        font-weight: 650;
+
+        list-style: none;
+        cursor: pointer;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-disclosure > summary::after {
+
+        content: "⌄";
+        margin-left: auto;
+        font-size: 18px;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-disclosure[open] > summary::after {
+
+        transform: rotate(180deg);
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-disclosure
+    summary::-webkit-details-marker {
+
+        display: none;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-icon {
+
+        display: grid;
+        place-items: center;
+
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+
+        background: #183d64 !important;
+        color: #ffffff !important;
+        border-radius: 8px;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-copy {
+
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-copy small {
+
+        color: #637287 !important;
+        font-size: 11px;
+        font-weight: 400;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-action-disclosure > form {
+
+        border: 0 !important;
+        border-top: 1px solid #dce4ed !important;
+        border-radius: 0 !important;
+    }
+
+    /* Clean inputs: no duplicate focus box */
+
+    body #root .app-shell .td-idp-compact
+    :is(input,select,textarea) {
+
+        background: #ffffff !important;
+        color: #182b42 !important;
+        -webkit-text-fill-color: #182b42 !important;
+
+        min-height: 42px !important;
+
+        border: 1px solid #bfcddd !important;
+        border-radius: 7px !important;
+
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    :is(input,select,textarea):focus {
+
+        border-color: #548ac0 !important;
+        box-shadow: none !important;
+    }
+
+    /* Action hierarchy */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-card button {
+
+        background: #edf2f7 !important;
+        color: #183d64 !important;
+
+        border: 1px solid #cbd8e4 !important;
+        border-radius: 7px !important;
+
+        min-height: 39px !important;
+        box-shadow: none !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    button[type="submit"] {
+
+        background: #183d64 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    button.td-idp-delete-button {
+
+        background: #fff1f2 !important;
+        color: #a62b3c !important;
+        -webkit-text-fill-color: #a62b3c !important;
+
+        border-color: #e7b9c0 !important;
+    }
+
+    /* Environment status colours */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-badge[data-status="ready"] {
+
+        background: #e4f5ed !important;
+        color: #18714b !important;
+        border-color: #b4dfc9 !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-badge:is(
+        [data-status="building"],
+        [data-status="pending"],
+        [data-status="provisioning"]
+    ) {
+
+        background: #fff5df !important;
+        color: #956514 !important;
+        border-color: #e9d29e !important;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-v2-badge[data-status="failed"] {
+
+        background: #fff1f2 !important;
+        color: #a62b3c !important;
+        border-color: #e7b9c0 !important;
+    }
+
+    /* Empty state */
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-empty {
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 10px;
+        padding: 32px 16px;
+
+        text-align: center;
+
+        background: #ffffff;
+        color: #637287 !important;
+
+        border: 1px dashed #bdccdc;
+        border-radius: 10px;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-empty strong {
+
+        color: #18344f !important;
+        font-size: 15px;
+    }
+
+    body #root .app-shell .td-idp-compact
+    .td-idp-empty p {
+
+        margin: 0;
+        font-size: 12px;
+    }
+
+    /* Mobile */
+
+    @media(max-width: 767px) {
+
+        body #root .app-shell .td-idp-v2.td-idp-compact {
+
+            margin: 0 auto 85px !important;
+            padding: 9px !important;
+            gap: 10px !important;
+            border-radius: 11px !important;
+        }
+
+        body #root .app-shell .td-idp-compact
+        .td-idp-v2-hero {
+
+            padding: 12px !important;
+        }
+
+        body #root .app-shell .td-idp-compact
+        .td-idp-v2-hero h1 {
+
+            font-size: 16px !important;
+        }
+
+        body #root .app-shell .td-idp-compact
+        .td-idp-metrics {
+
+            gap: 5px;
+        }
+
+        body #root .app-shell .td-idp-compact
+        .td-idp-metric {
+
+            padding: 10px;
+        }
+
+        body #root .app-shell .td-idp-compact
+        .td-idp-metric strong {
+
+            font-size: 23px !important;
+        }
+
+        body #root .app-shell .td-idp-compact
+        .td-idp-v2-tabs {
+
+            display: grid !important;
+            grid-template-columns:
+                repeat(2,minmax(0,1fr)) !important;
+        }
+
+        body #root .app-shell .td-idp-compact
+        :is(.td-idp-v2-grid,.td-idp-v2-form) {
+
+            grid-template-columns:
+                minmax(0,1fr) !important;
+        }
+
+        body #root .app-shell .td-idp-compact
+        .td-idp-v2-card {
+
+            padding: 13px !important;
+        }
+    }
+}
+

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, GitBranch } from "lucide-react";
+import { ArrowUpRight, GitBranch, RefreshCw } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
 
 const targetLabels = {
@@ -110,6 +110,11 @@ export default function RepositoryTestTarget({ onTargetChange }) {
 
         <button type="button" className="outline-button" disabled={result.pending}
           onClick={() => setRefresh(value => value + 1)}>
+          {/* TD_TEST_REPO_ROTATION_V1 */}
+          <RefreshCw
+              size={16}
+              className={result.pending ? "td-test-spin" : ""}
+          />
           Refresh repositories
         </button>
       </div>

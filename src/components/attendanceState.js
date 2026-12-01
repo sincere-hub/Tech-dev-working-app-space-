@@ -9,27 +9,43 @@ export function attendanceTime(value) {
     : "";
 }
 
-export function warningKey(userId, status, serverNow) {
-  const entry = status?.open_entry;
 
-  const cutoff = Date.parse(
-    entry?.attendance_cutoff_at || ""
-  );
 
-  if (
-    !userId ||
-    !status?.enabled ||
-    !entry ||
-    !Number.isFinite(cutoff)
-  ) {
-    return "";
-  }
+// TD_TWO_STAGE_CLOCK_WARNING_V1
 
-  const remaining = cutoff - serverNow;
+export function warningKey(userId,status,serverNow){
 
-  return remaining > 0 && remaining <= 3600000
-    ? `td-attendance-warning:${userId}:${entry.id}:${entry.attendance_cutoff_at}`
-    : "";
+    const entry=status?.open_entry;
+
+    const cutoff=Date.parse(
+        entry?.attendance_cutoff_at||""
+    );
+
+    if(
+        !userId ||
+        !status?.enabled ||
+        !entry ||
+        !Number.isFinite(cutoff) ||
+        !Number.isFinite(serverNow)
+    ){
+        return "";
+    }
+
+    const remaining=cutoff-serverNow;
+
+    if(remaining<=0 || remaining>3600000){
+        return "";
+    }
+
+    const stage=remaining<=1800000?30:60;
+
+    return [
+        "td-attendance-warning-v2",
+        userId,
+        entry.id,
+        cutoff,
+        stage
+    ].join(":");
 }
 
 export function entrySignature(status) {

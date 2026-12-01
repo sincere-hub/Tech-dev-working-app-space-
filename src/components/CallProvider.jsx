@@ -1,3 +1,4 @@
+import { ChevronDown as CallChevron } from "lucide-react";
 import EmployeeSelect from "./EmployeeSelect.jsx";
 import {
   createContext,
@@ -89,55 +90,160 @@ async function request(
   }
 }
 
+
+
+/* TD_COMPACT_CALL_MENU_V1 */
+
 export function ChatCallButtons({ room }) {
-  const calls = useContext(Calls);
 
-  if (!calls || room.kind === "company") return null;
+    const calls = useContext(Calls);
+    const dropdown = useRef(null);
 
-  return (
-    <div className="td-chat-call-buttons">
-      {room.kind === "direct" && room.is_member && (
-        <>
-          <button
+    useEffect(() => {
+
+        function closeOutside(event) {
+
+            if (
+                dropdown.current &&
+                !dropdown.current.contains(event.target)
+            ) {
+                dropdown.current.open = false;
+            }
+        }
+
+        function closeOnEscape(event) {
+
+            if (
+                event.key === "Escape" &&
+                dropdown.current?.open
+            ) {
+                dropdown.current.open = false;
+
+                dropdown.current
+                    .querySelector("summary")
+                    ?.focus();
+            }
+        }
+
+        document.addEventListener(
+            "pointerdown", closeOutside
+        );
+
+        document.addEventListener(
+            "keydown", closeOnEscape
+        );
+
+        return () => {
+
+            document.removeEventListener(
+                "pointerdown", closeOutside
+            );
+
+            document.removeEventListener(
+                "keydown", closeOnEscape
+            );
+        };
+
+    }, []);
+
+    useEffect(() => {
+
+        if (dropdown.current) {
+            dropdown.current.open = false;
+        }
+
+    }, [room.room_id]);
+
+    if (
+        !calls ||
+        room.kind !== "direct" ||
+        !room.is_member
+    ) return null;
+
+    const disabled =
+        calls.busy || Boolean(calls.active);
+
+    function startCall(video) {
+
+        if (disabled) return;
+
+        if (dropdown.current) {
+            dropdown.current.open = false;
+        }
+
+        calls.start(room.room_id, video);
+    }
+
+    return (
+        <details
+            ref={dropdown}
+            className="td-chat-menu td-chat-call-dropdown"
+            name="td-conversation-header-menu"
+        >
+
+            <summary
+                className="td-chat-icon td-call-menu-trigger"
+                aria-label="Call options"
+                title="Voice or video call"
+            >
+                <Phone size={18} />
+                <CallChevron size={12} />
+            </summary>
+
+            <div className="td-call-dropdown-panel">
+
+                <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => startCall(false)}
+                >
+                    <Phone size={18} />
+                    <span>Voice call</span>
+                </button>
+
+                <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => startCall(true)}
+                >
+                    <Video size={18} />
+                    <span>Video call</span>
+                </button>
+
+            </div>
+
+        </details>
+    );
+}
+
+/* Call history now belongs in the three-dot menu. */
+
+export function ChatCallHistoryItem({
+    room,
+    onSelect
+}) {
+
+    const calls = useContext(Calls);
+
+    if (!calls || room.kind === "company") {
+        return null;
+    }
+
+    return (
+        <button
             type="button"
-            className="td-chat-icon"
-            aria-label="Start voice call"
-            disabled={
-              calls.busy || Boolean(calls.active)
-            }
-            onClick={() =>
-              calls.start(room.room_id, false)
-            }
-          >
-            <Phone size={18} />
-          </button>
+            className="td-chat-history-menu-item"
+            onClick={() => {
 
-          <button
-            type="button"
-            className="td-chat-icon"
-            aria-label="Start video call"
-            disabled={
-              calls.busy || Boolean(calls.active)
-            }
-            onClick={() =>
-              calls.start(room.room_id, true)
-            }
-          >
-            <Video size={18} />
-          </button>
-        </>
-      )}
+                onSelect?.();
 
-      <button
-        type="button"
-        className="td-chat-icon"
-        aria-label="Call history and recordings"
-        onClick={calls.openHistory}
-      >
-        <History size={18} />
-      </button>
-    </div>
-  );
+                calls.openHistory();
+            }}
+        >
+            <History size={17} />
+            <span>Call history &amp; recordings</span>
+        </button>
+    );
 }
 
 export default function CallProvider({
