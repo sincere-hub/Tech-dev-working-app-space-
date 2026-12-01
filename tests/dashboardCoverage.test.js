@@ -39,7 +39,7 @@ const sessions = [2,3,4,9,10].map(day => {
 
 });
 
-test("five worked days across ten weekdays equals 50%",()=>{
+test("public holidays are excluded from calendar attendance",()=>{
 
   const result = dashboardWorkdayCycle({
 
@@ -48,13 +48,13 @@ test("five worked days across ten weekdays equals 50%",()=>{
 
   });
 
-  assert.equal(result.worked,5);
+  assert.equal(result.worked,4);
   assert.equal(result.notWorked,5);
-  assert.equal(result.total,10);
+  assert.equal(result.total,9);
 
 });
 
-test("assigned weekend shifts and upcoming shifts are recorded",()=>{
+test("weekend shifts are recorded separately from calendar attendance",()=>{
 
   const result = dashboardWorkdayCycle({
 
@@ -82,9 +82,9 @@ test("assigned weekend shifts and upcoming shifts are recorded",()=>{
 
   });
 
-  assert.equal(result.worked,5);
-  assert.equal(result.notWorked,6);
-  assert.equal(result.total,11);
+  assert.equal(result.worked,4);
+  assert.equal(result.notWorked,5);
+  assert.equal(result.total,9);
 
   assert.deepEqual(result.shiftStats,{
 
@@ -130,3 +130,49 @@ test("work outside the assigned shift is not shift attendance",()=>{
 
 });
 
+
+
+// TD_CALENDAR_TESTS_V2
+
+test("October contains 22 standard working days",()=>{
+
+    const result=dashboardWorkdayCycle({
+
+        now:Date.parse("2026-12-01T18:00:00+02:00"),
+
+        from:Date.parse("2026-10-01T00:00:00+02:00"),
+
+        to:Date.parse("2026-11-01T00:00:00+02:00"),
+
+        createdAt:"2026-10-29T08:00:00+02:00",
+
+        sessions:[],
+        shifts:[]
+
+    });
+
+    assert.equal(result.total,22);
+    assert.equal(result.worked,0);
+    assert.equal(result.notWorked,22);
+});
+
+test("November excludes the configured election holiday",()=>{
+
+    const result=dashboardWorkdayCycle({
+
+        now:Date.parse("2026-12-01T18:00:00+02:00"),
+
+        from:Date.parse("2026-11-01T00:00:00+02:00"),
+
+        to:Date.parse("2026-12-01T00:00:00+02:00"),
+
+        createdAt:"2026-10-01T00:00:00+02:00",
+
+        sessions:[],
+        shifts:[]
+
+    });
+
+    assert.equal(result.total,20);
+    assert.equal(result.notWorked,20);
+});
