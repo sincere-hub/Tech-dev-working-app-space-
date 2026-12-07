@@ -1,0 +1,250 @@
+@layer td-december-repair {
+
+  /* Prevent mobile layout collisions */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .td-mobile-dashboard {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 16px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard > * {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-workday {
+      width: 100% !important;
+      margin-inline: 0 !important;
+      padding: 0 !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search input {
+      width: 0 !important;
+      min-width: 0 !important;
+      flex: 1 1 0 !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-search-chips {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance {
+      width: 100% !important;
+      height: auto !important;
+      padding: 16px !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-main {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      justify-items: center !important;
+      gap: 16px !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-ring {
+      width: min(230px, 100%) !important;
+      height: auto !important;
+      aspect-ratio: 1 !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-ring svg {
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-ring > strong {
+      font-size: 36px !important;
+      inset: 0 !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy {
+      width: 100% !important;
+      min-width: 0 !important;
+      text-align: center !important;
+      overflow-wrap: anywhere;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-mobile-attendance-copy p {
+      justify-content: center !important;
+      white-space: normal !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-attendance-wheel {
+      width: min(280px, 100%) !important;
+      height: auto !important;
+      aspect-ratio: 1 !important;
+      margin-inline: auto !important;
+    }
+
+    #root .app-shell .td-mobile-dashboard
+    .td-attendance-wheel svg {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    #root .app-shell .td-mobile-workday
+    .clock-card-top,
+    #root .app-shell .td-mobile-workday
+    .clock-card-bottom {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 16px !important;
+    }
+
+    #root .app-shell .td-mobile-workday
+    .clock-action {
+      max-width: 100% !important;
+      white-space: normal !important;
+    }
+
+    #root .app-shell .td-mobile-quick-row > span {
+      min-width: 0 !important;
+      overflow-wrap: anywhere !important;
+      white-space: normal !important;
+    }
+  }
+
+  /* Make intro footage visible */
+
+  .td-cinematic-startup .td-intro-backdrop video {
+    object-fit: cover !important;
+    filter: brightness(.96) saturate(1.04) !important;
+  }
+
+  .td-cinematic-startup .td-intro-backdrop::after {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, .25),
+      rgba(0, 0, 0, .08) 70%
+    ) !important;
+  }
+
+  .startup-screen .startup-brand {
+    width: min(300px, 80vw) !important;
+    gap: 10px !important;
+  }
+
+  .startup-screen .td-startup-wordmark {
+    width: min(245px, 65vw) !important;
+  }
+
+  .startup-screen .startup-slogan {
+    width: min(270px, 72vw) !important;
+  }
+
+  @media (max-width: 767px) {
+
+    .startup-screen .td-startup-wordmark {
+      width: min(190px, 55vw) !important;
+    }
+
+    .startup-screen .startup-slogan {
+      width: min(225px, 65vw) !important;
+    }
+
+    .startup-screen .startup-brand {
+      gap: 8px !important;
+    }
+  }
+
+  /* Restore the cyan attendance indicator */
+
+  #root .app-shell .clock-card .clock-state i {
+    position: relative !important;
+    width: 9px !important;
+    height: 9px !important;
+    flex: 0 0 9px !important;
+    border-radius: 50% !important;
+    background: #aab5c4 !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .clock-card .clock-state-live i {
+    background: #00efff !important;
+    box-shadow: 0 0 10px #00efff !important;
+  }
+
+  #root .app-shell .clock-card
+  .clock-state:not(.clock-state-live) i::before,
+
+  #root .app-shell .clock-card
+  .clock-state:not(.clock-state-live) i::after {
+    display: none !important;
+    animation: none !important;
+  }
+
+  #root .app-shell .clock-card
+  .clock-state-live i::before,
+
+  #root .app-shell .clock-card
+  .clock-state-live i::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: -2px !important;
+    border: 1.5px solid #00efff !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    pointer-events: none !important;
+    animation: td-cyan-radiation 1.8s ease-out infinite !important;
+  }
+
+  #root .app-shell .clock-card
+  .clock-state-live i::after {
+    animation-delay: .9s !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #root .app-shell .clock-card
+    .clock-state-live i::before,
+
+    #root .app-shell .clock-card
+    .clock-state-live i::after {
+      animation: none !important;
+      display: none !important;
+    }
+  }
+
+  :root[data-td-motion-paused]
+  #root .app-shell .clock-card
+  .clock-state-live i::before,
+
+  :root[data-td-motion-paused]
+  #root .app-shell .clock-card
+  .clock-state-live i::after {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes td-cyan-radiation {
+  0% {
+    transform: scale(.8);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}

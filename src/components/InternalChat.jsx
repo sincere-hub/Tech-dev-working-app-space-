@@ -1,3 +1,8 @@
+
+import CompactChatAttachment from "./CompactChatAttachment.jsx";
+
+// TD_COMPACT_CHAT_ATTACHMENTS_V1
+
 import { Maximize2 as ChatExpandIcon, Minimize2 as ChatRestoreIcon } from "lucide-react";
 import useNatureWallpapers from "../lib/useNatureWallpapers.js";
 import useDesktopChatFrame from "../lib/useDesktopChatFrame.js";
@@ -1760,7 +1765,17 @@ const quote = message.local
     userId={userId}
   />
 )}
-                      {message.attachment && !message.deleted_at && (<ChatMediaMessage userId={userId} attachment={message.attachment} />)}
+                      {message.attachment && !message.deleted_at && ((
+  /^(image\/(jpeg|png|webp|gif))$/i.test(
+    message.attachment?.mime || ""
+  )
+    ? <ChatMediaMessage userId={userId} attachment={message.attachment} />
+    : <CompactChatAttachment
+        key={userId + ":" + message.attachment.path}
+        userId={userId}
+        attachment={message.attachment}
+      />
+))}
 {message.kind === "voice" &&
                       !message.deleted_at ? (
                         <VoiceMessage

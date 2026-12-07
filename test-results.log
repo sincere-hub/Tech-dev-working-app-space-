@@ -1,0 +1,88 @@
+npm notice run techdev-workforce@1.0.0 test
+npm notice run node --test
+✔ supabase\functions\developer-catalog\test-results.mjs (132.3398ms)
+✖ five worked days across ten weekdays equals 50% (4.9476ms)
+✖ assigned weekend shifts and upcoming shifts are recorded (1.4844ms)
+✔ work outside the assigned shift is not shift attendance (2.0167ms)
+▶ Postgres schema and workforce permission checks
+  ✔ schema applies, reapplies and backfills existing accounts (570.9564ms)
+  ✔ clock-in retries reuse one open record; clock-out closes it (34.307ms)
+  ✔ employees cannot elevate roles (9.4731ms)
+  ✔ employees cannot read coworker payslips or write time directly (14.4829ms)
+  ✔ employees update own task status but cannot rewrite task fields (23.3829ms)
+  ✔ survey responses update without duplicate rows (27.7425ms)
+  ✔ survey responses are private to respondent and managers (13.7474ms)
+  ✔ rating limits and closed records are enforced (19.2733ms)
+  ✔ private records cannot be accessed through the interaction RPC (5.7367ms)
+  ✔ training completion is per employee and retry-safe (20.1937ms)
+  ✔ shared discussion is visible; empty replies and direct writes are denied (24.5418ms)
+  ✔ invalid response kinds are denied (5.3009ms)
+  ✔ native activity respects private survey responses and cannot be rewritten (11.4921ms)
+  ✔ standalone upgrade can reapply to the existing schema (84.2555ms)
+✔ Postgres schema and workforce permission checks (7630.7846ms)
+✔ task metrics reflect actual statuses (24.4367ms)
+✔ employees see own work and unassigned pool (2.9212ms)
+✔ graph selection filters task totals (2.0228ms)
+✔ due dates use South African calendar dates (0.6497ms)
+✔ empty task list has no completion percentage (0.9323ms)
+✔ unassigned work has its own selection (0.4565ms)
+✔ CSV exports quote multiline values and escape quotes (2.0834ms)
+✔ CSV exports neutralize spreadsheet formula injection (0.422ms)
+✔ resource links accept HTTPS without embedded credentials (0.5043ms)
+✔ month boundaries use South African time (1.8995ms)
+✔ multiple sessions count as one worked day (1.9778ms)
+✔ overnight work respects exact midnight (1.7043ms)
+✔ missed days exclude today and future days (0.6037ms)
+✔ partial attendance is not also a missed day (0.4496ms)
+✔ open work counts today; invalid entries do not (0.3824ms)
+✔ outside-month and future attendance are excluded (0.3444ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 33
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9652.8888
+
+✖ failing tests:
+
+test at tests\dashboardCoverage.test.js:42:1
+✖ five worked days across ten weekdays equals 50% (4.9476ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 5
+  
+      at TestContext.<anonymous> (file:///C:/LEGION/legion-workforce/tests/dashboardCoverage.test.js:51:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\dashboardCoverage.test.js:57:1
+✖ assigned weekend shifts and upcoming shifts are recorded (1.4844ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 5
+  
+      at TestContext.<anonymous> (file:///C:/LEGION/legion-workforce/tests/dashboardCoverage.test.js:85:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

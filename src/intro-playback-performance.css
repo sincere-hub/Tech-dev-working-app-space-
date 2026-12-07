@@ -1,0 +1,57 @@
+@layer td-intro-playback-performance {
+
+  .td-cinematic-startup {
+    isolation: isolate !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .td-cinematic-startup .td-intro-backdrop {
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: hidden !important;
+    contain: layout paint !important;
+    pointer-events: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  .td-cinematic-startup .td-intro-backdrop video {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    animation: none !important;
+    mix-blend-mode: normal !important;
+    opacity: 0 !important;
+    transition: opacity 180ms ease-out !important;
+  }
+
+  .td-cinematic-startup
+  .td-intro-backdrop video.is-ready {
+    opacity: 1 !important;
+  }
+
+  .td-cinematic-startup .td-intro-backdrop::after {
+    background: rgba(0, 0, 0, .14) !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .td-cinematic-startup .td-intro-backdrop video {
+      display: none !important;
+      transition: none !important;
+    }
+  }
+}

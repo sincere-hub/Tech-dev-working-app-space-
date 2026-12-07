@@ -156,3 +156,20 @@
   .td-pc-clock .clock-time{font-size:35px!important}
  }
 }
+
+/* DASHBOARD SPACE RECOVERY */
+
+.td-pc-bottom:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.td-pc-bottom > :only-child {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.td-pc-bottom:not(:has(> *)) {
+  display: none !important;
+}
+

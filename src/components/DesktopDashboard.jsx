@@ -753,10 +753,7 @@ export default function DesktopDashboard({
 
         {/* TD_DEVELOPER_ROADMAP_DESKTOP */}
 
-        <DeveloperRoadmap
-            role={role}
-            onNavigate={onView}
-        />
+        
 
         
 

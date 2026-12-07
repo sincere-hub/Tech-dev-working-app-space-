@@ -1,0 +1,101 @@
+[
+  {
+    "id": "forest",
+    "title": "Aerial views of forest in Russia",
+    "author": "Flykit production",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_views_of_forest_in_Russia.webm",
+    "mobile": "forest-mobile.mp4",
+    "desktop": "forest-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "green-hills",
+    "title": "Slovenia - Litija - Hill Sitarjevec Drone DJI Mini",
+    "author": "Nature shots",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Slovenia_-_Litija_-_Hill_Sitarjevec_Drone_DJI_Mini.webm",
+    "mobile": "green-hills-mobile.mp4",
+    "desktop": "green-hills-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "aurora",
+    "title": "Aurora borealis timelapse",
+    "author": "Harriniva Hotels&amp;Safaris",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_timelapse.webm",
+    "mobile": "aurora-mobile.mp4",
+    "desktop": "aurora-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "waterfall",
+    "title": "Small waterfall",
+    "author": "https://www.youtube.com/user/Editor",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_waterfall.webm",
+    "mobile": "waterfall-mobile.mp4",
+    "desktop": "waterfall-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "sunrise",
+    "title": "Sunrise time lapse",
+    "author": "Aravind Samala",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_time_lapse.webm",
+    "mobile": "sunrise-mobile.mp4",
+    "desktop": "sunrise-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "clouds",
+    "title": "Clouds time lapse",
+    "author": "John Fowler",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clouds_time_lapse.webm",
+    "mobile": "clouds-mobile.mp4",
+    "desktop": "clouds-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "sunset",
+    "title": "Clouds at sunset (time lapse)",
+    "author": "https://www.youtube.com/user/Editor",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clouds_at_sunset_(time_lapse).webm",
+    "mobile": "sunset-mobile.mp4",
+    "desktop": "sunset-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "garden",
+    "title": "Spring Time in the Park",
+    "author": "Maximilian Schönherr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spring_Time_in_the_Park.webm",
+    "mobile": "garden-mobile.mp4",
+    "desktop": "garden-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  },
+  {
+    "id": "grass",
+    "title": "Wind blowing into grass and plants on a sunny day 2024-05-09",
+    "author": "GolhaMedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wind_blowing_into_grass_and_plants_on_a_sunny_day_2024-05-09.webm",
+    "mobile": "grass-mobile.mp4",
+    "desktop": "grass-desktop.mp4",
+    "changes": "Excerpted, resized, muted and re-encoded"
+  }
+]
