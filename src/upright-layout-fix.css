@@ -1,0 +1,46 @@
+
+@layer td-upright-layout {
+
+  /* Keep the entire application upright. */
+
+  html,
+  body,
+  #root {
+    transform: none !important;
+    rotate: none !important;
+    scale: none !important;
+    translate: none !important;
+    perspective: none !important;
+    font-style: normal !important;
+  }
+
+  /* Intro, authentication and loading screens. */
+
+  .td-intro-overlay,
+  .startup-screen,
+  .td-cinematic-startup,
+  .auth-screen,
+  .setup-screen,
+  .workspace-content-loading {
+    transform: none !important;
+    rotate: none !important;
+    perspective: none !important;
+  }
+
+  /* Main application layout. */
+
+  #root .app-shell,
+  #root .app-shell.organised-shell,
+  #root .app-shell.calm-workspace,
+  #root .app-shell > .main-area,
+  #root .app-shell .page-content,
+  #root .app-shell .topbar {
+    transform: none !important;
+    rotate: none !important;
+    perspective: none !important;
+  }
+
+  /* Individual decorative animations remain untouched. */
+
+}
+

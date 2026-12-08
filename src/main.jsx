@@ -1,3 +1,4 @@
+import "./upright-layout-fix.css";
 import "./mobile-layout-repair.css";
 import "./intro-playback-performance.css";
 import "./december-repair.css";
