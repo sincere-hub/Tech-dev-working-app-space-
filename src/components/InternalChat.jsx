@@ -932,7 +932,7 @@ const room = inbox.rooms.find(
             )}
         </div>
 
-        <footer className="td-chat-sidebar-footer"><div className="td-mobile-wallpaper-credit"><WallpaperCredit photo={wallpaperPhoto} /></div>
+        <footer className="td-chat-sidebar-footer">
           <span
             className={
               inbox.live ? "td-chat-live" : ""
@@ -1016,7 +1016,7 @@ const room = inbox.rooms.find(
                 read-only
               </small>
             </div>
-          <WallpaperCredit photo={wallpaperPhoto} />
+          
       </header>
 
           <div className="td-chat-feed">
@@ -1092,7 +1092,7 @@ const room = inbox.rooms.find(
         />
       ) : (
         <div className="td-chat-welcome">
-    <WallpaperCredit photo={wallpaperPhoto} />
+    
           <MessageSquare size={44} />
           <h2>Your team, connected</h2>
           <p>
@@ -1549,7 +1549,23 @@ useEffect(() => {
             >
               Refresh conversation
             </button>
-          <WallpaperCredit photo={wallpaperPhoto} />
+          
+    {/* TD_RELOCATED_MEDIA_CREDITS */}
+    <button
+      type="button"
+      onClick={() => window.open(
+        import.meta.env.BASE_URL +
+        "media-credits.html" +
+        (wallpaperPhoto?.id
+          ? "#" + encodeURIComponent(wallpaperPhoto.id)
+          : ""),
+        "_blank",
+        "noopener,noreferrer"
+      )}
+    >
+      Media credits
+    </button>
+    
 
 </div>
         </details>

@@ -64,7 +64,7 @@ export default function MobileIntroWallpaper() {
                 "upload.wikimedia.org",
                 "thumb.wikimedia.org"
               ].includes(url.hostname) &&
-              /\/960px-/.test(url.pathname)
+              /\/\d+px-/.test(url.pathname)
             );
           } catch {
             return false;
@@ -86,7 +86,52 @@ export default function MobileIntroWallpaper() {
         );
 
         if (!controller.signal.aborted) {
-          setPhotos(selected);
+          
+    // TD_INTRO_HD_PHOTOS
+    const connection = navigator.connection;
+
+    const slowConnection =
+      connection?.saveData ||
+      /^(slow-2g|2g|3g)$/.test(
+        connection?.effectiveType || ""
+      );
+
+    const hdPhotos = selected.flatMap(photo => {
+      const original = new URL(photo.url);
+
+      const currentWidth = Number(
+        original.pathname.match(/\/(\d+)px-/)?.[1]
+      );
+
+      const nativeWidth =
+        Number(photo.originalWidth) ||
+        currentWidth;
+
+      const preferred = slowConnection
+        ? [960, 500]
+        : [1920, 1280, 960, 500];
+
+      const urls = preferred
+        .filter(width => width <= nativeWidth)
+        .map(width => {
+          const url = new URL(original.href);
+
+          url.pathname = url.pathname.replace(
+            /\/\d+px-/,
+            "/" + width + "px-"
+          );
+
+          url.search = "";
+
+          return url.href;
+        });
+
+      return [...new Set([...urls, photo.url])]
+        .map(url => ({ ...photo, url }));
+    });
+
+    setPhotos(hdPhotos);
+    
         }
 
       } catch (error) {
@@ -124,7 +169,7 @@ export default function MobileIntroWallpaper() {
       >
         {photo && (
           <img
-            key={photo.id}
+            key={photo.url}
             src={photo.url}
             alt=""
             draggable={false}
@@ -148,25 +193,7 @@ export default function MobileIntroWallpaper() {
         )}
       </div>
 
-      {ready && (
-        <small className="td-intro-credit">
-          <a
-            href={photo.source}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {photo.title} · {photo.artist}
-          </a>
-          {" · "}
-          <a
-            href={photo.licenseUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {photo.license}
-          </a>
-        </small>
-      )}
+      
     </>
   );
 }
