@@ -1,0 +1,42 @@
+@layer td-mobile-intro-smooth {
+
+  @media (max-width: 767px),
+         (hover: none) and (pointer: coarse) {
+
+    .td-cinematic-startup,
+    .td-cinematic-startup .td-intro-backdrop {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      filter: none !important;
+    }
+
+    .td-cinematic-startup .td-intro-backdrop video {
+      filter: none !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+      mix-blend-mode: normal !important;
+      object-fit: cover !important;
+    }
+
+    .td-cinematic-startup .td-intro-code-overlay {
+      display: none !important;
+    }
+
+    .td-cinematic-startup .techdev-globe svg,
+    .td-cinematic-startup .techdev-globe svg * {
+      filter: none !important;
+    }
+
+    .td-cinematic-startup .startup-emblem {
+      filter: none !important;
+      box-shadow: none !important;
+    }
+
+    .td-cinematic-startup .td-intro-backdrop::after {
+      background: rgba(0, 0, 0, .12) !important;
+      animation: none !important;
+      filter: none !important;
+    }
+  }
+}
