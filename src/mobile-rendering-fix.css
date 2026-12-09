@@ -1,0 +1,113 @@
+@layer td-mobile-rendering-fix {
+
+  @media (max-width: 767px),
+         (hover: none) and (pointer: coarse) {
+
+    /* Prevent distorted application containers */
+
+    html,
+    body,
+    #root,
+    #root .app-shell,
+    #root .main-area,
+    #root .page-content,
+    #root .topbar,
+    #root .auth-screen,
+    #root .auth-card,
+    #root .setup-screen,
+    dialog.td-intro-overlay,
+    .startup-screen,
+    .startup-brand,
+    .startup-emblem,
+    .td-cinematic-startup,
+    .td-intro-backdrop {
+      transform: none !important;
+      rotate: none !important;
+      scale: none !important;
+      perspective: none !important;
+      transform-style: flat !important;
+      will-change: auto !important;
+    }
+
+    /* Reduce mobile compositing problems */
+
+    html *,
+    html *::before,
+    html *::after {
+      will-change: auto !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      perspective: none !important;
+      transform-style: flat !important;
+    }
+
+    /* Remove skewed background animations */
+
+    #root .app-shell::before,
+    #root .app-shell::after,
+    #root .auth-screen::after {
+      animation: none !important;
+      transform: none !important;
+      display: none !important;
+    }
+
+    /* Remove skewed clock button overlay */
+
+    #root .clock-action::before {
+      animation: none !important;
+      transform: none !important;
+      display: none !important;
+    }
+
+    /* Keep intro video upright */
+
+    .td-intro-backdrop {
+      contain: none !important;
+      filter: none !important;
+      mix-blend-mode: normal !important;
+    }
+
+    .td-intro-backdrop video {
+      transform: none !important;
+      filter: none !important;
+      rotate: none !important;
+      scale: none !important;
+      mix-blend-mode: normal !important;
+    }
+
+    /* Simplify the moving code layer */
+
+    .td-intro-code-overlay {
+      mask-image: none !important;
+      -webkit-mask-image: none !important;
+      filter: none !important;
+      opacity: .12 !important;
+    }
+
+    .td-intro-code-track {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    /* Keep all card surfaces upright */
+
+    #root :is(
+      section,
+      article,
+      div,
+      button
+    ):is(
+      [class$="-card"],
+      [class*="-card "],
+      [class$="-panel"],
+      [class*="-panel "]
+    ) {
+      transform: none !important;
+      rotate: none !important;
+      scale: none !important;
+      perspective: none !important;
+      box-sizing: border-box !important;
+    }
+
+  }
+}
