@@ -25,3 +25,9 @@ Source: https://commons.wikimedia.org/wiki/File:Overhead_view_of_waves_on_the_sh
 License: CC BY 3.0
 https://creativecommons.org/licenses/by/3.0/
 Changes: resized, compressed, muted and excerpted
+Aurora borealis timelapse
+Author: Harriniva Hotels&Safaris
+Source: https://commons.wikimedia.org/wiki/File:Aurora_borealis_timelapse.webm
+License: CC BY 3.0
+https://creativecommons.org/licenses/by/3.0
+Changes: Excerpted, resized, muted and re-encoded

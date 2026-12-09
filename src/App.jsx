@@ -542,7 +542,7 @@ if (!strongPassword) {
           </button>
         </p>}
         <p className="auth-footnote">Employees receive access from their company administrator.</p>
-        <footer className="auth-footer">TECH DEV <span>·</span> PEOPLE OPERATIONS, IN SYNC</footer>
+        <footer className="auth-footer">TECH DEV <span>·</span> PEOPLE OPERATIONS, IN SYNC <span>·</span> <a href={import.meta.env.BASE_URL + "intro-media/CREDITS.txt"} target="_blank" rel="noreferrer">Media credits</a></footer>
       </section>
     </main>
   );
@@ -587,7 +587,7 @@ function PasswordRecovery({ onComplete }) {
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="primary-button full-button" disabled={busy}>{busy ? <LoaderCircle className="spin" size={16} /> : null}Update password</button>
         </form>
-        <footer className="auth-footer">TECH DEV <span>·</span> PEOPLE OPERATIONS, IN SYNC</footer>
+        <footer className="auth-footer">TECH DEV <span>·</span> PEOPLE OPERATIONS, IN SYNC <span>·</span> <a href={import.meta.env.BASE_URL + "intro-media/CREDITS.txt"} target="_blank" rel="noreferrer">Media credits</a></footer>
       </section>
     </main>
   );

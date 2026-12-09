@@ -216,26 +216,7 @@ function DesktopIntroBackdrop() {
         />
       </div>
 
-      {ready && (
-        <small className="td-intro-credit">
-          <a
-            href={scene.source}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {scene.title} · {scene.author}
-          </a>
-          {" · "}
-          <a
-            href={scene.licenseUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {scene.license}
-          </a>
-          {" · Edited"}
-        </small>
-      )}
+      
     </>
   );
 }
