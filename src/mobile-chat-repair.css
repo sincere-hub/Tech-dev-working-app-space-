@@ -1,0 +1,271 @@
+@layer td-mobile-chat-repair {
+
+  /* MOBILE LAYOUT FIX */
+  @media (max-width: 767px) {
+    html, body, #root,
+    #root :is(
+      .td-intro-overlay,
+      .startup-screen,
+      .td-intro-backdrop,
+      .startup-brand,
+      .auth-screen,
+      .auth-card,
+      .setup-screen,
+      .app-shell,
+      .main-area,
+      .page-content,
+      .topbar
+    ),
+    #root .app-shell .page-content :is(
+      .td-mobile-dashboard,
+      .td-mobile-workday,
+      .td-mobile-attendance,
+      .td-mobile-search,
+      .td-dashboard-cards,
+      .td-dashboard-cards > button,
+      .clock-card,
+      .td-work-cycle,
+      .td-chat-bubble,
+      section[class*="card"],
+      article[class*="card"],
+      div[class$="-card"],
+      div[class*="-card "],
+      section[class*="panel"],
+      article[class*="panel"]
+    ) {
+      transform: none !important;
+      rotate: none !important;
+      scale: none !important;
+      perspective: none !important;
+      transform-style: flat !important;
+    }
+
+    #root .app-shell .page-content :is(
+      .td-mobile-dashboard,
+      .td-mobile-workday,
+      .td-mobile-attendance,
+      .td-mobile-search,
+      .td-dashboard-cards,
+      .clock-card,
+      .td-work-cycle,
+      section[class*="card"],
+      article[class*="card"],
+      section[class*="panel"],
+      article[class*="panel"]
+    ) {
+      box-sizing: border-box !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    #root .app-shell.organised-shell.calm-workspace::before,
+    #root .app-shell.organised-shell.calm-workspace::after,
+    #root .auth-screen::after {
+      animation: none !important;
+      transform: none !important;
+      display: none !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-bubble > footer {
+      flex-wrap: wrap !important;
+      row-gap: 4px !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-bubble:has(.td-compact-attachment) {
+      width: min(100%, 320px) !important;
+      max-width: 86% !important;
+    }
+  }
+
+  /* CHAT DATE SEPARATORS */
+  #root .td-chat .td-chat-day > span {
+    display: inline-block !important;
+    padding: 5px 12px !important;
+    background: #edf3fa !important;
+    border: 1px solid #c7d6e7 !important;
+    border-radius: 999px !important;
+    color: #193552 !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    text-shadow: none !important;
+  }
+
+  /* RECEIVED MESSAGES */
+  #root .td-chat .td-chat-message:not(.is-mine) > .td-chat-bubble {
+    background: #ffffff !important;
+    color: #193552 !important;
+  }
+
+  #root .td-chat .td-chat-message:not(.is-mine) > .td-chat-bubble > :is(strong,p),
+  #root .td-chat .td-chat-message:not(.is-mine) > .td-chat-bubble > p :is(span,a,b,em) {
+    color: #193552 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* SENT MESSAGES */
+  #root .td-chat .td-chat-message.is-mine > .td-chat-bubble {
+    background: #17477f !important;
+    color: #ffffff !important;
+  }
+
+  #root .td-chat .td-chat-message.is-mine > .td-chat-bubble > p,
+  #root .td-chat .td-chat-message.is-mine > .td-chat-bubble > p :is(span,a,b,em) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* MESSAGE TIMESTAMPS */
+  #root .td-chat .td-chat-bubble > footer > time {
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    margin-inline-start: auto !important;
+    color: #425b75 !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
+  }
+
+  #root .td-chat .is-mine > .td-chat-bubble > footer > time {
+    color: #e2edf9 !important;
+  }
+
+  #root .td-chat .td-chat-contact-meta > time {
+    color: #24425e !important;
+    background: #edf3fa !important;
+    border-radius: 4px !important;
+    padding: 2px 4px !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* DOCUMENT AND VIDEO ATTACHMENTS */
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-attachment,
+    .td-chat-file-card
+  ) {
+    background: #f1f5f9 !important;
+    color: #142c49 !important;
+    border: 1px solid #cbd8e4 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* FILE NAMES */
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-attachment-info,
+    .td-chat-file-copy
+  ) > strong {
+    display: block !important;
+    color: #142c49 !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-shadow: none !important;
+  }
+
+  /* FILE SIZE, TYPE AND PROGRESS */
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-attachment-info,
+    .td-chat-file-copy
+  ) > small,
+  #root .td-chat .td-chat-bubble .td-compact-progress {
+    display: block !important;
+    color: #465c75 !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    white-space: normal !important;
+    text-shadow: none !important;
+  }
+
+  /* DOWNLOAD AND PLAY BUTTONS */
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-attachment,
+    .td-chat-file-card
+  ) :is(
+    .td-file-type-icon,
+    .td-compact-video-icon,
+    .td-compact-action,
+    .td-chat-file-copy > button
+  ) {
+    background: #173d67 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-color: #173d67 !important;
+    opacity: 1 !important;
+  }
+
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-attachment,
+    .td-chat-file-card
+  ) :is(
+    .td-file-type-icon,
+    .td-compact-video-icon,
+    .td-compact-action,
+    .td-chat-file-copy > button
+  ) :is(small, svg) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-attachment,
+    .td-chat-file-card
+  ) svg {
+    stroke: currentColor !important;
+  }
+
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-attachment,
+    .td-chat-file-card
+  ) button:disabled {
+    opacity: .6 !important;
+  }
+
+  /* ATTACHMENT ERROR MESSAGES */
+  #root .td-chat .td-chat-bubble :is(
+    .td-compact-error,
+    .td-chat-file-copy [role="alert"]
+  ) {
+    color: #a32136 !important;
+    -webkit-text-fill-color: currentColor !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* VIDEO VIEWER */
+  body .td-compact-video-dialog {
+    background: #101d30 !important;
+    color: #ffffff !important;
+  }
+
+  body .td-compact-video-dialog :is(
+    strong, small, p, button, button svg
+  ) {
+    color: #edf5ff !important;
+    -webkit-text-fill-color: currentColor !important;
+    visibility: visible !important;
+  }
+
+  body .td-compact-video-dialog button {
+    background: #243c56 !important;
+    border-color: #435b73 !important;
+  }
+
+  body .td-compact-video-dialog video {
+    display: block !important;
+    max-width: 100% !important;
+    background: #050a13 !important;
+  }
+}
