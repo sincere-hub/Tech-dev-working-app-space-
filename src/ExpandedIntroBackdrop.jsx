@@ -1,3 +1,4 @@
+import MobileIntroWallpaper from "./MobileIntroWallpaper.jsx";
 import { useEffect, useRef, useState } from "react";
 import scenes from "./intro-video-catalog.json";
 
@@ -18,7 +19,7 @@ function pickVideo() {
   return 0;
 }
 
-export default function ExpandedIntroBackdrop() {
+function DesktopIntroBackdrop() {
   const videoRef = useRef(null);
 
   const [index] = useState(pickVideo);
@@ -237,4 +238,20 @@ export default function ExpandedIntroBackdrop() {
       )}
     </>
   );
+}
+
+
+// TD_MOBILE_PHOTO_INTRO
+
+export default function ExpandedIntroBackdrop() {
+
+  const [mobile] = useState(() =>
+    window.matchMedia(
+      "(max-width: 767px), (hover: none) and (pointer: coarse)"
+    ).matches
+  );
+
+  return mobile
+    ? <MobileIntroWallpaper />
+    : <DesktopIntroBackdrop />;
 }
