@@ -847,7 +847,7 @@
   border-color: #d68692;
 }
 
-@media (max-width: 759px) {
+@media (max-width: 767px) {
   .td-chat {
     grid-template-columns: minmax(0, 1fr);
     height: max(380px, calc(100dvh - 210px));

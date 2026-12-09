@@ -487,7 +487,7 @@ const room = inbox.rooms.find(
 
     if (
       !selected &&
-      window.matchMedia("(min-width: 760px)").matches
+      window.matchMedia("(min-width: 768px)").matches
     ) {
       const company = inbox.rooms.find(
         item => item.kind === "company",

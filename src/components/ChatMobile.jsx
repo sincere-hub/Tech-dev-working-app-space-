@@ -48,7 +48,7 @@ export function useChatViewport(root) {
       frame = 0;
 
       const mobile = window.matchMedia(
-        "(max-width: 759px)"
+        "(max-width: 767px)"
       ).matches;
 
       if (!mobile) {

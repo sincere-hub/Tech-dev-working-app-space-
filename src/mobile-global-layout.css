@@ -1,0 +1,344 @@
+@layer td-global-mobile-layout {
+
+  @media (max-width: 767px) {
+
+    /* GLOBAL VIEWPORT */
+
+    html, body, #root {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+      rotate: none !important;
+      scale: none !important;
+      translate: none !important;
+      perspective: none !important;
+    }
+
+    html {
+      overflow-x: clip !important;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* FULLSCREEN INTRO */
+
+    html body dialog.td-intro-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      outline: none !important;
+      border-radius: 0 !important;
+      overflow: hidden !important;
+      transform: none !important;
+    }
+
+    .td-intro-overlay .td-cinematic-startup {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      transform: none !important;
+    }
+
+    .td-intro-overlay .td-intro-backdrop {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .td-intro-overlay .td-intro-backdrop video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    /* LOGIN AND SETUP */
+
+    #root :is(.auth-screen, .setup-screen) {
+      width: 100% !important;
+      min-height: 100dvh !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding-inline: 16px !important;
+      transform: none !important;
+    }
+
+    #root :is(.auth-card, .setup-card) {
+      width: min(460px, 100%) !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin-inline: auto !important;
+      transform: none !important;
+    }
+
+    /* SHARED WORKSPACE FOUNDATION */
+
+    #root .app-shell,
+    #root .app-shell > .main-area,
+    #root .app-shell .page-content,
+    #root .app-shell .workspace-controls {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      transform: none !important;
+      rotate: none !important;
+      scale: none !important;
+      translate: none !important;
+      perspective: none !important;
+    }
+
+    #root .app-shell > .main-area {
+      padding: 0 !important;
+      min-height: 100dvh !important;
+    }
+
+    #root .app-shell .page-content {
+      padding:
+        12px
+        max(10px, env(safe-area-inset-right))
+        calc(100px + env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left))
+        !important;
+    }
+
+    #root .app-shell .workspace-controls {
+      padding: 0 !important;
+      border: 0 !important;
+      min-inline-size: 0 !important;
+    }
+
+    #root .app-shell .page-content > *,
+    #root .app-shell .workspace-controls > * {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    /* ALL STANDARD CARDS AND PANELS */
+
+    #root .app-shell .page-content :is(
+      .panel-card,
+      .stat-card,
+      .suite-group,
+      .suite-module-card,
+      .suite-directory-card,
+      .td-work-cycle,
+      .clock-card,
+      section[class$="-card"],
+      article[class$="-card"],
+      section[class$="-panel"],
+      article[class$="-panel"]
+    ) {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      margin-inline: 0 !important;
+      transform: none !important;
+      rotate: none !important;
+      box-sizing: border-box !important;
+    }
+
+    /* RESPONSIVE MODULE GRIDS */
+
+    #root .app-shell :is(
+      .content-columns,
+      .manager-grid,
+      .suite-module-grid,
+      .suite-directory-grid,
+      .td-mobile-dashboard,
+      .td-idp-v2-grid,
+      .td-idp-v2-form,
+      .tds-layout,
+      .tds-grid,
+      .td-knowledge-layout,
+      .ld-grid,
+      .ld-fields,
+      .bf-grid,
+      .pr-layout,
+      .rc-board,
+      .ob-journey-grid,
+      .okr-form-grid,
+      .mt-details-grid
+    ) {
+      grid-template-columns: minmax(0, 1fr) !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    /* HEADER ALIGNMENT */
+
+    #root .app-shell .topbar {
+      position: sticky !important;
+      top: 0 !important;
+      width: 100% !important;
+      margin: 0 !important;
+      transform: none !important;
+      border-radius: 0 !important;
+      height: calc(64px + env(safe-area-inset-top))
+        !important;
+    }
+
+    #root .app-shell .topbar-left {
+      min-width: 0 !important;
+      flex: 1 1 0 !important;
+    }
+
+    #root .app-shell .topbar-right {
+      flex: 0 0 auto !important;
+    }
+
+    #root .app-shell .top-avatar {
+      aspect-ratio: 1 !important;
+      border-radius: 50% !important;
+      flex-shrink: 0 !important;
+    }
+
+    #root .app-shell .top-avatar img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      border-radius: 50% !important;
+    }
+
+    /* BOTTOM NAVIGATION */
+
+    #root .app-shell .td-bottom-nav {
+      position: fixed !important;
+      inset: auto 0 0 !important;
+      width: 100% !important;
+      margin: 0 !important;
+      transform: none !important;
+      border-radius: 0 !important;
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    /* FORMS AND LONG CONTENT */
+
+    #root .app-shell .page-content
+    :is(input, select, textarea) {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    #root .app-shell .page-content
+    :is(img, video, iframe, canvas) {
+      max-width: 100% !important;
+    }
+
+    #root .app-shell .page-content
+    :is(p, label, small, strong) {
+      overflow-wrap: anywhere;
+    }
+
+    #root .app-shell .page-content pre {
+      max-width: 100% !important;
+      overflow-x: auto !important;
+    }
+
+    /* DOCS AND WIKI */
+
+    #root .app-shell:has(.td-knowledge)
+    .page-content {
+      padding-inline: 0 !important;
+    }
+
+    #root .app-shell .td-knowledge {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+
+    /* INTERNAL CHAT */
+
+    #root .app-shell:has(.td-chat)
+    .page-content {
+      padding: 0 !important;
+    }
+
+    #root .app-shell .td-chat {
+      position: fixed !important;
+      top: var(--td-chat-top, 64px) !important;
+      bottom: auto !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      height: var(
+        --td-chat-height,
+        calc(100dvh - 144px)
+      ) !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      transform: none !important;
+      grid-template-columns: minmax(0, 1fr)
+        !important;
+    }
+
+    #root .app-shell .td-chat :is(
+      .td-chat-room,
+      .td-chat-sidebar,
+      .td-chat-feed-wrap,
+      .td-chat-feed,
+      .td-chat-composer
+    ) {
+      min-width: 0 !important;
+      min-height: 0 !important;
+      max-width: 100% !important;
+    }
+
+    #root .app-shell .td-chat .td-chat-feed {
+      overflow-y: auto !important;
+    }
+
+    /* Preserve swipe-to-reply */
+
+    #root .td-chat .td-swipe-message
+    > .td-chat-bubble {
+      transform: translateX(
+        var(--td-reply-drag, 0px)
+      ) !important;
+    }
+
+    #root .app-shell:has(.td-chat-keyboard-open)
+    .td-bottom-nav {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    /* ORDINARY MODALS */
+
+    dialog:not(.td-intro-overlay) {
+      box-sizing: border-box !important;
+      max-width: calc(100vw - 24px) !important;
+      max-height: calc(100dvh - 32px) !important;
+    }
+
+    /* DISABLE DISTORTED BACKGROUND SHEEN */
+
+    #root .app-shell::before,
+    #root .app-shell::after,
+    #root .auth-screen::after {
+      display: none !important;
+      animation: none !important;
+    }
+
+  }
+}

@@ -624,7 +624,7 @@
       padding: 10px !important;
     }
 
-    dialog {
+    dialog:not(.td-intro-overlay) {
       max-width: calc(100vw - 24px) !important;
       max-height: calc(100dvh - 32px) !important;
       overflow-y: auto !important;
