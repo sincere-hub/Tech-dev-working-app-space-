@@ -41,7 +41,7 @@ export default function ExpandedIntroBackdrop() {
   const quality = mobile ? "mobile" : "desktop";
 
   const url = scene
-    ? `${import.meta.env.BASE_URL}intro-media/${scene.id}-${quality}.mp4`
+    ? `${import.meta.env.BASE_URL}intro-media/${scene.id}-${quality}-v2.mp4`
     : "";
 
   useEffect(() => {

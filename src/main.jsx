@@ -1,3 +1,4 @@
+import "./intro-and-records-fix.css";
 import "./mobile-global-layout.css";
 import "./mobile-chat-repair.css";
 import "./upright-layout-fix.css";

@@ -1,0 +1,153 @@
+@layer td-intro-records-fix {
+
+  /* INTRO PERFORMANCE - PC AND MOBILE */
+
+  .td-cinematic-startup .td-intro-backdrop {
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  .td-cinematic-startup .td-intro-backdrop video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    image-rendering: auto !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+    mix-blend-mode: normal !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Preserve natural video colours */
+
+  .td-cinematic-startup .td-intro-backdrop::after {
+    background: rgba(0, 0, 0, .12) !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+  }
+
+  /* Reduce expensive moving shadows on the globe */
+
+  .td-cinematic-startup .techdev-globe svg circle {
+    filter: none !important;
+  }
+
+  /* Pause hidden workspace animations during intro.
+     They resume automatically when the intro closes. */
+
+  body:has(dialog.td-intro-overlay[open])
+  #root :is(.app-shell, .auth-screen),
+
+  body:has(dialog.td-intro-overlay[open])
+  #root :is(.app-shell, .auth-screen) *,
+
+  body:has(dialog.td-intro-overlay[open])
+  #root :is(.app-shell, .auth-screen) *::before,
+
+  body:has(dialog.td-intro-overlay[open])
+  #root :is(.app-shell, .auth-screen) *::after {
+    animation-play-state: paused !important;
+  }
+
+  /* TEAM TIME RECORDS - MOBILE ONLY */
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .page-content
+    .card.td-time-records {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin-inline: 0 !important;
+      padding: 0 !important;
+      align-self: stretch !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+
+    #root .app-shell .td-time-records
+    > .panel-heading {
+      width: 100% !important;
+      padding: 16px 12px !important;
+      margin: 0 !important;
+    }
+
+    /* Use the entire card width */
+
+    #root .app-shell .td-time-records
+    > .table-wrap {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-inline: 0 !important;
+      border-radius: 0 !important;
+      overflow-x: auto !important;
+      overscroll-behavior-x: contain !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Restore proper table structure */
+
+    #root .app-shell .page-content
+    .td-time-records table {
+      display: table !important;
+      width: 100% !important;
+      min-width: 720px !important;
+      max-width: none !important;
+      table-layout: auto !important;
+      overflow: visible !important;
+      margin: 0 !important;
+    }
+
+    #root .app-shell .td-time-records thead {
+      display: table-header-group !important;
+    }
+
+    #root .app-shell .td-time-records tbody {
+      display: table-row-group !important;
+    }
+
+    #root .app-shell .td-time-records tr {
+      display: table-row !important;
+    }
+
+    #root .app-shell .td-time-records :is(th, td) {
+      display: table-cell !important;
+      padding: 15px 14px !important;
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+      white-space: nowrap !important;
+      text-align: left !important;
+    }
+
+    #root .app-shell .td-time-records
+    :is(th, td):first-child {
+      min-width: 180px !important;
+    }
+
+    #root .app-shell .td-time-records
+    :is(th, td):last-child {
+      text-align: right !important;
+    }
+
+    #root .app-shell .td-time-records
+    .table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    #root .app-shell .td-time-records
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #547795;
+      border-radius: 8px;
+    }
+
+  }
+}
