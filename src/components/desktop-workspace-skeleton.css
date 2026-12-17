@@ -1,0 +1,405 @@
+
+/* TD_PC_SKELETON_V1 */
+
+.td-dsk {
+  --surface: #ffffff;
+  --canvas: #f3f5f8;
+  --line: #dfe5ec;
+  --base: #e6ebf1;
+  --shine: #f5f8fb;
+  --ink: #142238;
+  --muted: #6f7e91;
+
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.td-dsk,
+.td-dsk * {
+  box-sizing: border-box;
+}
+
+.td-dsk-sidebar {
+  --base: #293b51;
+  --shine: #3b506a;
+
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
+  height: 100dvh;
+
+  min-width: 0;
+  padding: 0 14px;
+
+  background: #111d31;
+  border-right: 1px solid #29384d;
+}
+
+.td-dsk-brand {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  border-bottom: 1px solid #29384d;
+}
+
+.td-dsk-brand .brand {
+  margin: 0;
+  max-width: 100%;
+  gap: 8px;
+}
+
+.td-dsk-brand .brand-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+}
+
+.td-dsk-brand .brand-wordmark-image {
+  width: 112px;
+  height: auto;
+  max-width: calc(100% - 46px);
+}
+
+.td-dsk-nav {
+  display: grid;
+  gap: 5px;
+  margin-top: 24px;
+}
+
+.td-dsk-nav-item {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  height: 43px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.td-dsk-active {
+  background: #20364b;
+  border-color: #365671;
+}
+
+.td-dsk-main,
+.td-dsk-content,
+.td-dsk-card {
+  min-width: 0;
+}
+
+.td-dsk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  height: 76px;
+  padding: 0 clamp(16px, 2.4vw, 36px);
+
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.td-dsk-heading {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.td-dsk-heading strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.td-dsk-heading span {
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.td-dsk-header-icon {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.td-dsk-search {
+  width: clamp(110px, 25vw, 340px);
+  min-width: 0;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+}
+
+.td-dsk-content {
+  width: min(1540px, 100%);
+  margin: 0 auto;
+
+  padding: 20px clamp(16px, 2.4vw, 36px) 32px;
+
+  display: grid;
+  gap: 14px;
+}
+
+.td-dsk-workday {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.85fr)
+    minmax(0, 1fr);
+
+  gap: 14px;
+}
+
+.td-dsk-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.td-dsk-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.td-dsk-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.td-dsk-clock {
+  --base: #345675;
+  --shine: #476c8e;
+
+  min-height: 150px;
+
+  background: #153a5c;
+  border-color: #234a6b;
+
+  display: grid;
+  align-content: space-between;
+  gap: 13px;
+}
+
+.td-dsk-clock-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #42617c;
+}
+
+.td-dsk-quick {
+  display: grid;
+  align-content: space-evenly;
+  justify-items: start;
+  gap: 15px;
+}
+
+.td-dsk-stat {
+  min-height: 100px;
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+}
+
+.td-dsk-stat-head,
+.td-dsk-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.td-dsk-panel {
+  min-height: 204px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.td-dsk-task-space {
+  min-height: 145px;
+
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 11px;
+
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--canvas);
+}
+
+.td-dsk-rows {
+  display: grid;
+  gap: 13px;
+}
+
+.td-dsk-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.td-dsk-row .td-dsk-shape {
+  min-width: 0;
+}
+
+.td-dsk-attendance {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.td-dsk-ring {
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  border: 9px solid var(--base);
+  border-radius: 50%;
+}
+
+.td-dsk-attendance-lines {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 12px;
+}
+
+/* Lightweight skeleton shimmer */
+
+.td-dsk-shape {
+  display: block;
+  min-width: 0;
+  height: 11px;
+  border-radius: 6px;
+
+  background: linear-gradient(
+    105deg,
+    var(--base) 25%,
+    var(--shine) 48%,
+    var(--base) 72%
+  );
+
+  background-size: 240% 100%;
+
+  animation: td-dsk-shimmer 1.9s ease-in-out infinite;
+}
+
+.td-dsk-square {
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 4px;
+}
+
+.td-dsk-avatar {
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+}
+
+.td-dsk-mascot {
+  height: 64px;
+}
+
+.td-dsk-large {
+  height: 27px;
+  border-radius: 5px;
+}
+
+.td-dsk-stat-icon {
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 6px;
+}
+
+.td-dsk-quick-row {
+  height: 27px;
+}
+
+.td-dsk-bar {
+  height: 9px;
+  border-radius: 99px;
+}
+
+@keyframes td-dsk-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Dark theme support */
+
+:root:is(
+  [data-techdev-theme="dark"],
+  [data-techdev-theme="blue"]
+) .td-dsk {
+  --surface: #17283a;
+  --canvas: #101e2c;
+  --line: #30465c;
+  --base: #2d435a;
+  --shine: #3e5670;
+  --ink: #e4edf7;
+  --muted: #a3b8cf;
+}
+
+/* Smaller laptop windows */
+
+@media (max-width: 1000px) {
+  .td-dsk {
+    grid-template-columns: 178px minmax(0, 1fr);
+  }
+
+  .td-dsk-topbar {
+    gap: 10px;
+  }
+
+  .td-dsk-sidebar {
+    padding-inline: 10px;
+  }
+
+  .td-dsk-content {
+    padding-inline: 14px;
+    gap: 12px;
+  }
+
+  .td-dsk-card {
+    padding: 12px;
+  }
+
+  .td-dsk-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-dsk-shape {
+    animation: none;
+  }
+}

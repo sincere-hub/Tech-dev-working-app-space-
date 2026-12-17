@@ -680,7 +680,18 @@ export default function DashboardWorkCycle({
         aria-busy={!data&&!error}
       >
 
-        {controls}
+        <header className="td-phone-cycle-title">
+    <h2 id={id+"-compact"}>
+      Attendance analytics · {heading}
+    </h2>
+
+    <details className="td-phone-period">
+      <summary>
+        {month} · {mode==="year"?"Yearly":"Monthly"}
+      </summary>
+      {controls}
+    </details>
+  </header>
 
         <div className="td-mobile-attendance-main">
 
@@ -705,41 +716,21 @@ export default function DashboardWorkCycle({
           </div>
 
           <div className="td-mobile-attendance-copy">
-
-            <h2 id={id+"-compact"}>{heading}</h2>
-
-            {data?(
-
-              <>
-
-                <p><i/>{data.worked} days worked</p>
-
-                <p><i/>{data.notWorked} days not worked</p>
-
-         <p className="td-attendance-leave">
-             <i/>{data.leave} days on leave
-         </p>
-
-              </>
-
-            ):(
-
-              <p role="status">
-                {error
-                  ?"Attendance unavailable"
-                  :"Loading attendance…"}
-              </p>
-
-            )}
-
-            <small>
-          {data?.total === 0
-            ? "Awaiting attendance · "
-            : ""}
-          {month}
-        </small>
-
-          </div>
+    {data ? [
+      ["worked", data.worked, "days worked"],
+      ["missed", data.notWorked, "days not worked"],
+      ["leave", data.leave, "leave days"],
+      ["shifts", data.shiftStats?.assigned ?? "—", "assigned shifts"]
+    ].map(([key,value,label])=>(
+      <p key={key} data-kind={key}>
+        <strong>{value}</strong> {label}
+      </p>
+    )) : (
+      <p role="status">
+        {error ? "Attendance unavailable" : "Loading attendance…"}
+      </p>
+    )}
+  </div>
 
         </div>
 
@@ -789,7 +780,12 @@ export default function DashboardWorkCycle({
 
         )}
 
-        <ShiftCycleSummary data={data}/>
+        {data?.shiftStats && (
+    <details className="td-phone-shift-details">
+      <summary>Shift attendance details</summary>
+      <ShiftCycleSummary data={data}/>
+    </details>
+  )}
 
         {data && (
             <p className="td-cycle-holiday-count">
@@ -806,31 +802,71 @@ export default function DashboardWorkCycle({
 
         )}
 
-      <details className="td-mobile-attendance-help">
+      
 
-        <summary>How days are counted</summary>
+    <details className="td-mobile-attendance-help td-attendance-guide">
 
-        <p>
+      <summary>How attendance is calculated</summary>
 
-        The cycle counts all Monday-to-Friday working
-        days within the selected calendar period,
-        excluding South African public holidays and
-        future dates.
+      <dl className="td-attendance-guide-list">
 
-        A working day with recorded attendance counts
-        as worked. Multiple clock-ins on the same day
-        count only once.
+        <div>
+          <dt>Reporting period</dt>
+          <dd>
+            Attendance is calculated for the selected month
+            or year. Future dates, weekends and applicable
+            South African public holidays are excluded from
+            standard workday totals.
+          </dd>
+        </div>
 
-        Days without attendance records are not
-        necessarily unauthorised absences. Historical
-        periods may include dates before registration.
+        <div>
+          <dt>Days worked</dt>
+          <dd>
+            A workday with recorded attendance is counted once,
+            regardless of the number of clock-in sessions.
+          </dd>
+        </div>
 
-        Weekend and public holiday shifts are measured
-        separately under Assigned shifts.
+        <div>
+          <dt>Days not worked</dt>
+          <dd>
+            Eligible workdays without recorded attendance.
+            This classification does not automatically
+            indicate an unauthorised absence.
+          </dd>
+        </div>
 
-    </p>
+        <div>
+          <dt>Pending attendance</dt>
+          <dd>
+            Where no attendance has been recorded today,
+            the day's status remains pending until the
+            applicable attendance cutoff.
+          </dd>
+        </div>
 
-      </details>
+        <div>
+          <dt>Assigned shifts</dt>
+          <dd>
+            Attendance for assigned weekend and public
+            holiday shifts is reported separately.
+          </dd>
+        </div>
+
+        <div>
+          <dt>Historical records</dt>
+          <dd>
+            Historical reporting periods may include dates
+            before an employee's registration.
+          </dd>
+        </div>
+
+      </dl>
+
+    </details>
+
+  
 
     
 
@@ -967,31 +1003,71 @@ export default function DashboardWorkCycle({
 
         )}
 
-      <details className="td-attendance-help">
+      
 
-        <summary>How days are counted</summary>
+    <details className="td-attendance-help td-attendance-guide">
 
-        <p>
+      <summary>How attendance is calculated</summary>
 
-        The cycle counts all Monday-to-Friday working
-        days within the selected calendar period,
-        excluding South African public holidays and
-        future dates.
+      <dl className="td-attendance-guide-list">
 
-        A working day with recorded attendance counts
-        as worked. Multiple clock-ins on the same day
-        count only once.
+        <div>
+          <dt>Reporting period</dt>
+          <dd>
+            Attendance is calculated for the selected month
+            or year. Future dates, weekends and applicable
+            South African public holidays are excluded from
+            standard workday totals.
+          </dd>
+        </div>
 
-        Days without attendance records are not
-        necessarily unauthorised absences. Historical
-        periods may include dates before registration.
+        <div>
+          <dt>Days worked</dt>
+          <dd>
+            A workday with recorded attendance is counted once,
+            regardless of the number of clock-in sessions.
+          </dd>
+        </div>
 
-        Weekend and public holiday shifts are measured
-        separately under Assigned shifts.
+        <div>
+          <dt>Days not worked</dt>
+          <dd>
+            Eligible workdays without recorded attendance.
+            This classification does not automatically
+            indicate an unauthorised absence.
+          </dd>
+        </div>
 
-    </p>
+        <div>
+          <dt>Pending attendance</dt>
+          <dd>
+            Where no attendance has been recorded today,
+            the day's status remains pending until the
+            applicable attendance cutoff.
+          </dd>
+        </div>
 
-      </details>
+        <div>
+          <dt>Assigned shifts</dt>
+          <dd>
+            Attendance for assigned weekend and public
+            holiday shifts is reported separately.
+          </dd>
+        </div>
+
+        <div>
+          <dt>Historical records</dt>
+          <dd>
+            Historical reporting periods may include dates
+            before an employee's registration.
+          </dd>
+        </div>
+
+      </dl>
+
+    </details>
+
+  
 
     
     </section>

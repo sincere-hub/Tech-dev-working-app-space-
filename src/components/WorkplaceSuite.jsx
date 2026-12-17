@@ -625,6 +625,8 @@ if (selectedModule.id === "collaboration.chat") {
 if (selectedModule.id === "collaboration.docs") {
   return (
     <DocsWorkspace
+      onNavigate={onNavigate}
+      role={role}
       key={userId}
       module={selectedModule}
       records={records}

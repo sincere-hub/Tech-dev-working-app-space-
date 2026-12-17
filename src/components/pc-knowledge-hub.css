@@ -1,0 +1,1075 @@
+
+@layer td-knowledge-pc {
+
+@media (min-width: 768px) {
+
+  #root .app-shell:has(.td-k-pc-nav) {
+    --td-k-nav: 212px;
+    background: #f3f5f8 !important;
+  }
+
+  #root .app-shell:has(.td-k-pc-nav) .main-area {
+    margin-left: var(--td-k-nav) !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  #root .app-shell:has(.td-k-pc-nav) .topbar {
+    background: #fff !important;
+    color: #142338 !important;
+    height: auto !important;
+    min-height: 76px !important;
+    padding: 10px 20px !important;
+    gap: 12px !important;
+    border-bottom: 1px solid #dfe4ea !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell:has(.td-k-pc-nav) .topbar-left {
+    display: flex !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    gap: 12px !important;
+  }
+
+  #root .app-shell:has(.td-k-pc-nav)
+  .topbar-left .menu-trigger {
+    display: grid !important;
+    color: #142338 !important;
+    background: #f0f3f7 !important;
+    flex: 0 0 auto !important;
+  }
+
+  #root .app-shell:has(.td-k-pc-header)
+  .topbar-left > :is(.brand,.desktop-page-name),
+  #root .app-shell:has(.td-k-pc-nav)
+  .desktop-primary-nav,
+  #root .app-shell:has(.td-k-pc-header)
+  .td-knowledge-compact > .td-knowledge-heading,
+  #root .app-shell:has(.td-k-pc-header)
+  .td-knowledge-sidebar {
+    display: none !important;
+  }
+
+  #root .app-shell:has(.td-k-pc-nav) .page-content {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 12px clamp(12px,2vw,26px) 24px !important;
+    margin: 0 !important;
+    background: #f3f5f8 !important;
+  }
+
+  #root .app-shell:has(.td-k-pc-nav)
+  :is(.td-knowledge-compact,.td-knowledge-content,.legion-docs) {
+    background: transparent !important;
+    min-height: 0 !important;
+  }
+
+  /* Main navigation sidebar */
+
+  .td-k-pc-nav {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 30 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: var(--td-k-nav) !important;
+    background: #101b2d !important;
+    padding: 0 12px 18px !important;
+    overflow-y: auto !important;
+    color: #e0e9f4 !important;
+    border-right: 1px solid #2b3b50 !important;
+  }
+
+  .td-k-brand {
+    min-height: 76px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
+    border-bottom: 1px solid #2c3b51;
+  }
+
+  .td-k-brand > span {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .td-k-brand > span :is(svg,.techdev-globe) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .td-k-brand > img {
+    width: 112px;
+    max-width: calc(100% - 46px);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .td-k-pc-nav nav {
+    display: grid;
+    gap: 5px;
+    padding-top: 22px;
+  }
+
+  #root .app-shell .td-k-pc-nav button {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 8px 10px !important;
+    background: transparent !important;
+    color: #dce5f2 !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    font: inherit !important;
+    font-size: 12px !important;
+  }
+
+  .td-k-pc-nav button svg {
+    flex-shrink: 0;
+  }
+
+  #root .app-shell .td-k-pc-nav
+  button[aria-current="page"],
+  #root .app-shell .td-k-pc-nav button:hover {
+    background: #20354b !important;
+    color: #e5f8ff !important;
+    border-color: #3a6680 !important;
+  }
+
+  /* Header, real tabs and search */
+
+  .td-k-pc-header {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .td-k-pc-title {
+    display: grid;
+    gap: 3px;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .td-k-pc-title strong {
+    color: #132238 !important;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .td-k-pc-title small {
+    color: #637286 !important;
+    font-size: 11px;
+  }
+
+  .td-k-pc-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+    padding: 3px;
+    background: #edf0f5;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+  }
+
+  #root .app-shell .td-k-pc-tabs button {
+    border: 0 !important;
+    padding: 8px !important;
+    background: transparent !important;
+    color: #34465c !important;
+    border-radius: 5px !important;
+    font: inherit !important;
+    font-size: 11px !important;
+    white-space: nowrap;
+  }
+
+  #root .app-shell .td-k-pc-tabs
+  button[aria-pressed="true"] {
+    background: #1b365d !important;
+    color: white !important;
+  }
+
+  .td-k-search-slot {
+    flex: 0 1 300px;
+    min-width: 110px;
+  }
+
+  .td-k-search-slot label {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 0 9px;
+    min-width: 0;
+    height: 36px;
+    border: 1px solid #d8dee6;
+    border-radius: 7px;
+    background: white;
+    color: #64748b;
+  }
+
+  .td-k-search-slot input {
+    min-width: 0;
+    width: 100%;
+    border: 0 !important;
+    background: transparent !important;
+    color: #16263b !important;
+    -webkit-text-fill-color: #16263b !important;
+    font-size: 12px !important;
+    padding: 6px 0 !important;
+    outline: none;
+  }
+
+  .td-k-search-slot:focus-within {
+    outline: 2px solid #2093c0;
+    border-radius: 7px;
+  }
+
+  /* Two-pane desktop workspace */
+
+  #root .app-shell .td-knowledge-compact
+  .td-knowledge-layout {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .legion-docs {
+    display: grid !important;
+    grid-template-columns:
+      minmax(230px,27%) minmax(0,1fr) !important;
+    grid-template-rows:
+      auto minmax(0,1fr) !important;
+    gap: 0 16px !important;
+    align-items: start !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .legion-files {
+    grid-template-columns:
+      minmax(260px,31%) minmax(0,1fr) !important;
+    grid-template-rows:
+      auto auto minmax(0,1fr) !important;
+  }
+
+  .td-k-left-header {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #dfe4ea;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    padding: 11px;
+  }
+
+  .td-k-main-pane {
+    grid-column: 2;
+    grid-row: 1/3;
+    min-width: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .legion-files .td-k-main-pane {
+    grid-row: 1/4;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-left-header .ld-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-left-header .ld-hero h1 {
+    font-size: 15px !important;
+    margin: 0 0 4px !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-left-header .ld-primary {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 35px !important;
+    color: #fff !important;
+    background: #203a65 !important;
+    border-color: #203a65 !important;
+    border-radius: 7px !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .td-k-upload {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 35px !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-left-header :is(.ld-stats,.lf-summary) {
+    padding: 7px 0 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    font-size: 10px !important;
+    flex-wrap: wrap !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs > .ld-library {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 1px solid #dfe4ea !important;
+    border-radius: 0 0 12px 12px !important;
+    background: #fff !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files > .ld-library {
+    grid-row: 3 !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files > .td-document-archive-filter {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    padding: 8px 12px !important;
+    margin: 0 !important;
+    border-inline: 1px solid #dfe4ea !important;
+    background: #fff !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-library-heading {
+    gap: 8px !important;
+    margin: 0 0 8px !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-library-heading h2 {
+    font-size: 14px !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .ld-filters {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 7px !important;
+    margin: 8px 0 !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-filters select {
+    width: 100% !important;
+    min-height: 32px !important;
+    font-size: 12px !important;
+  }
+
+  .td-k-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-topics button {
+    min-height: 26px !important;
+    padding: 4px 8px !important;
+    font-size: 10px !important;
+    border-radius: 14px !important;
+    background: #f4f6f9 !important;
+    border: 1px solid #dce2e9 !important;
+    color: #34465b !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-topics button[aria-pressed="true"] {
+    background: #e1f1f7 !important;
+    border-color: #a8d6e5 !important;
+    color: #124d68 !important;
+  }
+
+  /* Compact article and document rows */
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs .ld-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 0 !important;
+    max-height: 55vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .ld-card {
+    min-width: 0 !important;
+    padding: 11px 8px !important;
+    gap: 5px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e1e6ec !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border-radius: 6px !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card[data-selected="true"] {
+    background: #e9f5fa !important;
+    box-shadow: inset 3px 0 #249ac0 !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-docs:not(.legion-files) .ld-card
+  :is(.ld-document-icon,.ld-excerpt,.ld-card-bottom,
+  .td-wiki-summary,footer .ld-open) {
+    display: none !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .ld-card h3 {
+    font-size: 13px !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-card h3 button {
+    min-height: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    color: #17283d !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 13px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files .td-compact-file {
+    display: grid !important;
+    grid-template-columns:
+      32px minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: start !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file > .td-file-type-icon {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 38px !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .legion-files .td-compact-file > footer {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    margin: 0 !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-compact-file > footer button {
+    min-width: 24px !important;
+    min-height: 27px !important;
+    padding: 4px 5px !important;
+    font-size: 10px !important;
+  }
+
+  /* Wiki reader */
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-main-pane :is(.ld-reader,.ld-editor) {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    background: #fff !important;
+    border: 1px solid #dfe4ea !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-reader .ld-paper {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px 4px !important;
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .ld-reader h2 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #root .app-shell .td-knowledge-compact .ld-article-body {
+    columns: 2 260px;
+    column-gap: 24px;
+    overflow-wrap: anywhere;
+    border-top: 1px solid #dfe4ea;
+    padding-top: 16px;
+  }
+
+  .td-k-main-pane .ld-article-body h3 {
+    break-after: avoid;
+  }
+
+  .td-k-main-pane .ld-article-body :is(p,ul) {
+    break-inside: avoid-column;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .ld-article-body :is(p,li) {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+
+  .td-k-empty-pane {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    background: #fff;
+    border: 1px solid #dfe4ea;
+    border-radius: 12px;
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .td-k-empty-pane h2 {
+    margin: 0;
+  }
+
+  .td-k-empty-pane p {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  /* Embedded PDF and file viewer */
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-inline-preview {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    height: max(380px,calc(100dvh - 170px)) !important;
+    overflow: hidden !important;
+    background: white !important;
+    color: #17243f !important;
+    border: 1px solid #dfe4ea !important;
+    border-radius: 12px !important;
+  }
+
+  .td-k-inline-preview > header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-bottom: 1px solid #dfe4ea;
+    flex: 0 0 auto;
+  }
+
+  .td-k-inline-preview > header strong {
+    flex: 1;
+    min-width: 120px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+  }
+
+  .td-k-preview-actions,
+  .td-k-inline-preview .td-fast-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .td-k-inline-preview .td-fast-controls {
+    justify-content: center;
+    padding: 8px;
+    border-bottom: 1px solid #dfe4ea;
+    flex: 0 0 auto;
+    background: #f7f8fa;
+  }
+
+  #root .app-shell .td-knowledge-compact
+  .td-k-inline-preview button {
+    min-height: 30px !important;
+    padding: 5px 8px !important;
+    background: #fff !important;
+    color: #263a50 !important;
+    border: 1px solid #d9e0e8 !important;
+    font-size: 11px !important;
+    border-radius: 6px !important;
+  }
+
+  .td-k-inline-preview .td-pdf-pages,
+  .td-k-file-stage {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    padding: 16px;
+    background: #edf1f5;
+  }
+
+  .td-k-file-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    margin: auto;
+  }
+
+  .td-k-file-stage pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #17243f;
+    background: #fff;
+    padding: 18px;
+    margin: 0;
+    font: 12px/1.65 monospace;
+  }
+
+  .td-k-inline-preview > p,
+  .td-k-inline-preview .td-preview-unavailable {
+    padding: 18px;
+  }
+
+  /* Smaller desktop and laptop windows */
+
+  @media (max-width: 1150px) {
+
+    #root .app-shell:has(.td-k-pc-nav) {
+      --td-k-nav: 68px;
+    }
+
+    .td-k-pc-nav {
+      padding-inline: 8px !important;
+    }
+
+    .td-k-pc-nav button {
+      justify-content: center !important;
+    }
+
+    .td-k-brand {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .td-k-brand img,
+    .td-k-pc-nav button span,
+    .td-k-pc-title small {
+      display: none !important;
+    }
+
+    .td-k-pc-title {
+      min-width: 96px;
+    }
+
+    .td-k-pc-title strong {
+      font-size: 16px;
+    }
+
+    .td-k-pc-header {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .td-k-search-slot {
+      flex: 1 1 170px;
+    }
+
+  }
+
+}
+
+}
+
+
+/* TD_KNOWLEDGE_CONTROLS_V2 */
+
+@layer td-knowledge-pc {
+
+  @media (min-width: 768px) {
+
+    #root .app-shell .topbar
+    .td-k-search-slot .td-k-header-search {
+
+      background: #ffffff !important;
+      background-image: none !important;
+
+      color: #52657a !important;
+
+      border: 1px solid #ccd6e1 !important;
+
+      box-shadow: none !important;
+      opacity: 1 !important;
+      color-scheme: light !important;
+    }
+
+    #root .app-shell .topbar
+    .td-k-search-slot .td-k-header-search input {
+
+      background: #ffffff !important;
+      background-image: none !important;
+
+      color: #17263b !important;
+      -webkit-text-fill-color: #17263b !important;
+      caret-color: #17263b !important;
+
+      border: 0 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+
+      opacity: 1 !important;
+      filter: none !important;
+    }
+
+    #root .app-shell .topbar
+    .td-k-search-slot input::placeholder {
+
+      color: #66788c !important;
+      -webkit-text-fill-color: #66788c !important;
+      opacity: 1 !important;
+    }
+
+    #root .app-shell .topbar
+    .td-k-search-slot svg {
+
+      color: #60758a !important;
+      stroke: currentColor !important;
+      opacity: 1 !important;
+    }
+
+    /* Animate refresh only while the request is active. */
+
+    #root .app-shell .td-knowledge-compact
+    .td-k-refresh-spinning {
+
+      animation:
+        td-k-refresh-rotate 0.75s linear infinite
+        !important;
+
+      transform-origin: center !important;
+      transform-box: fill-box !important;
+    }
+
+    /* Allow the PDF canvas to grow beyond fit width. */
+
+    #root .app-shell .td-k-inline-preview
+    .td-pdf-pages canvas {
+
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    /* Full image zoom without clipping. */
+
+    #root .app-shell .td-k-inline-preview
+    .td-k-zoom-image {
+
+      display: block !important;
+      height: auto !important;
+
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    #root .app-shell .td-k-inline-preview
+    .td-k-zoom-text {
+
+      font-size: var(--td-k-text-size) !important;
+      line-height: 1.65 !important;
+    }
+
+    /* Professional percentage indicator. */
+
+    .td-k-inline-preview
+    .td-fast-controls output {
+
+      min-width: 48px;
+      text-align: center;
+
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+
+      color: #253e5a;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #root .app-shell .td-knowledge-compact
+    .td-k-refresh-spinning {
+
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes td-k-refresh-rotate {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* TD_CLEAN_PREVIEW_V3 */
+@layer td-knowledge-pc {
+
+  @media (min-width: 768px) {
+
+    .td-k-preview-identity {
+      display: flex !important;
+      align-items: center !important;
+      flex: 1 1 160px !important;
+      min-width: 0 !important;
+      gap: 10px !important;
+    }
+
+    .td-k-preview-identity .td-file-type-icon {
+      flex: 0 0 34px !important;
+      width: 34px !important;
+      min-width: 34px !important;
+      height: 42px !important;
+      border-radius: 6px !important;
+      box-shadow: none !important;
+      background-image: none !important;
+    }
+
+    .td-k-preview-identity .td-file-type-icon svg {
+      width: 20px !important;
+      height: 20px !important;
+      flex: none !important;
+    }
+
+    .td-k-preview-identity .td-file-type-icon small {
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+      font-size: 8px !important;
+    }
+
+    .td-k-preview-identity :is(strong,h2) {
+      display: block !important;
+      flex: 1 !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      color: #15243a !important;
+      -webkit-text-fill-color: #15243a !important;
+      font-size: 13px !important;
+      font-weight: 650 !important;
+      line-height: 1.4 !important;
+      white-space: nowrap !important;
+      text-overflow: ellipsis !important;
+      overflow: hidden !important;
+      text-shadow: none !important;
+    }
+
+    #root .app-shell .td-k-inline-preview > header,
+    body > dialog.td-k-desktop-preview > header {
+      background: #fff !important;
+      background-image: none !important;
+      border-bottom: 1px solid #dce3eb !important;
+      box-shadow: none !important;
+      align-items: center !important;
+    }
+
+    .td-k-inline-preview .td-k-preview-actions {
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .td-k-preview-actions button,
+    body > dialog.td-k-desktop-preview > header button {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+    }
+
+    #root .app-shell .td-k-inline-preview
+    :is(.td-pdf-pages,.td-k-file-stage),
+
+    body > dialog.td-k-desktop-preview
+    :is(.td-pdf-pages,.td-file-preview-viewport,.td-file-image-stage) {
+      background: #f2f4f7 !important;
+      background-image: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    #root .app-shell .td-k-inline-preview
+    :is(canvas,.td-k-zoom-image),
+
+    body > dialog.td-k-desktop-preview
+    :is(canvas,.td-file-image-stage img) {
+      image-rendering: auto !important;
+      filter: none !important;
+      box-shadow: none !important;
+      border: 0 !important;
+      opacity: 1 !important;
+      transform: none !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    #root .app-shell .td-k-inline-preview .td-pdf-pages canvas,
+    body > dialog.td-k-desktop-preview .td-pdf-pages canvas {
+      background: #ffffff !important;
+    }
+
+    #root .app-shell .td-k-inline-preview .td-k-zoom-image,
+    body > dialog.td-k-desktop-preview .td-file-image-stage img {
+      background: transparent !important;
+    }
+
+    #root .app-shell .td-k-inline-preview .td-k-clean-image-stage {
+      overflow: auto !important;
+      padding: 16px !important;
+    }
+
+    #root .app-shell .td-k-inline-preview .td-k-clean-image-stage img {
+      display: block !important;
+      height: auto !important;
+      margin-inline: auto !important;
+    }
+
+    body > dialog.td-k-desktop-preview .td-file-preview-text {
+      color: #18283a !important;
+      -webkit-text-fill-color: #18283a !important;
+      background: #fff !important;
+      text-shadow: none !important;
+    }
+
+    body > dialog.td-k-desktop-preview .td-file-preview-note {
+      color: #42546a !important;
+      background: #f2f4f7 !important;
+    }
+  }
+}
+
+
+/* TD_FULL_PREVIEW_FIT_V4 */
+@layer td-knowledge-pc {
+
+  @media (min-width: 768px) {
+
+    #root .app-shell .td-knowledge-compact .td-k-inline-preview {
+      box-sizing: border-box !important;
+
+      height: var(
+        --td-k-preview-height,
+        calc(100dvh - 104px)
+      ) !important;
+
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+
+    #root .app-shell .td-k-inline-preview > :is(header, nav),
+
+    body > dialog.td-k-desktop-preview
+    > :is(header, nav, .td-file-preview-toolbar) {
+      flex: 0 0 auto !important;
+    }
+
+    #root .app-shell .td-k-inline-preview
+    :is(.td-k-clean-image-stage, .td-pdf-pages),
+
+    body > dialog.td-k-desktop-preview .td-pdf-pages {
+      position: relative !important;
+      box-sizing: border-box !important;
+
+      display: flex !important;
+      flex: 1 1 0px !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      min-width: 0 !important;
+
+      overflow: auto !important;
+      padding: 16px !important;
+      overscroll-behavior: contain;
+    }
+
+    #root .app-shell .td-k-inline-preview
+    :is(.td-k-zoom-image, .td-pdf-pages canvas),
+
+    body > dialog.td-k-desktop-preview .td-pdf-pages canvas {
+      flex: 0 0 auto !important;
+      margin: auto !important;
+      object-fit: contain !important;
+    }
+
+    #root .app-shell .td-k-inline-preview
+    :is(.td-k-clean-image-stage, .td-pdf-pages)
+    > p[role="status"],
+
+    body > dialog.td-k-desktop-preview
+    .td-pdf-pages > p[role="status"] {
+      position: absolute !important;
+
+      top: 6px !important;
+      left: 12px !important;
+
+      margin: 0 !important;
+      padding: 4px 8px !important;
+
+      background: #fff !important;
+      color: #43556b !important;
+      border-radius: 5px;
+
+      z-index: 1;
+      font-size: 11px !important;
+    }
+
+    body > dialog.td-k-desktop-preview:not(.is-expanded) {
+      height: calc(100dvh - 24px) !important;
+      max-height: none !important;
+    }
+
+    body > dialog.td-k-desktop-preview .td-file-preview-viewport {
+      flex: 1 1 0px !important;
+      min-height: 0 !important;
+      overflow: auto !important;
+    }
+  }
+}

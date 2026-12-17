@@ -1,3 +1,6 @@
+import MobileKnowledgePreview from './MobileKnowledgePreview.jsx';
+import { createPortal } from 'react-dom';
+import { PcPane } from './PcKnowledgeLayout.jsx';
 import {warmPdfPreview as tdWarmPdfPreview} from './FilePreviewRouter.jsx';
 import { previewKind as tdPreviewKind, readPreviewText as tdReadPreviewText } from '../lib/documentPreview.js';
 import TdFilePreview from './FilePreviewRouter.jsx';
@@ -60,6 +63,7 @@ function validateDocument(file){validateTransferFile(file);return fileExtension(
 function sizeLabel(bytes){return formatFileSize(bytes);}
 function documentMime(record){return fileMime(record.metadata?.file_name||"");}
 export default function DocumentLibrary({
+  mobileSearch, mobileAction, onMobileCount, desktop = false, active = true, pcSearchHost, uploadRequest = 0,
   userId,
   isManager,
   employees = [],
@@ -79,6 +83,7 @@ export default function DocumentLibrary({
  }, [userId]);
 
   const [showArchived, setShowArchived] = useState(false);
+  const [manualRefreshing, setManualRefreshing] = useState(false);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -88,6 +93,8 @@ export default function DocumentLibrary({
   const [message, setMessage] = useState("");
   const [topicFilter, setTopicFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("recent");
+  const [mobileType, setMobileType] = useState("all");
+  const mobile = !desktop && !!onMobileCount;
 
   const lock = useRef(false);
   const pending = useRef(null);
@@ -135,11 +142,30 @@ export default function DocumentLibrary({
     employees.find(person => person.id === id)
       ?.display_name || "Employee";
 
-  const matches = files.filter(file =>
+  const loadedMatches = files.filter(file =>
     showArchived
       ? file.status === "archived"
       : file.status !== "archived"
   );
+  const matches = !mobile || mobileType === "all"
+    ? loadedMatches
+    : loadedMatches.filter(record => {
+      const ext = fileExtension(record.metadata?.file_name || "");
+
+      return mobileType === "pdf"
+        ? ext === "pdf"
+        : mobileType === "image"
+        ? /^(png|jpg|jpeg|webp|gif|svg|bmp|avif|tif|tiff|heic)$/.test(ext)
+        : mobileType === "word"
+        ? /^(doc|docx|odt|rtf)$/.test(ext)
+        : /^(xls|xlsx|ods|csv)$/.test(ext);
+    });
+
+  useEffect(() => {
+    if (mobile && !loading && !query && topicFilter === "all" && !showArchived) {
+      onMobileCount(String(loadedMatches.length) + (hasMore ? "+" : ""));
+    }
+  }, [mobile, loading, loadedMatches.length, hasMore, onMobileCount, query, topicFilter, showArchived]);
 
   const availableTopics = [
     ...new Set([
@@ -219,6 +245,32 @@ export default function DocumentLibrary({
     return data;
   }
 
+  async function refreshLibrary() {
+    if (busy || loading || manualRefreshing) return;
+
+    setManualRefreshing(true);
+
+    const minimum = new Promise(
+      resolve => setTimeout(resolve, 500)
+    );
+
+    try {
+      await refresh();
+    } catch (failure) {
+      if (mounted.current) {
+        setError(
+          failure.message || "Could not refresh documents."
+        );
+      }
+    } finally {
+      await minimum;
+
+      if (mounted.current) {
+        setManualRefreshing(false);
+      }
+    }
+  }
+
   function startUpload(record = null) {
     if (busy) return;
 
@@ -228,6 +280,21 @@ export default function DocumentLibrary({
     setError("");
     setMessage("");
   }
+
+  const lastUploadRequest = useRef(0);
+
+  useEffect(() => {
+    if (
+      desktop &&
+      active &&
+      uploadRequest > lastUploadRequest.current &&
+      (uploading || !busy)
+    ) {
+      lastUploadRequest.current = uploadRequest;
+
+      if (!uploading) startUpload();
+    }
+  }, [desktop, active, uploadRequest, busy, uploading]);
 
   async function upload(event) {
     event.preventDefault();
@@ -602,11 +669,57 @@ async function openFile(record, showPreview) {
 
   
 
+  const searchField = (
+    <label className="ld-search td-k-header-search">
+    <Search size={18} />
+
+    <input
+      aria-label="Search company documents"
+      placeholder={mobile ? "Search files, PDFs, manuals…" : "Search titles, filenames, descriptions or uploaders…"}
+      maxLength={200}
+      value={query}
+      onChange={event =>
+        setQuery(event.target.value)
+      }
+    />
+  </label>
+  );
+
   return (
     <section
       className="legion-docs legion-files"
       aria-label="Company documents"
     >
+      {mobile && active && mobileAction && createPortal(
+        <button type="button"
+          className="td-k-mobile-create"
+          disabled={busy || uploading}
+          onClick={() => startUpload()}>
+          <Plus size={15}/> Upload
+        </button>, mobileAction
+      )}
+
+      {mobile && (
+        <div className="td-k-mobile-pills"
+          role="group" aria-label="Filter loaded files by format">
+          {[
+            ["all","All files"],
+            ["pdf","PDFs"],
+            ["image","Images"],
+            ["word","Word"],
+            ["sheet","Spreadsheets"]
+          ].map(([id,label]) =>
+            <button type="button" key={id}
+              aria-pressed={mobileType === id}
+              onClick={() => setMobileType(id)}>
+              {label}
+            </button>
+          )}
+        </div>
+      )}
+
+      
+      <PcPane desktop={desktop} className="td-k-left-header">
       <header className="ld-hero">
         <span className="ld-hero-icon">
           <FileText size={27} />
@@ -636,6 +749,8 @@ async function openFile(record, showPreview) {
 
       <p className="lf-summary">All file types · Resumable uploads · Workspace storage limit applies</p>
 
+      </PcPane>
+      <PcPane desktop={desktop} className="td-k-main-pane">
       {uploading && (
         <section className="ld-editor">
           <header>
@@ -769,6 +884,28 @@ async function openFile(record, showPreview) {
           {message}
         </p>
       )}
+      {desktop && !preview && !uploading && (
+        <div className="td-k-empty-pane">
+          <FileText size={38} />
+          <h2>Select a document</h2>
+          <p>Choose a file to preview it here.</p>
+        </div>
+      )}
+
+      {preview && active && (
+        mobile
+          ? <MobileKnowledgePreview onDownload={() => openFile(preview.record, false)}
+    key={preview.requestId || preview.title}
+    preview={preview}
+    onClose={closePreview}
+  />
+          : <TdFilePreview inline={desktop} onDownload={() => openFile(preview.record, false)}
+    key={preview.requestId || preview.title}
+    preview={preview}
+    onClose={closePreview}
+  />
+      )}
+      </PcPane>
 <label className="td-document-archive-filter">
   <input
     type="checkbox"
@@ -785,34 +922,31 @@ async function openFile(record, showPreview) {
             <span className="ld-eyebrow">
               YOUR WORKSPACE
             </span>
-            <h2>Stored documents</h2>
+            <h2>{mobile ? "Stored documents (" + matches.length + (hasMore ? "+" : "") + ")" : "Stored documents"}</h2>
           </div>
 
           <button
             type="button"
             className="ld-secondary"
-            disabled={busy || loading}
-            onClick={refresh}
+            disabled={busy || loading || manualRefreshing}
+            onClick={desktop || mobile ? refreshLibrary : refresh}
+            aria-busy={(desktop || mobile) && manualRefreshing}
           >
-            <RefreshCw size={15} />
-            Refresh
+            <RefreshCw
+              size={15}
+              className={
+                manualRefreshing
+                  ? "td-k-refresh-spinning"
+                  : undefined
+              }
+            />
+
+            {manualRefreshing ? "Refreshing…" : "Refresh"}
           </button>
         </div>
 
         <div className="ld-filters">
-  <label className="ld-search">
-    <Search size={18} />
-
-    <input
-      aria-label="Search company documents"
-      placeholder="Search titles, filenames, descriptions or uploaders…"
-      maxLength={200}
-      value={query}
-      onChange={event =>
-        setQuery(event.target.value)
-      }
-    />
-  </label>
+  {desktop && pcSearchHost ? createPortal(searchField, pcSearchHost) : mobile && active && mobileSearch ? createPortal(searchField, mobileSearch) : searchField}
 
   <select
     aria-label="Filter documents by topic"
@@ -881,16 +1015,29 @@ async function openFile(record, showPreview) {
             return (
               <article
                 className="ld-card td-compact-file"
+                data-selected={preview?.record?.id === record.id ? "true" : undefined}
                 key={record.id}
                 id={`workplace-${record.id}`}
                 data-document-id={record.id}
               ><FileTypeIcon name={record.metadata.file_name}/>
   <div className="td-compact-file-copy">
    <h3 title={record.metadata.file_name}>
-    {record.metadata.file_name||record.title}
+    {desktop && ready ? (
+      <button
+        type="button"
+        className="td-k-file-title"
+        disabled={busy}
+        onClick={() => openFile(record, true)}
+      >
+        {record.metadata.file_name || record.title}
+      </button>
+    ) : (
+      record.metadata.file_name || record.title
+    )}
    </h3>
    <p>
     <span>{sizeLabel(record.metadata.file_size)}</span>
+    {desktop && <span>{author(record.created_by)}</span>}
     <span>{record.visibility==="private"?"Private":"Company"}</span>
     {record.status==="archived"&&<span>Archived</span>}
    </p>
@@ -1043,13 +1190,7 @@ async function openFile(record, showPreview) {
         )}
       </section>
 
-{preview && (
-  <TdFilePreview onDownload={() => openFile(preview.record, false)}
-    key={preview.requestId || preview.title}
-    preview={preview}
-    onClose={closePreview}
-  />
-)}
+
     </section>
   );
 }

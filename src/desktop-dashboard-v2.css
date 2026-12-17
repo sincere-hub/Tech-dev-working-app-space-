@@ -1,0 +1,1464 @@
+
+
+@layer td-pc-dashboard-v2 {
+
+@media (min-width: 768px) {
+
+  /* =====================================
+     DESKTOP WORKSPACE FOUNDATION
+     ===================================== */
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2) {
+
+    --pc-v2-sidebar: 218px;
+
+    --pc-v2-bg: #f4f6f8;
+    --pc-v2-card: #ffffff;
+    --pc-v2-ink: #172333;
+    --pc-v2-muted: #627185;
+    --pc-v2-line: #dbe2e8;
+    --pc-v2-soft: #f3f6f9;
+
+    background: var(--pc-v2-bg) !important;
+    color: var(--pc-v2-ink) !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .main-area {
+
+    margin-left: var(--pc-v2-sidebar) !important;
+
+    width: calc(
+      100% - var(--pc-v2-sidebar)
+    ) !important;
+
+    min-width: 0 !important;
+
+    background: var(--pc-v2-bg) !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .page-content {
+
+    width: 100% !important;
+    max-width: 1600px !important;
+    min-width: 0 !important;
+
+    padding: 20px clamp(16px,2vw,30px) 35px !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .workspace-controls {
+
+    width: 100% !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Keep the full attendance settings accessible. */
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .calm-attendance-tools {
+    order: 20 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2 {
+
+    --pc-card: var(--pc-v2-card) !important;
+    --pc-ink: var(--pc-v2-ink) !important;
+    --pc-muted: var(--pc-v2-muted) !important;
+    --pc-line: var(--pc-v2-line) !important;
+
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 15px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    color: var(--pc-v2-ink) !important;
+  }
+
+  .td-pc-dashboard-v2 > * {
+    min-width: 0;
+  }
+
+  /* =====================================
+     PREMIUM ORIGINAL SIDEBAR
+     ===================================== */
+
+  #root .app-shell .td-pc-dashboard-v2 .td-pc-sidebar {
+
+    width: var(--pc-v2-sidebar) !important;
+    padding: 23px 14px 18px !important;
+    gap: 22px !important;
+
+    background: #101a2c !important;
+    color: #eaf0f9 !important;
+
+    border-right: 1px solid #29394e !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-sidebar nav {
+    gap: 7px !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-sidebar button {
+
+    color: #cdd9e8 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+
+    min-height: 43px !important;
+    padding: 10px 11px !important;
+
+    font-size: 13px !important;
+    white-space: normal !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-sidebar .is-active {
+
+    border: 1px solid #4e9bc2 !important;
+    background: #17354b !important;
+    color: #ffffff !important;
+
+    box-shadow: inset 0 0 10px #4cb8ea0e !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-sidebar button:hover {
+    background: #24374e !important;
+    color: #fff !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-sidebar .td-pc-more {
+
+    margin-top: auto !important;
+    border: 1px solid #35455a !important;
+  }
+
+  /* =====================================
+     ORIGINAL HEADER CONTROLS
+     ===================================== */
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .topbar {
+
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+
+    min-height: 76px !important;
+    height: auto !important;
+
+    padding: 12px clamp(14px,2vw,28px) !important;
+
+    background: var(--pc-v2-card) !important;
+    color: var(--pc-v2-ink) !important;
+
+    border-bottom: 1px solid var(--pc-v2-line) !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .topbar-left {
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+
+    min-width: 0 !important;
+  }
+
+  /* Do not hide the original menu button. */
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .topbar .menu-trigger {
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex-shrink: 0 !important;
+
+    background: var(--pc-v2-soft) !important;
+    color: var(--pc-v2-ink) !important;
+    border: 1px solid var(--pc-v2-line) !important;
+    border-radius: 8px !important;
+  }
+
+  #root .app-shell.view-overview
+  .topbar-left:has(.td-pc-welcome)
+  .desktop-page-name {
+
+    display: none !important;
+  }
+
+  .td-pc-welcome {
+    min-width: 0;
+  }
+
+  .td-pc-welcome h1 {
+
+    margin: 0 !important;
+
+    font-size: 23px !important;
+    font-weight: 700 !important;
+
+    color: var(--pc-v2-ink) !important;
+  }
+
+  .td-pc-welcome p {
+
+    margin: 4px 0 0 !important;
+    color: var(--pc-v2-muted) !important;
+    font-size: 12px !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .topbar-right {
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .td-company-notice-trigger {
+
+    background: var(--pc-v2-soft) !important;
+    color: var(--pc-v2-ink) !important;
+    border: 1px solid var(--pc-v2-line) !important;
+    border-radius: 8px !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .td-company-notice-trigger > svg {
+
+    stroke: var(--pc-v2-ink) !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .td-pc-profile-copy,
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .td-pc-profile-copy span {
+
+    color: var(--pc-v2-ink) !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .td-pc-search {
+
+    border-radius: 8px !important;
+    min-height: 37px !important;
+    background: var(--pc-v2-card) !important;
+    border-color: var(--pc-v2-line) !important;
+  }
+
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2)
+  .td-pc-search input {
+
+    color: var(--pc-v2-ink) !important;
+  }
+
+  .td-pc-dashboard-v2 .td-pc-overview {
+    justify-content: flex-end !important;
+  }
+
+  /* =====================================
+     SPACIOUS WORKDAY CARD
+     ===================================== */
+
+  .td-pc-hero {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0,1.85fr)
+      minmax(245px,1fr) !important;
+
+    gap: 14px !important;
+    min-width: 0 !important;
+    align-items: stretch;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-clock .clock-card {
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    min-height: 210px !important;
+    height: auto !important;
+
+    padding: 24px !important;
+
+    background: linear-gradient(
+      125deg,#103553,#173d63
+    ) !important;
+
+    border: 1px solid #285579 !important;
+    border-radius: 11px !important;
+
+    color: #ffffff !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .clock-card .clock-time {
+
+    font-size: clamp(32px,3.4vw,46px) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .clock-card .clock-hours {
+
+    font-size: 29px !important;
+    color: #ffffff !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .clock-card :is(
+    .clock-card-top,
+    .clock-card-bottom
+  ) {
+
+    flex-wrap: wrap !important;
+    gap: 13px !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .clock-card :is(
+    .clock-eyebrow,
+    .clock-date,
+    .clock-hours-label
+  ) {
+    color: #d5e3f3 !important;
+  }
+
+  /* Useful attendance actions, not invented buttons. */
+
+  .td-pc-attendance-shortcuts {
+
+    display: grid;
+    align-content: stretch;
+    grid-template-rows: repeat(2,minmax(0,1fr));
+
+    min-width: 0;
+
+    border: 1px solid var(--pc-v2-line);
+    border-radius: 11px;
+
+    background: var(--pc-v2-card);
+  }
+
+  .td-pc-attendance-shortcuts button {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 17px;
+    border: 0;
+
+    background: transparent;
+    color: var(--pc-v2-ink);
+    text-align: left;
+  }
+
+  .td-pc-attendance-shortcuts button + button {
+    border-top: 1px solid var(--pc-v2-line);
+  }
+
+  .td-pc-attendance-shortcuts button > span {
+    display: grid;
+    flex: 1;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .td-pc-attendance-shortcuts strong {
+    font-size: 14px;
+  }
+
+  .td-pc-attendance-shortcuts small {
+    font-size: 11px;
+    color: var(--pc-v2-muted);
+  }
+
+  .td-pc-attendance-shortcuts svg {
+    flex-shrink: 0;
+  }
+
+  /* =====================================
+     FOUR STATISTIC CARDS
+     ===================================== */
+
+  #root .app-shell .td-pc-dashboard-v2 .td-pc-stats {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(4,minmax(0,1fr)) !important;
+
+    gap: 12px !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stats article {
+
+    position: relative;
+
+    min-width: 0 !important;
+    min-height: 115px !important;
+    padding: 15px !important;
+
+    border: 1px solid var(--pc-v2-line) !important;
+    border-radius: 9px !important;
+
+    background: var(--pc-v2-card) !important;
+    color: var(--pc-v2-ink) !important;
+
+    box-shadow: 0 2px 6px #17233307 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stat-icon {
+
+    position: absolute;
+    right: 13px;
+    top: 13px;
+
+    width: 28px !important;
+    height: 28px !important;
+
+    border-radius: 6px !important;
+
+    background: #e0effa !important;
+    color: #3479a2 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stats article:nth-child(2) .td-pc-stat-icon {
+
+    background: #e1f5ec !important;
+    color: #27886b !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stats article:nth-child(3) .td-pc-stat-icon {
+
+    background: #fff3d7 !important;
+    color: #b88420 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stats article:nth-child(4) .td-pc-stat-icon {
+
+    background: #fbe6e9 !important;
+    color: #bb5463 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stats article p {
+
+    margin: 0 34px 8px 0 !important;
+    font-size: 12px !important;
+    overflow-wrap: anywhere;
+    color: var(--pc-v2-muted) !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stats article strong {
+
+    font-size: 30px !important;
+    color: var(--pc-v2-ink) !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-stats article small {
+
+    color: var(--pc-v2-muted) !important;
+    font-size: 11px !important;
+    margin-top: 5px !important;
+  }
+
+  /* =====================================
+     TWO COLUMN DASHBOARD CONTENT
+     ===================================== */
+
+  #root .app-shell .td-pc-grid-v2 {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr)) !important;
+
+    align-items: start !important;
+    gap: 14px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-panel,
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance {
+
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    background: var(--pc-v2-card) !important;
+    color: var(--pc-v2-ink) !important;
+
+    border: 1px solid var(--pc-v2-line) !important;
+    border-radius: 10px !important;
+
+    padding: 17px !important;
+    box-shadow: 0 2px 6px #17233307 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-panel h2 {
+
+    font-size: 16px !important;
+    color: var(--pc-v2-ink) !important;
+    font-weight: 650 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-panel :is(header p,small,th) {
+
+    color: var(--pc-v2-muted) !important;
+  }
+
+  /* =====================================
+     TODAY'S TASKS AND MOCHI
+     ===================================== */
+
+  .td-pc-mochi-empty {
+
+    display: grid;
+    justify-items: center;
+    align-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 195px;
+
+    gap: 5px;
+    margin-top: 12px;
+    padding: 10px 12px 16px;
+
+    text-align: center;
+
+    background: var(--pc-v2-soft);
+    border: 1px solid var(--pc-v2-line);
+    border-radius: 8px;
+  }
+
+  .td-pc-mochi-empty > strong {
+    font-size: 15px;
+  }
+
+  .td-pc-mochi-empty > span {
+    font-size: 12px;
+    color: var(--pc-v2-muted);
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-tabs {
+
+    gap: 4px !important;
+    flex-wrap: wrap !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-tabs button[aria-pressed="true"] {
+
+    background: #18334f !important;
+    color: #ffffff !important;
+  }
+
+  /* =====================================
+     HORIZONTAL WORKLOAD BARS
+     ===================================== */
+
+  .td-pc-workload-bars {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .td-pc-workload-key span {
+
+    display: inline-block;
+
+    background: #e5f0fc;
+    color: #34648f;
+
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+  }
+
+  .td-pc-workload-row {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(75px,30%)
+      minmax(0,1fr)
+      32px !important;
+
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 6px 4px;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    color: var(--pc-v2-ink);
+    background: transparent;
+    text-align: left;
+  }
+
+  .td-pc-workload-row:hover,
+  .td-pc-workload-row[aria-pressed="true"] {
+
+    background: var(--pc-v2-soft);
+    border-color: var(--pc-v2-line);
+  }
+
+  .td-pc-workload-name {
+
+    display: grid;
+    gap: 3px;
+
+    min-width: 0;
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+  }
+
+  .td-pc-workload-name small {
+
+    font-size: 10px;
+    color: var(--pc-v2-muted);
+  }
+
+  .td-pc-workload-track {
+
+    width: 100%;
+    height: 9px;
+
+    min-width: 0;
+    overflow: hidden;
+
+    border-radius: 10px;
+    background: #e0e6ed;
+  }
+
+  .td-pc-workload-track i {
+
+    display: block;
+    height: 100%;
+    max-width: 100%;
+
+    background: #4287d6;
+    border-radius: 10px;
+  }
+
+  .td-pc-workload-row strong {
+    font-size: 13px;
+    text-align: right;
+  }
+
+  /* =====================================
+     COMPACT ATTENDANCE ANALYTICS
+     ===================================== */
+
+  .td-pc-attendance-panel {
+    min-width: 0;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance {
+
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+
+    width: 100% !important;
+    gap: 13px !important;
+    height: auto !important;
+  }
+
+  .td-pc-dashboard-v2 .td-phone-cycle-title {
+    display: grid;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .td-pc-dashboard-v2 .td-phone-cycle-title h2 {
+
+    font-size: 16px;
+    margin: 0;
+    color: var(--pc-v2-ink);
+  }
+
+  .td-pc-dashboard-v2 .td-phone-period {
+
+    padding: 8px;
+    border-radius: 7px;
+
+    border: 1px solid var(--pc-v2-line);
+    font-size: 12px;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-history-controls {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr)) !important;
+
+    gap: 8px !important;
+    margin-top: 9px;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-history-controls select {
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance-main {
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(65px,24%)
+      minmax(0,1fr) !important;
+
+    align-items: center !important;
+    gap: 14px !important;
+    min-width: 0 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-ring {
+
+    position: relative !important;
+
+    width: 100% !important;
+    max-width: 110px !important;
+
+    height: auto !important;
+    aspect-ratio: 1 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-ring svg {
+
+    display: block !important;
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-ring > strong {
+
+    display: grid !important;
+    place-items: center !important;
+
+    position: absolute !important;
+    inset: 0 !important;
+
+    font-size: 18px !important;
+    color: var(--pc-v2-ink) !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance-copy {
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr)) !important;
+
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+
+    text-align: left !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance-copy p {
+
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 5px 0 !important;
+
+    border-top: 4px solid #cdd8e3 !important;
+
+    color: var(--pc-v2-muted) !important;
+    background: transparent !important;
+    font-size: 12px !important;
+    white-space: normal !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance-copy p[data-kind="worked"] {
+
+    border-top-color: #2188cb !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance-copy p[data-kind="missed"] {
+
+    border-top-color: #d96777 !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-mobile-attendance-copy strong {
+
+    color: var(--pc-v2-ink) !important;
+  }
+
+  /* =====================================
+     RECENT TASKS
+     ===================================== */
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-table-scroll {
+
+    min-width: 0 !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-panel table {
+
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 12px !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-panel :is(td,th) {
+
+    padding: 10px 6px !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+
+  .td-pc-dashboard-v2 th:nth-child(1) {
+    width: 38%;
+  }
+
+  .td-pc-dashboard-v2 th:nth-child(2) {
+    width: 24%;
+  }
+
+  .td-pc-dashboard-v2 th:nth-child(3) {
+    width: 17%;
+  }
+
+  .td-pc-dashboard-v2 th:nth-child(4) {
+    width: 21%;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-status {
+
+    white-space: normal !important;
+    max-width: 100% !important;
+    font-size: 10px !important;
+  }
+
+  #root .app-shell .td-pc-dashboard-v2
+  .td-pc-status.status-done {
+
+    background: #e1f4e9 !important;
+    color: #267653 !important;
+  }
+
+  /* Preserve the overall progress report. */
+
+  .td-pc-progress-disclosure {
+
+    min-width: 0;
+    background: var(--pc-v2-card);
+    color: var(--pc-v2-ink);
+
+    border: 1px solid var(--pc-v2-line);
+    border-radius: 9px;
+    padding: 13px;
+  }
+
+  .td-pc-progress-disclosure > summary {
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .td-pc-progress-disclosure > .td-pc-panel {
+    margin-top: 12px;
+  }
+
+  /* =====================================
+     EXACT SAME MOCHI PERSONALITY ON PC
+     ===================================== */
+
+  
+
+  .td-phone-empty:has(.td-m8-stage) {
+    padding: 8px 10px 15px !important;
+    gap: 5px !important;
+  }
+
+  .td-m8-stage {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+    height: 139px;
+    margin: 0 auto;
+    isolation: isolate;
+    overflow: hidden;
+    perspective: 450px;
+    --roam: clamp(24px, 12vw, 55px);
+  }
+
+  .td-m8-stage * {
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  /* Smooth wandering */
+
+  .td-m8-actor {
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    width: 94px;
+    height: 93px;
+    margin-left: -47px;
+
+    animation: td-m8-roam 18s linear infinite;
+    will-change: transform;
+  }
+
+  .td-m8-shadow {
+    position: absolute;
+    left: 14px;
+    bottom: 0;
+    width: 66px;
+    height: 11px;
+
+    background: radial-gradient(
+      ellipse,
+      #526b8840,
+      transparent 72%
+    );
+
+    border-radius: 50%;
+  }
+
+  .td-m8-pose {
+    position: absolute;
+    inset: 0;
+    transform-origin: center bottom;
+
+    animation:
+      td-m8-bob 18s ease-in-out infinite;
+  }
+
+  /* Soft, sculpted cloud shape */
+
+  .td-m8-cloud {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 15px;
+    height: 47px;
+    z-index: 3;
+    transform-origin: center center;
+
+    animation:
+      td-m8-turn 18s ease-in-out infinite;
+  }
+
+  .td-m8-puff {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle at 30% 23%,
+      #ffffff 8%,
+      #f4f9ff 48%,
+      #d7e7f7 78%,
+      #bdd3e9 100%
+    );
+  }
+
+  .td-m8-puff.a {
+    width: 40px;
+    height: 40px;
+    left: -1px;
+    top: -12px;
+  }
+
+  .td-m8-puff.b {
+    width: 49px;
+    height: 49px;
+    left: 19px;
+    top: -27px;
+  }
+
+  .td-m8-puff.c {
+    width: 37px;
+    height: 38px;
+    right: -1px;
+    top: -12px;
+  }
+
+  .td-m8-torso {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    border-radius: 33px 33px 29px 29px;
+
+    background: radial-gradient(
+      ellipse at 32% 16%,
+      #ffffff 5%,
+      #fbfdff 34%,
+      #eaf3ff 67%,
+      #b7d0e8 100%
+    );
+
+    box-shadow:
+      inset 0 -4px 7px #91afcb24,
+      0 3px 7px #435c7b1c;
+  }
+
+  /* Big expressive eyes */
+
+  .td-m8-face {
+    position: absolute;
+    left: 10px;
+    top: 3px;
+    width: 68px;
+    height: 36px;
+    z-index: 4;
+
+    animation:
+      td-m8-gaze 18s ease-in-out infinite;
+  }
+
+  .td-m8-eye {
+    position: absolute;
+    top: 2px;
+    width: 16px;
+    height: 21px;
+    border-radius: 52%;
+
+    background: radial-gradient(
+      ellipse at 34% 22%,
+      #64809e,
+      #24374c 39%,
+      #081423 79%
+    );
+
+    box-shadow: inset 0 -2px 3px #06111d;
+    transform-origin: center;
+
+    animation:
+      td-m8-blink 18s linear infinite;
+  }
+
+  .td-m8-eye.left {
+    left: 12px;
+  }
+
+  .td-m8-eye.right {
+    right: 12px;
+  }
+
+  .td-m8-eye::before,
+  .td-m8-eye::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .td-m8-eye::before {
+    left: 3px;
+    top: 3px;
+    width: 6px;
+    height: 7px;
+    background: #ffffff;
+  }
+
+  .td-m8-eye::after {
+    right: 3px;
+    bottom: 3px;
+    width: 3px;
+    height: 3px;
+    background: #c6e5ff;
+  }
+
+  /* Rosy cheeks and little smile */
+
+  .td-m8-cheek {
+    position: absolute;
+    top: 22px;
+    width: 17px;
+    height: 10px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+      ellipse,
+      #ec8dadcc,
+      #f7b6c966 52%,
+      transparent 78%
+    );
+
+    animation:
+      td-m8-blush 18s ease-in-out infinite;
+  }
+
+  .td-m8-cheek.left {
+    left: 0;
+  }
+
+  .td-m8-cheek.right {
+    right: 0;
+  }
+
+  .td-m8-smile {
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    width: 12px;
+    height: 8px;
+
+    border: 2px solid #41566d;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* Tiny rounded arms and feet */
+
+  .td-m8-arm,
+  .td-m8-leg {
+    display: block;
+    position: absolute;
+
+    background: radial-gradient(
+      ellipse at 30% 23%,
+      #ffffff,
+      #e4effb 50%,
+      #acc9e3 100%
+    );
+
+    transform-origin: center top;
+  }
+
+  .td-m8-arm {
+    width: 13px;
+    height: 21px;
+    bottom: 24px;
+    border-radius: 12px;
+    z-index: 4;
+  }
+
+  .td-m8-arm.left {
+    left: 0;
+    transform: rotate(16deg);
+  }
+
+  .td-m8-arm.right {
+    right: 0;
+
+    animation:
+      td-m8-wave 18s ease-in-out infinite;
+  }
+
+  .td-m8-leg {
+    width: 16px;
+    height: 19px;
+    bottom: 4px;
+    border-radius: 9px;
+    z-index: 1;
+  }
+
+  .td-m8-leg.left {
+    left: 23px;
+
+    animation:
+      td-m8-step-left 18s linear infinite;
+  }
+
+  .td-m8-leg.right {
+    right: 23px;
+
+    animation:
+      td-m8-step-right 18s linear infinite;
+  }
+
+  /* Little message for the employee */
+
+  .td-m8-message {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: 1px solid #c4e2d3;
+    color: #26754f !important;
+    background: #e7f7ef;
+    font-size: 11px !important;
+    font-weight: 650;
+    opacity: 0;
+
+    animation:
+      td-m8-message 18s ease-in-out infinite;
+  }
+
+  /* Respect existing performance settings */
+
+  :root[data-td-motion-paused] .td-m8-stage * {
+    animation-play-state: paused !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .td-m8-stage * {
+      animation: none !important;
+    }
+
+    .td-m8-actor {
+      transform: none !important;
+      will-change: auto;
+    }
+
+    .td-m8-message {
+      opacity: 1 !important;
+    }
+
+  }
+
+
+
+
+    .td-m8-confused {
+      position: absolute;
+      right: 0;
+      top: -7px;
+
+      font-size: 20px !important;
+      font-weight: 700;
+      color: #7399bb !important;
+      opacity: 0;
+    }
+
+    /* LOST AND CONFUSED */
+
+    .td-m8-stage[data-mood="lost"] .td-m8-actor {
+      animation-name: td-m8-roam-lost;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-pose {
+      animation-name: td-m9-lost-pose;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-gaze,
+    .td-m8-stage[data-mood="lost"] .td-m8-face {
+      animation-name: td-m9-lost-look;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-confused {
+      animation:
+        td-m9-question 18s ease-in-out infinite;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-leg.left {
+      animation-name: td-m9-lost-left-foot;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-leg.right {
+      animation-name: td-m9-lost-right-foot;
+    }
+
+    /* PLAYFUL HOPS */
+
+    .td-m8-stage[data-mood="playful"] .td-m8-pose {
+      animation-name: td-m9-playful;
+    }
+
+    /* LITTLE CELEBRATORY DANCE */
+
+    .td-m8-stage[data-mood="dance"] .td-m8-actor {
+      animation-name: td-m8-roam-dance;
+    }
+
+    .td-m8-stage[data-mood="dance"] .td-m8-pose {
+      animation-name: td-m9-dance;
+    }
+
+    /* SLEEPY STRETCH */
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-actor {
+      animation-name: td-m8-roam-stretch;
+    }
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-pose {
+      animation-name: td-m9-stretch-body;
+    }
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-arm.left {
+      animation:
+        td-m9-stretch-left 18s ease-in-out infinite;
+    }
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-arm.right {
+      animation-name: td-m9-stretch-right;
+    }
+
+    /* SHY MOCHI */
+
+    .td-m8-stage[data-mood="shy"] .td-m8-pose {
+      animation-name: td-m9-shy;
+    }
+
+    .td-m8-stage[data-mood="shy"] .td-m8-cheek {
+      animation-name: td-m9-extra-blush;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .td-m8-stage * {
+        animation: none !important;
+      }
+
+      .td-m8-confused {
+        display: none !important;
+      }
+
+    }
+
+  
+
+  /* =====================================
+     SMALLER LAPTOPS
+     ===================================== */
+
+  @media (max-width: 1150px) {
+
+    #root .app-shell .td-pc-grid-v2 {
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+    }
+
+    .td-pc-hero {
+
+      grid-template-columns:
+        minmax(0,1fr) !important;
+    }
+
+    .td-pc-attendance-shortcuts {
+
+      grid-template-rows: none;
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+    }
+
+    .td-pc-attendance-shortcuts button + button {
+
+      border-top: 0;
+      border-left: 1px solid var(--pc-v2-line);
+    }
+
+  }
+
+  @media (max-width: 960px) {
+
+    #root .app-shell.view-overview:has(.td-pc-dashboard-v2) {
+
+      --pc-v2-sidebar: 178px;
+    }
+
+    #root .app-shell .td-pc-dashboard-v2 .td-pc-stats {
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr)) !important;
+    }
+
+  }
+
+  @media (max-width: 850px) {
+
+    .td-pc-attendance-shortcuts {
+
+      grid-template-columns:
+        minmax(0,1fr);
+    }
+
+    .td-pc-attendance-shortcuts button + button {
+
+      border-left: 0;
+      border-top: 1px solid var(--pc-v2-line);
+    }
+
+  }
+
+  /* Retain dark mode support. */
+
+  :root[data-techdev-theme="dark"]
+  #root .app-shell.view-overview:has(.td-pc-dashboard-v2) {
+
+    --pc-v2-bg: #101d2d;
+    --pc-v2-card: #192b40;
+    --pc-v2-ink: #edf4fb;
+    --pc-v2-muted: #b2c2d3;
+    --pc-v2-line: #34485f;
+    --pc-v2-soft: #213449;
+  }
+
+}
+
+}
+

@@ -1,3 +1,7 @@
+import "./components/mobile-knowledge-hub.css";
+import "./components/pc-knowledge-hub.css";
+import "./desktop-dashboard-v2.css";
+import "./mobile-dashboard-v2.css";
 import "./mobile-intro-smooth.css";
 import "./intro-and-records-fix.css";
 import "./mobile-global-layout.css";

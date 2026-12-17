@@ -137,7 +137,7 @@ export default function useDesktopDashboard(
         const [tasks,employees]=await Promise.all([
           read(
             'tasks',
-            'id,title,description,assignee_id,due_date,priority,status',
+            'id,title,description,assignee_id,due_date,priority,status,created_at',
             q=>team
               ? q
               : q.or(

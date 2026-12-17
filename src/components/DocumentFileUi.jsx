@@ -1,3 +1,5 @@
+import { Download } from 'lucide-react';
+import { FileTypeIcon } from './FileTransferUi.jsx';
 import {
   useEffect,
   useId,
@@ -97,7 +99,7 @@ export function DocumentMoreActions({
 
     function modalIsOpen() {
       return document.querySelector(
-        'dialog[open], [role="dialog"][aria-modal="true"]'
+        'dialog[open]:not(.td-k-mobile-inline-dialog:not(.td-k-mobile-dialog)), [role="dialog"][aria-modal="true"]'
       );
     }
 
@@ -190,6 +192,9 @@ export function DocumentMoreActions({
 export function DocumentPreview({
   preview,
   onClose,
+  zoomStep = 0.25,
+  desktopPreview = false,
+  onDownload,
 }) {
   const dialog = useRef(null);
   const viewport = useRef(null);
@@ -203,6 +208,10 @@ export function DocumentPreview({
   const [failed, setFailed] = useState(false);
 
   const isImage = Boolean(preview.url);
+
+  const renderScale = desktopPreview && isImage
+    ? scale * fitScale
+    : scale;
 
   close.current = onClose;
 
@@ -243,10 +252,14 @@ export function DocumentPreview({
       if (!view) return;
 
       const next = Math.max(
-        0.01,
+        desktopPreview ? Number.EPSILON : 0.01,
         Math.min(
-          (view.clientWidth - 32) / imageSize.width,
-          (view.clientHeight - 32) / imageSize.height,
+          (view.clientWidth -
+            (desktopPreview ? 34 : 32)) / imageSize.width,
+
+          (view.clientHeight -
+            (desktopPreview ? 34 : 32)) / imageSize.height,
+
           1
         )
       );
@@ -254,7 +267,7 @@ export function DocumentPreview({
       setFitScale(next);
 
       if (fitMode.current) {
-        setScale(next);
+        setScale(desktopPreview ? 1 : next);
       }
     }
 
@@ -277,7 +290,7 @@ export function DocumentPreview({
         measure
       );
     };
-  }, [isImage, imageSize, expanded]);
+  }, [isImage, imageSize, expanded, desktopPreview]);
 
   function zoom(direction) {
     fitMode.current = false;
@@ -286,9 +299,9 @@ export function DocumentPreview({
       Math.min(
         isImage ? 5 : 2.5,
         Math.max(
-          isImage ? 0.01 : 0.75,
+          isImage ? (desktopPreview ? 0.5 : 0.01) : 0.75,
           Math.round(
-            (value + direction * 0.25) * 100
+            (value + direction * zoomStep) * 100
           ) / 100
         )
       )
@@ -297,7 +310,7 @@ export function DocumentPreview({
 
   function reset() {
     fitMode.current = true;
-    setScale(isImage ? fitScale : 1);
+    setScale(isImage && !desktopPreview ? fitScale : 1);
 
     viewport.current?.scrollTo?.({
       top: 0,
@@ -310,7 +323,7 @@ export function DocumentPreview({
       ref={dialog}
       className={`td-file-preview${
         expanded ? " is-expanded" : ""
-      }`}
+      }${desktopPreview ? " td-k-desktop-preview" : ""}`}
       aria-label={`Preview ${preview.title}`}
       onCancel={event => {
         event.preventDefault();
@@ -318,7 +331,22 @@ export function DocumentPreview({
       }}
     >
       <header className="td-file-preview-header">
-        <h2>{preview.title}</h2>
+        {desktopPreview ? (
+          <div className="td-k-preview-identity">
+            <FileTypeIcon name={preview.title} />
+            <h2 title={preview.title}>
+              {preview.title}
+            </h2>
+          </div>
+        ) : (
+          <h2>{preview.title}</h2>
+        )}
+
+        {desktopPreview && onDownload && (
+          <button type="button" onClick={onDownload}>
+            <Download size={16} /> Download
+          </button>
+        )}
 
         <button
           type="button"
@@ -339,7 +367,7 @@ export function DocumentPreview({
           aria-label="Zoom out"
           disabled={
             isImage
-              ? !imageSize || failed || scale <= 0.01
+              ? !imageSize || failed || scale <= (desktopPreview ? 0.5 : 0.01)
               : scale <= 0.75
           }
           onClick={() => zoom(-1)}
@@ -421,9 +449,9 @@ export function DocumentPreview({
                 imageSize
                   ? {
                       width:
-                        imageSize.width * scale + 32,
+                        imageSize.width * renderScale + 32,
                       height:
-                        imageSize.height * scale + 32,
+                        imageSize.height * renderScale + 32,
                     }
                   : undefined
               }
@@ -436,9 +464,9 @@ export function DocumentPreview({
                   imageSize
                     ? {
                         width:
-                          imageSize.width * scale,
+                          imageSize.width * renderScale,
                         height:
-                          imageSize.height * scale,
+                          imageSize.height * renderScale,
                       }
                     : {
                         maxWidth: "100%",

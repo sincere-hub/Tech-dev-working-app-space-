@@ -4,7 +4,7 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
-export default function PdfPages({ url , bytes}) {
+export default function PdfPages({ url, bytes, zoomStep = 0.25, showZoomLevel = false, highQuality = showZoomLevel, mobileFit = false }) {
   const canvas = useRef(null);
   const container = useRef(null);
   const lastRender = useRef(Promise.resolve());
@@ -13,6 +13,8 @@ export default function PdfPages({ url , bytes}) {
   const [page, setPage] = useState(1);
   const [zoom, setZoom] = useState(1);
   const [width, setWidth] = useState(0);
+  const [mobileHeight, setMobileHeight] = useState(0);
+  const [height, setHeight] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -67,9 +69,29 @@ export default function PdfPages({ url , bytes}) {
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
-        const next = Math.max(
-          200, Math.floor(entry.contentRect.width - 32)
-        );
+        if (mobileFit) {
+          setWidth(Math.max(1, Math.floor(entry.contentRect.width - 2)));
+          setMobileHeight(Math.max(1, Math.floor(entry.contentRect.height - 2)));
+          return;
+        }
+        const next = highQuality
+          ? Math.max(
+              1,
+              Math.floor(entry.contentRect.width - 2)
+            )
+          : Math.max(
+              200,
+              Math.floor(entry.contentRect.width - 32)
+            );
+
+        if (highQuality) {
+          setHeight(
+            Math.max(
+              1,
+              Math.floor(entry.contentRect.height - 2)
+            )
+          );
+        }
         setWidth(previous =>
           Math.abs(previous - next) > 2 ? next : previous
         );
@@ -77,10 +99,10 @@ export default function PdfPages({ url , bytes}) {
 
     observer.observe(container.current);
     return () => observer.disconnect();
-  }, []);
+  }, [highQuality, mobileFit]);
 
   useEffect(() => {
-    if (!pdf || !width) return;
+    if ((mobileFit && !mobileHeight) || !pdf || !width || (highQuality && !height)) return;
 
     let active = true;
     let render;
@@ -90,6 +112,14 @@ export default function PdfPages({ url , bytes}) {
     setError('');
 
     const job = (async () => {
+      if (highQuality) {
+        await new Promise(
+          resolve => setTimeout(resolve, 75)
+        );
+
+        if (!active) return;
+      }
+
       await previous.catch(() => {});
       if (!active) return;
 
@@ -98,10 +128,39 @@ export default function PdfPages({ url , bytes}) {
 
       const base = sheet.getViewport({ scale: 1 });
       const viewport = sheet.getViewport({
-        scale: Math.min(width / base.width, 1.5) * zoom,
+        scale: mobileFit ? Math.min(width / base.width, mobileHeight / base.height, 1.5) * zoom : (
+          highQuality
+            ? Math.min(
+                width / base.width,
+                height / base.height,
+                1.5
+              )
+            : Math.min(width / base.width, 1.5)
+        ) * zoom,
       });
 
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(4000000 / (viewport.width * viewport.height)));
+      const dpr = window.devicePixelRatio || 1;
+
+      const lowMemory =
+        Number(navigator.deviceMemory || 8) <= 4;
+
+      const pixelBudget = highQuality
+        ? (lowMemory ? 6000000 : 10000000)
+        : 4000000;
+
+      const requestedRatio = highQuality
+        ? Math.min(3, Math.max(2.5, dpr))
+        : Math.min(dpr, 1.5);
+
+      const ratio = Math.min(
+        requestedRatio,
+        Math.sqrt(
+          pixelBudget /
+          (viewport.width * viewport.height)
+        ),
+        8192 / viewport.width,
+        8192 / viewport.height
+      );
 
       const element = canvas.current;
       element.width = Math.ceil(viewport.width * ratio);
@@ -112,7 +171,15 @@ export default function PdfPages({ url , bytes}) {
       render = sheet.render({
         canvasContext: element.getContext('2d'),
         viewport,
-        transform: [ratio, 0, 0, ratio, 0, 0],
+        background: 'rgb(255,255,255)',
+        transform: [
+          element.width / viewport.width,
+          0,
+          0,
+          element.height / viewport.height,
+          0,
+          0
+        ],
       });
 
       await render.promise;
@@ -135,7 +202,7 @@ export default function PdfPages({ url , bytes}) {
       active = false;
       render?.cancel();
     };
-  }, [pdf, page, width, zoom]);
+  }, [pdf, page, width, height, zoom, highQuality, mobileFit, mobileHeight]);
 
   return (
     <>
@@ -162,12 +229,18 @@ export default function PdfPages({ url , bytes}) {
           type="button"
           disabled={zoom <= 0.5}
           onClick={() =>
-            setZoom(value => Math.max(0.5, value - 0.25))
+            setZoom(value => Math.max(0.5, Math.round((value - zoomStep) * 100) / 100))
           }
           aria-label="Zoom out"
         >
           −
         </button>
+
+        {showZoomLevel && (
+          <output aria-label="PDF zoom percentage">
+            {Math.round(zoom * 100)}%
+          </output>
+        )}
 
         <button type="button" onClick={() => setZoom(1)}>
           Fit
@@ -177,7 +250,7 @@ export default function PdfPages({ url , bytes}) {
           type="button"
           disabled={zoom >= 2}
           onClick={() =>
-            setZoom(value => Math.min(2, value + 0.25))
+            setZoom(value => Math.min(2, Math.round((value + zoomStep) * 100) / 100))
           }
           aria-label="Zoom in"
         >

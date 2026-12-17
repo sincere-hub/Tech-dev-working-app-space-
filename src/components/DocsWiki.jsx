@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+import { PcPane } from './PcKnowledgeLayout.jsx';
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -120,6 +122,8 @@ function articlePreview(value) {
 }
 
 export default function DocsWiki({
+  mobileSearch, mobileAction, onMobileCount,
+  desktop = false, active = true, pcSearchHost, onOpenDocuments,
   module,
   records = [],
   employees = [],
@@ -232,6 +236,30 @@ const {
   );
 
   const visible = documents;
+  const featured = visible[0];
+  const mobile = !desktop && !!onMobileCount;
+
+  useEffect(() => {
+    if (mobile && !searching && !query && topic === "all" && !showArchived) {
+      onMobileCount(String(visible.length) + (moreArticles ? "+" : ""));
+    }
+  }, [mobile, searching, visible.length, moreArticles, onMobileCount, query, topic, showArchived]);
+  const initialDesktopArticle = useRef(false);
+
+  useEffect(() => {
+    if (
+      desktop &&
+      active &&
+      !initialDesktopArticle.current &&
+      visible.length
+    ) {
+      initialDesktopArticle.current = true;
+
+      if (!selectedId) {
+        setSelectedId(visible[0].id);
+      }
+    }
+  }, [desktop, active, selectedId, visible]);
   useEffect(() => {
     const element = root.current;
     if (!element) return;
@@ -326,12 +354,86 @@ const {
     }
   }
 
+  const searchField = (
+    <label className="ld-search td-k-header-search">
+            <Search size={18} />
+            <input
+              aria-label="Search company wiki"
+              maxLength={200}
+              placeholder={mobile ? "Search articles, guides, policies…" : "Search titles, content or authors…"}
+              value={query}
+              onChange={event =>
+                setQuery(event.target.value)
+              }
+            />
+          </label>
+  );
+
   return (
     <section
       className="legion-docs"
       ref={root}
       aria-label="Docs and wiki"
     >
+      {mobile && active && mobileAction && canCreate && createPortal(
+        <button type="button"
+          className="td-k-mobile-create"
+          disabled={busy}
+          onClick={() => {
+            setCreating(true);
+            setError("");
+          }}>
+          <Plus size={15}/> New
+        </button>, mobileAction
+      )}
+
+      {mobile && (
+        <div className="td-k-mobile-pills"
+          role="group" aria-label="Article topics">
+          {["all", ...categories].map(value =>
+            <button type="button" key={value}
+              aria-pressed={topic === value}
+              onClick={() => setTopic(value)}>
+              {value === "all" ? "All topics" : value}
+            </button>
+          )}
+        </div>
+      )}
+
+      {mobile && featured && !selected && !creating && (
+        <article className="td-k-mobile-feature">
+          <span className="td-k-mobile-label">
+            Featured article
+          </span>
+
+          <span className="td-k-mobile-topic">
+            {topicOf(featured)}
+          </span>
+
+          <h2>{featured.title}</h2>
+
+          <div className="td-k-mobile-author">
+            <EmployeeAvatar
+              employeeId={featured.created_by}
+              name={author(featured.created_by)}
+            />
+            <span>
+              By {author(featured.created_by)} ·
+              {dateLabel(featured.updated_at || featured.created_at)}
+            </span>
+          </div>
+
+          <div className="td-k-mobile-snippet">
+            <p>{articlePreview(featured.description)}</p>
+
+            <button type="button"
+              onClick={() => setSelectedId(featured.id)}>
+              Read full article <ArrowUpRight size={15}/>
+            </button>
+          </div>
+        </article>
+      )}
+      <PcPane desktop={desktop} className="td-k-left-header">
       <header className="ld-hero">
         <span className="ld-hero-icon">
           <BookOpen size={27} />
@@ -388,6 +490,8 @@ const {
         </span>
       </div>
 
+      </PcPane>
+      <PcPane desktop={desktop} className="td-k-main-pane">
       {creating && canCreate && (
         <section
           className="ld-editor"
@@ -747,8 +851,17 @@ const {
         </article>
       )}
 
-      <section
-        className="ld-library"
+      {desktop && !selected && !creating && (
+        <div className="td-k-empty-pane">
+          <BookOpen size={34} />
+          <h2>Select an article</h2>
+          <p>Choose an article from the company wiki.</p>
+        </div>
+      )}
+
+      </PcPane>
+      
+      <section className="ld-library"
         aria-label="Document library"
       >
         <div className="ld-library-heading">
@@ -766,21 +879,27 @@ const {
         </div>
 
         <div className="ld-filters">
-          <label className="ld-search">
-            <Search size={18} />
-            <input
-              aria-label="Search company wiki"
-              maxLength={200}
-              placeholder="Search titles, content or authors…"
-              value={query}
-              onChange={event =>
-                setQuery(event.target.value)
-              }
-            />
-          </label>
+          {desktop && pcSearchHost ? createPortal(searchField, pcSearchHost) : mobile && active && mobileSearch ? createPortal(searchField, mobileSearch) : searchField}
 
-          <select
-            aria-label="Filter articles by topic"
+          {desktop ? (
+            <div
+              className="td-k-topics"
+              role="group"
+              aria-label="Filter articles by topic"
+            >
+              {["all", ...categories].map(value => (
+                <button
+                  type="button"
+                  key={value}
+                  aria-pressed={topic === value}
+                  onClick={() => setTopic(value)}
+                >
+                  {value === "all" ? "All" : value}
+                </button>
+              ))}
+            </div>
+          ) : !mobile && (
+          <select aria-label="Filter articles by topic"
             value={topic}
             onChange={event => setTopic(event.target.value)}
           >
@@ -789,6 +908,7 @@ const {
               <option key={value}>{value}</option>
             ))}
           </select>
+          )}
 
           <select
             aria-label="Sort articles"
@@ -855,6 +975,7 @@ const {
           {visible.map(record => (
             <article
               className="ld-card"
+              data-selected={selectedId === record.id ? "true" : undefined}
               key={record.id}
               id={`workplace-${record.id}`}
               data-document-id={record.id}

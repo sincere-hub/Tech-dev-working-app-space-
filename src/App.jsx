@@ -1,3 +1,6 @@
+import DesktopWorkspaceSkeleton from './components/DesktopWorkspaceSkeleton.jsx';
+import { useDesktopMode as useSkeletonDesktopMode } from './lib/useDesktopDashboard.js';
+import MobileDashboard from "./components/MobileDashboard.jsx";
 import DeveloperRoadmap from "./components/DeveloperRoadmap.jsx";
 import {
         useDayOffClockAccess,
@@ -309,6 +312,10 @@ function ConfigScreen() {
 }
 
 function WorkspaceContentLoading({ isOnline }) {
+  /* TD_PC_SKELETON_V1 */
+  const desktopSkeleton = useSkeletonDesktopMode();
+  if (desktopSkeleton) return <DesktopWorkspaceSkeleton isOnline={isOnline} brand={<Brand />} />;
+
   return (
     <div className="app-shell workspace-content-loading" role="status" aria-label="Loading your workspace">
       <aside className="sidebar" aria-hidden="true">
@@ -2874,162 +2881,19 @@ function Overview(props) {
    }
   />
  );
-
- 
-
-
  return (
-
-  <section
-    className="td-dashboard td-mobile-dashboard"
-    aria-labelledby="dashboard-title"
-  >
-
-    <header className="td-dashboard-heading">
-
-      <h1 id="dashboard-title">Dashboard</h1>
-
-      <p>Welcome, {name}</p>
-
-    </header>
-
-    <section
-      className="td-mobile-search-area"
-      aria-label="Internal search"
-    >
-
-      <form
-        className="td-mobile-search"
-        role="search"
-        onSubmit={event=>{
-          event.preventDefault();
-          props.onSearch(mobileQuery.trim());
-        }}
-      >
-
-        <Search size={20} aria-hidden="true"/>
-
-        <input
-          type="search"
-          aria-label="Search your workspace"
-          placeholder="Search your workspace"
-          value={mobileQuery}
-          onChange={event=>
-            setMobileQuery(event.target.value)
-          }
-          maxLength={200}
-        />
-
-        <button
-          type="submit"
-          aria-label="Open internal search"
-        >
-
-          <ArrowRight size={20}/>
-
-        </button>
-
-      </form>
-
-      <div className="td-mobile-search-chips">
-
-        {[
-          ["person","People"],
-          ["task","Find tasks"],
-          ["notice","Find notices"],
-          ["record","Records"]
-        ].map(([kind,label])=>
-
-          <button
-            type="button"
-            key={kind}
-            onClick={()=>
-              props.onSearch(mobileQuery.trim(),kind)
-            }
-          >
-
-            {label}
-
-          </button>
-
-        )}
-
-      </div>
-
-    </section>
-
-    <DashboardWorkCycle
-      compact
-      employeeId={employeeId}
-      refreshKey={timeEntries.map(
-        entry=>entry.id+":"+(entry.clocked_out_at||"open")
-      ).join("|")}
-    />
-
-    <div className="td-mobile-workday">
-
-      <ClockCard
-        openEntry={openEntry}
-        seconds={seconds}
-        onClock={onClock} clockGate={clockGate}
-      />
-
-    </div>
-
-    <section
-      className="td-mobile-quick-access"
-      aria-label="Quick access"
-    >
-
-      <h2>Quick access</h2>
-
-      {[
-        {
-          id:"payslips",
-          label:"Payslips",
-          description:"View and download your payslips",
-          Icon:FileText
-        },
-        {
-          id:"leave",
-          label:"Shifts & Leave",
-          description:"View shifts and leave requests",
-          Icon:CalendarDays
-        }
-      ].map(({id,label,description,Icon})=>
-
-        <button
-          type="button"
-          className="td-mobile-quick-row"
-          key={id}
-          onClick={()=>onView(id)}
-        >
-
-          <Icon size={23} aria-hidden="true"/>
-
-          <span>
-            <strong>{label}</strong>
-            <small>{description}</small>
-          </span>
-
-          <ArrowRight size={18} aria-hidden="true"/>
-
-        </button>
-
-      )}
-
-    </section>
-
-        {/* TD_DEVELOPER_ROADMAP_MOBILE */}
-
-        
-
-        
-
-  </section>
-
+   <MobileDashboard
+     {...props}
+     clock={
+       <ClockCard
+         openEntry={openEntry}
+         seconds={seconds}
+         onClock={onClock}
+         clockGate={clockGate}
+       />
+     }
+   />
  );
-
 }
 
 

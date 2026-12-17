@@ -1,0 +1,1519 @@
+
+/* TD_MOBILE_KNOWLEDGE_V1 */
+
+@layer td-knowledge-mobile {
+@media (max-width: 767px) {
+
+  #root .app-shell .td-k-mobile {
+    background:#f4f6f8!important;
+    min-width:0!important;
+    width:100%!important;
+    padding-bottom:12px!important;
+    color:#142338!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.td-knowledge-heading,.td-knowledge-sidebar,
+      .td-knowledge-breadcrumb,.ld-hero,.ld-stats) {
+    display:none!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.td-knowledge-layout,.td-knowledge-content,.legion-docs) {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    background:transparent!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.td-knowledge-layout,.td-knowledge-content) {
+    padding:0!important;
+  }
+
+  #root .app-shell .td-k-mobile .legion-docs {
+    padding:12px!important;
+  }
+
+  #root .app-shell .td-k-mobile .legion-files > .lf-summary {
+    display:none!important;
+  }
+
+  .td-k-mobile-top {
+    background:#fff;
+    border-bottom:1px solid #dce3eb;
+  }
+
+  .td-k-mobile-heading {
+    background:#121e32;
+    padding:14px 16px;
+    color:#fff;
+  }
+
+  .td-k-mobile-heading h1 {
+    margin:0!important;
+    font-size:18px!important;
+    color:#fff!important;
+  }
+
+  .td-k-mobile-heading p {
+    margin:4px 0 0!important;
+    font-size:12px!important;
+    color:#b9c7db!important;
+  }
+
+  .td-k-mobile-search {
+    padding:12px;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-search label {
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:0 10px!important;
+    border:1px solid #d4dce6!important;
+    border-radius:8px!important;
+    background:#fff!important;
+    color:#60748a!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-search input {
+    width:100%!important;
+    min-width:0!important;
+    padding:10px 0!important;
+    border:0!important;
+    background:#fff!important;
+    color:#18253e!important;
+    -webkit-text-fill-color:#18253e!important;
+    box-shadow:none!important;
+    font-size:16px!important;
+  }
+
+  .td-k-mobile-switch {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 12px 12px;
+    min-width:0;
+  }
+
+  .td-k-mobile-switch nav {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    flex:1;
+    gap:3px;
+    background:#edf0f4;
+    padding:3px;
+    border-radius:9px;
+    min-width:0;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.td-k-mobile-switch button,.td-k-mobile-create) {
+    min-width:0!important;
+    min-height:40px!important;
+    border:1px solid transparent!important;
+    padding:7px 5px!important;
+    border-radius:7px!important;
+    background:transparent!important;
+    color:#20334a!important;
+    font-size:12px!important;
+    line-height:1.3!important;
+    white-space:normal!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-switch button[aria-pressed="true"] {
+    background:#172e55!important;
+    color:#fff!important;
+    border-color:#3388af!important;
+  }
+
+  .td-k-mobile-switch button span {
+    display:block;
+    color:inherit!important;
+  }
+
+  .td-k-mobile-switch button small {
+    font-size:10px;
+    color:inherit!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-create {
+    display:flex!important;
+    align-items:center;
+    gap:4px;
+    background:#fff!important;
+    border-color:#d4dce6!important;
+    white-space:nowrap!important;
+    padding-inline:8px!important;
+  }
+
+  .td-k-mobile-pills {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:12px;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-pills button {
+    font-size:11px!important;
+    min-height:32px!important;
+    border-radius:18px!important;
+    background:white!important;
+    padding:5px 11px!important;
+    border:1px solid #dce3eb!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-pills button[aria-pressed="true"] {
+    background:#e4ebf4!important;
+    color:#163b60!important;
+    border-color:#aebfd2!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.td-k-mobile-feature,.td-k-mobile-recent,
+      .td-k-mobile-preview,.ld-library,.ld-reader,.ld-editor) {
+    box-sizing:border-box!important;
+    min-width:0!important;
+    width:100%!important;
+    margin:0 0 12px!important;
+    padding:14px!important;
+    background:white!important;
+    border:1px solid #dce3eb!important;
+    border-radius:11px!important;
+    box-shadow:none!important;
+  }
+
+  .td-k-mobile-label {
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    color:#65768a;
+    margin-bottom:8px;
+  }
+
+  .td-k-mobile-topic {
+    display:inline-block;
+    background:#e7f2f8;
+    padding:4px 8px;
+    border-radius:12px;
+    font-size:11px;
+  }
+
+  .td-k-mobile-feature h2 {
+    margin:8px 0!important;
+    font-size:19px!important;
+    line-height:1.3!important;
+    overflow-wrap:anywhere;
+  }
+
+  .td-k-mobile-author {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    line-height:1.4;
+    color:#586779;
+  }
+
+  .td-k-mobile-author :is(img,.employee-avatar) {
+    width:26px!important;
+    height:26px!important;
+    border-radius:50%!important;
+    flex-shrink:0;
+  }
+
+  .td-k-mobile-snippet {
+    padding:12px;
+    margin-top:14px;
+    background:#f7f9fb;
+    border:1px solid #e0e6ed;
+    border-radius:8px;
+    font-size:13px;
+    line-height:1.55;
+    overflow-wrap:anywhere;
+  }
+
+  .td-k-mobile-snippet p {
+    margin:0 0 10px;
+  }
+
+  .td-k-mobile-recent header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+
+  .td-k-mobile-recent h2 {
+    font-size:15px!important;
+  }
+
+  .td-k-mobile-recent-row {
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr);
+    gap:8px;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #e5eaf0;
+  }
+
+  .td-k-mobile-recent-row > div {
+    min-width:0;
+  }
+
+  .td-k-mobile-recent-row strong {
+    display:block;
+    overflow-wrap:anywhere;
+    font-size:13px;
+  }
+
+  .td-k-mobile-recent-row small {
+    display:block;
+    color:#63748a;
+    font-size:11px;
+    margin-top:3px;
+  }
+
+  .td-k-mobile-recent-row button {
+    grid-column:2;
+    justify-self:start;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-recent-row .td-file-type-icon {
+    width:30px!important;
+    min-width:30px!important;
+    height:36px!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-card {
+    min-width:0!important;
+    padding:12px 0!important;
+    margin:0!important;
+    border:0!important;
+    border-bottom:1px solid #e1e7ee!important;
+    border-radius:0!important;
+    background:#fff!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file {
+    display:grid!important;
+    grid-template-columns:36px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    gap:8px!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file-copy h3 {
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    font-size:13px!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file > footer {
+    grid-column:2!important;
+    grid-row:2!important;
+    justify-content:flex-start!important;
+    flex-wrap:wrap!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file[data-selected="true"] {
+    background:#eaf4fb!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-filters {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:7px!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-filters > * {
+    width:100%!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-refresh-spinning {
+    animation:td-k-refresh-rotate .75s linear infinite!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-preview,
+  .td-k-mobile-dialog .td-k-mobile-preview {
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    background:#fff!important;
+    color:#162338!important;
+  }
+
+  .td-k-mobile-preview {
+    scroll-margin-top:100px;
+  }
+
+  .td-k-mobile-preview > header {
+    order:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding:12px;
+    border-bottom:1px solid #dde4ec;
+    background:white!important;
+  }
+
+  .td-k-mobile-file-title {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+  }
+
+  .td-k-mobile-file-title strong {
+    font-size:13px;
+    line-height:1.4;
+    min-width:0;
+    overflow-wrap:anywhere;
+    color:#142338!important;
+  }
+
+  .td-k-mobile-file-title .td-file-type-icon {
+    width:32px!important;
+    min-width:32px!important;
+    height:40px!important;
+  }
+
+  .td-k-mobile-preview-actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:6px;
+  }
+
+  .td-k-mobile-preview .td-fast-controls {
+    order:2;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:8px;
+    background:#f7f9fb;
+    border-top:1px solid #dce3eb;
+    flex:0 0 auto;
+  }
+
+  .td-k-mobile-preview
+  :is(.td-k-mobile-stage,.td-pdf-pages) {
+    order:1;
+    position:relative;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    height:clamp(230px,48dvh,440px)!important;
+    min-height:0!important;
+    min-width:0!important;
+    max-width:100%;
+    width:100%;
+    overflow:auto!important;
+    flex:0 0 auto;
+    padding:12px!important;
+    background:#ecf1f6!important;
+  }
+
+  .td-k-mobile-preview :is(img,canvas) {
+    flex:0 0 auto!important;
+    display:block!important;
+    margin:auto!important;
+    max-width:none!important;
+    max-height:none!important;
+    transform:none!important;
+    filter:none!important;
+    box-shadow:none!important;
+  }
+
+  .td-k-mobile-preview .td-pdf-pages canvas {
+    background:white!important;
+  }
+
+  .td-k-mobile-preview .td-pdf-pages > p[role="status"] {
+    position:absolute;
+    top:4px;
+    left:8px;
+    font-size:11px;
+    background:white;
+    margin:0;
+    padding:4px;
+  }
+
+  .td-k-mobile-stage pre {
+    margin:0;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    color:#18253e;
+    font-family:monospace;
+  }
+
+  .td-k-mobile-preview footer {
+    order:3;
+    display:flex;
+    padding:9px;
+    background:#fff;
+    border-top:1px solid #dce3eb;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-preview button,
+  .td-k-mobile-dialog button {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:5px!important;
+    min-height:38px!important;
+    padding:6px 9px!important;
+    border-radius:7px!important;
+    background:#fff!important;
+    color:#20364f!important;
+    border:1px solid #d4dce6!important;
+    font-size:12px!important;
+  }
+
+  .td-k-mobile-inline-dialog {
+    position:static!important;
+    box-sizing:border-box!important;
+    inset:auto!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    scroll-margin-top:100px;
+  }
+
+  .td-k-mobile-dialog {
+    position:fixed!important;
+    inset:0!important;
+    width:100vw!important;
+    height:100dvh!important;
+    max-width:100vw!important;
+    max-height:100dvh!important;
+    margin:0!important;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;
+    border:0!important;
+    background:#fff!important;
+    overflow:hidden!important;
+    color:#142338!important;
+  }
+
+  .td-k-mobile-dialog[open] {
+    display:flex!important;
+  }
+
+  .td-k-mobile-dialog .td-k-mobile-preview {
+    flex:1;
+    min-height:0;
+    width:100%;
+    margin:0!important;
+  }
+
+  .td-k-mobile-dialog .td-k-mobile-preview
+  :is(.td-k-mobile-stage,.td-pdf-pages) {
+    flex:1 1 0px!important;
+    height:auto!important;
+    min-height:0!important;
+  }
+
+  .td-k-mobile-dialog::backdrop {
+    background:#101c2b;
+  }
+}
+}
+
+
+/* TD_MOBILE_KNOWLEDGE_ALIGN_V2 */
+
+@layer td-knowledge-mobile {
+@media (max-width:767px) {
+
+  #root .app-shell .td-k-mobile button:has(> svg),
+  .td-k-mobile-dialog button:has(> svg) {
+    display:inline-flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    line-height:1.25!important;
+    text-align:center!important;
+  }
+
+  #root .app-shell .td-k-mobile button > svg,
+  .td-k-mobile-dialog button > svg {
+    display:block!important;
+    flex:0 0 16px!important;
+    width:16px!important;
+    height:16px!important;
+    margin:0!important;
+    align-self:center!important;
+  }
+
+  /* Search bar */
+
+  #root .app-shell .td-k-mobile .td-k-mobile-search label {
+    align-items:center!important;
+    min-height:44px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-search label > svg {
+    flex:0 0 18px!important;
+    width:18px!important;
+    height:18px!important;
+    margin:0!important;
+  }
+
+  /* Wiki and library tabs */
+
+  #root .app-shell .td-k-mobile .td-k-mobile-switch nav {
+    align-items:stretch!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-switch nav button {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:3px!important;
+    text-align:center!important;
+    min-height:44px!important;
+    line-height:1.25!important;
+  }
+
+  /* Author information */
+
+  #root .app-shell .td-k-mobile .td-k-mobile-author {
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-author
+  :is(.employee-avatar,.employee-banned-avatar) {
+    flex:0 0 28px!important;
+    width:28px!important;
+    height:28px!important;
+    border-radius:50%!important;
+    margin:0!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-author > span:last-child {
+    min-width:0!important;
+    overflow-wrap:anywhere!important;
+    line-height:1.4!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.ld-reading,.ld-reader-toolbar,.ld-library-heading,
+      .ld-card-top,.ld-card-bottom) {
+    align-items:center!important;
+    gap:8px!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-reading {
+    display:inline-flex!important;
+    flex-wrap:nowrap!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-reading > svg {
+    flex:0 0 14px!important;
+    margin:0!important;
+  }
+
+  /* File icons and their format labels */
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file > .td-file-type-icon,
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-file-title > .td-file-type-icon,
+
+  .td-k-mobile-dialog
+  .td-k-mobile-file-title > .td-file-type-icon {
+    display:grid!important;
+    grid-template-rows:21px auto!important;
+    place-items:center!important;
+    align-content:center!important;
+    flex:0 0 36px!important;
+    gap:3px!important;
+    width:36px!important;
+    min-width:36px!important;
+    height:44px!important;
+    padding:3px!important;
+    margin:0!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-file-type-icon > svg,
+  .td-k-mobile-dialog .td-file-type-icon > svg {
+    display:block!important;
+    width:21px!important;
+    height:21px!important;
+    margin:0!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-file-type-icon > small,
+  .td-k-mobile-dialog .td-file-type-icon > small {
+    display:block!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    font-size:8px!important;
+    line-height:1!important;
+    font-weight:650!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+  }
+
+  /* Document list */
+
+  #root .app-shell .td-k-mobile .td-compact-file {
+    grid-template-columns:36px minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:10px!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file-copy {
+    align-self:center!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file > footer {
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    flex-wrap:wrap!important;
+    gap:6px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+  }
+
+  /* Align the three-dot menu with Download and Preview. */
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file > footer .td-document-card-menu {
+    position:static!important;
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file > footer button {
+    min-height:40px!important;
+    height:40px!important;
+    padding:6px 9px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file > footer .td-file-more-button {
+    width:40px!important;
+    min-width:40px!important;
+    padding:0!important;
+  }
+
+  /* Preview header */
+
+  #root .app-shell .td-k-mobile .td-k-mobile-file-title,
+  .td-k-mobile-dialog .td-k-mobile-file-title {
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-file-title > strong,
+
+  .td-k-mobile-dialog .td-k-mobile-file-title > strong {
+    flex:1!important;
+    min-width:0!important;
+    line-height:1.45!important;
+    margin:0!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-preview-actions {
+    align-items:center!important;
+    flex-wrap:wrap!important;
+  }
+
+}
+}
+
+
+/* TD_KNOWLEDGE_MOBILE_PREMIUM_V3 */
+
+@layer td-knowledge-mobile {
+@media (max-width:767px) {
+
+  #root .app-shell .td-k-mobile {
+    --kh-gutter:clamp(12px,3.6vw,22px);
+    --kh-ink:#142338;
+    --kh-muted:#526478;
+    --kh-border:#dce3eb;
+    --kh-navy:#172e4b;
+
+    background:#f4f6f8!important;
+    color:var(--kh-ink)!important;
+  }
+
+  #root .app-shell .td-k-mobile .legion-docs {
+    padding:var(--kh-gutter)!important;
+  }
+
+  /* HEADER */
+
+  .td-k-mobile-top {
+    background:#fff!important;
+    border-bottom:1px solid var(--kh-border)!important;
+  }
+
+  .td-k-mobile-heading {
+    padding:15px var(--kh-gutter)!important;
+    background:#142238!important;
+  }
+
+  .td-k-mobile-heading h1 {
+    font-size:19px!important;
+    font-weight:700!important;
+    line-height:1.3!important;
+    letter-spacing:-.015em!important;
+  }
+
+  .td-k-mobile-heading p {
+    font-size:12px!important;
+    line-height:1.45!important;
+    color:#c1cddb!important;
+    margin:4px 0 0!important;
+  }
+
+  /* SEARCH BAR */
+
+  .td-k-mobile-search {
+    padding:14px var(--kh-gutter) 12px!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-search label {
+    height:44px!important;
+    min-height:44px!important;
+    gap:9px!important;
+    border:1px solid #cdd6e1!important;
+    border-radius:8px!important;
+    background:#fff!important;
+    padding:0 12px!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-search input {
+    height:100%!important;
+    min-height:0!important;
+    line-height:1.4!important;
+    padding:0!important;
+    min-width:0!important;
+    font-size:16px!important;
+  }
+
+  /* NAVIGATION TABS */
+
+  .td-k-mobile-switch {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:0 var(--kh-gutter) 14px!important;
+  }
+
+  .td-k-mobile-switch nav {
+    min-width:0!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:3px!important;
+    padding:3px!important;
+    border:1px solid #e1e6ec!important;
+    border-radius:9px!important;
+    background:#f0f2f5!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-switch nav button {
+    display:grid!important;
+    grid-template-rows:minmax(26px,auto) 12px!important;
+    align-content:center!important;
+    justify-items:center!important;
+    gap:2px!important;
+    min-height:49px!important;
+    padding:5px 4px!important;
+    background:transparent!important;
+    border:1px solid transparent!important;
+    border-radius:6px!important;
+    font-size:12px!important;
+    font-weight:600!important;
+    line-height:1.2!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-switch nav button > span {
+    align-self:center!important;
+    width:100%!important;
+    min-width:0!important;
+    text-align:center!important;
+    overflow-wrap:normal!important;
+    color:inherit!important;
+    line-height:1.2!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-switch nav button > small {
+    display:block!important;
+    align-self:center!important;
+    font-size:10px!important;
+    line-height:12px!important;
+    font-weight:500!important;
+    color:inherit!important;
+    opacity:.85!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-switch nav button[aria-pressed="true"] {
+    background:var(--kh-navy)!important;
+    border-color:var(--kh-navy)!important;
+    color:#fff!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-create {
+    min-height:44px!important;
+    height:44px!important;
+    gap:5px!important;
+    white-space:nowrap!important;
+    padding:0 9px!important;
+    border:1px solid #ced8e3!important;
+    border-radius:7px!important;
+    background:#fff!important;
+    font-weight:650!important;
+    box-shadow:none!important;
+  }
+
+  @media(max-width:350px) {
+
+    #root .app-shell .td-k-mobile
+    .td-k-mobile-switch nav button {
+      font-size:11px!important;
+      grid-template-rows:auto!important;
+      min-height:44px!important;
+    }
+
+    #root .app-shell .td-k-mobile
+    .td-k-mobile-switch nav button > small {
+      display:none!important;
+    }
+  }
+
+  @media(min-width:520px) {
+
+    #root .app-shell .td-k-mobile
+    .td-k-mobile-switch nav button {
+      display:flex!important;
+      flex-direction:row!important;
+      align-items:center!important;
+      justify-content:center!important;
+      min-height:44px!important;
+      gap:9px!important;
+    }
+
+    #root .app-shell .td-k-mobile
+    .td-k-mobile-switch nav button > span {
+      width:auto!important;
+    }
+  }
+
+  /* TOPIC AND FILE FILTERS */
+
+  .td-k-mobile-pills {
+    gap:6px!important;
+    margin:0 0 14px!important;
+    align-items:center!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-pills button {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:34px!important;
+    padding:6px 11px!important;
+    border-radius:18px!important;
+    background:#fff!important;
+    color:#415469!important;
+    border:1px solid var(--kh-border)!important;
+    font-weight:550!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-pills button[aria-pressed="true"] {
+    background:#e9eef4!important;
+    color:#173753!important;
+    border-color:#b8c6d5!important;
+    font-weight:650!important;
+  }
+
+  /* CONSISTENT CONTENT SURFACES */
+
+  #root .app-shell .td-k-mobile
+  :is(.td-k-mobile-feature,.ld-library,.ld-reader,
+      .ld-editor,.td-k-mobile-preview) {
+    margin:0 0 14px!important;
+    border:1px solid var(--kh-border)!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+    background:#fff!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.td-k-mobile-feature,.ld-library,.ld-reader,.ld-editor) {
+    padding:14px!important;
+  }
+
+  /* FEATURED WIKI ARTICLE */
+
+  #root .app-shell .td-k-mobile .td-k-mobile-feature {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:10px!important;
+  }
+
+  .td-k-mobile-feature .td-k-mobile-label {
+    margin:0!important;
+    color:var(--kh-muted)!important;
+    font-size:11px!important;
+    font-weight:600!important;
+    letter-spacing:0!important;
+  }
+
+  .td-k-mobile-feature .td-k-mobile-topic {
+    max-width:100%!important;
+    justify-self:end!important;
+    border-radius:5px!important;
+    background:#edf2f7!important;
+    color:#39546e!important;
+    padding:4px 7px!important;
+    line-height:1.35!important;
+    overflow-wrap:anywhere!important;
+    text-align:right!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-feature h2 {
+    grid-column:1/-1!important;
+    margin:0!important;
+    color:var(--kh-ink)!important;
+    font-size:20px!important;
+    line-height:1.35!important;
+    font-weight:700!important;
+    letter-spacing:-.02em!important;
+  }
+
+  .td-k-mobile-feature .td-k-mobile-author {
+    grid-column:1/-1!important;
+    margin:0!important;
+    font-size:12px!important;
+    color:var(--kh-muted)!important;
+  }
+
+  .td-k-mobile-feature .td-k-mobile-snippet {
+    grid-column:1/-1!important;
+    margin:0!important;
+    padding:12px 0 0!important;
+    border:0!important;
+    border-top:1px solid #e5eaf0!important;
+    border-radius:0!important;
+    background:transparent!important;
+  }
+
+  .td-k-mobile-snippet p {
+    margin:0 0 12px!important;
+    font-size:13px!important;
+    line-height:1.65!important;
+    color:#405268!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-snippet button {
+    min-height:40px!important;
+    background:#fff!important;
+    border:1px solid #cdd7e2!important;
+    color:#203d5c!important;
+    border-radius:7px!important;
+    font-weight:650!important;
+    padding:7px 11px!important;
+    box-shadow:none!important;
+  }
+
+  /* LIBRARY HEADINGS */
+
+  #root .app-shell .td-k-mobile .ld-library-heading {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    padding:0 0 10px!important;
+    margin:0!important;
+    border-bottom:1px solid #e5eaf0!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-library-heading > div {
+    flex:1!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-library-heading .ld-eyebrow {
+    display:none!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-library-heading h2 {
+    font-size:15px!important;
+    font-weight:700!important;
+    line-height:1.4!important;
+    margin:0!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-library-heading small {
+    font-size:11px!important;
+    color:var(--kh-muted)!important;
+    line-height:1.4!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-library-heading button {
+    min-height:36px!important;
+    background:#fff!important;
+    border:1px solid var(--kh-border)!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-filters {
+    margin:10px 0!important;
+    gap:8px!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-filters select {
+    width:100%!important;
+    min-height:40px!important;
+    border:1px solid #d4dce6!important;
+    border-radius:7px!important;
+    background:#fff!important;
+    color:var(--kh-ink)!important;
+    font-size:14px!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-document-archive-filter {
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    min-width:0!important;
+    margin:6px 0 12px!important;
+    padding:0!important;
+    font-size:12px!important;
+    line-height:1.4!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-document-archive-filter input {
+    flex:0 0 17px!important;
+    width:17px!important;
+    height:17px!important;
+    margin:0!important;
+    min-height:0!important;
+  }
+
+  /* CLEAN ARTICLE DIRECTORY */
+
+  #root .app-shell .td-k-mobile
+  .legion-docs:not(.legion-files) .ld-card {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:8px!important;
+    padding:16px 0!important;
+    margin:0!important;
+    border:0!important;
+    border-bottom:1px solid #e3e8ee!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .legion-docs:not(.legion-files) .ld-card .ld-document-icon {
+    display:none!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-card-top {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-card .ld-tag {
+    border-radius:5px!important;
+    background:#edf2f7!important;
+    color:#36516c!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+    padding:3px 7px!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-card h3 {
+    margin:0!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .legion-docs:not(.legion-files) .ld-card h3 button {
+    display:block!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    text-align:left!important;
+    line-height:1.45!important;
+    font-size:15px!important;
+    font-weight:650!important;
+    color:var(--kh-ink)!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    overflow-wrap:anywhere!important;
+    white-space:normal!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-card .ld-excerpt {
+    margin:0!important;
+    color:#4f6175!important;
+    font-size:13px!important;
+    line-height:1.6!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-card .td-wiki-summary {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:4px!important;
+    margin:0!important;
+    padding:9px 10px!important;
+    background:#f6f8fa!important;
+    border:0!important;
+    border-radius:6px!important;
+    color:var(--kh-muted)!important;
+    font-size:11px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-wiki-summary > :is(span,small) {
+    min-width:0!important;
+    line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-card .ld-card-bottom {
+    display:flex!important;
+    justify-content:space-between!important;
+    flex-wrap:wrap!important;
+    font-size:11px!important;
+    color:var(--kh-muted)!important;
+    line-height:1.4!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .legion-docs:not(.legion-files) .ld-card footer {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+  }
+
+  /* DOCUMENT LIBRARY ALIGNMENT */
+
+  #root .app-shell .td-k-mobile .legion-files .td-compact-file {
+    display:grid!important;
+    grid-template-columns:36px minmax(0,1fr)!important;
+    gap:10px 12px!important;
+    padding:14px 0!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file-copy h3 {
+    font-size:14px!important;
+    font-weight:650!important;
+    line-height:1.4!important;
+    color:var(--kh-ink)!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file-copy p {
+    margin:4px 0 0!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:3px 8px!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-compact-file > footer {
+    gap:7px!important;
+    margin:0!important;
+    justify-content:flex-end!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file > footer > .ld-open {
+    flex:1 1 85px!important;
+    min-width:0!important;
+    white-space:normal!important;
+    min-height:42px!important;
+    height:42px!important;
+    background:#fff!important;
+    border:1px solid #d5dee7!important;
+    border-radius:7px!important;
+    box-shadow:none!important;
+    font-size:12px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file > footer .td-file-more-button {
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    background:#fff!important;
+    border:1px solid #d5dee7!important;
+    border-radius:7px!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-compact-file[data-selected="true"] {
+    background:#edf4fa!important;
+    border-radius:6px!important;
+  }
+
+  /* PROFESSIONAL ARTICLE READER */
+
+  #root .app-shell .td-k-mobile .ld-reader-toolbar {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    padding:0 0 12px!important;
+    margin:0!important;
+    border-bottom:1px solid #e5eaf0!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-reader .ld-paper {
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:14px 0 0!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-reader .ld-paper > h2 {
+    font-size:21px!important;
+    line-height:1.35!important;
+    font-weight:700!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-reader .ld-byline {
+    display:flex!important;
+    align-items:center!important;
+    flex-wrap:wrap!important;
+    gap:9px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .ld-reader .ld-byline .employee-avatar {
+    flex:0 0 32px!important;
+    width:32px!important;
+    height:32px!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-article-body {
+    columns:1!important;
+    min-width:0!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-article-body :is(p,li) {
+    font-size:14px!important;
+    line-height:1.7!important;
+  }
+
+  #root .app-shell .td-k-mobile .ld-article-body h3 {
+    font-size:16px!important;
+    line-height:1.45!important;
+    margin:18px 0 8px!important;
+  }
+
+  /* ARTICLE EDITING */
+
+  #root .app-shell .td-k-mobile :is(.ld-fields,.td-wr-fields) {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.ld-fields,.td-wr-fields)
+  :is(input:not([type=checkbox]):not([type=radio]),textarea,select) {
+    min-width:0!important;
+    width:100%!important;
+    border:1px solid #d4dce6!important;
+    border-radius:7px!important;
+    box-shadow:none!important;
+    font-size:16px!important;
+  }
+
+  #root .app-shell .td-k-mobile :is(.ld-primary,.td-wiki-save) {
+    background:var(--kh-navy)!important;
+    border:1px solid var(--kh-navy)!important;
+    color:#fff!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  :is(.ld-primary,.td-wiki-save) svg {
+    color:inherit!important;
+  }
+
+  /* DOCUMENT PREVIEW CONTROLS */
+
+  #root .app-shell .td-k-mobile .td-k-mobile-preview > header,
+  .td-k-mobile-dialog .td-k-mobile-preview > header {
+    padding:12px 14px!important;
+    gap:10px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-preview > header .td-k-mobile-file-title strong {
+    font-size:14px!important;
+    font-weight:650!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-preview-actions {
+    justify-content:flex-end!important;
+    gap:7px!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-preview .td-fast-controls,
+
+  .td-k-mobile-dialog
+  .td-k-mobile-preview .td-fast-controls {
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:6px!important;
+    padding:9px!important;
+    background:#f7f9fb!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-preview .td-fast-controls[aria-label="PDF controls"] > span,
+
+  .td-k-mobile-dialog .td-fast-controls[aria-label="PDF controls"] > span {
+    grid-column:span 2!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-preview .td-fast-controls :is(span,output),
+
+  .td-k-mobile-dialog .td-fast-controls :is(span,output) {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    font-size:11px!important;
+    font-weight:600!important;
+    color:#263b52!important;
+    line-height:1.3!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-k-mobile
+  .td-k-mobile-preview .td-fast-controls button,
+
+  .td-k-mobile-dialog .td-fast-controls button {
+    min-width:0!important;
+    min-height:38px!important;
+    width:100%!important;
+    padding:5px 3px!important;
+    font-size:11px!important;
+    line-height:1.25!important;
+    background:#fff!important;
+    border:1px solid #d5dee7!important;
+    box-shadow:none!important;
+    border-radius:6px!important;
+  }
+
+  #root .app-shell .td-k-mobile .td-k-mobile-preview footer,
+  .td-k-mobile-dialog .td-k-mobile-preview footer {
+    padding:10px 12px!important;
+  }
+
+  /* RESPONSIVE WIDTH PROTECTION */
+
+  #root .app-shell .td-k-mobile
+  :is(.td-knowledge-content,.legion-docs,.ld-library,
+      .ld-reader,.ld-editor,.ld-card,.ld-paper) {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    #root .app-shell .td-k-mobile .td-k-refresh-spinning {
+      animation:none!important;
+    }
+  }
+
+}
+}

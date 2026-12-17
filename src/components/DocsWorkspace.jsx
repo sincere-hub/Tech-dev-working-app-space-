@@ -1,3 +1,6 @@
+import { createPortal } from 'react-dom';
+import { useDesktopMode } from '../lib/useDesktopDashboard.js';
+import { PcKnowledgeSidebar, PcKnowledgeHeader } from './PcKnowledgeLayout.jsx';
 import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
@@ -29,6 +32,27 @@ const sections = [
 
 export default function DocsWorkspace(props) {
   const [tab, setTab] = useState("wiki");
+  const desktop = useDesktopMode();
+
+  const [headerHost, setHeaderHost] = useState(null);
+  const [searchHost, setSearchHost] = useState(null);
+  const [uploadRequest, setUploadRequest] = useState(0);
+  const [mobileSearch, setMobileSearch] = useState(null);
+  const [mobileAction, setMobileAction] = useState(null);
+  const [wikiCount, setWikiCount] = useState('');
+  const [fileCount, setFileCount] = useState('');
+
+  useEffect(() => {
+    setHeaderHost(
+      root.current?.closest(".app-shell")
+        ?.querySelector(".topbar-left") || null
+    );
+  }, []);
+
+  function openUpload() {
+    setTab("documents");
+    setUploadRequest(value => value + 1);
+  }
   const root = useRef(null);
 
   useEffect(() => {
@@ -64,7 +88,55 @@ export default function DocsWorkspace(props) {
   const selected = sections.find(section => section.id === tab);
 
   return (
-    <section className="td-knowledge td-knowledge-compact" ref={root}>
+    <section className={"td-knowledge td-knowledge-compact" + (!desktop ? " td-k-mobile" : "")} ref={root}>
+      {desktop && (
+        <PcKnowledgeSidebar
+          onNavigate={props.onNavigate}
+          role={props.role}
+        />
+      )}
+
+      {desktop && headerHost && createPortal(
+        <PcKnowledgeHeader
+          tab={tab}
+          setTab={setTab}
+          searchRef={setSearchHost}
+        />,
+        headerHost
+      )}
+
+      {/* TD_MOBILE_KNOWLEDGE_V1 */}
+      {!desktop && (
+        <div className="td-k-mobile-top">
+          <header className="td-k-mobile-heading">
+            <h1>Knowledge Hub</h1>
+            <p>{tab === "wiki"
+              ? "Company Wiki · Articles and guides"
+              : "Document Library & File Previews"}</p>
+          </header>
+
+          <div className="td-k-mobile-search" ref={setMobileSearch} />
+
+          <div className="td-k-mobile-switch">
+            <nav aria-label="Knowledge sections">
+              {[
+                ["wiki", "Company Wiki", wikiCount],
+                ["documents", "Document Library", fileCount]
+              ].map(([id, label, count]) =>
+                <button type="button" key={id}
+                  aria-pressed={tab === id}
+                  aria-controls={"techdev-" + id + "-panel"}
+                  onClick={() => setTab(id)}>
+                  <span>{label}</span>
+                  {count && <small>{count}</small>}
+                </button>
+              )}
+            </nav>
+            <div className="td-k-mobile-action" ref={setMobileAction} />
+          </div>
+        </div>
+      )}
+
       <header className="td-knowledge-heading">
         <div className="td-knowledge-heading-icon">
           <BookOpen size={24} aria-hidden="true" />
@@ -142,7 +214,14 @@ export default function DocsWorkspace(props) {
             data-knowledge-tab="wiki"
             hidden={tab !== "wiki"}
           >
-            <DocsWiki key={props.userId} {...props} />
+            <DocsWiki mobileSearch={mobileSearch} mobileAction={mobileAction} onMobileCount={setWikiCount}
+    key={props.userId}
+    {...props}
+    desktop={desktop}
+    active={tab === "wiki"}
+    pcSearchHost={tab === "wiki" ? searchHost : null}
+    onOpenDocuments={openUpload}
+  />
           </div>
 
           <div
@@ -150,7 +229,14 @@ export default function DocsWorkspace(props) {
             data-knowledge-tab="documents"
             hidden={tab !== "documents"}
           >
-            <DocumentLibrary key={props.userId} {...props} />
+            <DocumentLibrary mobileSearch={mobileSearch} mobileAction={mobileAction} onMobileCount={setFileCount}
+    key={props.userId}
+    {...props}
+    desktop={desktop}
+    active={tab === "documents"}
+    pcSearchHost={tab === "documents" ? searchHost : null}
+    uploadRequest={uploadRequest}
+  />
           </div>
         </div>
       </div>

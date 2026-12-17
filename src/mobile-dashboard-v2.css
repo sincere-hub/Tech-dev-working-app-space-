@@ -1,0 +1,5230 @@
+@layer td-mobile-dashboard-v2 {
+
+@media (max-width: 767px) {
+
+  #root .app-shell.view-overview {
+    --home-surface: #ffffff;
+    --home-bg: #f5f7f9;
+    --home-text: #172333;
+    --home-muted: #64748b;
+    --home-border: #dce2e8;
+    --home-soft: #f4f6f8;
+  }
+
+  #root .app-shell.view-overview .page-content {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding:
+      0
+      max(10px, env(safe-area-inset-right))
+      calc(110px + env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left))
+      !important;
+    background: var(--home-bg) !important;
+    gap: 12px !important;
+  }
+
+  #root .app-shell.view-overview .workspace-controls {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  #root .app-shell.view-overview .calm-attendance-tools {
+    order: 20 !important;
+  }
+
+  /* Main responsive dashboard */
+
+  .td-phone-home,
+  .td-phone-home *,
+  .td-phone-home *::before,
+  .td-phone-home *::after {
+    box-sizing: border-box;
+  }
+
+  #root .app-shell .td-phone-home {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: clamp(9px, 2vw, 15px) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--home-text) !important;
+    transform: none !important;
+  }
+
+  .td-phone-home > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .td-phone-home :is(p, span, strong, small, h1, h2) {
+    overflow-wrap: anywhere;
+  }
+
+  /* Dashboard heading */
+
+  #root .app-shell .td-phone-heading {
+    display: block !important;
+    margin: 0 -10px 0 !important;
+    padding: 12px 20px !important;
+    background: #111c30 !important;
+    color: #f8fafc !important;
+    max-width: none !important;
+    border-bottom: 1px solid #25344b;
+  }
+
+  #root .app-shell .td-phone-heading h1 {
+    font-size: clamp(19px, 4.8vw, 25px) !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+  }
+
+  #root .app-shell .td-phone-heading p {
+    margin: 4px 0 0 !important;
+    font-size: 12px !important;
+    color: #bbc8d9 !important;
+  }
+
+  /* Search */
+
+  .td-phone-search-section {
+    display: grid;
+    gap: 4px;
+  }
+
+  .td-phone-search {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 5px 10px !important;
+    gap: 8px !important;
+    min-height: 44px !important;
+    background: var(--home-surface) !important;
+    color: var(--home-muted) !important;
+    border: 1px solid var(--home-border) !important;
+    border-radius: 8px !important;
+  }
+
+  .td-phone-search input {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--home-text) !important;
+    box-shadow: none !important;
+    font-size: 16px !important;
+  }
+
+  .td-phone-search button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 0 !important;
+    background: transparent !important;
+    color: #4474a8 !important;
+  }
+
+  .td-phone-search button:disabled {
+    opacity: .4;
+  }
+
+  .td-phone-search-filters {
+    font-size: 11px;
+    color: var(--home-muted);
+  }
+
+  .td-phone-search-filters > div {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-top: 5px;
+  }
+
+  .td-phone-search-filters button {
+    border: 1px solid var(--home-border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--home-surface);
+    color: var(--home-text);
+  }
+
+  /* Workday card: uses the original ClockCard */
+
+  #root .app-shell .td-phone-clock .clock-card {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 15px !important;
+    background: linear-gradient(
+      125deg, #103554, #17385b
+    ) !important;
+    border: 1px solid #234765 !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .td-phone-clock .clock-orbit {
+    display: none !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-card-top {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin: 0 0 12px !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-eyebrow {
+    margin: 0 0 5px !important;
+    color: #d5e4f4 !important;
+    font-size: 11px !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-time {
+    font-size: clamp(25px, 7vw, 38px) !important;
+    line-height: 1.15 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-date {
+    font-size: 12px !important;
+    color: #d4e0ed !important;
+    margin-top: 4px !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-state {
+    font-size: 10px !important;
+    white-space: normal !important;
+    flex-shrink: 0 !important;
+    color: #e1ebf7 !important;
+    background: #ffffff0d !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-card-bottom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding-top: 12px !important;
+    margin: 0 !important;
+    border-top: 1px solid #ffffff26 !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-hours {
+    font-size: clamp(22px, 6vw, 29px) !important;
+    color: #fff !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #root .app-shell .td-phone-clock .clock-hours-label {
+    font-size: 11px !important;
+    color: #d4e0ed !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-action {
+    min-height: 40px !important;
+    max-width: 100% !important;
+    padding: 8px 12px !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+  }
+
+  #root .app-shell .td-phone-clock .clock-action:disabled {
+    color: #ffe2e2 !important;
+    background: #81444b55 !important;
+    opacity: 1 !important;
+  }
+
+  /* Four task-statistic cards */
+
+  .td-phone-stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(5px, 1.4vw, 12px) !important;
+  }
+
+  .td-phone-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0 !important;
+    padding: clamp(7px, 2vw, 13px);
+    background: var(--home-surface);
+    color: var(--home-text);
+    border: 1px solid var(--home-border);
+    border-radius: 9px;
+  }
+
+  .td-phone-stat > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(10px, 2.7vw, 13px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .td-phone-stat > strong {
+    font-size: clamp(21px, 5vw, 30px);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .td-phone-stat small {
+    display: block;
+    max-width: 100%;
+    padding: 3px 5px;
+    font-size: clamp(9px, 2.3vw, 11px);
+    line-height: 1.3;
+    border-radius: 5px;
+    white-space: normal;
+  }
+
+  .td-phone-stat[data-tone="blue"] svg {
+    color: #3479a2;
+  }
+
+  .td-phone-stat[data-tone="blue"] small {
+    background: #e5f2f9;
+    color: #245b80;
+  }
+
+  .td-phone-stat[data-tone="green"] svg {
+    color: #27916e;
+  }
+
+  .td-phone-stat[data-tone="green"] small {
+    background: #e0f5eb;
+    color: #20674f;
+  }
+
+  .td-phone-stat[data-tone="amber"] svg {
+    color: #bf8819;
+  }
+
+  .td-phone-stat[data-tone="amber"] small {
+    background: #fff3d4;
+    color: #795614;
+  }
+
+  .td-phone-stat[data-tone="red"] svg {
+    color: #cb5261;
+  }
+
+  .td-phone-stat[data-tone="red"] small {
+    background: #fbe9ec;
+    color: #943a47;
+  }
+
+  /* Content panels */
+
+  .td-phone-panel {
+    display: grid;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    background: var(--home-surface);
+    color: var(--home-text);
+    padding: clamp(11px, 2.3vw, 17px);
+    border: 1px solid var(--home-border);
+    border-radius: 9px;
+  }
+
+  .td-phone-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 9px;
+  }
+
+  #root .app-shell .td-phone-home h2 {
+    margin: 0 !important;
+    color: var(--home-text) !important;
+    font-size: clamp(13px, 3.5vw, 17px) !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Pending tasks and filters */
+
+  .td-phone-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 3px;
+    border: 1px solid var(--home-border);
+    border-radius: 9px;
+    background: var(--home-soft);
+  }
+
+  .td-phone-tabs button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 29px;
+    padding: 5px 7px;
+    background: transparent;
+    color: var(--home-muted);
+    border: 0;
+    border-radius: 6px;
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .td-phone-tabs button[aria-pressed="true"] {
+    background: #152b46;
+    color: #fff;
+  }
+
+  .td-phone-empty {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    padding: 18px 10px;
+    min-height: 112px;
+    border: 1px solid var(--home-border);
+    border-radius: 7px;
+    background: var(--home-soft);
+    text-align: center;
+  }
+
+  .td-phone-empty svg {
+    color: #5599ad;
+  }
+
+  .td-phone-empty strong {
+    font-size: 14px;
+  }
+
+  .td-phone-empty span {
+    font-size: 11px;
+    color: var(--home-muted);
+  }
+
+  .td-phone-today-list {
+    display: grid;
+    gap: 5px;
+  }
+
+  .td-phone-today-list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px;
+    background: var(--home-soft);
+    color: var(--home-text);
+    border: 1px solid var(--home-border);
+    border-radius: 7px;
+    text-align: left;
+  }
+
+  .td-phone-today-list button > span {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .td-phone-today-list strong {
+    font-size: 12px;
+  }
+
+  .td-phone-today-list small {
+    color: var(--home-muted);
+    font-size: 10px;
+  }
+
+  .td-phone-today-list svg {
+    flex-shrink: 0;
+  }
+
+  /* Horizontal employee workload */
+
+  .td-phone-legend span {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #e4f0fc;
+    color: #2d639c;
+    font-size: 10px;
+  }
+
+  .td-phone-workload {
+    display: grid;
+    gap: 9px;
+  }
+
+  .td-phone-workrow {
+    display: grid;
+    grid-template-columns:
+      minmax(65px, 28%)
+      minmax(0, 1fr)
+      30px;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .td-phone-workrow > span {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .td-phone-workrow > strong {
+    text-align: right;
+    font-size: 12px;
+  }
+
+  .td-phone-track {
+    height: 8px;
+    min-width: 0;
+    overflow: hidden;
+    background: #dce3eb;
+    border-radius: 8px;
+  }
+
+  .td-phone-track i {
+    display: block;
+    height: 100%;
+    max-width: 100%;
+    border-radius: 8px;
+    background: #4188d8;
+  }
+
+  /* Attendance analytics */
+
+  #root .app-shell .td-phone-home .td-mobile-attendance {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 13px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: var(--home-surface) !important;
+    color: var(--home-text) !important;
+    border: 1px solid var(--home-border) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+  }
+
+  .td-phone-cycle-title {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .td-phone-period {
+    border: 1px solid var(--home-border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    color: var(--home-muted);
+    font-size: 12px;
+  }
+
+  #root .app-shell .td-phone-home .td-history-controls {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 7px !important;
+    margin-top: 9px !important;
+  }
+
+  #root .app-shell .td-phone-home .td-history-controls select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #root .app-shell .td-phone-home .td-mobile-attendance-main {
+    display: grid !important;
+    grid-template-columns:
+      minmax(55px, 23%)
+      minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #root .app-shell .td-phone-home .td-mobile-ring {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 112px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1 !important;
+    margin: 0 !important;
+  }
+
+  #root .app-shell .td-phone-home .td-mobile-ring svg {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+  }
+
+  #root .app-shell .td-phone-home .td-mobile-ring > strong {
+    display: grid !important;
+    place-items: center !important;
+    position: absolute !important;
+    inset: 0 !important;
+    font-size: clamp(11px, 3.2vw, 18px) !important;
+    color: var(--home-text) !important;
+  }
+
+  #root .app-shell .td-phone-home .td-mobile-attendance-copy {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  #root .app-shell .td-phone-home .td-mobile-attendance-copy p {
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 5px 0 !important;
+    border-top: 4px solid #d4dde6 !important;
+    background: transparent !important;
+    border-radius: 3px !important;
+    color: var(--home-muted) !important;
+    white-space: normal !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  #root .app-shell .td-phone-home .td-mobile-attendance-copy strong {
+    color: var(--home-text) !important;
+    font-size: 13px !important;
+  }
+
+  #root .app-shell .td-phone-home
+  .td-mobile-attendance-copy p[data-kind="worked"] {
+    border-top-color: #2188cb !important;
+  }
+
+  #root .app-shell .td-phone-home
+  .td-mobile-attendance-copy p[data-kind="missed"] {
+    border-top-color: #d96777 !important;
+  }
+
+  .td-phone-shift-details {
+    font-size: 12px;
+    color: var(--home-muted);
+  }
+
+  /* Recent tasks: no horizontally overflowing table */
+
+  .td-phone-table {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--home-border);
+    border-radius: 7px;
+  }
+
+  .td-phone-table-row {
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 1.55fr)
+      minmax(0, .9fr)
+      minmax(0, .85fr) !important;
+    gap: 7px;
+    align-items: start;
+    min-width: 0;
+    padding: 9px 7px;
+    border-bottom: 1px solid var(--home-border);
+    font-size: clamp(10px, 2.7vw, 13px);
+    line-height: 1.4;
+  }
+
+  .td-phone-table-row:last-child {
+    border-bottom: 0;
+  }
+
+  .td-phone-table-row > span {
+    min-width: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .td-phone-table-row > span:last-child {
+    text-align: right;
+  }
+
+  .td-phone-table-head {
+    background: var(--home-soft);
+    font-weight: 600;
+    color: var(--home-muted);
+  }
+
+  .td-phone-table-row [data-status="done"] {
+    color: #247c5d;
+  }
+
+  .td-phone-table-row [data-status="in_progress"] {
+    color: #9b731c;
+  }
+
+  .td-phone-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    background: transparent;
+    color: #316da9;
+    border: 0;
+    padding: 6px 0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Preserve existing quick access */
+
+  .td-phone-quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .td-phone-quick button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    min-width: 0;
+    padding: 12px 9px;
+    background: var(--home-surface);
+    color: var(--home-text);
+    border: 1px solid var(--home-border);
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .td-phone-quick svg {
+    flex-shrink: 0;
+  }
+
+  /* Preserve dark-mode readability */
+
+  :root[data-techdev-theme="dark"]
+  #root .app-shell.view-overview {
+    --home-surface: #17283b;
+    --home-bg: #101d2d;
+    --home-text: #edf4fb;
+    --home-muted: #b6c5d6;
+    --home-border: #34485c;
+    --home-soft: #1d3044;
+  }
+
+}
+
+/* Extremely narrow phones: keep all information readable */
+
+@media (max-width: 350px) {
+
+  .td-phone-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .td-phone-quick {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+}
+
+}
+
+
+/* TD_CLOUD_MASCOT_V1 */
+
+@layer td-mobile-dashboard-v2 {
+
+  @media (max-width: 767px) {
+
+    .td-phone-empty:has(.td-cloud-stage) {
+      padding: 10px 12px 15px !important;
+      gap: 5px !important;
+    }
+
+    .td-cloud-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 168px;
+      max-width: 100%;
+      height: 100px;
+      overflow: hidden;
+    }
+
+    .td-cloud-stage * {
+      box-sizing: border-box;
+      pointer-events: none;
+    }
+
+    .td-cloud-walker {
+      position: relative;
+      width: 87px;
+      height: 78px;
+      animation: td-cloud-wander 12s ease-in-out infinite;
+    }
+
+    /* Soft ground shadow */
+
+    .td-cloud-shadow {
+      position: absolute;
+      display: block;
+      width: 64px;
+      height: 9px;
+      left: 50%;
+      bottom: 1px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        ellipse,
+        #7892ad55 0%,
+        #7892ad00 72%
+      );
+      animation: td-cloud-shadow-move 12s ease-in-out infinite;
+    }
+
+    .td-cloud-character {
+      position: absolute;
+      inset: 0;
+      animation: td-cloud-bounce 12s ease-in-out infinite;
+    }
+
+    /* Original rounded, three-dimensional cloud */
+
+    .td-cloud-body {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      bottom: 13px;
+      height: 42px;
+      border-radius: 25px 30px 23px 23px;
+      background: linear-gradient(
+        165deg,
+        #ffffff 8%,
+        #f0f8ff 45%,
+        #d2e3f2 85%,
+        #b4cadf 100%
+      );
+      box-shadow:
+        inset 0 -4px 7px #91abc22a,
+        0 3px 5px #38567510;
+      z-index: 3;
+    }
+
+    .td-cloud-puff {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 25%,
+        #ffffff 10%,
+        #f9fcff 42%,
+        #dce9f6 78%,
+        #c7dbed 100%
+      );
+    }
+
+    .td-cloud-puff.puff-left {
+      width: 33px;
+      height: 34px;
+      top: -13px;
+      left: 3px;
+    }
+
+    .td-cloud-puff.puff-top {
+      width: 45px;
+      height: 44px;
+      top: -23px;
+      left: 19px;
+    }
+
+    .td-cloud-puff.puff-right {
+      width: 34px;
+      height: 34px;
+      top: -11px;
+      right: 1px;
+    }
+
+    /* Curious little face */
+
+    .td-cloud-face {
+      position: absolute;
+      width: 51px;
+      height: 33px;
+      left: 16px;
+      top: 2px;
+      z-index: 5;
+      animation: td-cloud-looking 12s ease-in-out infinite;
+    }
+
+    .td-cloud-eye {
+      position: absolute;
+      top: 5px;
+      display: block;
+      width: 9px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(
+        150deg,
+        #2b4057,
+        #101c2b
+      );
+      transform-origin: center;
+      animation: td-cloud-blink 6s ease-in-out infinite;
+    }
+
+    .td-cloud-eye.eye-left {
+      left: 10px;
+    }
+
+    .td-cloud-eye.eye-right {
+      right: 10px;
+    }
+
+    .td-cloud-eye::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 3px;
+      height: 4px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    /* Subtle pink cheeks */
+
+    .td-cloud-blush {
+      position: absolute;
+      top: 19px;
+      width: 9px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse,
+        #ed9fad99,
+        #ed9fad00
+      );
+    }
+
+    .td-cloud-blush.blush-left {
+      left: 2px;
+    }
+
+    .td-cloud-blush.blush-right {
+      right: 2px;
+    }
+
+    .td-cloud-smile {
+      position: absolute;
+      width: 10px;
+      height: 6px;
+      left: 21px;
+      top: 19px;
+      border: 2px solid #40546c;
+      border-top: 0;
+      border-radius: 0 0 9px 9px;
+      animation: td-cloud-expression 12s ease-in-out infinite;
+    }
+
+    /* Small walking feet */
+
+    .td-cloud-foot {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      bottom: 3px;
+      border-radius: 45% 45% 50% 50%;
+      background: linear-gradient(
+        145deg,
+        #eaf5ff,
+        #a9c4db
+      );
+      box-shadow: inset 0 -2px 3px #6c8ca32a;
+      transform-origin: top center;
+      z-index: 1;
+    }
+
+    .td-cloud-foot.foot-left {
+      left: 21px;
+      animation: td-cloud-step-left 12s ease-in-out infinite;
+    }
+
+    .td-cloud-foot.foot-right {
+      right: 21px;
+      animation: td-cloud-step-right 12s ease-in-out infinite;
+    }
+
+    /* Brief confused expression */
+
+    .td-cloud-question {
+      position: absolute;
+      top: -1px;
+      right: 1px;
+      font-size: 19px !important;
+      font-weight: 650;
+      line-height: 1;
+      color: #6d9aba !important;
+      opacity: 0;
+      z-index: 8;
+      animation: td-cloud-confused 12s ease-in-out infinite;
+    }
+
+    /* Pause animations when requested by the device/user */
+
+    :root[data-td-motion-paused] .td-cloud-stage,
+    :root[data-td-motion-paused] .td-cloud-stage * {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .td-cloud-stage,
+      .td-cloud-stage * {
+        animation: none !important;
+      }
+
+      .td-cloud-question {
+        display: none !important;
+      }
+
+    }
+
+  }
+
+}
+
+@keyframes td-cloud-wander {
+  0%   { transform: translateX(-27px) rotate(-3deg); }
+  10%  { transform: translateX(-12px) rotate(2deg); }
+  20%  { transform: translateX(15px) rotate(-2deg); }
+  28%  { transform: translateX(27px) rotate(4deg); }
+  36%  { transform: translateX(24px) rotate(-5deg); }
+  44%  { transform: translateX(10px) rotate(2deg); }
+  52%  { transform: translateX(0) rotate(0); }
+  85%  { transform: translateX(0) rotate(0); }
+  100% { transform: translateX(-27px) rotate(-3deg); }
+}
+
+@keyframes td-cloud-looking {
+  0%, 10% { transform: translateX(5px); }
+  23% { transform: translateX(4px); }
+  32% { transform: translateX(-5px); }
+  43% { transform: translateX(-3px); }
+  52%, 87% { transform: translateX(0); }
+  100% { transform: translateX(5px); }
+}
+
+@keyframes td-cloud-blink {
+  0%, 24%, 28%, 67%, 71%, 100% {
+    transform: scaleY(1);
+  }
+  26%, 69% {
+    transform: scaleY(.11);
+  }
+}
+
+@keyframes td-cloud-bounce {
+  0%, 20%, 40%, 52%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  5%, 15%, 25%, 45%, 95% {
+    transform: translateY(-3px) scale(1);
+  }
+  60% {
+    transform: translateY(1px) scale(1.04,.96);
+  }
+  65% {
+    transform: translateY(-9px) scale(.98,1.02);
+  }
+  71%, 89% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes td-cloud-expression {
+  0%, 21%, 42% {
+    transform: scale(.65);
+    border-top: 2px solid #40546c;
+    border-radius: 50%;
+  }
+  52%, 86% {
+    transform: scale(1.15);
+    border-top: 0;
+    border-radius: 0 0 9px 9px;
+  }
+  100% {
+    transform: scale(.65);
+    border-radius: 50%;
+  }
+}
+
+@keyframes td-cloud-confused {
+  0%, 20%, 47%, 100% {
+    opacity: 0;
+    transform: translateY(4px) rotate(-10deg);
+  }
+  27%, 37% {
+    opacity: 1;
+    transform: translateY(0) rotate(8deg);
+  }
+}
+
+@keyframes td-cloud-shadow-move {
+  0%, 55%, 75%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(-50%) scale(.72);
+    opacity: .55;
+  }
+}
+
+@keyframes td-cloud-step-left {
+  0%, 10%, 20%, 40%, 100% {
+    transform: rotate(-13deg);
+  }
+  5%, 15%, 25%, 45%, 95% {
+    transform: rotate(15deg) translateY(-3px);
+  }
+  52%, 89% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes td-cloud-step-right {
+  0%, 10%, 20%, 40%, 100% {
+    transform: rotate(15deg) translateY(-3px);
+  }
+  5%, 15%, 25%, 45%, 95% {
+    transform: rotate(-13deg);
+  }
+  52%, 89% {
+    transform: rotate(0);
+  }
+}
+
+
+
+/* TD_CLOUD_MASCOT_V2 */
+
+@layer td-mobile-dashboard-v2 {
+
+  @media (max-width: 767px) {
+
+    .td-phone-empty:has(.td-mochi-stage) {
+      padding: 8px 12px 16px !important;
+      gap: 5px !important;
+    }
+
+    .td-mochi-stage {
+      position: relative;
+      width: 220px;
+      max-width: 100%;
+      height: 132px;
+      margin: 0 auto;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .td-mochi-stage * {
+      box-sizing: border-box;
+      pointer-events: none;
+    }
+
+    /* THE LITTLE CARDBOARD BOX */
+
+    .td-mochi-box-back,
+    .td-mochi-box-front {
+      position: absolute;
+      left: calc(50% - 53px);
+      width: 72px;
+      transform: translateX(-50%);
+      border-radius: 5px;
+      animation: td-mochi-box-visibility 22s linear infinite;
+    }
+
+    .td-mochi-box-back {
+      bottom: 12px;
+      height: 36px;
+      background: linear-gradient(
+        155deg, #ad8c6c, #806448
+      );
+      z-index: 2;
+    }
+
+    .td-mochi-box-back i {
+      position: absolute;
+      left: 0;
+      top: -8px;
+      width: 100%;
+      height: 15px;
+      border-radius: 3px;
+      background: #c4a385;
+      transform: skewX(-12deg);
+    }
+
+    .td-mochi-box-front {
+      bottom: 7px;
+      height: 29px;
+      z-index: 5;
+      background: linear-gradient(
+        145deg,
+        #f2d8b7,
+        #d5ad83
+      );
+      border: 1px solid #c5a17d;
+      box-shadow: 0 3px 4px #70574117;
+    }
+
+    .td-mochi-box-front::before,
+    .td-mochi-box-front::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 34px;
+      height: 10px;
+      background: #e5c29d;
+      border-radius: 2px;
+    }
+
+    .td-mochi-box-front::before {
+      left: -7px;
+      transform: rotate(-10deg);
+    }
+
+    .td-mochi-box-front::after {
+      right: -7px;
+      transform: rotate(10deg);
+    }
+
+    .td-mochi-box-front > span {
+      position: absolute;
+      left: 29px;
+      top: 0;
+      width: 12px;
+      height: 100%;
+      background: #f5e7d080;
+    }
+
+    /* CHARACTER POSITION */
+
+    .td-mochi-actor {
+      position: absolute;
+      left: 50%;
+      bottom: 7px;
+      margin-left: -46px;
+      width: 92px;
+      height: 86px;
+      z-index: 3;
+      animation: td-mochi-journey 22s ease-in-out infinite;
+    }
+
+    .td-mochi-character {
+      position: absolute;
+      inset: 0;
+      transform-origin: center bottom;
+      animation: td-mochi-squish 22s ease-in-out infinite;
+    }
+
+    .td-mochi-shadow {
+      position: absolute;
+      bottom: 0;
+      left: 13px;
+      width: 66px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse,
+        #70859c55,
+        #70859c00 74%
+      );
+    }
+
+    /* SOFT PREMIUM CLOUD BODY */
+
+    .td-mochi-body {
+      position: absolute;
+      bottom: 14px;
+      left: 4px;
+      right: 4px;
+      height: 47px;
+      border-radius: 31px 31px 24px 24px;
+      z-index: 3;
+
+      background: radial-gradient(
+        ellipse at 30% 15%,
+        #ffffff 5%,
+        #f8fbff 38%,
+        #e0edf9 72%,
+        #adc8df 100%
+      );
+
+      box-shadow:
+        inset 0 -4px 6px #7fabc52b,
+        inset 0 2px 4px #ffffff,
+        0 3px 6px #48688118;
+    }
+
+    .td-mochi-puff {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+
+      background: radial-gradient(
+        circle at 32% 24%,
+        #ffffff 12%,
+        #f9fcff 42%,
+        #e0edf9 78%,
+        #c6daed 100%
+      );
+    }
+
+    .td-mochi-puff.puff-one {
+      left: 0;
+      top: -12px;
+      width: 37px;
+      height: 37px;
+    }
+
+    .td-mochi-puff.puff-two {
+      left: 19px;
+      top: -24px;
+      width: 47px;
+      height: 47px;
+    }
+
+    .td-mochi-puff.puff-three {
+      right: 0;
+      top: -11px;
+      width: 35px;
+      height: 35px;
+    }
+
+    /* BIG EXPRESSIVE EYES */
+
+    .td-mochi-face {
+      position: absolute;
+      left: 12px;
+      top: 3px;
+      width: 60px;
+      height: 36px;
+      z-index: 6;
+      animation: td-mochi-gaze 22s ease-in-out infinite;
+    }
+
+    .td-mochi-eye {
+      position: absolute;
+      top: 3px;
+      width: 13px;
+      height: 18px;
+      border-radius: 52%;
+
+      background: radial-gradient(
+        ellipse at 34% 22%,
+        #55738c 0%,
+        #1e3047 40%,
+        #071321 85%
+      );
+
+      box-shadow: 0 1px 1px #14283a20;
+      transform-origin: center;
+      animation: td-mochi-eyes 22s ease-in-out infinite;
+    }
+
+    .td-mochi-eye.eye-left {
+      left: 12px;
+    }
+
+    .td-mochi-eye.eye-right {
+      right: 12px;
+    }
+
+    .td-mochi-eye::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 4px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .td-mochi-eye::after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      bottom: 3px;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #b8dafa;
+    }
+
+    /* SHY PINK CHEEKS */
+
+    .td-mochi-cheek {
+      position: absolute;
+      top: 20px;
+      width: 15px;
+      height: 9px;
+      border-radius: 50%;
+
+      background: radial-gradient(
+        ellipse,
+        #ef91aecc 0%,
+        #efa0b966 50%,
+        #efa0b900 78%
+      );
+
+      animation: td-mochi-blush 22s ease-in-out infinite;
+    }
+
+    .td-mochi-cheek.cheek-left {
+      left: 0;
+    }
+
+    .td-mochi-cheek.cheek-right {
+      right: 0;
+    }
+
+    .td-mochi-mouth {
+      position: absolute;
+      left: 25px;
+      top: 23px;
+      width: 10px;
+      height: 6px;
+      border: 2px solid #344c62;
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+      animation: td-mochi-mouth 22s ease-in-out infinite;
+    }
+
+    /* LITTLE ARMS */
+
+    .td-mochi-arm {
+      position: absolute;
+      width: 12px;
+      height: 21px;
+      bottom: 17px;
+      border-radius: 12px;
+
+      background: linear-gradient(
+        145deg,
+        #f7fbff,
+        #b9d2e7
+      );
+
+      z-index: 4;
+      transform-origin: center top;
+    }
+
+    .td-mochi-arm.arm-left {
+      left: 0;
+      animation: td-mochi-arm-left 22s ease-in-out infinite;
+    }
+
+    .td-mochi-arm.arm-right {
+      right: 0;
+      animation: td-mochi-wave 22s ease-in-out infinite;
+    }
+
+    /* ALTERNATING FOOTSTEPS */
+
+    .td-mochi-leg {
+      position: absolute;
+      bottom: 2px;
+      width: 17px;
+      height: 21px;
+      border-radius: 8px 8px 10px 10px;
+
+      background: linear-gradient(
+        145deg,
+        #eff7ff,
+        #adc8de
+      );
+
+      box-shadow: inset 0 -3px 4px #829eb62b;
+      z-index: 1;
+      transform-origin: center top;
+    }
+
+    .td-mochi-leg.leg-left {
+      left: 23px;
+      animation: td-mochi-walk 22s linear infinite;
+    }
+
+    .td-mochi-leg.leg-right {
+      right: 23px;
+      animation: td-mochi-walk 22s linear infinite reverse;
+    }
+
+    .td-mochi-surprise {
+      position: absolute;
+      right: 2px;
+      top: 0;
+      color: #6f99bd !important;
+      font-size: 21px !important;
+      font-weight: 700;
+      opacity: 0;
+      animation: td-mochi-surprise 22s ease-in-out infinite;
+    }
+
+    /* RESPECT REDUCED MOTION */
+
+    :root[data-td-motion-paused] .td-mochi-stage,
+    :root[data-td-motion-paused] .td-mochi-stage * {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .td-mochi-stage * {
+        animation: none !important;
+      }
+
+      .td-mochi-box-back,
+      .td-mochi-box-front,
+      .td-mochi-surprise {
+        display: none !important;
+      }
+
+      .td-mochi-actor {
+        transform: none !important;
+      }
+
+    }
+
+  }
+
+}
+
+/* Full cinematic animation sequence */
+
+/* Sneaky peek, tumble, landing, walk, jump and return */
+
+@keyframes td-mochi-journey {
+
+  0%, 3% {
+    transform: translate(-53px, 22px) scale(.75);
+    z-index: 3;
+  }
+
+  7% {
+    transform: translate(-53px, 3px)
+      rotate(-6deg) scale(.9);
+    z-index: 3;
+  }
+
+  10% {
+    transform: translate(-50px, -8px)
+      rotate(12deg);
+    z-index: 3;
+  }
+
+  13% {
+    transform: translate(-36px, -25px)
+      rotate(28deg);
+    z-index: 6;
+  }
+
+  17% {
+    transform: translate(-5px, -12px)
+      rotate(48deg);
+    z-index: 6;
+  }
+
+  20% {
+    transform: translate(8px, 0)
+      rotate(-13deg);
+    z-index: 6;
+  }
+
+  24% {
+    transform: translate(8px, 0)
+      rotate(0deg);
+    z-index: 6;
+  }
+
+  35% {
+    transform: translate(8px, 0);
+    z-index: 6;
+  }
+
+  40% {
+    transform: translate(18px, -2px)
+      rotate(-2deg);
+    z-index: 6;
+  }
+
+  45% {
+    transform: translate(28px, 0)
+      rotate(2deg);
+    z-index: 6;
+  }
+
+  50% {
+    transform: translate(40px, -2px)
+      rotate(-2deg);
+    z-index: 6;
+  }
+
+  55% {
+    transform: translate(52px, 0);
+    z-index: 6;
+  }
+
+  59% {
+    transform: translate(43px, -24px)
+      rotate(-8deg);
+    z-index: 6;
+  }
+
+  64% {
+    transform: translate(8px, -17px)
+      rotate(6deg);
+    z-index: 6;
+  }
+
+  67%, 77% {
+    transform: translate(0, 0);
+    z-index: 6;
+  }
+
+  82% {
+    transform: translate(-19px, -2px)
+      rotate(3deg);
+    z-index: 6;
+  }
+
+  87% {
+    transform: translate(-34px, 0)
+      rotate(-3deg);
+    z-index: 6;
+  }
+
+  91% {
+    transform: translate(-53px, -25px);
+    z-index: 6;
+  }
+
+  96%, 100% {
+    transform: translate(-53px, 22px)
+      scale(.75);
+    z-index: 3;
+  }
+
+}
+
+/* Gentle cartoon squash-and-stretch */
+
+@keyframes td-mochi-squish {
+
+  0%, 10%, 24%, 55%, 77%, 100% {
+    transform: scale(1);
+  }
+
+  13%, 59%, 91% {
+    transform: scale(.93, 1.08);
+  }
+
+  20%, 67% {
+    transform: scale(1.14, .85);
+  }
+
+  22%, 70% {
+    transform: scale(.97, 1.04);
+  }
+
+  40%, 48%, 53%, 83%, 88% {
+    transform: scale(1.01, .98);
+  }
+
+}
+
+/* The box fades away when he explores */
+
+@keyframes td-mochi-box-visibility {
+
+  0%, 22%, 89%, 100% {
+    opacity: 1;
+  }
+
+  29%, 80% {
+    opacity: 0;
+  }
+
+}
+
+/* Looking around, then directly at the employee */
+
+@keyframes td-mochi-gaze {
+
+  0%, 7% {
+    transform: translateX(-3px);
+  }
+
+  10%, 17% {
+    transform: translateX(6px);
+  }
+
+  24%, 35% {
+    transform: translateX(0);
+  }
+
+  40%, 55% {
+    transform: translateX(5px);
+  }
+
+  64%, 77% {
+    transform: translateX(0);
+  }
+
+  82%, 92% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+
+}
+
+/* Blinking and surprised eyes */
+
+@keyframes td-mochi-eyes {
+
+  0%, 5%, 9%, 23%, 28%, 31%, 35%,
+  48%, 51%, 54%, 68%, 74%, 78%, 90%, 100% {
+    transform: scale(1);
+  }
+
+  7%, 29%, 50%, 76%, 92% {
+    transform: scaleY(.09);
+  }
+
+  15%, 19% {
+    transform: scale(1.12, 1.2);
+  }
+
+}
+
+/* Embarrassed blush after falling */
+
+@keyframes td-mochi-blush {
+
+  0%, 19%, 44%, 100% {
+    opacity: .25;
+    transform: scale(.8);
+  }
+
+  25%, 35% {
+    opacity: 1;
+    transform: scale(1.13);
+  }
+
+  65%, 77% {
+    opacity: .85;
+    transform: scale(1.05);
+  }
+
+}
+
+/* Shocked expression becomes a little smile */
+
+@keyframes td-mochi-mouth {
+
+  0%, 8%, 24%, 35%, 55%, 77%, 100% {
+    transform: scale(1);
+    border-radius: 0 0 12px 12px;
+    border-top-color: transparent;
+  }
+
+  13%, 20% {
+    transform: scale(.78, 1.1);
+    border-radius: 50%;
+    border-top: 2px solid #344c62;
+  }
+
+  27%, 31% {
+    transform: scale(.65, .65);
+    border-radius: 50%;
+  }
+
+  60%, 70% {
+    transform: scale(1.2);
+    border-radius: 0 0 12px 12px;
+    border-top-color: transparent;
+  }
+
+}
+
+/* Each foot moves separately */
+
+@keyframes td-mochi-walk {
+
+  0%, 35%, 57%, 79%, 91%, 100% {
+    transform: rotate(0deg);
+  }
+
+  38%, 44%, 50%, 82%, 88% {
+    transform: rotate(-24deg)
+      translateY(-3px);
+  }
+
+  41%, 47%, 53%, 85% {
+    transform: rotate(24deg);
+  }
+
+  59%, 64% {
+    transform: rotate(-17deg)
+      translateY(3px);
+  }
+
+  67%, 75% {
+    transform: rotate(0deg);
+  }
+
+}
+
+/* Rests an arm near the face while embarrassed */
+
+@keyframes td-mochi-arm-left {
+
+  0%, 10%, 22%, 38%, 100% {
+    transform: rotate(10deg);
+  }
+
+  14%, 18% {
+    transform: rotate(70deg);
+  }
+
+  27%, 33% {
+    transform: rotate(145deg)
+      translateY(-2px);
+  }
+
+  42%, 48%, 54% {
+    transform: rotate(-25deg);
+  }
+
+  60%, 65% {
+    transform: rotate(100deg);
+  }
+
+  70%, 87% {
+    transform: rotate(10deg);
+  }
+
+}
+
+/* Little happy wave */
+
+@keyframes td-mochi-wave {
+
+  0%, 10%, 22%, 35%, 55%, 100% {
+    transform: rotate(-10deg);
+  }
+
+  14%, 18% {
+    transform: rotate(-80deg);
+  }
+
+  27%, 32% {
+    transform: rotate(-140deg);
+  }
+
+  59%, 65% {
+    transform: rotate(-115deg);
+  }
+
+  69%, 73%, 77% {
+    transform: rotate(-150deg);
+  }
+
+  71%, 75% {
+    transform: rotate(-95deg);
+  }
+
+  82%, 90% {
+    transform: rotate(-10deg);
+  }
+
+}
+
+@keyframes td-mochi-surprise {
+
+  0%, 10%, 24%, 100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  14%, 20% {
+    opacity: 1;
+    transform: translateY(-5px)
+      rotate(10deg);
+  }
+
+}
+
+
+
+/* TD_MOCHI_PREMIUM_V3 */
+
+@layer td-mobile-dashboard-v2 {
+
+  @media (max-width: 767px) {
+
+    /* PREMIUM TECHDEV BOX */
+
+    .td-mochi-stage .td-mochi-box-back {
+      width: 74px;
+      height: 38px;
+      bottom: 10px;
+
+      background: linear-gradient(
+        155deg,
+        #263d58,
+        #0b1729
+      );
+
+      border: 1px solid #3b516a;
+      border-radius: 5px;
+
+      box-shadow:
+        inset 0 3px 4px #050e1d55,
+        0 3px 7px #14223818;
+    }
+
+    .td-mochi-stage .td-mochi-box-back i {
+      top: -9px;
+      height: 15px;
+      border: 1px solid #465e79;
+      border-radius: 4px;
+
+      background: linear-gradient(
+        160deg,
+        #405a76,
+        #22364e
+      );
+    }
+
+    .td-mochi-stage .td-mochi-box-front {
+      width: 76px;
+      height: 33px;
+      bottom: 6px;
+
+      background: linear-gradient(
+        150deg,
+        #263d57,
+        #14263d 55%,
+        #0d1b2e
+      );
+
+      border: 1px solid #364d67;
+      border-radius: 5px;
+
+      box-shadow:
+        inset 0 1px 0 #ffffff22,
+        0 4px 8px #0c203327;
+    }
+
+    .td-mochi-stage .td-mochi-box-front::before,
+    .td-mochi-stage .td-mochi-box-front::after {
+      height: 11px;
+      top: -7px;
+
+      background: linear-gradient(
+        155deg,
+        #405b78,
+        #263d57
+      );
+
+      border: 1px solid #47617e;
+      border-radius: 3px;
+    }
+
+    .td-mochi-stage .td-mochi-box-front > span {
+      position: absolute;
+      top: auto;
+      left: 10px;
+      bottom: 7px;
+      width: 17px;
+      height: 2px;
+      border-radius: 3px;
+      background: #64d9ed;
+      box-shadow: 0 0 5px #64d9ed50;
+    }
+
+    /* SOFTER AND CHUBBIER CLOUD */
+
+    .td-mochi-stage .td-mochi-body {
+      left: 1px;
+      right: 1px;
+      height: 49px;
+      bottom: 14px;
+
+      border-radius: 34px 34px 31px 31px;
+
+      background: radial-gradient(
+        ellipse at 34% 20%,
+        #ffffff 5%,
+        #fefeff 30%,
+        #edf5ff 58%,
+        #d3e5f6 84%,
+        #aec9e2 100%
+      );
+
+      box-shadow:
+        inset 0 -5px 9px #9dbbd32b,
+        inset 0 3px 5px #ffffff,
+        0 3px 5px #69829713;
+    }
+
+    .td-mochi-stage .td-mochi-puff {
+      background: radial-gradient(
+        circle at 33% 22%,
+        #ffffff 12%,
+        #fefeff 47%,
+        #e6f0fc 79%,
+        #c8ddf0 100%
+      );
+    }
+
+    .td-mochi-stage .puff-one {
+      width: 39px;
+      height: 39px;
+      left: 0;
+      top: -12px;
+    }
+
+    .td-mochi-stage .puff-two {
+      width: 50px;
+      height: 47px;
+      top: -23px;
+      left: 20px;
+    }
+
+    .td-mochi-stage .puff-three {
+      width: 37px;
+      height: 38px;
+      right: 0;
+      top: -11px;
+    }
+
+    /* BIGGER, CUTER EYES */
+
+    .td-mochi-stage .td-mochi-face {
+      width: 64px;
+      left: 13px;
+      top: 4px;
+      height: 37px;
+    }
+
+    .td-mochi-stage .td-mochi-eye {
+      width: 16px;
+      height: 21px;
+      top: 1px;
+      border-radius: 50%;
+
+      background: radial-gradient(
+        ellipse at 35% 22%,
+        #526e93 0%,
+        #203651 35%,
+        #0b1424 72%
+      );
+
+      box-shadow:
+        0 1px 2px #1b35452b,
+        inset 0 -2px 3px #050b15;
+    }
+
+    .td-mochi-stage .eye-left {
+      left: 11px;
+    }
+
+    .td-mochi-stage .eye-right {
+      right: 11px;
+    }
+
+    .td-mochi-stage .td-mochi-eye::before {
+      width: 6px;
+      height: 7px;
+      top: 3px;
+      left: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .td-mochi-stage .td-mochi-eye::after {
+      width: 3px;
+      height: 3px;
+      right: 3px;
+      bottom: 4px;
+      background: #b9ddff;
+    }
+
+    /* ROSY, CHUBBY CHEEKS */
+
+    .td-mochi-stage .td-mochi-cheek {
+      width: 17px;
+      height: 10px;
+      top: 22px;
+
+      background: radial-gradient(
+        ellipse,
+        #ee8baacc,
+        #ffc0d466 52%,
+        #ffc0d400 80%
+      );
+    }
+
+    .td-mochi-stage .td-mochi-mouth {
+      left: 27px;
+      top: 24px;
+      width: 11px;
+      height: 7px;
+      border-width: 2px;
+    }
+
+    /* TINY PLUSH ARMS */
+
+    .td-mochi-stage .td-mochi-arm {
+      height: 20px;
+      width: 13px;
+      border-radius: 50%;
+
+      background: linear-gradient(
+        145deg,
+        #ffffff,
+        #d9e9f8 70%,
+        #b5cee4
+      );
+    }
+
+    /* FEET REMAIN HIDDEN WHILE INSIDE BOX */
+
+    .td-mochi-stage .td-mochi-leg {
+      width: 15px;
+      height: 18px;
+      bottom: 3px;
+      visibility: hidden;
+      border-radius: 9px;
+
+      background: linear-gradient(
+        145deg,
+        #f8fcff,
+        #cee2f4 65%,
+        #acc8df
+      );
+    }
+
+    .td-mochi-stage .td-mochi-leg.leg-left {
+      animation:
+        td-mochi-left-step-v3 22s linear infinite,
+        td-mochi-feet-visibility 22s steps(1,end) infinite;
+    }
+
+    .td-mochi-stage .td-mochi-leg.leg-right {
+      animation:
+        td-mochi-right-step-v3 22s linear infinite,
+        td-mochi-feet-visibility 22s steps(1,end) infinite;
+    }
+
+    /* Static accessible appearance */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .td-mochi-stage .td-mochi-leg {
+        animation: none !important;
+        visibility: visible !important;
+      }
+
+    }
+
+  }
+
+}
+
+/* Hide feet before exiting and during re-entry */
+
+@keyframes td-mochi-feet-visibility {
+
+  0%, 12% {
+    visibility: hidden;
+  }
+
+  13%, 94% {
+    visibility: visible;
+  }
+
+  94.5%, 100% {
+    visibility: hidden;
+  }
+
+}
+
+/* Synchronized alternating footsteps */
+
+@keyframes td-mochi-left-step-v3 {
+
+  0%, 35%, 56%, 67%, 79%, 91%, 100% {
+    transform: rotate(0deg);
+  }
+
+  38%, 44%, 50%, 82%, 88% {
+    transform: rotate(-25deg)
+      translateY(-3px);
+  }
+
+  41%, 47%, 53%, 85% {
+    transform: rotate(25deg);
+  }
+
+  59%, 64% {
+    transform: rotate(-15deg);
+  }
+
+}
+
+@keyframes td-mochi-right-step-v3 {
+
+  0%, 35%, 56%, 67%, 79%, 91%, 100% {
+    transform: rotate(0deg);
+  }
+
+  38%, 44%, 50%, 82%, 88% {
+    transform: rotate(25deg);
+  }
+
+  41%, 47%, 53%, 85% {
+    transform: rotate(-25deg)
+      translateY(-3px);
+  }
+
+  59%, 64% {
+    transform: rotate(15deg);
+  }
+
+}
+
+
+
+/* TD_MOCHI_SEARCH_V4 */
+
+@layer td-mobile-dashboard-v2 {
+
+@media (max-width: 767px) {
+
+  .td-phone-empty:has(.td-m4-stage) {
+    padding: 8px 10px 15px !important;
+    gap: 5px !important;
+  }
+
+  .td-m4-stage {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+    height: 148px;
+    margin: 0 auto;
+    overflow: hidden;
+    isolation: isolate;
+    perspective: 420px;
+  }
+
+  .td-m4-stage * {
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  /* =================================
+     PERMANENT 3D-STYLE OPEN BOX
+     ================================= */
+
+  .td-m4-box {
+    position: absolute;
+    left: calc(50% - 112px);
+    bottom: 9px;
+    width: 88px;
+    height: 73px;
+    z-index: 2;
+  }
+
+  .td-m4-box > span {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .td-m4-box-shadow {
+    background: radial-gradient(
+      ellipse at 50% 87%,
+      #344c6644,
+      transparent 60%
+    );
+  }
+
+  .td-m4-box-back-flap {
+    background: linear-gradient(
+      140deg, #7a96b1, #344b65
+    );
+
+    clip-path: polygon(
+      4% 37%,
+      33% 18%,
+      28% 1%,
+      0% 19%
+    );
+  }
+
+  .td-m4-box-interior {
+    background: linear-gradient(
+      145deg, #071321, #26394f
+    );
+
+    clip-path: polygon(
+      4% 37%,
+      33% 18%,
+      94% 34%,
+      65% 56%
+    );
+  }
+
+  .td-m4-box-front {
+    background: linear-gradient(
+      135deg,
+      #45637f,
+      #1b324d 48%,
+      #102239
+    );
+
+    clip-path: polygon(
+      4% 37%,
+      65% 56%,
+      65% 96%,
+      4% 77%
+    );
+  }
+
+  .td-m4-box-side {
+    background: linear-gradient(
+      110deg, #20354e, #0b192b
+    );
+
+    clip-path: polygon(
+      65% 56%,
+      94% 34%,
+      94% 74%,
+      65% 96%
+    );
+  }
+
+  .td-m4-box-open-flap {
+    background: linear-gradient(
+      145deg, #63809b, #2c4966
+    );
+
+    clip-path: polygon(
+      4% 37%,
+      65% 56%,
+      55% 69%,
+      0% 49%
+    );
+  }
+
+  .td-m4-box-accent {
+    background: #65d6eb;
+
+    clip-path: polygon(
+      12% 65%,
+      32% 71%,
+      32% 74%,
+      12% 68%
+    );
+  }
+
+  /* =================================
+     MOCHI'S POSITION AND POSTURE
+     ================================= */
+
+  .td-m4-actor {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    width: 96px;
+    height: 90px;
+    margin-left: -48px;
+    z-index: 4;
+
+    transform-origin: center bottom;
+    animation: td-m4-journey 28s ease-in-out infinite;
+  }
+
+  .td-m4-pose {
+    position: absolute;
+    inset: 0;
+    transform-origin: center bottom;
+
+    animation: td-m4-pose-motion 28s ease-in-out infinite;
+  }
+
+  .td-m4-shadow {
+    position: absolute;
+    left: 15px;
+    bottom: 0;
+    width: 66px;
+    height: 10px;
+
+    background: radial-gradient(
+      ellipse,
+      #66819d55,
+      transparent 74%
+    );
+
+    border-radius: 50%;
+  }
+
+  /* =================================
+     FLUFFY ROUNDED CLOUD BODY
+     ================================= */
+
+  .td-m4-body {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 14px;
+    height: 47px;
+    z-index: 3;
+
+    border-radius: 34px 34px 29px 29px;
+
+    background: radial-gradient(
+      ellipse at 31% 17%,
+      #ffffff 0%,
+      #fdfefe 35%,
+      #eaf4ff 65%,
+      #bfd6ed 100%
+    );
+
+    box-shadow:
+      inset 0 -5px 8px #88acc529,
+      inset 0 2px 4px #ffffff,
+      0 3px 6px #55748b16;
+  }
+
+  .td-m4-puff {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle at 32% 20%,
+      #ffffff 10%,
+      #fdfefe 42%,
+      #e6f1fc 80%,
+      #c8ddef 100%
+    );
+  }
+
+  .td-m4-puff.one {
+    left: 0;
+    top: -13px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .td-m4-puff.two {
+    left: 20px;
+    top: -26px;
+    width: 49px;
+    height: 49px;
+  }
+
+  .td-m4-puff.three {
+    right: 0;
+    top: -13px;
+    width: 37px;
+    height: 38px;
+  }
+
+  /* =================================
+     EXPRESSIVE LITTLE FACE
+     ================================= */
+
+  .td-m4-face {
+    position: absolute;
+    left: 13px;
+    top: 3px;
+    width: 64px;
+    height: 37px;
+    z-index: 6;
+
+    animation: td-m4-gaze 28s ease-in-out infinite;
+  }
+
+  .td-m4-eye {
+    display: block;
+    position: absolute;
+    top: 1px;
+    width: 16px;
+    height: 21px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+      ellipse at 32% 22%,
+      #6582a2,
+      #233b57 38%,
+      #091421 75%
+    );
+
+    box-shadow: inset 0 -2px 3px #080f1d;
+
+    animation: td-m4-eyes 28s ease-in-out infinite;
+  }
+
+  .td-m4-eye.left {
+    left: 11px;
+  }
+
+  .td-m4-eye.right {
+    right: 11px;
+  }
+
+  .td-m4-eye::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .td-m4-eye::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #badcff;
+  }
+
+  .td-m4-cheek {
+    position: absolute;
+    top: 22px;
+    width: 18px;
+    height: 11px;
+
+    background: radial-gradient(
+      ellipse,
+      #ed91b2dd,
+      #f6b7cd88 50%,
+      transparent 79%
+    );
+
+    animation: td-m4-blush 28s ease-in-out infinite;
+  }
+
+  .td-m4-cheek.left {
+    left: 0;
+  }
+
+  .td-m4-cheek.right {
+    right: 0;
+  }
+
+  .td-m4-mouth {
+    display: block;
+    position: absolute;
+    left: 26px;
+    top: 24px;
+    width: 12px;
+    height: 7px;
+    border: 2px solid #40536b;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+
+    animation: td-m4-smile 28s ease-in-out infinite;
+  }
+
+  /* =================================
+     ARMS AND FEET
+     ================================= */
+
+  .td-m4-arm {
+    position: absolute;
+    width: 13px;
+    height: 21px;
+    bottom: 24px;
+    border-radius: 12px;
+
+    background: linear-gradient(
+      145deg,
+      #ffffff,
+      #dceaf7,
+      #b8d0e5
+    );
+
+    transform-origin: center top;
+    z-index: 5;
+  }
+
+  .td-m4-arm.left {
+    left: 0;
+    animation: td-m4-search-arm 28s ease-in-out infinite;
+  }
+
+  .td-m4-arm.right {
+    right: 0;
+    animation: td-m4-wave-arm 28s ease-in-out infinite;
+  }
+
+  .td-m4-leg {
+    display: block;
+    position: absolute;
+    width: 16px;
+    height: 19px;
+    bottom: 3px;
+    border-radius: 9px;
+    z-index: 1;
+
+    background: linear-gradient(
+      145deg,
+      #f9fcff,
+      #d0e3f5,
+      #a9c6de
+    );
+
+    transform-origin: center top;
+  }
+
+  .td-m4-leg.left {
+    left: 24px;
+    animation: td-m4-left-walk 28s linear infinite;
+  }
+
+  .td-m4-leg.right {
+    right: 24px;
+    animation: td-m4-right-walk 28s linear infinite;
+  }
+
+  /* =================================
+     SEARCHING THROUGH ITEMS
+     ================================= */
+
+  .td-m4-paper {
+    position: absolute;
+    left: -10px;
+    bottom: 24px;
+    width: 20px;
+    height: 26px;
+    z-index: 7;
+    opacity: 0;
+
+    background: linear-gradient(
+      150deg, #ffffff, #edf3f9
+    );
+
+    border: 1px solid #b7c5d5;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px #263e5b22;
+
+    animation: td-m4-paper-search 28s ease-in-out infinite;
+  }
+
+  .td-m4-paper::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 5px;
+    height: 2px;
+    background: #d5e0eb;
+  }
+
+  .td-m4-folder {
+    position: absolute;
+    left: -15px;
+    bottom: 23px;
+    width: 28px;
+    height: 20px;
+    z-index: 7;
+    opacity: 0;
+
+    background: linear-gradient(
+      145deg, #f3d9a5, #c49c60
+    );
+
+    border-radius: 3px;
+
+    animation: td-m4-folder-search 28s ease-in-out infinite;
+  }
+
+  .td-m4-folder::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: -4px;
+    width: 12px;
+    height: 6px;
+    background: #e7c889;
+    border-radius: 2px 3px 0 0;
+  }
+
+  .td-m4-folder i {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    height: 7px;
+    border-radius: 2px;
+    background: #927446;
+    box-shadow: inset 0 2px 3px #65471d44;
+  }
+
+  .td-m4-question {
+    position: absolute;
+    right: 3px;
+    top: -3px;
+    color: #6797bb !important;
+    font-size: 20px !important;
+    font-weight: 700;
+    opacity: 0;
+
+    animation: td-m4-confused 28s ease-in-out infinite;
+  }
+
+  /* Message after checking the box */
+
+  .td-m4-result {
+    position: absolute;
+    top: 3px;
+    right: 9px;
+    padding: 5px 9px;
+
+    border: 1px solid #cce6db;
+    border-radius: 10px 10px 10px 3px;
+
+    background: #e7f7ee;
+    color: #287751 !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    opacity: 0;
+
+    animation: td-m4-result-message 28s ease-in-out infinite;
+  }
+
+  /* Pause when the existing app requests it */
+
+  :root[data-td-motion-paused] .td-m4-stage *,
+  :root[data-td-motion-paused] .td-m4-stage {
+    animation-play-state: paused !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .td-m4-stage * {
+      animation: none !important;
+    }
+
+    .td-m4-actor {
+      transform: translateX(25px) !important;
+    }
+
+    .td-m4-result {
+      opacity: 1 !important;
+    }
+
+    .td-m4-paper,
+    .td-m4-folder,
+    .td-m4-question {
+      display: none !important;
+    }
+
+  }
+
+}
+
+}
+
+/* =================================
+   COMPLETE SEARCHING STORY
+   ================================= */
+
+/* Remain beside the box, approach,
+   then return without disappearing */
+
+@keyframes td-m4-journey {
+
+  0%, 36% {
+    transform: translateX(-4px);
+  }
+
+  42% {
+    transform: translate(8px, 2px)
+      scale(1.03);
+  }
+
+  47% {
+    transform: translate(20px, 4px)
+      scale(1.09);
+  }
+
+  52%, 74% {
+    transform: translate(28px, 6px)
+      scale(1.15);
+  }
+
+  80% {
+    transform: translate(17px, 4px)
+      scale(1.09);
+  }
+
+  86% {
+    transform: translate(6px, 2px)
+      scale(1.03);
+  }
+
+  92%, 100% {
+    transform: translateX(-4px);
+  }
+
+}
+
+/* Lean into the box while searching,
+   then shyly bow towards the employee */
+
+@keyframes td-m4-pose-motion {
+
+  0%, 11%, 24%, 36%, 52%, 74%, 100% {
+    transform: rotate(0deg);
+  }
+
+  4% {
+    transform: rotate(-15deg)
+      translate(-4px, 4px);
+  }
+
+  19% {
+    transform: rotate(-13deg)
+      translate(-4px, 4px);
+  }
+
+  30% {
+    transform: rotate(-10deg)
+      translate(-3px, 3px);
+  }
+
+  42%, 48%, 81%, 87% {
+    transform: translateY(-3px)
+      rotate(2deg);
+  }
+
+  58% {
+    transform: translateY(-5px)
+      rotate(-3deg);
+  }
+
+  64%, 70% {
+    transform: rotateX(12deg)
+      rotate(5deg)
+      scale(1.02, .97);
+  }
+
+  95% {
+    transform: rotate(-13deg)
+      translate(-3px, 3px);
+  }
+
+}
+
+/* Look inside the box and occasionally
+   glance directly at the employee */
+
+@keyframes td-m4-gaze {
+
+  0%, 6%, 19%, 23%, 31%, 95% {
+    transform: translateX(-6px)
+      translateY(3px);
+  }
+
+  11%, 15%, 28%, 36%, 100% {
+    transform: translateX(0);
+  }
+
+  43%, 48% {
+    transform: translateX(4px);
+  }
+
+  52%, 74% {
+    transform: translateX(0);
+  }
+
+  80%, 90% {
+    transform: translateX(-4px);
+  }
+
+}
+
+/* Normal blinking, then shy closed eyes */
+
+@keyframes td-m4-eyes {
+
+  0%, 6%, 10%, 16%, 20%, 27%,
+  31%, 36%, 48%, 54%, 60%, 74%,
+  79%, 87%, 91%, 100% {
+    transform: scaleY(1);
+  }
+
+  8%, 18%, 29%, 50%, 89% {
+    transform: scaleY(.08);
+  }
+
+  64%, 70% {
+    transform: translateY(3px)
+      scaleY(.09);
+  }
+
+}
+
+/* Stronger blush when facing the employee */
+
+@keyframes td-m4-blush {
+
+  0%, 38%, 78%, 100% {
+    opacity: .28;
+    transform: scale(.85);
+  }
+
+  52% {
+    opacity: .6;
+    transform: scale(1);
+  }
+
+  60%, 72% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+}
+
+@keyframes td-m4-smile {
+
+  0%, 8%, 31%, 37%, 100% {
+    transform: scale(.73);
+  }
+
+  12%, 26% {
+    transform: scale(.55);
+    border-radius: 50%;
+    border-top: 2px solid #40536b;
+  }
+
+  52%, 60% {
+    transform: scale(1.12);
+    border-top-color: transparent;
+    border-radius: 0 0 12px 12px;
+  }
+
+  64%, 72% {
+    transform: scale(1.27, 1.12);
+    border-top-color: transparent;
+  }
+
+}
+
+/* Left arm reaches inside and lifts items */
+
+@keyframes td-m4-search-arm {
+
+  0%, 35%, 50%, 75%, 100% {
+    transform: rotate(8deg);
+  }
+
+  4%, 7% {
+    transform: rotate(65deg)
+      translateY(4px);
+  }
+
+  11%, 14% {
+    transform: rotate(115deg)
+      translateY(-2px);
+  }
+
+  18%, 21% {
+    transform: rotate(65deg)
+      translateY(4px);
+  }
+
+  25%, 28% {
+    transform: rotate(115deg)
+      translateY(-2px);
+  }
+
+  32% {
+    transform: rotate(55deg);
+  }
+
+  62%, 71% {
+    transform: rotate(145deg)
+      translateY(-2px);
+  }
+
+  95% {
+    transform: rotate(65deg);
+  }
+
+}
+
+/* Wave happily at the employee */
+
+@keyframes td-m4-wave-arm {
+
+  0%, 48%, 76%, 100% {
+    transform: rotate(-8deg);
+  }
+
+  53%, 57% {
+    transform: rotate(-150deg);
+  }
+
+  55%, 59% {
+    transform: rotate(-105deg);
+  }
+
+  61%, 71% {
+    transform: rotate(-145deg)
+      translateY(-2px);
+  }
+
+}
+
+/* Pull up blank paper, inspect it,
+   then put it back */
+
+@keyframes td-m4-paper-search {
+
+  0%, 5%, 17%, 100% {
+    opacity: 0;
+    transform: translate(-19px, 14px)
+      rotate(-12deg);
+  }
+
+  8% {
+    opacity: 1;
+    transform: translate(-10px, -10px)
+      rotate(-12deg);
+  }
+
+  11%, 13% {
+    opacity: 1;
+    transform: translate(2px, -25px)
+      rotate(-15deg);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-10px, 4px)
+      rotate(4deg);
+  }
+
+}
+
+/* Check the empty folder */
+
+@keyframes td-m4-folder-search {
+
+  0%, 18%, 33%, 100% {
+    opacity: 0;
+    transform: translate(-17px, 13px)
+      rotate(-12deg);
+  }
+
+  22% {
+    opacity: 1;
+    transform: translate(-4px, -15px)
+      rotate(-9deg);
+  }
+
+  25%, 28% {
+    opacity: 1;
+    transform: translate(0, -23px)
+      rotate(10deg);
+  }
+
+  31% {
+    opacity: 1;
+    transform: translate(-13px, 4px)
+      rotate(-7deg);
+  }
+
+}
+
+/* Confused because there is no work */
+
+@keyframes td-m4-confused {
+
+  0%, 10%, 17%, 25%, 36%, 100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  12%, 15%, 28%, 32% {
+    opacity: 1;
+    transform: translateY(-4px)
+      rotate(8deg);
+  }
+
+}
+
+/* Alternating footsteps */
+
+@keyframes td-m4-left-walk {
+
+  0%, 36%, 52%, 74%, 92%, 100% {
+    transform: rotate(0deg);
+  }
+
+  39%, 45%, 78%, 84% {
+    transform: rotate(-24deg)
+      translateY(-4px);
+  }
+
+  42%, 48%, 81%, 87% {
+    transform: rotate(24deg);
+  }
+
+}
+
+@keyframes td-m4-right-walk {
+
+  0%, 36%, 52%, 74%, 92%, 100% {
+    transform: rotate(0deg);
+  }
+
+  39%, 45%, 78%, 84% {
+    transform: rotate(24deg);
+  }
+
+  42%, 48%, 81%, 87% {
+    transform: rotate(-24deg)
+      translateY(-4px);
+  }
+
+}
+
+/* Show the employee that there are no tasks */
+
+@keyframes td-m4-result-message {
+
+  0%, 53%, 76%, 100% {
+    opacity: 0;
+    transform: translateY(4px)
+      scale(.9);
+  }
+
+  57%, 72% {
+    opacity: 1;
+    transform: translateY(0)
+      scale(1);
+  }
+
+}
+
+
+
+/* TD_MOCHI_NATURAL_MOTION_V5 */
+
+@layer td-mobile-dashboard-v2 {
+
+  @media (max-width: 767px) {
+
+    /* Smooth character movement */
+
+    .td-m4-stage .td-m4-actor {
+      will-change: transform;
+      backface-visibility: hidden;
+      animation-timing-function: linear !important;
+    }
+
+    .td-m4-stage .td-m4-pose {
+      transform-origin: center bottom;
+      animation-timing-function: ease-in-out;
+    }
+
+    .td-m4-stage .td-m4-face {
+      transform-origin: center center;
+      animation-timing-function: ease-in-out;
+    }
+
+    .td-m4-stage .td-m4-mouth {
+      border: 2px solid #40536b;
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+      animation: td-m4-soft-smile-v5 28s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .td-m4-stage .td-m4-actor {
+        will-change: auto;
+      }
+    }
+
+  }
+
+}
+
+/* Smooth continuous walking path */
+
+@keyframes td-m4-journey {
+
+  0%, 36% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  52%, 74% {
+    transform: translate3d(28px, 6px, 0)
+      scale(1.15);
+  }
+
+  92%, 100% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+}
+
+/* Body physically leans towards the box */
+
+@keyframes td-m4-pose-motion {
+
+  0% {
+    transform:
+      translate3d(-3px, 2px, 0)
+      rotate(-10deg);
+  }
+
+  4%, 7% {
+    transform:
+      translate3d(-7px, 5px, 0)
+      rotate(-19deg);
+  }
+
+  11%, 14% {
+    transform:
+      translate3d(-2px, 0, 0)
+      rotate(-7deg);
+  }
+
+  19%, 22% {
+    transform:
+      translate3d(-7px, 5px, 0)
+      rotate(-18deg);
+  }
+
+  25%, 28% {
+    transform:
+      translate3d(-2px, 0, 0)
+      rotate(-6deg);
+  }
+
+  32% {
+    transform:
+      translate3d(-6px, 4px, 0)
+      rotate(-15deg);
+  }
+
+  36% {
+    transform: rotate(0deg);
+  }
+
+  /* Small walking movements */
+
+  39%, 45%, 51% {
+    transform:
+      translate3d(0, -2px, 0)
+      rotate(2deg);
+  }
+
+  42%, 48% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-2deg);
+  }
+
+  54%, 58% {
+    transform: rotate(0deg);
+  }
+
+  /* Shy little bow */
+
+  64%, 70% {
+    transform:
+      translate3d(0, 2px, 0)
+      rotate(5deg)
+      scale(1.02, .98);
+  }
+
+  74% {
+    transform: rotate(0deg);
+  }
+
+  /* Walk back towards the box */
+
+  78%, 84%, 90% {
+    transform:
+      translate3d(0, -2px, 0)
+      rotate(-2deg);
+  }
+
+  81%, 87% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(2deg);
+  }
+
+  95%, 100% {
+    transform:
+      translate3d(-3px, 2px, 0)
+      rotate(-10deg);
+  }
+
+}
+
+/* Actually face the box while searching */
+
+@keyframes td-m4-gaze {
+
+  0%, 4%, 7% {
+    transform:
+      translate3d(-10px, 5px, 0)
+      rotateY(-38deg)
+      rotateZ(-9deg);
+  }
+
+  /* Inspect the blank paper */
+
+  11%, 14% {
+    transform:
+      translate3d(-11px, 1px, 0)
+      rotateY(-31deg)
+      rotateZ(-5deg);
+  }
+
+  /* Look down into the box again */
+
+  18%, 22% {
+    transform:
+      translate3d(-10px, 6px, 0)
+      rotateY(-40deg)
+      rotateZ(-9deg);
+  }
+
+  /* Inspect the empty folder */
+
+  25%, 28% {
+    transform:
+      translate3d(-11px, 1px, 0)
+      rotateY(-31deg);
+  }
+
+  32%, 36% {
+    transform:
+      translate3d(-10px, 5px, 0)
+      rotateY(-38deg)
+      rotateZ(-6deg);
+  }
+
+  /* Notice the employee while approaching */
+
+  42% {
+    transform:
+      translate3d(-3px, 0, 0)
+      rotateY(-12deg);
+  }
+
+  48%, 60% {
+    transform:
+      translate3d(0, 0, 0)
+      rotateY(0deg);
+  }
+
+  /* Close her eyes and bow shyly */
+
+  64%, 70% {
+    transform:
+      translate3d(0, 3px, 0)
+      rotateZ(4deg);
+  }
+
+  74% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Turn towards the box before going back */
+
+  80%, 90% {
+    transform:
+      translate3d(-8px, 1px, 0)
+      rotateY(-32deg);
+  }
+
+  95%, 100% {
+    transform:
+      translate3d(-10px, 5px, 0)
+      rotateY(-38deg)
+      rotateZ(-9deg);
+  }
+
+}
+
+/* Keep the facial expression animation
+   on transforms instead of changing borders */
+
+@keyframes td-m4-soft-smile-v5 {
+
+  0%, 36%, 100% {
+    transform: scale(.65);
+  }
+
+  12%, 26% {
+    transform: scale(.55, .7);
+  }
+
+  48%, 58% {
+    transform: scale(1.05);
+  }
+
+  64%, 72% {
+    transform: scale(1.23, 1.1);
+  }
+
+  80% {
+    transform: scale(.8);
+  }
+
+}
+
+
+
+/* TD_MOCHI_REACH_FIX_V6 */
+
+@layer td-mobile-dashboard-v2 {
+
+  @media (max-width: 767px) {
+
+    /* The front of the box now sits above Mochi's hand. */
+
+    .td-m4-box-rim {
+      position: absolute;
+      left: calc(50% - 112px);
+      bottom: 9px;
+      width: 88px;
+      height: 73px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .td-m4-box-rim > span {
+      position: absolute;
+      display: block;
+      inset: 0;
+    }
+
+    /* Correct the shoulder and arm position. */
+
+    .td-m4-stage .td-m4-arm.left {
+      left: 0;
+      bottom: 27px;
+      width: 13px;
+      height: 26px;
+      transform-origin: center top;
+
+      animation:
+        td-m4-real-reach 28s ease-in-out infinite;
+    }
+
+    .td-m4-stage .td-m4-pose {
+      transform-origin: center center;
+
+      animation:
+        td-m4-corrected-posture 28s ease-in-out infinite;
+    }
+
+    /* Position both items near the reaching hand. */
+
+    .td-m4-stage .td-m4-paper {
+      left: -10px;
+      bottom: 24px;
+
+      animation:
+        td-m4-paper-lift-v6 28s ease-in-out infinite;
+    }
+
+    .td-m4-stage .td-m4-folder {
+      left: -15px;
+      bottom: 23px;
+
+      animation:
+        td-m4-folder-lift-v6 28s ease-in-out infinite;
+    }
+
+    /* Quick, natural blinking. */
+
+    .td-m4-stage .td-m4-eye {
+      transform-origin: center;
+
+      animation:
+        td-m4-quick-blink-v6 28s linear infinite;
+    }
+
+    .td-m4-stage .td-m4-result {
+      z-index: 9;
+
+      animation:
+        td-m4-quick-result-v6 28s ease-out infinite;
+    }
+
+  }
+
+}
+
+/* Lean towards the opening, not towards the floor. */
+
+@keyframes td-m4-corrected-posture {
+
+  0% {
+    transform:
+      translate3d(-2px, -3px, 0)
+      rotate(-7deg);
+  }
+
+  4%, 7% {
+    transform:
+      translate3d(-3px, -5px, 0)
+      rotate(-10deg);
+  }
+
+  11%, 14% {
+    transform:
+      translate3d(-1px, -3px, 0)
+      rotate(-5deg);
+  }
+
+  19%, 22% {
+    transform:
+      translate3d(-3px, -5px, 0)
+      rotate(-10deg);
+  }
+
+  25%, 28% {
+    transform:
+      translate3d(-1px, -3px, 0)
+      rotate(-5deg);
+  }
+
+  32% {
+    transform: rotate(-6deg);
+  }
+
+  36%, 52%, 60%, 74% {
+    transform: rotate(0deg);
+  }
+
+  39%, 45%, 81%, 87% {
+    transform:
+      translate3d(0, -2px, 0)
+      rotate(-2deg);
+  }
+
+  42%, 48%, 84%, 90% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(2deg);
+  }
+
+  64%, 70% {
+    transform:
+      translate3d(0, 1px, 0)
+      rotate(4deg);
+  }
+
+  95%, 100% {
+    transform:
+      translate3d(-2px, -3px, 0)
+      rotate(-7deg);
+  }
+
+}
+
+/* Reach into the opening, lift, inspect, return. */
+
+@keyframes td-m4-real-reach {
+
+  0% {
+    transform: rotate(28deg);
+  }
+
+  /* Reach into the box */
+
+  4%, 7% {
+    transform:
+      rotate(76deg)
+      translateY(2px);
+  }
+
+  /* Lift the paper */
+
+  10%, 14% {
+    transform: rotate(120deg);
+  }
+
+  /* Put the paper back */
+
+  16%, 18% {
+    transform: rotate(73deg);
+  }
+
+  /* Reach for the folder */
+
+  20%, 22% {
+    transform:
+      rotate(79deg)
+      translateY(3px);
+  }
+
+  /* Inspect the folder */
+
+  25%, 28% {
+    transform: rotate(116deg);
+  }
+
+  /* Return the folder */
+
+  31%, 33% {
+    transform: rotate(75deg);
+  }
+
+  36%, 50%, 58%, 75% {
+    transform: rotate(8deg);
+  }
+
+  /* Bring a little hand towards her cheek */
+
+  63%, 71% {
+    transform:
+      rotate(148deg)
+      translateY(-3px);
+  }
+
+  78%, 90% {
+    transform: rotate(12deg);
+  }
+
+  95%, 100% {
+    transform: rotate(28deg);
+  }
+
+}
+
+/* Paper moves from the actual box opening. */
+
+@keyframes td-m4-paper-lift-v6 {
+
+  0%, 5%, 17%, 100% {
+    opacity: 0;
+
+    transform:
+      translate3d(-17px, 9px, 0)
+      rotate(-12deg);
+  }
+
+  7% {
+    opacity: 1;
+
+    transform:
+      translate3d(-17px, 5px, 0)
+      rotate(-12deg);
+  }
+
+  10%, 14% {
+    opacity: 1;
+
+    transform:
+      translate3d(-11px, -30px, 0)
+      rotate(-12deg);
+  }
+
+  16% {
+    opacity: 1;
+
+    transform:
+      translate3d(-17px, 8px, 0)
+      rotate(-12deg);
+  }
+
+}
+
+/* Folder follows the same reaching motion. */
+
+@keyframes td-m4-folder-lift-v6 {
+
+  0%, 19%, 33%, 100% {
+    opacity: 0;
+
+    transform:
+      translate3d(-15px, 9px, 0)
+      rotate(-8deg);
+  }
+
+  22% {
+    opacity: 1;
+
+    transform:
+      translate3d(-14px, 3px, 0)
+      rotate(-8deg);
+  }
+
+  25%, 28% {
+    opacity: 1;
+
+    transform:
+      translate3d(-8px, -27px, 0)
+      rotate(7deg);
+  }
+
+  31% {
+    opacity: 1;
+
+    transform:
+      translate3d(-15px, 8px, 0)
+      rotate(-8deg);
+  }
+
+}
+
+/* Natural blinks without prolonged freezing. */
+
+@keyframes td-m4-quick-blink-v6 {
+
+  0%,
+  8%,
+  8.7%,
+  18%,
+  18.7%,
+  29%,
+  29.7%,
+  49%,
+  49.7%,
+  53%,
+  53.7%,
+  63.5%,
+  65.1%,
+  70%,
+  70.7%,
+  88%,
+  88.7%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  8.35%,
+  18.35%,
+  29.35%,
+  49.35%,
+  53.35%,
+  70.35%,
+  88.35% {
+    transform: scaleY(.1);
+  }
+
+  /* Brief shy expression: under half a second */
+
+  63.8%, 64.8% {
+    transform:
+      translateY(2px)
+      scaleY(.1);
+  }
+
+}
+
+/* Quick, smooth announcement */
+
+@keyframes td-m4-quick-result-v6 {
+
+  0%, 53.7% {
+    opacity: 0;
+    transform:
+      translate3d(0, 3px, 0)
+      scale(.95);
+  }
+
+  55%, 72% {
+    opacity: 1;
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+  }
+
+  74%, 100% {
+    opacity: 0;
+    transform:
+      translate3d(0, 3px, 0)
+      scale(.95);
+  }
+
+}
+
+
+
+/* TD_MOCHI_COLLISION_FIX_V7 */
+
+@layer td-mobile-dashboard-v2 {
+
+  @media (max-width: 767px) {
+
+    /* Prevent the body from leaning through the box. */
+
+    .td-m4-stage .td-m4-pose {
+      transform-origin: center center !important;
+      animation:
+        td-m4-safe-posture-v7 28s ease-in-out infinite;
+    }
+
+    /* Maintain clearance between Mochi and the box. */
+
+    .td-m4-stage .td-m4-actor {
+      animation:
+        td-m4-safe-journey-v7 28s linear infinite;
+    }
+
+    /* Extend only the searching arm. */
+
+    .td-m4-stage .td-m4-arm.left {
+      left: 0;
+      bottom: 19px;
+      width: 12px;
+      height: 34px;
+
+      transform-origin: center top;
+      border-radius: 12px;
+
+      animation:
+        td-m4-safe-reach-v7 28s ease-in-out infinite;
+    }
+
+    .td-m4-stage .td-m4-box-rim {
+      z-index: 6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .td-m4-stage .td-m4-actor,
+      .td-m4-stage .td-m4-pose,
+      .td-m4-stage .td-m4-arm.left {
+        animation: none !important;
+      }
+
+      .td-m4-stage .td-m4-actor {
+        transform: translateX(31px) !important;
+      }
+
+      .td-m4-stage .td-m4-arm.left {
+        transform: scaleY(.6);
+      }
+
+    }
+
+  }
+
+}
+
+/* Keep the entire cloud outside the box. */
+
+@keyframes td-m4-safe-journey-v7 {
+
+  0%, 36% {
+    transform: translate3d(31px, 0, 0);
+  }
+
+  /* Step forward to the employee */
+
+  52%, 74% {
+    transform:
+      translate3d(40px, 6px, 0)
+      scale(1.13);
+  }
+
+  /* Return to the same safe position */
+
+  92%, 100% {
+    transform: translate3d(31px, 0, 0);
+  }
+
+}
+
+/* Limited body movement while searching */
+
+@keyframes td-m4-safe-posture-v7 {
+
+  0%, 36% {
+    transform: rotate(0deg);
+  }
+
+  4%, 7% {
+    transform:
+      translate3d(0, -2px, 0)
+      rotate(-4deg);
+  }
+
+  11%, 14% {
+    transform: rotate(-2deg);
+  }
+
+  19%, 22% {
+    transform:
+      translate3d(0, -2px, 0)
+      rotate(-4deg);
+  }
+
+  25%, 28% {
+    transform: rotate(-2deg);
+  }
+
+  39%, 45%, 81%, 87% {
+    transform:
+      translate3d(0, -2px, 0)
+      rotate(-2deg);
+  }
+
+  42%, 48%, 84%, 90% {
+    transform: rotate(2deg);
+  }
+
+  52%, 58%, 74% {
+    transform: rotate(0deg);
+  }
+
+  /* Shy expression remains intact */
+
+  64%, 70% {
+    transform:
+      translate3d(0, 1px, 0)
+      rotate(4deg);
+  }
+
+  95%, 100% {
+    transform: rotate(0deg);
+  }
+
+}
+
+/* The arm stretches into the box,
+   not the whole character. */
+
+@keyframes td-m4-safe-reach-v7 {
+
+  0% {
+    transform:
+      rotate(20deg)
+      scaleY(.58);
+  }
+
+  /* Reach inside the opening */
+
+  4%, 7% {
+    transform:
+      rotate(76deg)
+      scaleY(1);
+  }
+
+  /* Lift the paper */
+
+  10%, 14% {
+    transform:
+      rotate(120deg)
+      scaleY(.94);
+  }
+
+  /* Put the paper back */
+
+  16%, 18% {
+    transform:
+      rotate(76deg)
+      scaleY(1);
+  }
+
+  /* Reach inside for the folder */
+
+  20%, 22% {
+    transform:
+      rotate(79deg)
+      scaleY(1);
+  }
+
+  /* Lift and inspect the folder */
+
+  25%, 28% {
+    transform:
+      rotate(116deg)
+      scaleY(.94);
+  }
+
+  /* Place the folder back */
+
+  31%, 33% {
+    transform:
+      rotate(76deg)
+      scaleY(1);
+  }
+
+  /* Restore natural little arm length */
+
+  36%, 50%, 58%, 75% {
+    transform:
+      rotate(8deg)
+      scaleY(.58);
+  }
+
+  /* Shy hand near her cheek */
+
+  63%, 71% {
+    transform:
+      rotate(148deg)
+      scaleY(.58);
+  }
+
+  /* Return to the box */
+
+  78%, 90% {
+    transform:
+      rotate(12deg)
+      scaleY(.58);
+  }
+
+  95%, 100% {
+    transform:
+      rotate(20deg)
+      scaleY(.58);
+  }
+
+}
+
+
+
+/* TD_MOCHI_WANDER_V8 */
+
+@layer td-mobile-dashboard-v2 {
+
+@media (max-width: 767px) {
+
+  .td-phone-empty:has(.td-m8-stage) {
+    padding: 8px 10px 15px !important;
+    gap: 5px !important;
+  }
+
+  .td-m8-stage {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+    height: 139px;
+    margin: 0 auto;
+    isolation: isolate;
+    overflow: hidden;
+    perspective: 450px;
+    --roam: clamp(24px, 12vw, 55px);
+  }
+
+  .td-m8-stage * {
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  /* Smooth wandering */
+
+  .td-m8-actor {
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    width: 94px;
+    height: 93px;
+    margin-left: -47px;
+
+    animation: td-m8-roam 18s linear infinite;
+    will-change: transform;
+  }
+
+  .td-m8-shadow {
+    position: absolute;
+    left: 14px;
+    bottom: 0;
+    width: 66px;
+    height: 11px;
+
+    background: radial-gradient(
+      ellipse,
+      #526b8840,
+      transparent 72%
+    );
+
+    border-radius: 50%;
+  }
+
+  .td-m8-pose {
+    position: absolute;
+    inset: 0;
+    transform-origin: center bottom;
+
+    animation:
+      td-m8-bob 18s ease-in-out infinite;
+  }
+
+  /* Soft, sculpted cloud shape */
+
+  .td-m8-cloud {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 15px;
+    height: 47px;
+    z-index: 3;
+    transform-origin: center center;
+
+    animation:
+      td-m8-turn 18s ease-in-out infinite;
+  }
+
+  .td-m8-puff {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle at 30% 23%,
+      #ffffff 8%,
+      #f4f9ff 48%,
+      #d7e7f7 78%,
+      #bdd3e9 100%
+    );
+  }
+
+  .td-m8-puff.a {
+    width: 40px;
+    height: 40px;
+    left: -1px;
+    top: -12px;
+  }
+
+  .td-m8-puff.b {
+    width: 49px;
+    height: 49px;
+    left: 19px;
+    top: -27px;
+  }
+
+  .td-m8-puff.c {
+    width: 37px;
+    height: 38px;
+    right: -1px;
+    top: -12px;
+  }
+
+  .td-m8-torso {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    border-radius: 33px 33px 29px 29px;
+
+    background: radial-gradient(
+      ellipse at 32% 16%,
+      #ffffff 5%,
+      #fbfdff 34%,
+      #eaf3ff 67%,
+      #b7d0e8 100%
+    );
+
+    box-shadow:
+      inset 0 -4px 7px #91afcb24,
+      0 3px 7px #435c7b1c;
+  }
+
+  /* Big expressive eyes */
+
+  .td-m8-face {
+    position: absolute;
+    left: 10px;
+    top: 3px;
+    width: 68px;
+    height: 36px;
+    z-index: 4;
+
+    animation:
+      td-m8-gaze 18s ease-in-out infinite;
+  }
+
+  .td-m8-eye {
+    position: absolute;
+    top: 2px;
+    width: 16px;
+    height: 21px;
+    border-radius: 52%;
+
+    background: radial-gradient(
+      ellipse at 34% 22%,
+      #64809e,
+      #24374c 39%,
+      #081423 79%
+    );
+
+    box-shadow: inset 0 -2px 3px #06111d;
+    transform-origin: center;
+
+    animation:
+      td-m8-blink 18s linear infinite;
+  }
+
+  .td-m8-eye.left {
+    left: 12px;
+  }
+
+  .td-m8-eye.right {
+    right: 12px;
+  }
+
+  .td-m8-eye::before,
+  .td-m8-eye::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .td-m8-eye::before {
+    left: 3px;
+    top: 3px;
+    width: 6px;
+    height: 7px;
+    background: #ffffff;
+  }
+
+  .td-m8-eye::after {
+    right: 3px;
+    bottom: 3px;
+    width: 3px;
+    height: 3px;
+    background: #c6e5ff;
+  }
+
+  /* Rosy cheeks and little smile */
+
+  .td-m8-cheek {
+    position: absolute;
+    top: 22px;
+    width: 17px;
+    height: 10px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+      ellipse,
+      #ec8dadcc,
+      #f7b6c966 52%,
+      transparent 78%
+    );
+
+    animation:
+      td-m8-blush 18s ease-in-out infinite;
+  }
+
+  .td-m8-cheek.left {
+    left: 0;
+  }
+
+  .td-m8-cheek.right {
+    right: 0;
+  }
+
+  .td-m8-smile {
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    width: 12px;
+    height: 8px;
+
+    border: 2px solid #41566d;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* Tiny rounded arms and feet */
+
+  .td-m8-arm,
+  .td-m8-leg {
+    display: block;
+    position: absolute;
+
+    background: radial-gradient(
+      ellipse at 30% 23%,
+      #ffffff,
+      #e4effb 50%,
+      #acc9e3 100%
+    );
+
+    transform-origin: center top;
+  }
+
+  .td-m8-arm {
+    width: 13px;
+    height: 21px;
+    bottom: 24px;
+    border-radius: 12px;
+    z-index: 4;
+  }
+
+  .td-m8-arm.left {
+    left: 0;
+    transform: rotate(16deg);
+  }
+
+  .td-m8-arm.right {
+    right: 0;
+
+    animation:
+      td-m8-wave 18s ease-in-out infinite;
+  }
+
+  .td-m8-leg {
+    width: 16px;
+    height: 19px;
+    bottom: 4px;
+    border-radius: 9px;
+    z-index: 1;
+  }
+
+  .td-m8-leg.left {
+    left: 23px;
+
+    animation:
+      td-m8-step-left 18s linear infinite;
+  }
+
+  .td-m8-leg.right {
+    right: 23px;
+
+    animation:
+      td-m8-step-right 18s linear infinite;
+  }
+
+  /* Little message for the employee */
+
+  .td-m8-message {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: 1px solid #c4e2d3;
+    color: #26754f !important;
+    background: #e7f7ef;
+    font-size: 11px !important;
+    font-weight: 650;
+    opacity: 0;
+
+    animation:
+      td-m8-message 18s ease-in-out infinite;
+  }
+
+  /* Respect existing performance settings */
+
+  :root[data-td-motion-paused] .td-m8-stage * {
+    animation-play-state: paused !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .td-m8-stage * {
+      animation: none !important;
+    }
+
+    .td-m8-actor {
+      transform: none !important;
+      will-change: auto;
+    }
+
+    .td-m8-message {
+      opacity: 1 !important;
+    }
+
+  }
+
+}
+
+}
+
+/* Continuous walking with no obstacles */
+
+@keyframes td-m8-roam {
+
+  0% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+  27% {
+    transform:
+      translate3d(var(--roam), 0, 0);
+  }
+
+  44%, 72% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+}
+
+/* Three-dimensional directional turns */
+
+@keyframes td-m8-turn {
+
+  0%, 24% {
+    transform: rotateY(18deg);
+  }
+
+  27% {
+    transform: rotateY(0);
+  }
+
+  31%, 40% {
+    transform: rotateY(-18deg);
+  }
+
+  44%, 72% {
+    transform: rotateY(0);
+  }
+
+  76%, 96% {
+    transform: rotateY(-18deg);
+  }
+
+  100% {
+    transform: rotateY(18deg);
+  }
+
+}
+
+@keyframes td-m8-gaze {
+
+  0%, 24% {
+    transform: translateX(5px);
+  }
+
+  27% {
+    transform: translateX(0);
+  }
+
+  31%, 40% {
+    transform: translateX(-5px);
+  }
+
+  44%, 72% {
+    transform: translateX(0);
+  }
+
+  76%, 96% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(5px);
+  }
+
+}
+
+/* Gentle walking bounce */
+
+@keyframes td-m8-bob {
+
+  0%, 4%, 8%, 12%, 16%, 20%, 24%,
+  28%, 32%, 36%, 40%, 44%, 72%,
+  76%, 80%, 84%, 88%, 92%, 96%, 100% {
+    transform: translateY(0);
+  }
+
+  2%, 6%, 10%, 14%, 18%, 22%, 26%,
+  30%, 34%, 38%, 42%, 74%, 78%, 82%,
+  86%, 90%, 94%, 98% {
+    transform: translateY(-2px);
+  }
+
+  49%, 70% {
+    transform: translateY(0);
+  }
+
+  53% {
+    transform: translateY(-4px);
+  }
+
+  56%, 63% {
+    transform: translateY(0);
+  }
+
+}
+
+/* Alternating footsteps */
+
+@keyframes td-m8-step-left {
+
+  0%, 4%, 8%, 12%, 16%, 20%, 24%,
+  28%, 32%, 36%, 40%, 76%, 80%, 84%,
+  88%, 92%, 96%, 100% {
+    transform: rotate(-18deg);
+  }
+
+  2%, 6%, 10%, 14%, 18%, 22%, 26%,
+  30%, 34%, 38%, 42%, 74%, 78%, 82%,
+  86%, 90%, 94%, 98% {
+    transform: rotate(18deg)
+      translateY(-2px);
+  }
+
+  44%, 72% {
+    transform: rotate(0);
+  }
+
+}
+
+@keyframes td-m8-step-right {
+
+  0%, 4%, 8%, 12%, 16%, 20%, 24%,
+  28%, 32%, 36%, 40%, 76%, 80%, 84%,
+  88%, 92%, 96%, 100% {
+    transform: rotate(18deg)
+      translateY(-2px);
+  }
+
+  2%, 6%, 10%, 14%, 18%, 22%, 26%,
+  30%, 34%, 38%, 42%, 74%, 78%, 82%,
+  86%, 90%, 94%, 98% {
+    transform: rotate(-18deg);
+  }
+
+  44%, 72% {
+    transform: rotate(0);
+  }
+
+}
+
+/* Short natural blinks */
+
+@keyframes td-m8-blink {
+
+  0%, 12%, 13%, 34%, 35%, 46%, 47%,
+  62%, 64%, 86%, 87%, 100% {
+    transform: scaleY(1);
+  }
+
+  12.5%, 34.5%, 46.5%, 86.5% {
+    transform: scaleY(.1);
+  }
+
+  62.6%, 63.4% {
+    transform: scaleY(.1);
+  }
+
+}
+
+/* Happy little wave */
+
+@keyframes td-m8-wave {
+
+  0%, 44%, 72%, 100% {
+    transform: rotate(-14deg);
+  }
+
+  48%, 52%, 56% {
+    transform: rotate(-145deg);
+  }
+
+  50%, 54% {
+    transform: rotate(-108deg);
+  }
+
+  60%, 66% {
+    transform: rotate(-145deg);
+  }
+
+  70% {
+    transform: rotate(-14deg);
+  }
+
+}
+
+/* Shy blush */
+
+@keyframes td-m8-blush {
+
+  0%, 44%, 77%, 100% {
+    opacity: .32;
+  }
+
+  54%, 67% {
+    opacity: 1;
+  }
+
+}
+
+/* All clear, then continue wandering */
+
+@keyframes td-m8-message {
+
+  0%, 47% {
+    opacity: 0;
+    transform:
+      translate(-50%, 3px) scale(.95);
+  }
+
+  49%, 68% {
+    opacity: 1;
+    transform:
+      translate(-50%, 0) scale(1);
+  }
+
+  71%, 100% {
+    opacity: 0;
+    transform:
+      translate(-50%, -2px) scale(.95);
+  }
+
+}
+
+
+
+/* TD_MOCHI_PERSONALITY_V9 */
+
+@layer td-mobile-dashboard-v2 {
+
+  @media (max-width: 767px) {
+
+    .td-m8-confused {
+      position: absolute;
+      right: 0;
+      top: -7px;
+
+      font-size: 20px !important;
+      font-weight: 700;
+      color: #7399bb !important;
+      opacity: 0;
+    }
+
+    /* LOST AND CONFUSED */
+
+    .td-m8-stage[data-mood="lost"] .td-m8-actor {
+      animation-name: td-m8-roam-lost;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-pose {
+      animation-name: td-m9-lost-pose;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-gaze,
+    .td-m8-stage[data-mood="lost"] .td-m8-face {
+      animation-name: td-m9-lost-look;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-confused {
+      animation:
+        td-m9-question 18s ease-in-out infinite;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-leg.left {
+      animation-name: td-m9-lost-left-foot;
+    }
+
+    .td-m8-stage[data-mood="lost"] .td-m8-leg.right {
+      animation-name: td-m9-lost-right-foot;
+    }
+
+    /* PLAYFUL HOPS */
+
+    .td-m8-stage[data-mood="playful"] .td-m8-pose {
+      animation-name: td-m9-playful;
+    }
+
+    /* LITTLE CELEBRATORY DANCE */
+
+    .td-m8-stage[data-mood="dance"] .td-m8-actor {
+      animation-name: td-m8-roam-dance;
+    }
+
+    .td-m8-stage[data-mood="dance"] .td-m8-pose {
+      animation-name: td-m9-dance;
+    }
+
+    /* SLEEPY STRETCH */
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-actor {
+      animation-name: td-m8-roam-stretch;
+    }
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-pose {
+      animation-name: td-m9-stretch-body;
+    }
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-arm.left {
+      animation:
+        td-m9-stretch-left 18s ease-in-out infinite;
+    }
+
+    .td-m8-stage[data-mood="stretch"] .td-m8-arm.right {
+      animation-name: td-m9-stretch-right;
+    }
+
+    /* SHY MOCHI */
+
+    .td-m8-stage[data-mood="shy"] .td-m8-pose {
+      animation-name: td-m9-shy;
+    }
+
+    .td-m8-stage[data-mood="shy"] .td-m8-cheek {
+      animation-name: td-m9-extra-blush;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .td-m8-stage * {
+        animation: none !important;
+      }
+
+      .td-m8-confused {
+        display: none !important;
+      }
+
+    }
+
+  }
+
+}
+
+/* Lost: walk briefly, stop, reconsider,
+   change direction, then approach. */
+
+@keyframes td-m8-roam-lost {
+
+  0% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+  9%, 17% {
+    transform:
+      translate3d(calc(-.35 * var(--roam)), 0, 0);
+  }
+
+  23% {
+    transform:
+      translate3d(calc(-.65 * var(--roam)), 0, 0);
+  }
+
+  34% {
+    transform:
+      translate3d(var(--roam), 0, 0);
+  }
+
+  44%, 72% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+}
+
+@keyframes td-m9-lost-pose {
+
+  0%, 9%, 24%, 34%, 44%, 72%, 100% {
+    transform: rotate(0deg);
+  }
+
+  12% {
+    transform: rotate(-10deg);
+  }
+
+  17% {
+    transform: rotate(9deg);
+  }
+
+  21% {
+    transform: rotate(-5deg);
+  }
+
+  38%, 84%, 95% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+
+  53% {
+    transform: translateY(-4px);
+  }
+
+}
+
+@keyframes td-m9-lost-look {
+
+  0%, 8% {
+    transform: translateX(5px);
+  }
+
+  12% {
+    transform: translateX(-7px);
+  }
+
+  17% {
+    transform: translateX(7px);
+  }
+
+  22% {
+    transform: translateX(-5px);
+  }
+
+  32% {
+    transform: translateX(5px);
+  }
+
+  44%, 72% {
+    transform: translateX(0);
+  }
+
+  84%, 96% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(5px);
+  }
+
+}
+
+@keyframes td-m9-question {
+
+  0%, 8%, 24%, 100% {
+    opacity: 0;
+    transform: translateY(3px) rotate(-7deg);
+  }
+
+  11%, 20% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(8deg);
+  }
+
+}
+
+@keyframes td-m9-lost-left-foot {
+
+  0%, 4%, 23%, 29%, 37%, 80%, 88%, 100% {
+    transform: rotate(-18deg);
+  }
+
+  2%, 6%, 26%, 33%, 40%, 84%, 94% {
+    transform: rotate(18deg) translateY(-2px);
+  }
+
+  9%, 17%, 44%, 72% {
+    transform: rotate(0);
+  }
+
+}
+
+@keyframes td-m9-lost-right-foot {
+
+  0%, 4%, 23%, 29%, 37%, 80%, 88%, 100% {
+    transform: rotate(18deg) translateY(-2px);
+  }
+
+  2%, 6%, 26%, 33%, 40%, 84%, 94% {
+    transform: rotate(-18deg);
+  }
+
+  9%, 17%, 44%, 72% {
+    transform: rotate(0);
+  }
+
+}
+
+/* Playful: small jumps with gentle landings */
+
+@keyframes td-m9-playful {
+
+  0%, 6%, 16%, 26%, 36%, 44%,
+  58%, 72%, 82%, 92%, 100% {
+    transform: translateY(0);
+  }
+
+  9%, 19%, 29%, 39%, 85%, 95% {
+    transform:
+      translateY(-11px)
+      scale(.98, 1.03);
+  }
+
+  13%, 23%, 33%, 43%, 89%, 99% {
+    transform: scale(1.04, .96);
+  }
+
+  53% {
+    transform: translateY(-7px);
+  }
+
+}
+
+/* Dance for a moment before reporting. */
+
+@keyframes td-m8-roam-dance {
+
+  0% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+  14%, 32% {
+    transform:
+      translate3d(calc(.5 * var(--roam)), 0, 0);
+  }
+
+  44%, 72% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+}
+
+@keyframes td-m9-dance {
+
+  0%, 14%, 34%, 44%, 72%, 100% {
+    transform: rotate(0);
+  }
+
+  17%, 23%, 29% {
+    transform:
+      translateY(-3px)
+      rotate(-10deg);
+  }
+
+  20%, 26%, 32% {
+    transform:
+      translateY(-2px)
+      rotate(10deg);
+  }
+
+  53% {
+    transform: translateY(-5px);
+  }
+
+  82%, 92% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+
+}
+
+/* Brief sleepy stretch */
+
+@keyframes td-m8-roam-stretch {
+
+  0% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+  12%, 23% {
+    transform:
+      translate3d(calc(-.2 * var(--roam)), 0, 0);
+  }
+
+  34% {
+    transform:
+      translate3d(var(--roam), 0, 0);
+  }
+
+  44%, 72% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform:
+      translate3d(calc(-1 * var(--roam)), 0, 0);
+  }
+
+}
+
+@keyframes td-m9-stretch-body {
+
+  0%, 12%, 23%, 44%, 72%, 100% {
+    transform: scale(1);
+  }
+
+  16%, 19% {
+    transform: scale(.96, 1.08);
+  }
+
+  26%, 53%, 84%, 94% {
+    transform: translateY(-3px);
+  }
+
+}
+
+@keyframes td-m9-stretch-left {
+
+  0%, 12%, 23%, 100% {
+    transform: rotate(16deg);
+  }
+
+  16%, 19% {
+    transform: rotate(145deg);
+  }
+
+}
+
+@keyframes td-m9-stretch-right {
+
+  0%, 12%, 23%, 44%, 72%, 100% {
+    transform: rotate(-14deg);
+  }
+
+  16%, 19%, 48%, 52%, 56% {
+    transform: rotate(-145deg);
+  }
+
+  50%, 54% {
+    transform: rotate(-105deg);
+  }
+
+}
+
+/* Extra shy little personality */
+
+@keyframes td-m9-shy {
+
+  0%, 10%, 24%, 44%, 72%, 100% {
+    transform: rotate(0deg);
+  }
+
+  15%, 30% {
+    transform: rotate(-5deg);
+  }
+
+  20%, 35% {
+    transform: rotate(4deg);
+  }
+
+  52% {
+    transform: translateY(-3px);
+  }
+
+  61%, 67% {
+    transform:
+      rotate(6deg)
+      scale(1.03, .98);
+  }
+
+  84%, 94% {
+    transform: translateY(-2px);
+  }
+
+}
+
+@keyframes td-m9-extra-blush {
+
+  0%, 36%, 80%, 100% {
+    opacity: .32;
+    transform: scale(.9);
+  }
+
+  46%, 70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+}
+
+
+
+/* TD_ATTENDANCE_HELP_POLISH_V1 */
+
+@layer td-mobile-dashboard-v2 {
+
+  /* Shared professional attendance guide. */
+
+  #root .app-shell .td-attendance-guide {
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+
+    border: 1px solid
+      var(--pc-v2-line,var(--home-border,#dce2e8)) !important;
+
+    border-radius: 8px !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #root .app-shell .td-attendance-guide > summary {
+
+    padding: 10px 12px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+
+    color:
+      var(--pc-v2-ink,var(--home-text,#24364b)) !important;
+
+    cursor: pointer !important;
+    white-space: normal !important;
+  }
+
+  #root .app-shell .td-attendance-guide-list {
+
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+
+    gap: 0 !important;
+
+    padding: 0 12px !important;
+    margin: 0 !important;
+
+    min-width: 0 !important;
+  }
+
+  #root .app-shell .td-attendance-guide-list > div {
+
+    padding: 11px 0 !important;
+
+    border-top: 1px solid
+      var(--pc-v2-line,var(--home-border,#e1e6ed)) !important;
+  }
+
+  #root .app-shell .td-attendance-guide-list dt {
+
+    margin: 0 0 5px !important;
+
+    font-size: 12px !important;
+    font-weight: 650 !important;
+
+    color:
+      var(--pc-v2-ink,var(--home-text,#24364b)) !important;
+  }
+
+  #root .app-shell .td-attendance-guide-list dd {
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+
+    color:
+      var(--pc-v2-muted,var(--home-muted,#617186)) !important;
+  }
+
+  @media (max-width: 767px) {
+
+    #root .app-shell .td-attendance-guide-list dd {
+      font-size: 12px !important;
+      line-height: 1.6 !important;
+    }
+
+  }
+
+  @media (min-width: 768px) {
+
+    /* Keep the existing slogan at the bottom of the sidebar. */
+
+    #root .app-shell .td-pc-dashboard-v2
+    .td-pc-sidebar > p {
+
+      margin-top: auto !important;
+      padding-top: 14px !important;
+      border-top: 1px solid #29394e !important;
+
+      color: #aebdd0 !important;
+      font-size: 11px !important;
+    }
+
+  }
+
+}
+

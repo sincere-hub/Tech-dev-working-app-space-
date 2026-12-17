@@ -1,3 +1,4 @@
+import MochiWander from "./MochiWander.jsx";
 import DeveloperRoadmap from "./DeveloperRoadmap.jsx";
 /* TD_UNIFIED_NAVIGATION_V1 */
 import EmployeeSelect from "./EmployeeSelect.jsx";
@@ -241,7 +242,13 @@ export default function DesktopDashboard({
     1,Math.ceil(model.sorted.length/6)
   );
   const currentPage=Math.min(page,pages-1);
-  const summary=model.sorted.slice(
+  const latest = [...model.sorted].sort(
+    (a,b)=>String(b.created_at||"").localeCompare(
+      String(a.created_at||"")
+    )
+  );
+
+  const summary=latest.slice(
     currentPage*6,currentPage*6+6
   );
 
@@ -325,12 +332,29 @@ export default function DesktopDashboard({
     </div>
   );
 
+  const headingHost = host?.parentElement?.querySelector(
+    ".topbar-left"
+  );
+
   return (
     <section
-      className="td-pc-dashboard"
+      className="td-pc-dashboard td-pc-dashboard-v2"
       aria-label="Desktop dashboard"
     >
       {host?createPortal(tools,host):tools}
+
+  {headingHost&&createPortal(
+
+    <div className="td-pc-welcome">
+
+      <h1>Dashboard</h1>
+      <p>Welcome, {name} · Tech Dev Workspace</p>
+
+    </div>,
+
+    headingHost
+
+  )}
 
       <aside
         className="td-pc-sidebar"
@@ -364,30 +388,19 @@ export default function DesktopDashboard({
           )}
         </nav>
 
-        <button
-          type="button"
-          className="td-pc-more"
-          onClick={onOpenMenu}
-        >
-          <Menu size={18}/>
-          Menu & workplace tools
-        </button>
-
         <p>Empower your digital journey</p>
       </aside>
 
       <header className="td-pc-overview">
-        <div>
-          <h1>Dashboard</h1>
-          <p>
-            Welcome, {name}.{' '}
-            {model.team
-              ? 'Your team at a glance.'
-              : 'Your work at a glance.'}
-          </p>
-        </div>
 
-        <div className="td-pc-filter">
+    {!headingHost&&(
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome, {name} · Tech Dev Workspace</p>
+      </div>
+    )}
+
+    <div className="td-pc-filter">
           <label>
             <span className="sr-only">Task period</span>
             <select
@@ -427,7 +440,78 @@ export default function DesktopDashboard({
         </p>
       )}
 
-      <div className="td-pc-stats">
+      <div className="td-pc-hero">
+
+    <div className="td-pc-clock">
+      {clock}
+    </div>
+
+    <section
+      className="td-pc-attendance-shortcuts"
+      aria-label="Attendance shortcuts"
+    >
+
+      <button
+        type="button"
+        onClick={() => {
+
+          const settings = document.querySelector(
+            ".view-overview .calm-attendance-tools"
+          );
+
+          if (settings) {
+
+            settings.open = true;
+
+            settings.scrollIntoView({
+              block: "nearest"
+            });
+
+            settings.querySelector("summary")?.focus({
+              preventScroll: true
+            });
+
+          } else {
+
+            onView("attendance");
+
+          }
+
+        }}
+      >
+
+        <CalendarDays size={21}/>
+
+        <span>
+          <strong>Holiday & weekend settings</strong>
+          <small>Attendance settings and permissions</small>
+        </span>
+
+        <ArrowRight size={17}/>
+
+      </button>
+
+      <button
+        type="button"
+        onClick={()=>onView("attendance")}
+      >
+
+        <Clock3 size={21}/>
+
+        <span>
+          <strong>Time & attendance</strong>
+          <small>View your attendance records</small>
+        </span>
+
+        <ArrowRight size={17}/>
+
+      </button>
+
+    </section>
+
+  </div>
+
+  <div className="td-pc-stats">
         {[
           {
             label:model.team
@@ -467,13 +551,150 @@ export default function DesktopDashboard({
         )}
       </div>
 
-      <div className="td-pc-clock">{clock}</div>
+      
 
-      <div className="td-pc-grid">
-        <section className="td-pc-panel">
+      <div className="td-pc-grid td-pc-grid-v2">
+
+    <section className="td-pc-panel">
+          <header>
+            <h2>Today’s tasks</h2>
+            
+          </header>
+
+          <div
+            className="td-pc-tabs"
+            role="group"
+            aria-label="Task list filter"
+          >
+            {[
+              ['due','Today & overdue'],
+              ['all','All open'],
+              ['important','High priority']
+            ].map(([id,label])=>
+              <button
+                type="button"
+                key={id}
+                aria-pressed={tab===id}
+                onClick={()=>setTab(id)}
+              >
+                {label}
+              </button>
+            )}
+          </div>
+
+          {actionError&&(
+            <p role="alert">{actionError}</p>
+          )}
+
+          <div className="td-pc-today">
+            {todayTasks.slice(0,6).map(task=>
+              <article key={task.id}>
+                <button
+                  type="button"
+                  className="td-pc-task-check"
+                  aria-label={'Mark '+task.title+' complete'}
+                  disabled={
+                    Boolean(busy)||
+                    (!model.team&&task.assignee_id!==employeeId)||
+                    !onTask
+                  }
+                  onClick={()=>complete(task)}
+                >
+                  <Check size={14}/>
+                </button>
+
+                <div className="td-pc-task-title">
+                  {task.title}
+                  <small>
+                    {model.nameFor(task.assignee_id)}
+                    {' · '}{date(task.due_date)}
+                  </small>
+                </div>
+
+                <span className={
+                  'td-pc-status status-'+task.status
+                }>
+                  {statusName(task.status)}
+                </span>
+              </article>
+            )}
+          </div>
+
+          {data&&!error&&!todayTasks.length&&(
+    tab==='due' ? (
+
+      <div className="td-pc-mochi-empty">
+
+        <MochiWander/>
+
+        <strong>All caught up!</strong>
+
+        <span>
+          No pending tasks due today or overdue.
+        </span>
+
+      </div>
+
+    ) : (
+
+      <p className="td-pc-empty">
+        No tasks match this view.
+      </p>
+
+    )
+  )}
+
+          {todayTasks.length>6&&(
+            <p className="td-pc-caption">
+              Showing 6 of {todayTasks.length}.
+              Open Tasks to view the rest.
+            </p>
+          )}
+        </section>
+
+    <section className="td-pc-panel">
           <header>
             <div>
-              <h2>Task summary</h2>
+              <h2>
+                {model.team
+                  ? 'Employee workload'
+                  : 'My workload'}
+              </h2>
+              <p>Current open tasks by employee</p>
+            </div>
+            <BarChart3 size={19}/>
+          </header>
+
+          {data?(
+            <DesktopWorkloadBars
+              rows={model.workload}
+              selected={person}
+              onSelect={selectPerson}
+            />
+          ):(
+            <p className="td-pc-empty">
+              {error
+                ? 'Workload unavailable.'
+                : 'Loading workload…'}
+            </p>
+          )}
+        </section>
+
+    <section className="td-pc-attendance-panel">
+
+      <DashboardWorkCycle compact
+          employeeId={employeeId}
+          refreshKey={workspace.timeEntries?.map(
+            entry=>entry.id+':'+entry.clocked_out_at
+          ).join('|')}
+        />
+
+    </section>
+
+    <section className="td-pc-panel">
+          <header>
+            <div>
+              <h2>Recent tasks ({data?model.total:"—"} total)</h2>
               <p>
                 {data
                   ? model.total+' matching tasks'
@@ -563,7 +784,13 @@ export default function DesktopDashboard({
           </div>
         </section>
 
-        <section className="td-pc-panel td-pc-progress">
+  </div>
+
+  <details className="td-pc-progress-disclosure">
+
+    <summary>Overall progress</summary>
+
+    <section className="td-pc-panel td-pc-progress">
           <header>
             <h2>Overall progress</h2>
             <span>
@@ -632,126 +859,9 @@ export default function DesktopDashboard({
           </p>
         </section>
 
-        <section className="td-pc-panel">
-          <header>
-            <h2>Today’s tasks</h2>
-            
-          </header>
+  </details>
 
-          <div
-            className="td-pc-tabs"
-            role="group"
-            aria-label="Task list filter"
-          >
-            {[
-              ['due','Today & overdue'],
-              ['all','All open'],
-              ['important','High priority']
-            ].map(([id,label])=>
-              <button
-                type="button"
-                key={id}
-                aria-pressed={tab===id}
-                onClick={()=>setTab(id)}
-              >
-                {label}
-              </button>
-            )}
-          </div>
-
-          {actionError&&(
-            <p role="alert">{actionError}</p>
-          )}
-
-          <div className="td-pc-today">
-            {todayTasks.slice(0,6).map(task=>
-              <article key={task.id}>
-                <button
-                  type="button"
-                  className="td-pc-task-check"
-                  aria-label={'Mark '+task.title+' complete'}
-                  disabled={
-                    Boolean(busy)||
-                    (!model.team&&task.assignee_id!==employeeId)||
-                    !onTask
-                  }
-                  onClick={()=>complete(task)}
-                >
-                  <Check size={14}/>
-                </button>
-
-                <div className="td-pc-task-title">
-                  {task.title}
-                  <small>
-                    {model.nameFor(task.assignee_id)}
-                    {' · '}{date(task.due_date)}
-                  </small>
-                </div>
-
-                <span className={
-                  'td-pc-status status-'+task.status
-                }>
-                  {statusName(task.status)}
-                </span>
-              </article>
-            )}
-          </div>
-
-          {data&&!todayTasks.length&&(
-            <p className="td-pc-empty">
-              No tasks match this view.
-            </p>
-          )}
-
-          {todayTasks.length>6&&(
-            <p className="td-pc-caption">
-              Showing 6 of {todayTasks.length}.
-              Open Tasks to view the rest.
-            </p>
-          )}
-        </section>
-
-        <section className="td-pc-panel">
-          <header>
-            <div>
-              <h2>
-                {model.team
-                  ? 'Employee workload'
-                  : 'My workload'}
-              </h2>
-              <p>Current open tasks by employee</p>
-            </div>
-            <BarChart3 size={19}/>
-          </header>
-
-          {data?(
-            <Workload
-              rows={model.workload}
-              selected={person}
-              onSelect={selectPerson}
-            />
-          ):(
-            <p className="td-pc-empty">
-              {error
-                ? 'Workload unavailable.'
-                : 'Loading workload…'}
-            </p>
-          )}
-        </section>
-      </div>
-
-      <div className="td-pc-bottom">
-        <DashboardWorkCycle
-          employeeId={employeeId}
-          refreshKey={workspace.timeEntries?.map(
-            entry=>entry.id+':'+entry.clocked_out_at
-          ).join('|')}
-        />
-
-        
-      </div>
-
-        {/* TD_DEVELOPER_ROADMAP_DESKTOP */}
+  {/* TD_DEVELOPER_ROADMAP_DESKTOP */}
 
         
 
@@ -773,3 +883,116 @@ export default function DesktopDashboard({
     </section>
   );
 }
+
+
+function DesktopWorkloadBars({rows,selected,onSelect}) {
+
+  const [page,setPage] = useState(0);
+
+  const pages = Math.max(
+    1,
+    Math.ceil(rows.length / 7)
+  );
+
+  const safePage = Math.min(page,pages-1);
+
+  const visible = rows.slice(
+    safePage*7,
+    safePage*7+7
+  );
+
+  const peak = Math.max(
+    1,
+    ...rows.map(row=>row.total)
+  );
+
+  return (
+
+    <div className="td-pc-workload-bars">
+
+      <div className="td-pc-workload-key">
+        <span>Open tasks</span>
+      </div>
+
+      {!visible.length&&(
+        <p className="td-pc-empty">
+          No employee workload to display.
+        </p>
+      )}
+
+      {visible.map(row=>(
+
+        <button
+          type="button"
+          className="td-pc-workload-row"
+          key={row.id}
+          aria-pressed={selected===row.id}
+          aria-label={
+            row.name+": "+
+            row.total+" open, "+
+            row.progress+" in progress, "+
+            row.overdue+" overdue"
+          }
+          onClick={()=>onSelect(
+            selected===row.id?"":row.id
+          )}
+        >
+
+          <span className="td-pc-workload-name">
+
+            {row.name}
+
+            {(row.progress>0||row.overdue>0)&&(
+              <small>
+                {row.progress} active · {row.overdue} overdue
+              </small>
+            )}
+
+          </span>
+
+          <span className="td-pc-workload-track">
+
+            <i style={{
+              width:row.total/peak*100+"%"
+            }}/>
+
+          </span>
+
+          <strong>{row.total}</strong>
+
+        </button>
+
+      ))}
+
+      {pages>1&&(
+
+        <div className="td-pc-pager">
+
+          <button
+            type="button"
+            disabled={safePage===0}
+            onClick={()=>setPage(safePage-1)}
+          >
+            Previous
+          </button>
+
+          <span>{safePage+1} / {pages}</span>
+
+          <button
+            type="button"
+            disabled={safePage+1>=pages}
+            onClick={()=>setPage(safePage+1)}
+          >
+            Next
+          </button>
+
+        </div>
+
+      )}
+
+    </div>
+
+  );
+
+}
+
