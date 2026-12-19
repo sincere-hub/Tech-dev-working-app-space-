@@ -1,3 +1,5 @@
+import MochiLauncher from "./MochiLauncher.jsx";
+import {positionLabel} from "./ProfileRequirements.jsx";
 
 import CompactChatAttachment from "./CompactChatAttachment.jsx";
 
@@ -138,7 +140,7 @@ export default function InternalChat(props) {
   );
 }
 
-function CompanyChat({
+function CompanyChat({onNavigate,
   userId,
   employees = [],
   records = [],
@@ -951,7 +953,8 @@ const room = inbox.rooms.find(
               Earlier company chat
             </button>
           )}
-        </footer>
+        <MochiLauncher userId={userId}  onNavigate={onNavigate}  role={inbox.role}  records={records}  employees={employees} />
+</footer>
       </aside>
 
       {active&&!focusChat&&(
@@ -2266,8 +2269,7 @@ function GroupDialog({
                     {person.display_name}
                   </strong>
                   <span>
-                    {person.job_title ||
-                      "Employee"}
+                    {positionLabel(person)}
                   </span>
 
                   <input

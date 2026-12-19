@@ -1,8 +1,10 @@
+import {PositionText} from "./ProfileRequirements.jsx";
+import {groupPeopleNavigation} from "../lib/peopleGrowth.js";
 import { useEffect, useRef, useState } from "react";
 import { Search, X, ArrowRight } from "lucide-react";
 
 import {
-  getWorkplaceGroupsForRole,
+  getWorkplaceMenuGroupsForRole,
 } from "../lib/workplaceModules.js";
 
 import AdminBuildButton from "./AdminBuildButton.jsx";
@@ -16,7 +18,7 @@ export default function NavigationDrawer({
   onNavigate,
   onClose,
   name,
-  role,
+  role, jobTitle,
   avatarSrc,
   onOpenDevTests,
   onOpenProfile,
@@ -44,10 +46,15 @@ export default function NavigationDrawer({
     return () => media.removeEventListener("change", update);
   }, []);
 
-  const allGroups = getWorkplaceGroupsForRole(role);
+  const allGroups = groupPeopleNavigation(getWorkplaceMenuGroupsForRole(role));
   const pageIds = new Set(items.map(item => item.id));
 
   function isActive(module) {
+    if(
+      activeView==="suite" &&
+      module.peopleHubIds?.includes(activeModuleId)
+    )return true;
+  
     if (
       module.nativeView &&
       !["directory", "search"].includes(module.nativeView)
@@ -57,7 +64,7 @@ export default function NavigationDrawer({
 
     return (
       activeView === "suite" &&
-      activeModuleId === module.id
+      (module.navigationModuleIds || [module.id]).includes(activeModuleId)
     );
   }
 
@@ -206,7 +213,7 @@ export default function NavigationDrawer({
           ) ||
           pageIds.has(module.nativeView)
         ) &&
-        `${module.title} ${group.label}`
+        `${module.title} ${group.label} ${module.peopleHubSearch || ""} ${module.navigationSearch || ""}`
           .toLowerCase()
           .includes(search))
       ),
@@ -454,7 +461,7 @@ export default function NavigationDrawer({
 
           <div>
             <strong>{name}</strong>
-            <span>{role || "Employee"}</span>
+            <span><PositionText person={{role,job_title:jobTitle}}/></span>
           </div>
         </footer>
       </section>

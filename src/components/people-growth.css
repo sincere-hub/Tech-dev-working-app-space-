@@ -1,0 +1,91 @@
+
+@layer td-people-growth {
+
+  #root .app-shell .td-people-hub {
+    display:grid!important;
+    gap:14px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+
+  #root .app-shell .td-people-hub-header {
+    display:grid!important;
+    gap:10px!important;
+    min-width:0!important;
+    padding:0!important;
+    background:transparent!important;
+  }
+
+  #root .app-shell .td-people-hub-header h1 {
+    font-size:clamp(21px,2.5vw,30px)!important;
+    line-height:1.25!important;
+    margin:0!important;
+    color:#172d45!important;
+    -webkit-text-fill-color:#172d45!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-people-hub-tabs {
+    display:flex!important;
+    align-items:stretch!important;
+    gap:6px!important;
+    padding:4px!important;
+    width:fit-content!important;
+    max-width:100%!important;
+    min-width:0!important;
+    border:1px solid #dce3eb!important;
+    border-radius:9px!important;
+    background:#eef2f6!important;
+    box-sizing:border-box!important;
+  }
+
+  #root .app-shell .td-people-hub-tabs>button {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:40px!important;
+    padding:9px 18px!important;
+    border:1px solid transparent!important;
+    border-radius:6px!important;
+    background:transparent!important;
+    color:#354b61!important;
+    -webkit-text-fill-color:#354b61!important;
+    font-size:13px!important;
+    font-weight:600!important;
+    line-height:1.4!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    box-shadow:none!important;
+    cursor:pointer!important;
+  }
+
+  #root .app-shell .td-people-hub-tabs>
+  button[aria-current="page"] {
+    background:#163852!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border-color:#163852!important;
+  }
+
+  #root .app-shell .td-people-hub-tabs>
+  button:focus-visible {
+    outline:2px solid #2687ac!important;
+    outline-offset:2px!important;
+  }
+
+  @media(max-width:767px){
+
+    #root .app-shell .td-people-hub-tabs {
+      width:100%!important;
+    }
+
+    #root .app-shell .td-people-hub-tabs>button {
+      flex:1 1 0!important;
+      padding:9px 6px!important;
+      font-size:12px!important;
+    }
+  }
+}

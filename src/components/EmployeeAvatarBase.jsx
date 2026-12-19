@@ -1,3 +1,5 @@
+import {PositionText} from "./ProfileRequirements.jsx";
+import {UserRound} from "lucide-react";
 import {
   createContext, useContext, useEffect,
   useMemo, useRef, useState
@@ -25,54 +27,85 @@ function initials(name) {
     .join("").toUpperCase();
 }
 
-async function loadPhotos() {
-  const rows = [];
 
-  for (let offset = 0; ; offset += 1000) {
-    const { data, error } = await supabase
+async function loadPhotos(){
+  const rows=[];
+
+  for(let offset=0;;offset+=1000){
+
+    const {data,error}=await supabase
       .from("employee_profile_photos")
       .select("employee_id,path")
       .order("employee_id")
-      .range(offset, offset + 999);
+      .range(offset,offset+999);
 
-    if (error) throw error;
-    rows.push(...(data || []));
-    if (!data || data.length < 1000) break;
+    if(error)throw error;
+
+    rows.push(...(data||[]));
+
+    if(!data||data.length<1000)break;
   }
 
-  const approved = rows.filter(row =>
-    typeof row.path === "string" &&
-    row.path.startsWith(`${row.employee_id}/`) &&
-    row.path.length <= 180
+  const approved=rows.filter(row=>
+    typeof row.path==="string"&&
+    row.path.startsWith(row.employee_id+"/")&&
+    row.path.length<=180
   );
 
-  const signedByPath = new Map();
+  const signedByPath=new Map();
+  const storage=supabase.storage.from("employee-avatars");
 
-  for (let offset = 0; offset < approved.length; offset += 100) {
-    const paths = approved
-      .slice(offset, offset + 100)
-      .map(row => row.path);
+  for(let offset=0;offset<approved.length;offset+=100){
 
-    const { data, error } = await supabase.storage
-      .from("employee-avatars")
-      .createSignedUrls(paths, 3600);
+    const paths=approved
+      .slice(offset,offset+100)
+      .map(row=>row.path);
 
-    if (error) throw error;
+    try{
+      const {data,error}=await storage.createSignedUrls(
+        paths,
+        3600
+      );
 
-    for (const item of data || []) {
-      if (!item.error && item.path && item.signedUrl) {
-        signedByPath.set(item.path, item.signedUrl);
+      if(!error){
+        for(const item of data||[]){
+          if(!item.error&&item.path&&item.signedUrl){
+            signedByPath.set(item.path,item.signedUrl);
+          }
+        }
       }
+    }catch{
+      // Retry unavailable photos individually.
+    }
+
+    const missing=paths.filter(path=>!signedByPath.has(path));
+
+    for(let index=0;index<missing.length;index+=10){
+
+      await Promise.allSettled(
+        missing.slice(index,index+10).map(async path=>{
+          const {data,error}=await storage.createSignedUrl(
+            path,
+            3600
+          );
+
+          if(!error&&data?.signedUrl){
+            signedByPath.set(path,data.signedUrl);
+          }
+        })
+      );
     }
   }
 
-  return Object.fromEntries(approved.map(row => [
-    row.employee_id,
-    signedByPath.get(row.path) || ""
-  ]));
+  return Object.fromEntries(
+    approved.map(row=>[
+      row.employee_id,
+      signedByPath.get(row.path)||""
+    ])
+  );
 }
 
-function useEmployeePhotos(userId) {
+function useEmployeePhotos(userId,ownAvatarSrc) {
   const [state, setState] = useState({
     owner: "",
     photos: {}
@@ -95,7 +128,7 @@ function useEmployeePhotos(userId) {
         }
       } catch {
         if (live && current === request) {
-          setState({ owner: userId, photos: {} });
+          setState(previous=>previous.owner===userId?previous:{owner:userId,photos:{}});
         }
       }
     }
@@ -134,18 +167,18 @@ function useEmployeePhotos(userId) {
       window.removeEventListener("online", scheduleRefresh);
       supabase.removeChannel(channel);
     };
-  }, [userId]);
-
+  }, [userId,ownAvatarSrc]);
   return state.owner === userId ? state.photos : {};
 }
 
 export function EmployeeProfilesProvider({
   userId,
   role = "employee",
-  employees = [],
+  employees = [],ownAvatarSrc,
   children
 }) {
-  const photos = useEmployeePhotos(userId);
+  const loadedPhotos=useEmployeePhotos(userId,ownAvatarSrc);
+  const photos=ownAvatarSrc&&userId?{...loadedPhotos,[userId]:ownAvatarSrc}:loadedPhotos;
   const [selection, setSelection] = useState(null);
 
   const byId = useMemo(
@@ -184,7 +217,7 @@ export function EmployeeProfilesProvider({
   );
 }
 
-export default function EmployeeAvatar({
+export default function EmployeeAvatar({ eager=false,
   employeeId, name, interactive = true
 }) {
   const context = useContext(ProfilesContext);
@@ -198,12 +231,12 @@ export default function EmployeeAvatar({
       key={src}
       src={src}
       alt=""
-      loading="lazy"
+      loading={eager?"eager":"lazy"}
       draggable={false}
       onError={() => setFailed(src)}
     />
   ) : (
-    <span>{initials(label)}</span>
+    <UserRound size={20} aria-hidden="true"/>
   );
 
   return interactive && employee ? (
@@ -311,7 +344,7 @@ function EmployeePhotoDialog({
 
           <footer className="employee-photo-footer">
             <strong>{employee.display_name}</strong>
-            <span>{employee.job_title || "Employee"}</span>
+            <span><PositionText person={employee}/></span>
 
             {isAdmin && (
               <button

@@ -799,53 +799,293 @@ export default function AttendanceAutomation({
 
         /* TD_URGENT_ATTENDANCE_ALERT_V1 */
 
-        const audioRef=useRef(null);
+        /* TD_PERSISTENT_REMINDER_SOUND_V1 */
 
-        const [soundEnabled,setSoundEnabled]=useState(false);
+    /* TD_COMPANY_REMINDER_SOUND_V1 */
 
-        async function toggleReminderSound(){
+    const audioRef=useRef(null);
 
-            if(soundEnabled){
+    const [soundPolicy,setSoundPolicy]=useState({
+        owner:userId,
+        enabled:null
+    });
 
-                setSoundEnabled(false);
-                return;
+    const [soundSaving,setSoundSaving]=useState(false);
+
+    const [soundError,setSoundError]=useState("");
+
+    const soundSync=useRef({
+        active:false,
+        version:0,
+        busy:false
+    });
+
+    const soundValue=
+        soundPolicy.owner===userId
+            ?soundPolicy.enabled
+            :null;
+
+    const soundEnabled=soundValue===true;
+
+    const closeAudio=useCallback(()=>{
+
+        const audio=audioRef.current;
+
+        audioRef.current=null;
+
+        if(audio && audio.state!=="closed"){
+            audio.close().catch(()=>{});
+        }
+
+    },[]);
+
+    const unlockAudio=useCallback(()=>{
+
+        const Audio=
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if(!Audio)return;
+
+        try{
+
+            if(
+                !audioRef.current ||
+                audioRef.current.state==="closed"
+            ){
+                audioRef.current=new Audio();
             }
 
-            const Audio=
-                window.AudioContext ||
-                window.webkitAudioContext;
+            if(audioRef.current.state!=="running"){
+                audioRef.current.resume().catch(()=>{});
+            }
 
-            if(!Audio)return;
+        }catch{}
 
-            try{
+    },[]);
 
-                if(!audioRef.current){
+    // Read the shared company sound setting.
 
-                    audioRef.current=new Audio();
+    const refreshSound=useCallback(async()=>{
 
-                }
+        const sync=soundSync.current;
 
-                await audioRef.current.resume();
+        if(
+            !userId ||
+            !sync.active ||
+            sync.busy ||
+            !navigator.onLine
+        )return;
 
-                setSoundEnabled(
-                    audioRef.current.state==="running"
+        const version=++sync.version;
+
+        try{
+
+            const {data,error}=await supabase
+                .from("td_attendance_sound_policy")
+                .select("enabled")
+                .eq("id",1)
+                .single();
+
+            if(error)throw error;
+
+            if(sync.active && sync.version===version){
+
+                setSoundPolicy({
+                    owner:userId,
+                    enabled:data.enabled===true
+                });
+
+                setSoundError("");
+            }
+
+        }catch{
+
+            if(sync.active && sync.version===version){
+
+                setSoundError(
+                    "Company reminder sound could not sync. Reconnect or retry."
                 );
-
-            }catch{
-
-                setSoundEnabled(false);
-
             }
         }
 
-        useEffect(()=>()=>{
+    },[userId]);
 
-            audioRef.current?.close().catch(()=>{});
-            audioRef.current=null;
+    // Keep every device synchronised.
 
-        },[]);
+    useEffect(()=>{
 
-  const callbacks = useRef(onChanged);
+        const sync=soundSync.current;
+
+        sync.active=true;
+        sync.busy=false;
+        ++sync.version;
+
+        setSoundPolicy({
+            owner:userId,
+            enabled:null
+        });
+
+        setSoundSaving(false);
+        setSoundError("");
+
+        refreshSound();
+
+        const channel=supabase
+            .channel("attendance-sound-"+userId)
+            .on("postgres_changes",{
+
+                event:"UPDATE",
+                schema:"public",
+                table:"td_attendance_sound_policy",
+                filter:"id=eq.1"
+
+            },refreshSound)
+            .subscribe(state=>{
+
+                if(state==="SUBSCRIBED"){
+                    refreshSound();
+                }
+            });
+
+        // Fallback if realtime is temporarily unavailable.
+
+        const timer=setInterval(refreshSound,15000);
+
+        window.addEventListener("focus",refreshSound);
+        window.addEventListener("online",refreshSound);
+
+        return ()=>{
+
+            sync.active=false;
+            ++sync.version;
+            sync.busy=false;
+
+            clearInterval(timer);
+
+            window.removeEventListener(
+                "focus",refreshSound
+            );
+
+            window.removeEventListener(
+                "online",refreshSound
+            );
+
+            supabase.removeChannel(channel);
+
+            closeAudio();
+        };
+
+    },[userId,refreshSound,closeAudio]);
+
+    // Automatically prepare audio after a normal interaction.
+
+    useEffect(()=>{
+
+        if(!soundEnabled){
+
+            closeAudio();
+
+            return;
+        }
+
+        const events=[
+            "pointerup",
+            "touchend",
+            "keydown",
+            "click"
+        ];
+
+        events.forEach(event=>
+            window.addEventListener(
+                event,
+                unlockAudio,
+                {passive:true}
+            )
+        );
+
+        if(navigator.userActivation?.hasBeenActive){
+            unlockAudio();
+        }
+
+        return ()=>events.forEach(event=>
+            window.removeEventListener(event,unlockAudio)
+        );
+
+    },[soundEnabled,unlockAudio,closeAudio]);
+
+    // Only administrators can change company sound.
+
+    async function toggleReminderSound(){
+
+        const sync=soundSync.current;
+
+        if(
+            !sync.active ||
+            role!=="admin" ||
+            !userId ||
+            soundValue===null ||
+            sync.busy
+        )return;
+
+        sync.busy=true;
+
+        const version=++sync.version;
+
+        setSoundSaving(true);
+        setSoundError("");
+
+        const next=!soundEnabled;
+
+        if(next)unlockAudio();
+
+        try{
+
+            const {data,error}=await supabase
+                .from("td_attendance_sound_policy")
+                .update({enabled:next})
+                .eq("id",1)
+                .eq("enabled",soundEnabled)
+                .select("enabled")
+                .single();
+
+            if(error)throw error;
+
+            if(sync.active && sync.version===version){
+
+                setSoundPolicy({
+                    owner:userId,
+                    enabled:data.enabled===true
+                });
+
+                if(!data.enabled)closeAudio();
+            }
+
+        }catch{
+
+            if(sync.active && sync.version===version){
+
+                if(!soundEnabled)closeAudio();
+
+                setSoundError(
+                    "Company reminder sound could not be changed. Please retry."
+                );
+            }
+
+        }finally{
+
+            if(sync.active && sync.version===version){
+
+                sync.busy=false;
+
+                setSoundSaving(false);
+
+                refreshSound();
+            }
+        }
+    }
+
+    const callbacks = useRef(onChanged);
   const signature = useRef(null);
   const clock = useRef(null);
   const requestVersion = useRef(0);
@@ -1212,20 +1452,68 @@ const scheduleMessage = !status
 
         <span role="status">{scheduleMessage}</span>
 
+        {role==="admin" ? (
+
         <button
             type="button"
             className="td-att-secondary"
+            disabled={soundSaving||soundValue===null}
             aria-pressed={soundEnabled}
             onClick={toggleReminderSound}
         >
 
             <Bell size={15}/>
 
-            {soundEnabled
-                ?"Reminder sound on"
-                :"Enable reminder sound"}
+            {soundSaving
+                ?"Saving company setting…"
+                :soundValue===null
+                    ?"Checking reminder sound…"
+                    :soundEnabled
+                        ?"Company sound on · Turn off"
+                        :"Company sound off · Turn on"}
 
         </button>
+
+    ):(
+
+        <span
+            role="status"
+            style={{
+                display:"inline-flex",
+                alignItems:"center",
+                gap:6
+            }}
+        >
+
+            <Bell size={15}/>
+
+            {soundValue===null
+                ?"Checking reminder sound…"
+                :soundEnabled
+                    ?"Company reminder sound on"
+                    :"Company reminder sound off"}
+
+        </span>
+
+    )}
+
+    {soundError&&(
+
+        <span role="status" className="td-att-error">
+
+            {soundError}
+
+            <button
+                type="button"
+                className="td-att-link"
+                onClick={refreshSound}
+            >
+                Retry
+            </button>
+
+        </span>
+
+    )}
 
         {role === "admin" && (
           <button

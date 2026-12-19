@@ -144,3 +144,49 @@
     opacity: 0.55;
   }
 }
+
+/* TD_CHAT_PROFILE_PHOTO_VISIBILITY_V2 */
+
+#root .app-shell .td-chat .td-chat-person-avatar .employee-avatar {
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:0!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+
+#root .app-shell .td-chat .td-chat-person-avatar .employee-avatar img,
+#root .app-shell .td-chat .employee-avatar > img {
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:50%!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  transform:none!important;
+  clip-path:none!important;
+}
+
+#root .app-shell .td-chat .td-chat-person-avatar {
+  flex-shrink:0!important;
+  overflow:visible!important;
+}
+
+#root .app-shell .td-chat .td-chat-presence-dot {
+  z-index:3!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+

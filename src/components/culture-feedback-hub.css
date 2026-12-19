@@ -1,0 +1,173 @@
+
+/* TD_CULTURE_FEEDBACK_NAV_V1 */
+
+@layer td-culture-hub {
+
+  #root .app-shell .td-culture-feedback-header {
+    display:grid!important;
+    gap:14px!important;
+    min-width:0!important;
+    width:100%!important;
+    margin:0 0 3px!important;
+  }
+
+  .td-culture-heading-row {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    min-width:0!important;
+  }
+
+  .td-culture-heading-copy {
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-culture-heading-copy p {
+    margin:0 0 5px!important;
+    font-size:12px!important;
+    font-weight:550!important;
+    color:#61738b!important;
+    -webkit-text-fill-color:#61738b!important;
+  }
+
+  #root .app-shell .td-culture-heading-copy h1 {
+    margin:0!important;
+    font-size:clamp(23px,2.4vw,31px)!important;
+    line-height:1.2!important;
+    font-weight:700!important;
+    color:#13263d!important;
+    -webkit-text-fill-color:#13263d!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  .td-culture-overflow {
+    position:relative!important;
+    flex:0 0 auto!important;
+  }
+
+  #root .app-shell .td-culture-more {
+    width:42px!important;
+    height:42px!important;
+    display:grid!important;
+    place-items:center!important;
+    padding:0!important;
+    border:1px solid #d8e0e9!important;
+    background:#fff!important;
+    color:#20415d!important;
+    border-radius:9px!important;
+    box-shadow:none!important;
+    cursor:pointer!important;
+  }
+
+  #root .app-shell .td-culture-more.is-active {
+    background:#e6f1f8!important;
+    border-color:#9cbfd6!important;
+  }
+
+  #root .app-shell .td-culture-more-menu {
+    position:absolute!important;
+    right:0!important;
+    top:calc(100% + 8px)!important;
+    z-index:30!important;
+    min-width:180px!important;
+    padding:5px!important;
+    border:1px solid #d8e0e9!important;
+    background:#fff!important;
+    border-radius:9px!important;
+    box-shadow:0 8px 24px #172f4520!important;
+  }
+
+  #root .app-shell .td-culture-more-menu button {
+    display:flex!important;
+    align-items:center!important;
+    gap:9px!important;
+    width:100%!important;
+    padding:10px 12px!important;
+    border:0!important;
+    border-radius:6px!important;
+    background:#fff!important;
+    color:#20374e!important;
+    -webkit-text-fill-color:#20374e!important;
+    text-align:left!important;
+    font-size:13px!important;
+    cursor:pointer!important;
+  }
+
+  #root .app-shell .td-culture-more-menu button:hover,
+  #root .app-shell .td-culture-more-menu button[aria-current="page"] {
+    background:#e9f1f8!important;
+  }
+
+  #root .app-shell .td-culture-tabs {
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-auto-flow:column!important;
+    grid-auto-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    max-width:480px!important;
+    min-width:0!important;
+    gap:4px!important;
+    background:#edf1f5!important;
+    padding:4px!important;
+    border:1px solid #dce3eb!important;
+    border-radius:10px!important;
+  }
+
+  #root .app-shell .td-culture-tabs button {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:7px!important;
+    min-width:0!important;
+    min-height:42px!important;
+    padding:9px 8px!important;
+    border:1px solid transparent!important;
+    border-radius:7px!important;
+    background:transparent!important;
+    color:#34465a!important;
+    -webkit-text-fill-color:#34465a!important;
+    font:inherit!important;
+    font-size:13px!important;
+    font-weight:600!important;
+    line-height:1.35!important;
+    white-space:normal!important;
+    text-align:center!important;
+    box-shadow:none!important;
+    cursor:pointer!important;
+  }
+
+  #root .app-shell .td-culture-tabs button svg {
+    flex:0 0 auto!important;
+  }
+
+  #root .app-shell .td-culture-tabs button[aria-current="page"] {
+    background:#163852!important;
+    border-color:#163852!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+
+  #root .app-shell .td-culture-feedback-header button:focus-visible {
+    outline:2px solid #2785a8!important;
+    outline-offset:2px!important;
+  }
+
+  @media(max-width:767px) {
+
+    #root .app-shell .td-culture-feedback-header {
+      gap:11px!important;
+    }
+
+    #root .app-shell .td-culture-tabs {
+      max-width:none!important;
+    }
+
+    #root .app-shell .td-culture-tabs button {
+      font-size:12px!important;
+      min-height:44px!important;
+      padding:8px 5px!important;
+      gap:5px!important;
+    }
+  }
+}

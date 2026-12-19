@@ -1,3 +1,12 @@
+import AppBlueprint from "./AppBlueprint.jsx";
+import {EmployeeDirectoryDetails} from "./ProfileRequirements.jsx";
+import PeopleRecordsWorkspace from "./PeopleRecordsWorkspace.jsx";
+import {getPeopleHub,groupPeopleNavigation} from "../lib/peopleGrowth.js";
+import InternalSocialWorkspace from "./InternalSocialWorkspace.jsx";
+import RecognitionWorkspace from "./RecognitionWorkspace.jsx";
+import CultureEngagementWorkspace from "./CultureEngagementWorkspace.jsx";
+import CultureFeedbackHeader from "./CultureFeedbackHeader.jsx";
+import {cultureFeedbackModuleIds} from "../lib/workplaceModules.js";
 import {useDesktopMode as usePCSearchLayout} from "../lib/useDesktopDashboard.js";
 import { lazy, Suspense, useState } from "react";
 import {
@@ -23,7 +32,7 @@ import {
 } from "lucide-react";
 import RecordInteraction from "./RecordInteraction.jsx";
 import { safeExternalUrl } from "../lib/reporting.js";
-import {workplaceModules,canAccessWorkplaceModule,getWorkplaceGroupsForRole,} from "../lib/workplaceModules.js";
+import {workplaceModules,canAccessWorkplaceModule,getWorkplaceMenuGroupsForRole,} from "../lib/workplaceModules.js";
 import EmployeeAvatar from "./EmployeeAvatar.jsx";
 import DocsWorkspace from "./DocsWorkspace.jsx";
 import OkrWorkspace from "./OkrWorkspace.jsx";
@@ -53,6 +62,7 @@ const groupIcons = {
   platform: Code2,
   collaboration: MessageSquare,
   people: Users,
+  "people-growth": Users,
   security: Shield,
   data: Database,
   culture: HeartHandshake,
@@ -64,7 +74,7 @@ function displayStatus(status) {
   return status.replaceAll("_", " ").replace(/\b\w/g, letter => letter.toUpperCase());
 }
 
-export default function WorkplaceSuite({
+function WorkplaceSuiteContent({
  initialSearchQuery = "",
  initialSearchKind = "",
   records,
@@ -98,7 +108,7 @@ export default function WorkplaceSuite({
   );
 
   const selectedModule = workplaceModules.find(module => module.id === moduleId);
-  const visibleGroups = getWorkplaceGroupsForRole(role).map(group=>({...group,modules:group.modules.filter(module=>!pcSearchLayout || module.id!=="collaboration.search")})).filter(group=>group.modules.length);
+  const visibleGroups = groupPeopleNavigation(getWorkplaceMenuGroupsForRole(role)).map(group=>({...group,modules:group.modules.filter(module=>!pcSearchLayout || module.id!=="collaboration.search")})).filter(group=>group.modules.length);
 
   function openModule(module) {
     if (module.nativeView && !["directory", "search"].includes(module.nativeView)) {
@@ -162,6 +172,7 @@ if (selectedModule?.id === "platform.code-review") {
   if (selectedModule?.id === "platform.deployments") {
     return <ReleaseWorkspace key={userId} records={records} />;
   }
+  if (selectedModule?.id === "platform.blueprint") { return <AppBlueprint key={userId} role={role} />; }
   if (selectedModule?.id === "platform.operations") {
     return (
       <OperationsWorkspace
@@ -185,13 +196,14 @@ if (selectedModule?.id === "platform.code-review") {
         userId={userId}
         isManager={isManager}
         records={records}
+        onRegisterLocalBack={onRegisterLocalBack}
         onNavigate={onNavigate}
       />
     );
   }
     if (selectedModule?.id === "people.benefits") {
     return (
-      <BenefitsWorkspace
+      <BenefitsWorkspace onRegisterLocalBack={onRegisterLocalBack}
         key={userId}
         employees={employees}
         userId={userId}
@@ -231,7 +243,7 @@ if (selectedModule?.id === "platform.build-systems") {
   }
   if (selectedModule?.id === "people.performance") {
   return (
-    <PerformanceReviews
+    <PerformanceReviews onRegisterLocalBack={onRegisterLocalBack}
       key={userId}
       employees={employees}
       userId={userId}
@@ -275,7 +287,7 @@ if (selectedModule?.id === "people.recruiting") {
                 </summary>
                 <div className="suite-module-grid">
                   {group.modules.map(module => {
-                    const moduleRecords = records.filter(record => record.module_id === module.id);
+                    const moduleRecords = records.filter(record=>(module.navigationModuleIds || [module.id]).includes(record.module_id));
                     return (
 <button
   className="suite-module-card"
@@ -327,8 +339,7 @@ if (selectedModule?.id === "people.recruiting") {
             <article className="suite-directory-card card" key={employee.id}>
               <EmployeeAvatar employeeId={employee.id} />
               <strong>{employee.display_name}</strong>
-              <span>{employee.job_title}</span>
-              <small>{displayStatus(employee.role)}</small>
+              <EmployeeDirectoryDetails employee={employee}/>
             </article>
           ))}
           {!matches.length && <SuiteEmpty title="No employees found" text="Try a different name, title, or role." />}
@@ -617,7 +628,7 @@ if (selectedModule.id === "collaboration.chat") {
       onCreate={onCreate}
       onInteract={onInteract}
       onDelete={onDelete}
-    />
+     onNavigate={onNavigate} />
     </Suspense>
   );
 }
@@ -687,7 +698,94 @@ if (
     />
   );
 }
+  
+  /* TD_ENGAGEMENT_WORKSPACE_V2 */
+  if (["culture.feedback","culture.surveys","culture.wellness"].includes(selectedModule.id)) {
+    return <CultureEngagementWorkspace
+      key={userId+":"+selectedModule.id}
+      module={selectedModule}
+      records={records}
+      interactions={interactions}
+      employees={employees}
+      userId={userId}
+      isManager={isManager}
+      role={role}
+      onCreate={onCreate}
+      onStatus={onStatus}
+      onDelete={onDelete}
+      onInteract={onInteract}
+      onNavigate={onNavigate}
+      onRegisterLocalBack={onRegisterLocalBack}
+      onRefresh={onRefreshDesign}
+    />;
+  }
+
+  
+    /* TD_RECOGNITION_V1 */
+
+    if(selectedModule.id==="culture.recognition"){
+      return <RecognitionWorkspace
+        key={userId+":recognition"}
+        module={selectedModule}
+        records={records}
+        interactions={interactions}
+        employees={employees}
+        userId={userId}
+        role={role}
+        isManager={isManager}
+        onCreate={onCreate}
+        onStatus={onStatus}
+        onDelete={onDelete}
+        onInteract={onInteract}
+        onNavigate={onNavigate}
+        onRegisterLocalBack={onRegisterLocalBack}
+        onRefresh={onRefreshDesign}
+      />;
+    }
+
+    
+    /* TD_SOCIAL_WORKSPACE_V1 */
+
+    if(selectedModule.id==="culture.social"){
+      return <InternalSocialWorkspace
+        key={userId+":social"}
+        module={selectedModule}
+        records={records}
+        interactions={interactions}
+        employees={employees}
+        userId={userId}
+        isManager={isManager}
+        onCreate={onCreate}
+        onStatus={onStatus}
+        onDelete={onDelete}
+        onInteract={onInteract}
+        onRegisterLocalBack={onRegisterLocalBack}
+        onRefresh={onRefreshDesign}
+      />;
+    }
+
+    /* TD_PEOPLE_WORKSPACES_V1 */
+  if(["people.expenses","people.feedback","people.learning"].includes(selectedModule.id)){
+    return <PeopleRecordsWorkspace
+      key={userId+":"+selectedModule.id}
+      module={selectedModule}
+      records={records}
+      interactions={interactions}
+      employees={employees}
+      userId={userId}
+      isManager={isManager}
+      onCreate={onCreate}
+      onStatus={onStatus}
+      onDelete={onDelete}
+      onInteract={onInteract}
+      onRegisterLocalBack={onRegisterLocalBack}
+      onRefresh={onRefreshDesign}
+    />;
+  }
   const canCreate = isManager || selectedModule.employeeCreate;
+  
+  
+
   const recordStatusOptions = selectedModule.reviewRequired
     ? statusOptions
     : statusOptions.filter(status => !["pending_approval", "approved", "rejected"].includes(status));
@@ -706,7 +804,14 @@ if (
     data-suite-group={selectedModule.groupId}
     data-module-id={selectedModule.id}
   >
-      <SuiteModuleHeading module={selectedModule} />
+      {cultureFeedbackModuleIds.includes(selectedModule.id) ? (
+        <CultureFeedbackHeader
+          moduleId={selectedModule.id}
+          role={role}
+          onNavigate={onNavigate}
+        />
+      ) : <SuiteModuleHeading module={selectedModule}/>}
+  
       {selectedModule.provider && (
         <div className="suite-provider-note"><ExternalLink size={16} /><span><strong>External provider not connected</strong>{selectedModule.provider} This module stores internal tracking records only; it does not control or sync the external service.</span></div>
       )}
@@ -775,4 +880,63 @@ function SuiteModuleHeading({ module }) {
 
 function SuiteEmpty({ title, text }) {
   return <div className="suite-empty"><span><Building2 size={18} /></span><strong>{title}</strong><p>{text}</p></div>;
+}
+
+
+/* TD_PEOPLE_GROWTH_V1 */
+
+export default function WorkplaceSuite(props){
+
+  const id=props.initialModuleId;
+  const role=props.role||"employee";
+
+  const hub=getPeopleHub(id);
+
+  if(!hub||!canAccessWorkplaceModule(id,role)){
+    return <WorkplaceSuiteContent {...props}/>;
+  }
+
+  const tabs=hub.tabs.filter(
+    tab=>canAccessWorkplaceModule(tab.id,role)
+  );
+
+  return (
+
+    <section className="td-people-hub">
+
+      <header className="td-people-hub-header">
+
+        <h1>{hub.title}</h1>
+
+        <nav
+          className="td-people-hub-tabs"
+          aria-label={hub.title}
+        >
+
+          {tabs.map(tab=>(
+
+            <button
+              type="button"
+              key={tab.id}
+              aria-current={id===tab.id?"page":undefined}
+              onClick={()=>{
+                if(id!==tab.id){
+                  props.onNavigate("suite",tab.id);
+                }
+              }}
+            >
+              {tab.label}
+            </button>
+
+          ))}
+
+        </nav>
+
+      </header>
+
+      <WorkplaceSuiteContent {...props}/>
+
+    </section>
+
+  );
 }

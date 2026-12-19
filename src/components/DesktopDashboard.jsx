@@ -1,7 +1,8 @@
+import {PositionText} from "./ProfileRequirements.jsx";
 import MochiWander from "./MochiWander.jsx";
 import DeveloperRoadmap from "./DeveloperRoadmap.jsx";
 /* TD_UNIFIED_NAVIGATION_V1 */
-import EmployeeSelect from "./EmployeeSelect.jsx";
+
 import TechDevGlobe from "./TechDevGlobe.jsx";
 
 import {useLayoutEffect,useMemo,useState} from 'react';
@@ -199,7 +200,7 @@ function Workload({rows,selected,onSelect}){
 
 export default function DesktopDashboard({
   employeeId,
-  role='employee',
+  role='employee',jobTitle,
   displayName,
   name,
   workspace={},
@@ -327,7 +328,7 @@ export default function DesktopDashboard({
 
       <div className="td-pc-profile-copy">
         <strong>{displayName||name}</strong>
-        <span>{role}</span>
+        <span><PositionText person={{role,job_title:jobTitle}}/></span>
       </div>
     </div>
   );
@@ -702,28 +703,7 @@ export default function DesktopDashboard({
               </p>
             </div>
 
-            <label>
-              <span className="sr-only">
-                Filter task owner
-              </span>
-              <EmployeeSelect
-                value={person}
-                onChange={event=>
-                  selectPerson(event.target.value)
-                }
-              >
-                <option value="">
-                  {model.team
-                    ? 'All employees'
-                    : 'All visible work'}
-                </option>
-                {model.workload.map(row=>
-                  <option key={row.id} value={row.id}>
-                    {row.name}
-                  </option>
-                )}
-              </EmployeeSelect>
-            </label>
+            
           </header>
 
           <div className="td-pc-table-scroll">
@@ -786,80 +766,7 @@ export default function DesktopDashboard({
 
   </div>
 
-  <details className="td-pc-progress-disclosure">
-
-    <summary>Overall progress</summary>
-
-    <section className="td-pc-panel td-pc-progress">
-          <header>
-            <h2>Overall progress</h2>
-            <span>
-              {person?'Selected owner':'Visible tasks'}
-            </span>
-          </header>
-
-          <div className="td-pc-gauge">
-            <svg
-              viewBox="0 0 220 130"
-              role="img"
-              aria-label={
-                data&&model.total
-                  ? model.percent+' percent of tasks completed'
-                  : 'No completion percentage available'
-              }
-            >
-              <path
-                d="M 20 110 A 90 90 0 0 1 200 110"
-                pathLength="100"
-                fill="none"
-                stroke="var(--pc-track)"
-                strokeWidth="12"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 20 110 A 90 90 0 0 1 200 110"
-                pathLength="100"
-                fill="none"
-                stroke="#0d41aa"
-                strokeWidth="12"
-                strokeLinecap="round"
-                strokeDasharray={`${data&&model.total?model.percent:0} 100`}
-              />
-            </svg>
-            <div>
-              <strong>
-                {data&&model.total?model.percent+'%':'—'}
-              </strong>
-              <span>Completed</span>
-            </div>
-          </div>
-
-          <div className="td-pc-progress-totals">
-            <span>
-              <strong>{data?model.total:'—'}</strong>
-              Total
-            </span>
-            <span>
-              <strong>{data?model.done:'—'}</strong>
-              Completed
-            </span>
-            <span>
-              <strong>{data?model.progress:'—'}</strong>
-              In progress
-            </span>
-            <span>
-              <strong>{data?model.overdue:'—'}</strong>
-              Overdue
-            </span>
-          </div>
-
-          <p className="td-pc-caption">
-            Completion is completed tasks divided by
-            all matching tasks. Task statuses are current.
-          </p>
-        </section>
-
-  </details>
+  
 
   {/* TD_DEVELOPER_ROADMAP_DESKTOP */}
 

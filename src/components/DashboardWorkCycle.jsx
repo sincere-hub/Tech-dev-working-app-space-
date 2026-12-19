@@ -286,7 +286,7 @@ export default function DashboardWorkCycle({
                     name,
                     index,
 
-                    ...dashboardWorkdayCycle({ cutoffAt,
+                    ...dashboardWorkdayCycle({leaves,companyDays, cutoffAt,
 
                         createdAt:profile.created_at,
 
@@ -804,67 +804,7 @@ export default function DashboardWorkCycle({
 
       
 
-    <details className="td-mobile-attendance-help td-attendance-guide">
-
-      <summary>How attendance is calculated</summary>
-
-      <dl className="td-attendance-guide-list">
-
-        <div>
-          <dt>Reporting period</dt>
-          <dd>
-            Attendance is calculated for the selected month
-            or year. Future dates, weekends and applicable
-            South African public holidays are excluded from
-            standard workday totals.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Days worked</dt>
-          <dd>
-            A workday with recorded attendance is counted once,
-            regardless of the number of clock-in sessions.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Days not worked</dt>
-          <dd>
-            Eligible workdays without recorded attendance.
-            This classification does not automatically
-            indicate an unauthorised absence.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Pending attendance</dt>
-          <dd>
-            Where no attendance has been recorded today,
-            the day's status remains pending until the
-            applicable attendance cutoff.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Assigned shifts</dt>
-          <dd>
-            Attendance for assigned weekend and public
-            holiday shifts is reported separately.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Historical records</dt>
-          <dd>
-            Historical reporting periods may include dates
-            before an employee's registration.
-          </dd>
-        </div>
-
-      </dl>
-
-    </details>
+    
 
   
 
@@ -1005,67 +945,7 @@ export default function DashboardWorkCycle({
 
       
 
-    <details className="td-attendance-help td-attendance-guide">
-
-      <summary>How attendance is calculated</summary>
-
-      <dl className="td-attendance-guide-list">
-
-        <div>
-          <dt>Reporting period</dt>
-          <dd>
-            Attendance is calculated for the selected month
-            or year. Future dates, weekends and applicable
-            South African public holidays are excluded from
-            standard workday totals.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Days worked</dt>
-          <dd>
-            A workday with recorded attendance is counted once,
-            regardless of the number of clock-in sessions.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Days not worked</dt>
-          <dd>
-            Eligible workdays without recorded attendance.
-            This classification does not automatically
-            indicate an unauthorised absence.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Pending attendance</dt>
-          <dd>
-            Where no attendance has been recorded today,
-            the day's status remains pending until the
-            applicable attendance cutoff.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Assigned shifts</dt>
-          <dd>
-            Attendance for assigned weekend and public
-            holiday shifts is reported separately.
-          </dd>
-        </div>
-
-        <div>
-          <dt>Historical records</dt>
-          <dd>
-            Historical reporting periods may include dates
-            before an employee's registration.
-          </dd>
-        </div>
-
-      </dl>
-
-    </details>
+    
 
   
 

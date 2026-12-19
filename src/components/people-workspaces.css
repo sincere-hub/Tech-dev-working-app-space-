@@ -1,0 +1,180 @@
+
+@layer td-people-workspaces {
+
+  #root .app-shell .td-people-premium {
+    background:#f4f6f8!important;
+    border:0!important;
+    border-radius:0!important;
+    padding:0!important;
+    min-width:0!important;
+    max-width:100%!important;
+    display:grid!important;
+    gap:14px!important;
+  }
+
+  #root .app-shell .td-people-premium :is(.bf-hero,.pr-hero) {
+    background:transparent!important;
+    background-image:none!important;
+    border:0!important;
+    padding:0!important;
+    box-shadow:none!important;
+  }
+
+  #root .app-shell .td-people-premium :is(.bf-panel,.pr-panel) {
+    background:#fff!important;
+    background-image:none!important;
+    border:1px solid #dce3eb!important;
+    border-radius:10px!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding:13px!important;
+    box-shadow:0 2px 5px #10263e08!important;
+  }
+
+  #root .app-shell .td-people-premium .td-eng-content.td-eng-wide {
+    grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr)!important;
+    align-items:start!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-table {
+    min-width:650px!important;
+    width:100%!important;
+    table-layout:fixed!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-six {
+    min-width:720px!important;
+  }
+
+  #root .app-shell .td-people-premium .td-eng-list {
+    min-width:0!important;
+    overflow-x:auto!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-table th:first-child {
+    width:28%!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-table th:nth-child(2) {
+    width:18%!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-six th:first-child {
+    width:26%!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-six th:nth-child(2) {
+    width:15%!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-table :is(th,td) {
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    line-height:1.45!important;
+    padding:9px 7px!important;
+    box-sizing:border-box!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-person {
+    display:flex!important;
+    align-items:center!important;
+    gap:6px!important;
+    min-width:0!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-people-premium .td-hr-person .employee-avatar {
+    width:27px!important;
+    height:27px!important;
+    flex:0 0 27px!important;
+    border-radius:50%!important;
+    overflow:hidden!important;
+  }
+
+  #root .app-shell .td-people-premium .td-people-hidden[hidden] {
+    display:none!important;
+  }
+
+  #root .app-shell .td-people-premium :is(.pr-detail,.bf-allowances) {
+    display:grid!important;
+    min-width:0!important;
+    max-width:100%!important;
+    gap:10px!important;
+  }
+
+  #root .app-shell .td-people-premium :is(.pr-fields,.bf-fields) {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+
+  #root .app-shell .td-people-premium :is(.pr-primary,.bf-primary) {
+    background:#163852!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:1px solid #163852!important;
+    box-shadow:none!important;
+    border-radius:7px!important;
+  }
+
+  #root .app-shell .td-people-premium :is(.pr-outline,.bf-outline) {
+    background:#fff!important;
+    color:#172d45!important;
+    -webkit-text-fill-color:#172d45!important;
+    border:1px solid #dce3eb!important;
+    box-shadow:none!important;
+    border-radius:7px!important;
+  }
+
+  #root .app-shell .td-people-premium
+  :is(.pr-primary,.bf-primary,.pr-outline,.bf-outline) {
+    white-space:normal!important;
+    line-height:1.4!important;
+    max-width:100%!important;
+    height:auto!important;
+  }
+
+  #root .app-shell .td-people-premium :is(.bf-grid,.pr-steps) {
+    min-width:0!important;
+    gap:9px!important;
+  }
+
+  #root .app-shell .td-people-premium .bf-grid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))!important;
+  }
+
+  #root .app-shell .td-people-premium progress {
+    width:100%!important;
+    height:7px!important;
+    accent-color:#329b85!important;
+  }
+
+  #root .app-shell .td-people-premium
+  :is(.bf-toolbar,.pr-toolbar,.bf-buttons,.pr-actions) {
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-people-premium
+  :is(.bf-person,.pr-person,.bf-pill,.pr-status,.pr-steps span) {
+    min-width:0!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  @media(max-width:767px) {
+    #root .app-shell .td-people-premium
+    :is(.bf-fields,.pr-fields,.td-eng-form) {
+      grid-template-columns:minmax(0,1fr)!important;
+    }
+
+    #root .app-shell .td-people-premium .td-eng-tabs button {
+      flex:1 1 0!important;
+      min-width:0!important;
+      white-space:normal!important;
+      overflow-wrap:anywhere!important;
+      font-size:12px!important;
+    }
+  }
+}

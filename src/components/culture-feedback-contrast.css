@@ -1,0 +1,230 @@
+
+@layer td-culture-contrast {
+
+  /* Scope every change to the three culture modules. */
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) {
+    color:#172d45!important;
+    -webkit-text-fill-color:#172d45!important;
+  }
+
+  /* Page headings */
+
+  #root .app-shell .td-culture-feedback-header h1 {
+    color:#10263e!important;
+    -webkit-text-fill-color:#10263e!important;
+    opacity:1!important;
+  }
+
+  #root .app-shell .td-culture-heading-copy p {
+    color:#52677e!important;
+    -webkit-text-fill-color:#52677e!important;
+    opacity:1!important;
+  }
+
+  /* Inactive navigation tabs */
+
+  #root .app-shell .td-culture-tabs {
+    background:#edf1f5!important;
+  }
+
+  #root .app-shell .td-culture-tabs button,
+  #root .app-shell .td-culture-tabs button span {
+    color:#243c55!important;
+    -webkit-text-fill-color:#243c55!important;
+    opacity:1!important;
+  }
+
+  /* Active navigation tab */
+
+  #root .app-shell .td-culture-tabs button[aria-current="page"] {
+    background:#163852!important;
+    border-color:#163852!important;
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+  }
+
+  #root .app-shell .td-culture-tabs button[aria-current="page"] span {
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+  }
+
+  /* Three-dot menu */
+
+  #root .app-shell .td-culture-more-menu {
+    background:#ffffff!important;
+  }
+
+  #root .app-shell .td-culture-more,
+  #root .app-shell .td-culture-more-menu button,
+  #root .app-shell .td-culture-more-menu button span {
+    color:#163852!important;
+    -webkit-text-fill-color:#163852!important;
+    opacity:1!important;
+  }
+
+  /* Content cards */
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) :is(
+    .suite-create-card,
+    .suite-records-card,
+    .suite-entry,
+    .record-discussion,
+    .survey-response
+  ) {
+    background:#ffffff!important;
+    border-color:#d8e2ec!important;
+  }
+
+  /* Record titles, descriptions and form labels */
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) :is(
+    .suite-create-card,
+    .suite-records-card,
+    .survey-response,
+    .record-discussion
+  ) :is(
+    h1,h2,h3,p,span,strong,small,label,time,output
+  ) {
+    color:#24384e!important;
+    -webkit-text-fill-color:#24384e!important;
+    opacity:1!important;
+  }
+
+  /* Input fields and dropdown menus */
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) :is(input,textarea,select,option) {
+    background:#ffffff!important;
+    color:#172d45!important;
+    -webkit-text-fill-color:#172d45!important;
+    border-color:#cdd8e4!important;
+    color-scheme:light!important;
+  }
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) :is(input,textarea)::placeholder {
+    color:#64748b!important;
+    -webkit-text-fill-color:#64748b!important;
+    opacity:1!important;
+  }
+
+  /* Create and discussion controls */
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) :is(.create-summary,.discussion-toggle,.outline-button) {
+    color:#193b56!important;
+    -webkit-text-fill-color:#193b56!important;
+    background:#edf3f8!important;
+    border-color:#d2dfeb!important;
+  }
+
+  /* Primary actions */
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) .primary-button {
+    background:#163852!important;
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+    border-color:#163852!important;
+  }
+
+  #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) .primary-button * {
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+  }
+
+}
+
+
+/* Soft background for Feedback, Survey and Wellness */
+
+@layer td-culture-contrast {
+
+  html body #root .app-shell:has(
+    .suite-detail:is(
+      [data-module-id="culture.feedback"],
+      [data-module-id="culture.surveys"],
+      [data-module-id="culture.wellness"]
+    )
+  ) :is(.main-area,.page-content,.workspace-controls) {
+    background:#f4f6f8!important;
+    background-image:none!important;
+  }
+
+  html body #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) {
+    background:#f4f6f8!important;
+    background-image:none!important;
+    color:#172d45!important;
+    color-scheme:light!important;
+  }
+
+}
+
+
+@layer td-culture-contrast {
+
+  html body #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) .suite-empty {
+    background:#f4f6f8!important;
+    background-image:none!important;
+    border:1px solid #dce3eb!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+  }
+
+  html body #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) .suite-empty strong {
+    color:#172d45!important;
+    -webkit-text-fill-color:#172d45!important;
+  }
+
+  html body #root .app-shell .suite-detail:is(
+    [data-module-id="culture.feedback"],
+    [data-module-id="culture.surveys"],
+    [data-module-id="culture.wellness"]
+  ) .suite-empty p {
+    color:#52677e!important;
+    -webkit-text-fill-color:#52677e!important;
+  }
+
+}
+

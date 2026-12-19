@@ -1,9 +1,9 @@
-import MobileKnowledgePreview from './MobileKnowledgePreview.jsx';
 import { createPortal } from 'react-dom';
 import { PcPane } from './PcKnowledgeLayout.jsx';
-import {warmPdfPreview as tdWarmPdfPreview} from './FilePreviewRouter.jsx';
+import { warmPdfPreview as tdWarmPdfPreview } from './GestureDocumentPreview.jsx';
 import { previewKind as tdPreviewKind, readPreviewText as tdReadPreviewText } from '../lib/documentPreview.js';
-import TdFilePreview from './FilePreviewRouter.jsx';
+import TdFilePreview from './GestureDocumentPreview.jsx';
+import { documentDisplayName, filenameStem } from '../lib/documentDisplayName.js';
 import {
   useEffect,
   useRef,
@@ -69,6 +69,7 @@ export default function DocumentLibrary({
   employees = [],
   records = [],
 }) {
+  const tdSignedCache = useRef(new Map());
  const tdPreviewState = useRef({
    id: 0, abort: null, cache: new Map(),
  });
@@ -137,6 +138,246 @@ export default function DocumentLibrary({
     sort: sortOrder,
     revision,
   });
+
+  // TD_GESTURE_DOCUMENTS_V1
+  useEffect(() => {
+    if (
+      !active ||
+      !files.some(file =>
+        /\.pdf$/i.test(file.metadata?.file_name || "")
+      )
+    ) return;
+
+    const warm = () => tdWarmPdfPreview().catch(() => {});
+
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(
+        warm,{timeout:1200}
+      );
+
+      return ()=>window.cancelIdleCallback(id);
+    }
+
+    const timer = setTimeout(warm,450);
+
+    return ()=>clearTimeout(timer);
+
+  },[active,files]);
+
+  // TD_FAST_FILES_V1
+  // Signed preview links are kept only in session memory.
+
+  function tdSignedKey(record){
+    return JSON.stringify([
+      userId,
+      record.metadata?.storage_path,
+      record.document_revision,
+      record.updated_at
+    ]);
+  }
+
+  function tdCachedSignature(record){
+    const key=tdSignedKey(record);
+    const map=tdSignedCache.current;
+    const entry=map.get(key);
+
+    if(entry&&entry.expires>Date.now())
+      return entry;
+
+    map.delete(key);
+
+    return null;
+  }
+
+  function tdStoreSignature(record,promise){
+    const map=tdSignedCache.current;
+    const key=tdSignedKey(record);
+
+    const entry={
+      promise,
+      expires:Date.now()+120000
+    };
+
+    map.set(key,entry);
+
+    while(map.size>24)
+      map.delete(map.keys().next().value);
+
+    promise.then(url=>{
+      if(map.get(key)===entry&&!url)
+        map.delete(key);
+    },()=>{
+      if(map.get(key)===entry)
+        map.delete(key);
+    });
+
+    return promise;
+  }
+
+  async function tdSignedUrl(record){
+    const cached=tdCachedSignature(record);
+
+    if(cached){
+      const url=await cached.promise.catch(()=>null);
+
+      if(url)return url;
+    }
+
+    return tdStoreSignature(
+      record,
+      bucket.createSignedUrl(
+        record.metadata.storage_path,
+        3600
+      ).then(result=>{
+        if(result.error)throw result.error;
+
+        if(!result.data?.signedUrl)
+          throw Error('Could not open this file.');
+
+        return result.data.signedUrl;
+      })
+    );
+  }
+
+  // Remove cached signatures on account changes.
+
+  useEffect(()=>{
+    tdSignedCache.current=new Map();
+
+    return ()=>{
+      tdSignedCache.current.clear();
+    };
+  },[userId]);
+
+  // Prepare a few preview links while the library is idle.
+  // No document contents are downloaded in the background.
+
+  useEffect(()=>{
+    if(!active||!userId||!navigator.onLine||query.trim())
+      return;
+
+    const connection=navigator.connection;
+
+    if(connection?.saveData||
+       /2g/.test(connection?.effectiveType||''))
+      return;
+
+    const warm=()=>{
+      if(lock.current||document.hidden)return;
+
+      const first=files.filter(file=>
+        file.metadata?.file_state==='ready'&&
+        file.metadata?.storage_path&&
+        tdPreviewKind(file.metadata.file_name||file.title)!=='unsupported'
+      ).slice(0,4).filter(file=>!tdCachedSignature(file));
+
+      if(!first.length)return;
+
+      const batch=(async()=>{
+        await currentUser();
+
+        const result=await bucket.createSignedUrls(
+          [...new Set(first.map(file=>file.metadata.storage_path))],
+          3600
+        );
+
+        if(result.error)throw result.error;
+
+        await currentUser();
+
+        return new Map(
+          (result.data||[])
+            .filter(row=>!row.error&&row.path&&row.signedUrl)
+            .map(row=>[row.path,row.signedUrl])
+        );
+      })().catch(()=>new Map());
+
+      first.forEach(file=>{
+        tdStoreSignature(
+          file,
+          batch.then(urls=>
+            urls.get(file.metadata.storage_path)||null
+          )
+        );
+      });
+    };
+
+    if(typeof window.requestIdleCallback==='function'){
+      const id=window.requestIdleCallback(
+        warm,
+        {timeout:800}
+      );
+
+      return ()=>window.cancelIdleCallback(id);
+    }
+
+    const timer=setTimeout(warm,350);
+
+    return ()=>clearTimeout(timer);
+
+  },[active,userId,files,query]);
+
+  // TD_MOBILE_CANONICAL_NAMES_V1
+
+  useEffect(()=>{
+
+    if(desktop||!active||!userId)return;
+
+    let last=0;
+
+    const refreshVisible=()=>{
+
+      if(
+        document.hidden||
+        lock.current||
+        busy||
+        uploading||
+        loading||
+        preview
+      )return;
+
+      const now=Date.now();
+
+      if(now-last<1500)return;
+
+      last=now;
+
+      refresh().catch(()=>{});
+    };
+
+    document.addEventListener(
+      'visibilitychange',
+      refreshVisible
+    );
+
+    window.addEventListener(
+      'focus',
+      refreshVisible
+    );
+
+    return ()=>{
+
+      document.removeEventListener(
+        'visibilitychange',
+        refreshVisible
+      );
+
+      window.removeEventListener(
+        'focus',
+        refreshVisible
+      );
+    };
+
+  },[
+    desktop,
+    active,
+    userId,
+    refresh,
+    busy,
+    uploading,
+    loading,
+    preview
+  ]);
 
   const author = id =>
     employees.find(person => person.id === id)
@@ -537,7 +778,7 @@ async function openFile(record, showPreview) {
   if (lock.current) return;
 
   const meta = record.metadata || {};
-  const title = meta.file_name || record.title || 'Document';
+  const title = documentDisplayName(record);
 
   if (!showPreview) {
     return operate(async () => {
@@ -566,7 +807,7 @@ async function openFile(record, showPreview) {
   state.abort = controller;
 
   const requestId = ++state.id;
-  const kind = tdPreviewKind(title);
+  const kind = tdPreviewKind(meta.file_name || title);
   const active = () =>
     mounted.current &&
     state.id === requestId &&
@@ -617,21 +858,13 @@ async function openFile(record, showPreview) {
         : null;
 
       if (!content) {
-        const result = await bucket.createSignedUrl(
-          meta.storage_path, 3600
-        );
-
-        if (result.error) throw result.error;
-        if (!result.data?.signedUrl) {
-          throw Error('Could not open this document.');
-        }
+        const signedUrl=await tdSignedUrl(record);
         if (!active()) return;
 
         content = kind === 'text'
-          ? await tdReadPreviewText(
-              result.data.signedUrl, controller.signal
+          ? await tdReadPreviewText(signedUrl, controller.signal
             )
-          : { url: result.data.signedUrl };
+          : {url:signedUrl};
       }
 
       await currentUser();
@@ -786,6 +1019,16 @@ async function openFile(record, showPreview) {
                   name="file"
                   type="file"
                   required
+                  onChange={event => {
+                    const file = event.currentTarget.files?.[0];
+
+                    const input =
+                      event.currentTarget.form?.elements.namedItem("title");
+
+                    if (file && input && !input.value.trim()) {
+                      input.value = filenameStem(file.name).slice(0,180);
+                    }
+                  }}
                   
                 />
                 <small>
@@ -796,13 +1039,14 @@ async function openFile(record, showPreview) {
               </label>
 
               <label className="ld-wide">
-                Document title
+                Document name
                 <input
                   name="title"
                   required
                   maxLength={180}
                   defaultValue={resume?.title || ""}
                 />
+                <small>The name you enter is used in the library and downloads. The actual file extension is kept.</small>
               </label>
 
               <label>
@@ -894,7 +1138,7 @@ async function openFile(record, showPreview) {
 
       {preview && active && (
         mobile
-          ? <MobileKnowledgePreview onDownload={() => openFile(preview.record, false)}
+          ? <TdFilePreview onDownload={() => openFile(preview.record, false)}
     key={preview.requestId || preview.title}
     preview={preview}
     onClose={closePreview}
@@ -1019,9 +1263,9 @@ async function openFile(record, showPreview) {
                 key={record.id}
                 id={`workplace-${record.id}`}
                 data-document-id={record.id}
-              ><FileTypeIcon name={record.metadata.file_name}/>
+              ><FileTypeIcon name={documentDisplayName(record)}/>
   <div className="td-compact-file-copy">
-   <h3 title={record.metadata.file_name}>
+   <h3 title={documentDisplayName(record)}>
     {desktop && ready ? (
       <button
         type="button"
@@ -1029,10 +1273,10 @@ async function openFile(record, showPreview) {
         disabled={busy}
         onClick={() => openFile(record, true)}
       >
-        {record.metadata.file_name || record.title}
+        {documentDisplayName(record)}
       </button>
     ) : (
-      record.metadata.file_name || record.title
+      documentDisplayName(record)
     )}
    </h3>
    <p>

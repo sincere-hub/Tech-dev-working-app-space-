@@ -1,0 +1,250 @@
+
+@layer td-engagement-alignment {
+
+  #root .app-shell .td-engagement-workspace {
+    container-type:inline-size;
+    container-name:td-engagement;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-card,.td-eng-inspector,.td-eng-content,.td-eng-list) {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+
+  /* Desktop table and inspector proportions */
+
+  #root .app-shell .td-engagement-workspace
+  .td-eng-content.td-eng-wide {
+    grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr)!important;
+    gap:14px!important;
+    align-items:start!important;
+  }
+
+  /* Prevent tables from crushing their text */
+
+  #root .app-shell .td-engagement-workspace .td-eng-list {
+    overflow-x:auto!important;
+    overscroll-behavior-x:contain!important;
+  }
+
+  #root .app-shell .td-engagement-workspace .td-eng-table {
+    width:100%!important;
+    min-width:600px!important;
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-social-table,.td-rec-table) {
+    min-width:720px!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  .td-eng-table :is(th,td) {
+    box-sizing:border-box!important;
+    padding:10px 8px!important;
+    vertical-align:middle!important;
+    text-align:left!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    line-height:1.5!important;
+    height:auto!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  .td-eng-table td > * {
+    min-width:0!important;
+    max-width:100%!important;
+  }
+
+  /* Titles must wrap instead of overlapping */
+
+  #root .app-shell .td-engagement-workspace
+  .td-eng-record-title {
+    display:block!important;
+    position:static!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    line-height:1.5!important;
+    text-align:left!important;
+  }
+
+  /* Employee names and avatars */
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-rec-person,.td-social-author,.td-eng-person) {
+    display:flex!important;
+    align-items:center!important;
+    gap:7px!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-rec-person,.td-social-author,.td-eng-person)
+  > span:last-child {
+    min-width:0!important;
+    flex:1 1 0!important;
+    overflow-wrap:anywhere!important;
+    white-space:normal!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  .employee-avatar {
+    flex-shrink:0!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-rec-person,.td-social-author)
+  :is(strong,small) {
+    display:block!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    line-height:1.4!important;
+  }
+
+  /* Badges, categories and status labels */
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-status,.td-rec-badge,.td-social-category) {
+    display:inline-block!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    line-height:1.4!important;
+    vertical-align:middle!important;
+    padding:4px 7px!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  .td-eng-status i {
+    display:inline-block!important;
+    margin-right:4px!important;
+    vertical-align:middle!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  .td-rec-badge svg {
+    display:inline-block!important;
+    margin-right:4px!important;
+    vertical-align:middle!important;
+  }
+
+  /* Inspector, forms and analytics */
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-detail-grid,.td-eng-form) {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-detail-grid>div,.td-eng-form>label,.td-eng-stat) {
+    min-width:0!important;
+    max-width:100%!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-detail-grid,.td-eng-form,.td-eng-description)
+  :is(p,span,dt,dd,label,strong,h2,h3) {
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    line-height:1.5!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-detail-grid,.td-eng-form)
+  :is(input,textarea,select) {
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-stat p,.td-eng-stat small) {
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    line-height:1.5!important;
+  }
+
+  /* Toolbar and header alignment */
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-toolbar,.td-eng-header-actions,.td-eng-toolbar-actions) {
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    max-width:100%!important;
+    gap:8px!important;
+  }
+
+  #root .app-shell .td-engagement-workspace
+  :is(.td-eng-primary,.td-eng-button) {
+    white-space:normal!important;
+    height:auto!important;
+    line-height:1.4!important;
+  }
+
+  /* Adapt to actual workspace width */
+
+  @container td-engagement (max-width:980px) {
+
+    #root .app-shell .td-engagement-workspace
+    .td-eng-content.td-eng-wide {
+      grid-template-columns:minmax(0,1fr)!important;
+    }
+  }
+
+  @container td-engagement (max-width:760px) {
+
+    #root .app-shell .td-engagement-workspace
+    .td-eng-stats {
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    }
+  }
+
+  /* Mobile protection */
+
+  @media(max-width:767px){
+
+    #root .app-shell .td-engagement-workspace
+    .td-eng-form {
+      grid-template-columns:minmax(0,1fr)!important;
+    }
+
+    #root .app-shell .td-engagement-workspace
+    .td-eng-mobile-copy {
+      flex:1 1 0!important;
+      min-width:0!important;
+      max-width:100%!important;
+      white-space:normal!important;
+      overflow-wrap:anywhere!important;
+    }
+
+    #root .app-shell .td-engagement-workspace
+    .td-eng-mobile-row > svg {
+      flex-shrink:0!important;
+    }
+
+    #root .app-shell .td-engagement-workspace
+    .td-eng-mobile-meta {
+      flex-wrap:wrap!important;
+      min-width:0!important;
+    }
+  }
+}

@@ -89,7 +89,7 @@ export default function BenefitAllowances({
   offers,
   employees,
   userId,
-  isManager,
+  isManager,onSummary,balancesRevision=0,
 }) {
   const [allocations, setAllocations] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -140,6 +140,7 @@ export default function BenefitAllowances({
 
   useEffect(() => {
     const abort = new AbortController();
+    setLoading(true);setError("");
 
     load(abort.signal)
       .catch(failure => {
@@ -150,7 +151,7 @@ export default function BenefitAllowances({
       });
 
     return () => abort.abort();
-  }, [userId]);
+  }, [userId,balancesRevision]);
 
   async function refresh() {
     setLoading(true);
@@ -224,6 +225,35 @@ export default function BenefitAllowances({
   }
 
   const pending = requests.filter(row => row.status === "pending");
+  useEffect(()=>{
+    if(!onSummary)return;
+
+    if(loading||error){
+      onSummary(null);
+      return;
+    }
+
+    const current=allocations.filter(
+      row=>row.starts_on<=today()&&today()<=row.ends_on
+    );
+
+    const byBenefit={};
+
+    for(const row of current){
+      const value=byBenefit[row.benefit_id]||
+        (byBenefit[row.benefit_id]={count:0,budget:0});
+
+      value.count++;
+      value.budget+=Number(row.budget_cents)||0;
+    }
+
+    onSummary({
+      budget:current.reduce((n,r)=>n+(Number(r.budget_cents)||0),0),
+      approved:current.reduce((n,r)=>n+(Number(r.approved_cents)||0),0),
+      pending:pending.length,
+      byBenefit
+    });
+  },[allocations,requests,loading,error,onSummary]);
 
   return (
     <section className="bf-panel bf-allowances">
@@ -246,7 +276,7 @@ export default function BenefitAllowances({
           disabled={busy || loading}
           onClick={refresh}
         >
-          <RefreshCw size={15} aria-hidden="true" />
+          <RefreshCw size={15} className={loading?"td-eng-spinning":""} aria-hidden="true"/>
           Refresh balances
         </button>
       </header>
@@ -260,8 +290,8 @@ export default function BenefitAllowances({
       {notice && <p className="bf-notice" role="status">{notice}</p>}
 
       {isManager && (
-        <details>
-          <summary>Assign an allowance</summary>
+        <details open>
+<summary>Assign an allowance</summary>
 
           <form onSubmit={allocate}>
             <fieldset disabled={busy}>

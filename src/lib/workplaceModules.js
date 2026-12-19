@@ -10,6 +10,7 @@ export const workplaceGroups = [
       { id: "platform.code-review", title: "Code review & code search", description: "Track review requests and searchable engineering references.", action: "Add review or reference", provider: "Repository content and code-review providers are not connected." },
       { id: "platform.testing", title: "Testing", description: "Track test plans, runs, results, and follow-up work.", action: "Record test run" },
       { id: "platform.deployments", title: "Deployment, rollback & feature flags", description: "Check Render releases, open rollback controls, and manage feature flags.",},
+      { id:"platform.blueprint", title:"Live app blueprint", description:"Inspect live dependencies and application errors." },
       { id: "platform.operations", title: "Monitoring, incidents & on-call", description: "Track operational signals, incidents, and on-call handoffs.", action: "Log operational item", provider: "Live monitoring, paging, and incident integrations are not connected." },
     ],
   },
@@ -82,7 +83,6 @@ export const workplaceGroups = [
       { id: "culture.surveys", title: "Employee surveys", description: "Publish rating questions, collect employee responses, and review results.", action: "Add survey", employeeCreate: true },
       { id: "culture.wellness", title: "Wellness", description: "Share well-being resources and track participation activities.", action: "Add wellness resource", employeeCreate: true },
       { id: "culture.social", title: "Internal social network", description: "Share company updates and employee community posts.", action: "Create post", employeeCreate: true },
-      { id: "culture.perks", title: "Perks", description: "Publish company perks and track employee questions.", action: "Add perk", employeeCreate: true },
     ],
   },
 ];
@@ -118,7 +118,6 @@ export const employeeCreatableModuleIds = workplaceModules
 "culture.surveys",
 "culture.wellness",
 "culture.social",
-"culture.perks",
 "security.phishing",
 "security.compliance",
 "security.devices"]);
@@ -149,4 +148,50 @@ export function getWorkplaceGroupsForRole(role = "employee") {
       !mainPages.has(module.nativeView)
     )
   })).filter(group => group.modules.length);
+}
+
+// TD_CULTURE_FEEDBACK_NAV_V1
+
+export const cultureFeedbackModuleIds=[
+  "culture.feedback",
+  "culture.surveys",
+  "culture.wellness"
+];
+
+export function getWorkplaceMenuGroupsForRole(role="employee"){
+
+  return getWorkplaceGroupsForRole(role).map(group=>{
+
+    if(group.id!=="culture")return group;
+
+    const available=group.modules.filter(module=>
+      cultureFeedbackModuleIds.includes(module.id)
+    );
+
+    if(!available.length)return group;
+
+    const primary=available.find(
+      module=>module.id==="culture.feedback"
+    )||available[0];
+
+    return {
+      ...group,
+
+      modules:group.modules.flatMap(module=>{
+
+        if(!cultureFeedbackModuleIds.includes(module.id))
+          return [module];
+
+        if(module.id!==primary.id)return [];
+
+        return [{
+          ...module,
+          title:"Feedback & Survey",
+          description:"Employee feedback, surveys and wellness.",
+          navigationModuleIds:available.map(item=>item.id),
+          navigationSearch:available.map(item=>item.title).join(" ")
+        }];
+      })
+    };
+  });
 }

@@ -1,3 +1,6 @@
+import {setBlueprintModule} from "./lib/blueprintTelemetry.js";
+import {useProfileRequest,RequiredProfile,ProfileRequestAdmin,PositionText,ProfilePersonalInformation} from "./components/ProfileRequirements.jsx";
+import {getPeopleHub} from "./lib/peopleGrowth.js";
 import DesktopWorkspaceSkeleton from './components/DesktopWorkspaceSkeleton.jsx';
 import { useDesktopMode as useSkeletonDesktopMode } from './lib/useDesktopDashboard.js';
 import MobileDashboard from "./components/MobileDashboard.jsx";
@@ -702,6 +705,7 @@ useEffect(() => {
  const visibleNavigation = (isManager ? [...navigation, managerNavigation] : navigation).filter(item => item.id !== "insights" || isManager);
   const today = dateKey(new Date(now));
   const userId = session?.user?.id;
+  const profileRequest=useProfileRequest(userId,isOnline);
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
   function toggleNavigation() { setMobileMenuOpen(value => !value); }
@@ -720,6 +724,8 @@ useEffect(() => {
   onUnavailable: () =>
     setToast("This tool is not available for your role."),
 });
+  useEffect(()=>{setBlueprintModule(activeView==="suite"?(suiteModule||"suite"):activeView);},[activeView,suiteModule]);
+
 
 /* TD_LOCAL_BACK_NAVIGATION_V1 */
 
@@ -856,7 +862,7 @@ function openActivityItem(activity) {
         withTimeout(() =>
           supabase
             .from("employees")
-            .select("id,display_name,job_title,role,is_banned")
+            .select("id,display_name,job_title,role,is_banned,directory_details")
             .order("display_name")
         ),
 
@@ -1565,6 +1571,108 @@ async function deleteAnnouncement(announcement) {
   }
 
   async function submitWorkplaceRecord(module, event, platformRecord = null) {
+    /* TD_SOCIAL_SAVE_V1 */
+
+    if(module.id==="culture.social") {
+
+      event.preventDefault();
+
+      const form=event.currentTarget;
+      const fields=new FormData(form);
+      const editing=platformRecord;
+
+      if(editing && (
+        editing.module_id!=="culture.social" ||
+        (!isManager && editing.created_by!==session.user.id)
+      )){
+        setError("You cannot edit this post.");
+        return null;
+      }
+
+      const title=String(fields.get("title")||"").trim();
+      const description=String(fields.get("description")||"").trim();
+      const category=String(fields.get("module_value")||"General").trim();
+      const resourceUrl=String(fields.get("resource_url")||"").trim();
+
+      const draft=event.nativeEvent?.submitter?.value==="draft";
+
+      const requestedStatus=
+        fields.get("post_status")==="pending_approval"
+          ? "pending_approval"
+          : "published";
+
+      const nextStatus=draft?"open":requestedStatus;
+
+      const intendedVisibility=
+        fields.get("visibility")==="private"?"private":"company";
+
+      if(
+        !title ||
+        title.length>180 ||
+        description.length>5000 ||
+        category.length>180 ||
+        (!draft&&!description)
+      ){
+        setError("A title and a post message are required when publishing. Check the field lengths.");
+        return null;
+      }
+
+      if(resourceUrl&&!safeExternalUrl(resourceUrl)){
+        setError("Use an HTTPS resource link without embedded credentials.");
+        return null;
+      }
+
+      const changes={
+        title,
+        description,
+        status:nextStatus,
+
+        visibility:nextStatus==="published"?
+          intendedVisibility:"private",
+
+        metadata:{
+          ...(editing?.metadata||{}),
+          field_value:category,
+          resource_url:resourceUrl,
+          social_draft:draft,
+          social_visibility:intendedVisibility,
+          social_published_at:nextStatus==="published"?
+            (
+              editing?.metadata?.social_published_at ||
+              (editing?.status==="published"?
+                editing.created_at:new Date().toISOString())
+            ):
+            (editing?.metadata?.social_published_at||null)
+        }
+      };
+
+      const result=await mutate(()=>{
+        const table=supabase.from("workplace_records");
+
+        return editing?
+          table.update(changes)
+            .eq("id",editing.id)
+            .eq("module_id","culture.social")
+            .eq("status",editing.status)
+            .select("id").single():
+          table.insert({
+            ...changes,
+            module_id:"culture.social",
+            created_by:session.user.id
+          }).select("id").single();
+      });
+
+      if(result){
+        setToast(
+          draft?"Draft saved.":
+          nextStatus==="pending_approval"?"Post saved for review.":
+          editing?"Post updated.":"Post published."
+        );
+      }
+
+      return result;
+    }
+  
     if (module.id === "platform.internal-platform") {
       return saveInternalPlatformItem(event, platformRecord);
     }
@@ -1572,6 +1680,25 @@ async function deleteAnnouncement(announcement) {
     const form = event.currentTarget;
     const values = new FormData(form);
     const resourceUrl = String(values.get("resource_url") || "").trim();
+    const recognition = module.id === "culture.recognition";
+    const recipientId = String(values.get("recipient_id") || "").trim();
+    const recognitionBadge = String(values.get("module_value") || "").trim();
+
+    if (recognition && (
+      !data.employees.some(person =>
+        person.id === recipientId &&
+        !person.is_banned &&
+        person.id !== session.user.id
+      ) ||
+      ![
+        "Impact Award","Team Player","Problem Solver",
+        "Culture Champion","Innovator","Detail Oriented"
+      ].includes(recognitionBadge)
+    )) {
+      setError("Select an eligible colleague and a recognition badge.");
+      return;
+    }
+  
     if (resourceUrl && !safeExternalUrl(resourceUrl)) { setError("Use an HTTPS resource link without embedded credentials."); return; }
     const result = await mutate(() => supabase.from("workplace_records").insert({
       module_id: module.id,
@@ -1580,7 +1707,7 @@ async function deleteAnnouncement(announcement) {
       status: String(values.get("status")),
       visibility: String(values.get("visibility")),
       due_date: values.get("due_date") || null,
-      metadata: { field_value: String(values.get("module_value") || "").trim(), resource_url: resourceUrl },
+      metadata: { field_value: String(values.get("module_value") || "").trim(), resource_url: resourceUrl , ...(recognition ? {recipient_id:recipientId,badge:recognitionBadge} : {}) },
       created_by: session.user.id,
     }));
  if (result) {
@@ -2196,9 +2323,7 @@ async function signOut() {
 }
 if (!supabaseConfigured) return <ConfigScreen />;
 
-if (!isOnline) {
-  return <OfflineWorkspace viewerId={session?.user?.id} />;
-}
+if (!isOnline) { return <RequiredProfile request={profileRequest} offline onSignOut={signOut}/>; }
 
 if (session && loading) {
   return <WorkspaceContentLoading isOnline={isOnline} />;
@@ -2210,6 +2335,7 @@ if (!session && loading) {
 
 if (!session) return <AuthScreen />;
   if (passwordRecovery) return <PasswordRecovery onComplete={() => { setPasswordRecovery(false); setToast("Your password has been updated."); }} />;
+  if(!profileRequest.state || profileRequest.state.required) return <RequiredProfile request={profileRequest} onSignOut={signOut} onSaved={()=>loadWorkspace(session.user)}/>;
 
   const taskSections = isManager ? data.tasks : data.tasks.filter(task => task.assignee_id === userId || task.assignee_id === null);
   const visibleTasks = activeView === "overview" ? personalTasks.slice(0, 5) : taskSections;
@@ -2218,13 +2344,13 @@ if (!session) return <AuthScreen />;
   const employeeRequests = data.leaveRequests.filter(request => isManager || request.employee_id === userId);
   const employeeShiftRequests = data.shiftRequests.filter(request => isManager || request.employee_id === userId);
   const upcomingShifts = data.shifts.filter(shift => isManager || shift.employee_id === userId);
-  const heading = activeView === "profile" ? "Profile" : visibleNavigation.find(item => item.id === activeView)?.label || (activeView === "activity" ? "Company activity" : "Dashboard");
+  const heading = activeView === "suite" && getPeopleHub(suiteModule) ? getPeopleHub(suiteModule).title : activeView === "suite" && suiteModule === "people.onboarding" ? "Onboarding Journeys" : activeView === "suite" && suiteModule === "culture.social" ? "Internal Social Network" : activeView === "suite" && suiteModule === "culture.recognition" ? "Recognition" : activeView === "suite" && suiteModule === "culture.wellness" ? "Wellness & Resources" : activeView === "suite" && ["culture.feedback","culture.surveys"].includes(suiteModule) ? "Feedback & Survey" : activeView === "suite" && ["culture.feedback","culture.surveys","culture.wellness"].includes(suiteModule) ? "Feedback & Survey" : activeView === "profile" ? "Profile" : visibleNavigation.find(item => item.id === activeView)?.label || (activeView === "activity" ? "Company activity" : "Dashboard");
   const firstName = displayName.split(" ")[0];
 
   return (
     <div className={`app-shell organised-shell calm-workspace td-dashboard-layout view-${activeView}`}>
 <EmployeeProfilesProvider
-  userId={userId}
+  userId={userId} ownAvatarSrc={avatarSrc}
   role={profile?.role || "employee"}
   employees={data.employees}
 >
@@ -2234,6 +2360,7 @@ if (!session) return <AuthScreen />;
   employees={data.employees}
 >
 <NavigationDrawer
+  jobTitle={profile?.job_title}
   key={userId}
   open={mobileMenuOpen}
   items={visibleNavigation}
@@ -2303,7 +2430,7 @@ if (!session) return <AuthScreen />;
           {error && <div className="error-banner" role="alert"><span>{error}</span>{session && <button className="retry-action" onClick={() => loadWorkspace(session.user)}>Retry</button>}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={16} /></button></div>}
           <span className="sr-only" role="status">{dataLoading ? "Syncing the latest workspace data…" : ""}</span>
           <fieldset className="workspace-controls" disabled={mutating}>
-          {activeView === "profile" && <AccountMenu userId={userId} avatarUploadsEnabled={avatarUploadsEnabled}
+          {activeView === "profile" && <AccountMenu onProfileSaved={()=>loadWorkspace(session.user)} userId={userId} jobTitle={profile?.job_title} profileRequest={profileRequest} avatarUploadsEnabled={avatarUploadsEnabled}
  featureSaving={featureSaving} onTogglePhotoUploads={toggleAvatarUploads}
  avatarSrc={avatarSrc} onUpload={uploadAvatar} name={displayName}
  email={session?.user?.email || ""} role={profile?.role} onSignOut={signOut}
@@ -2324,7 +2451,7 @@ if (!session) return <AuthScreen />;
             onTask={updateTask}
             onView={navigate}
             onDownload={downloadPayslip}
-           onSearch={(query,kind="")=>{setDesktopSearch({owner:userId,query,kind});navigate("suite","collaboration.search");}}  onOpenMenu={toggleNavigation}  displayName={displayName}  role={profile?.role || "employee"}  workspace={data} />}
+           onSearch={(query,kind="")=>{setDesktopSearch({owner:userId,query,kind});navigate("suite","collaboration.search");}}  onOpenMenu={toggleNavigation}  displayName={displayName}  role={profile?.role || "employee"} jobTitle={profile?.job_title} workspace={data} />}
           {activeView === "tasks" && <TasksView tasks={taskSections} isManager={isManager} employees={data.employees} employeeId={userId} onTask={updateTask} onClaim={claimTask} onSubmit={submitTask} />}
           {activeView === "attendance" && <AttendanceView entries={isManager ? data.timeEntries : data.timeEntries.filter(entry => entry.employee_id === userId)} employees={data.employees} employeeId={userId} openEntry={openEntry} seconds={todaySeconds} onClock={toggleClock} clockGate={clockGate} />}
           {activeView === "leave" && <LeaveView isManager={isManager} employeeId={userId} requests={employeeRequests} shiftRequests={employeeShiftRequests} shifts={upcomingShifts} employees={data.employees} onLeave={submitLeave} onShiftRequest={submitShiftRequest} onReview={reviewRequest} onShift={submitShift} />}
@@ -2409,7 +2536,7 @@ if (!session) return <AuthScreen />;
     </div>
   );
 }
-function AccountMenu({
+function AccountMenu({onProfileSaved, jobTitle,profileRequest,
    userId, name, email, role, onSignOut, closeSignal, avatarSrc, onUpload, avatarUploadsEnabled, featureSaving, onTogglePhotoUploads, asPage = false
 }) {
   const menuRef = useRef(null);
@@ -2501,7 +2628,7 @@ async function choosePhoto(event) {
         <p className="account-label">MY ACCOUNT</p>
         <strong className="account-name">{name}</strong>
         <span className="account-email">{email}</span>
-        <span className="account-role">{role || "employee"}</span>
+        <span className="account-role"><PositionText person={{role,job_title:jobTitle}}/></span><ProfilePersonalInformation request={profileRequest} onSaved={onProfileSaved}/>{role==="admin"&&<ProfileRequestAdmin request={profileRequest}/>}  
         {null}
 
 {role === "admin" && (
@@ -2866,7 +2993,7 @@ function Overview(props) {
    employeeId={employeeId}
    name={name}
    displayName={props.displayName}
-   role={props.role}
+   role={props.role} jobTitle={props.jobTitle}
    workspace={props.workspace}
    onView={onView}
    onTask={props.onTask}
@@ -3137,10 +3264,10 @@ function AttendanceView({ entries, employees, employeeId, openEntry, seconds, on
     return sum + Math.max(0, Math.floor((end - start) / 1_000));
   }, 0);
   return <>
-    <PageHeading eyebrow="TIME & ATTENDANCE" title="Your time" description="Record your workday and review your hours." action={<span className="metric-chip">{formatDuration(weeklySeconds)} this week</span>} />
-    <ClockCard openEntry={openEntry} seconds={seconds} onClock={onClock} clockGate={clockGate} compact />
+    <PageHeading eyebrow="TIME & ATTENDANCE" title="Your time" description="Review your recorded hours and attendance." action={<span className="metric-chip">{formatDuration(weeklySeconds)} this week</span>} />
+    
     <Card className="spaced-card td-time-records" title={employees.length > 1 && entries.length > mine.length ? "Team time records" : "Your recent time records"} subtitle="Clock events are stored securely in your company workspace." action={<span className="metric-chip">{entries.length} records</span>}>
-      {entries.length ? <div className="table-wrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Clock in</th><th>Clock out</th><th>Duration</th></tr></thead><tbody>{entries.slice(0, 40).map(entry => { const employee = employees.find(person => person.id === entry.employee_id); const end = entry.clocked_out_at ? new Date(entry.clocked_out_at) : new Date(); const duration = Math.max(0, Math.floor((end - new Date(entry.clocked_in_at)) / 1000)); return <tr key={entry.id}><td>{employee?.display_name || "Employee"}</td><td>{formatDate(entry.clocked_in_at, { month: "short", day: "numeric", year: "numeric" })}</td><td>{formatTime(entry.clocked_in_at)}</td> <td>
+      {entries.length ? <div className="table-wrap"><table data-td-mobile-records="true" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Employee</th><th role="columnheader">Date</th><th role="columnheader">Clock in</th><th role="columnheader">Clock out</th><th role="columnheader">Duration</th></tr></thead><tbody role="rowgroup">{entries.slice(0, 40).map(entry => { const employee = employees.find(person => person.id === entry.employee_id); const end = entry.clocked_out_at ? new Date(entry.clocked_out_at) : new Date(); const duration = Math.max(0, Math.floor((end - new Date(entry.clocked_in_at)) / 1000)); return <tr key={entry.id} role="row"><td role="cell"><span className="td-time-mobile-label" aria-hidden="true">Employee</span><div className="td-time-cell-value">{employee?.display_name || "Employee"}</div></td><td role="cell"><span className="td-time-mobile-label" aria-hidden="true">Date</span><div className="td-time-cell-value">{formatDate(entry.clocked_in_at, { month: "short", day: "numeric", year: "numeric" })}</div></td><td role="cell"><span className="td-time-mobile-label" aria-hidden="true">Clock in</span><div className="td-time-cell-value">{formatTime(entry.clocked_in_at)}</div></td> <td role="cell"><span className="td-time-mobile-label" aria-hidden="true">Clock out</span><div className="td-time-cell-value">
   {entry.clocked_out_at ? (
     <>
       {formatTime(entry.clocked_out_at)}
@@ -3163,8 +3290,8 @@ function AttendanceView({ entries, employees, employeeId, openEntry, seconds, on
       Active
     </span>
   )}
-</td>
-<td>{formatDuration(duration)}</td></tr>; })}</tbody></table></div> : <EmptyState icon={Clock3} title="No time records yet" text="Clock in to start recording your workday." />}
+</div></td>
+<td role="cell"><span className="td-time-mobile-label" aria-hidden="true">Duration</span><div className="td-time-cell-value">{formatDuration(duration)}</div></td></tr>; })}</tbody></table></div> : <EmptyState icon={Clock3} title="No time records yet" text="Clock in from the Dashboard to start recording your workday." />}
     </Card>
   </>;
 }

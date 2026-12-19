@@ -52,6 +52,7 @@ export default function OnboardingActions({
   isManager,
   onSelect,
   onRefresh,
+  showOverview=true,
 }) {
   const [filter, setFilter] = useState("attention");
   const [expanded, setExpanded] = useState(false);
@@ -160,7 +161,7 @@ export default function OnboardingActions({
 
   return (
     <div className="ob-actions">
-      {isManager && (
+      {isManager && showOverview && (
         <section className="ob-panel">
           <header className="ob-action-heading">
             <div>
@@ -211,7 +212,7 @@ export default function OnboardingActions({
                 onClick={() => onSelect(row.plan.id)}
               >
                 <EmployeeAvatar
-                  employeeId={row.plan.employee_id}
+                  employeeId={row.plan.employee_id} interactive={false}
                   size={36}
                 />
 
@@ -274,7 +275,7 @@ export default function OnboardingActions({
         </section>
       )}
 
-      {isManager && !!help.length && (
+      {isManager && showOverview && !!help.length && (
         <section className="ob-panel ob-help-queue">
           <header className="ob-action-heading">
             <h3>

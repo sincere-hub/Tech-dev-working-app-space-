@@ -1,0 +1,1316 @@
+@layer td-mochi-blueprint {
+
+  body #root .td-chat .td-mochi-launcher {
+    display:grid!important;
+    place-items:center!important;
+    justify-self:end!important;
+    width:52px!important;
+    height:52px!important;
+    min-width:52px!important;
+    padding:3px!important;
+    margin:4px 0!important;
+    border:1px solid #b9dbea!important;
+    border-radius:50%!important;
+    background:#edf9ff!important;
+    box-shadow:0 3px 12px #0a4e7533!important;
+    text-decoration:none!important;
+  }
+
+  .td-mochi-face {
+    display:inline-grid;
+    place-items:center;
+    position:relative;
+    flex:0 0 auto;
+    width:44px;
+    height:44px;
+    background:radial-gradient(circle at 35% 25%,white,#dcf6ff 65%,#a8e4f2);
+    border:1px solid #bce1ea;
+    border-radius:50%;
+  }
+
+  .td-mochi-cloud {
+    width:28px;
+    height:23px;
+    position:relative;
+    border-radius:48% 50% 46% 48%;
+    background:radial-gradient(ellipse at 38% 20%,#fff 15%,#eef9fc 70%,#c6e5ef);
+    box-shadow:-5px 2px 0 -2px #f4fcff,5px 0 0 -2px #effaff,0 3px 4px #78adc53d;
+  }
+
+  .td-mochi-cloud i {
+    position:absolute;
+    top:9px;
+    width:3px;
+    height:5px;
+    border-radius:50%;
+    background:#19314e;
+  }
+
+  .td-mochi-cloud i:first-child{left:7px}
+  .td-mochi-cloud i:nth-child(2){right:7px}
+
+  .td-mochi-cloud b{
+    position:absolute;
+    width:7px;
+    height:4px;
+    border-bottom:2px solid #425773;
+    border-radius:50%;
+    top:14px;
+    left:11px;
+  }
+
+  .td-mochi-cloud:before,
+  .td-mochi-cloud:after{
+    content:"";
+    position:absolute;
+    width:5px;
+    height:3px;
+    top:15px;
+    border-radius:50%;
+    background:#f4afc1;
+  }
+
+  .td-mochi-cloud:before{left:3px}
+  .td-mochi-cloud:after{right:3px}
+
+  body dialog.td-mochi-dialog{
+    position:fixed!important;
+    inset:auto 22px 22px auto!important;
+    margin:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+    width:min(430px,calc(100vw - 32px))!important;
+    height:min(660px,calc(100dvh - 44px))!important;
+    max-width:100%!important;
+    max-height:100dvh!important;
+    padding:0!important;
+    border:1px solid #d5e0e9!important;
+    border-radius:18px!important;
+    background:#fff!important;
+    color:#192e45!important;
+    box-shadow:0 15px 60px #13294440!important;
+    color-scheme:light!important;
+  }
+
+  body dialog.td-mochi-dialog:not([open]){
+    display:none!important;
+  }
+
+  body dialog.td-mochi-dialog::backdrop{
+    background:#101c3455!important;
+  }
+
+  .td-mochi-dialog *{
+    box-sizing:border-box;
+    -webkit-text-fill-color:currentColor!important;
+  }
+
+  .td-mochi-dialog>header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    border-bottom:1px solid #e1e9f0;
+    background:#fff!important;
+  }
+
+  .td-mochi-dialog h2,.td-mochi-dialog h3{
+    color:#172b43!important;
+    margin:0;
+    font-size:18px;
+  }
+
+  .td-mochi-dialog small{
+    color:#526478!important;
+    font-size:11px;
+  }
+
+  .td-mochi-dialog .td-mochi-close{
+    margin-left:auto;
+    border:0;
+    background:#eff4f8!important;
+    color:#234870!important;
+    border-radius:10px;
+    padding:10px;
+  }
+
+  .td-mochi-feed{
+    display:flex;
+    flex:1;
+    min-height:0;
+    flex-direction:column;
+    gap:10px;
+    overflow:auto;
+    overscroll-behavior:contain;
+    padding:16px;
+    background:#f5f8fb!important;
+    color:#172b43!important;
+  }
+
+  .td-mochi-welcome{
+    text-align:center;
+    padding:18px 4px;
+    color:#172b43!important;
+  }
+
+  .td-mochi-welcome>.td-mochi-face{
+    width:68px;
+    height:68px;
+    margin-bottom:12px;
+  }
+
+  .td-mochi-welcome>p{
+    font-size:14px;
+    line-height:1.5;
+    color:#526478!important;
+  }
+
+  .td-mochi-prompts{
+    display:grid;
+    gap:7px;
+    margin:16px 0;
+  }
+
+  .td-mochi-prompts button{
+    border:1px solid #d7e4ee;
+    border-radius:10px;
+    background:#fff!important;
+    color:#234870!important;
+    padding:10px;
+  }
+
+  .td-mochi-bubble{
+    max-width:88%;
+    padding:11px 13px;
+    border-radius:13px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    line-height:1.5;
+    font-size:14px;
+  }
+
+  .td-mochi-bubble.user{
+    align-self:flex-end;
+    background:#173e70!important;
+    color:white!important;
+    border-bottom-right-radius:3px;
+  }
+
+  .td-mochi-bubble.assistant{
+    align-self:flex-start;
+    background:#fff!important;
+    color:#172b43!important;
+    border:1px solid #dce5ee;
+    border-bottom-left-radius:3px;
+  }
+
+  .td-mochi-dialog footer{
+    background:white!important;
+    padding:10px 12px max(12px,env(safe-area-inset-bottom));
+    border-top:1px solid #dce5ee;
+  }
+
+  .td-mochi-dialog footer form{
+    display:flex;
+    align-items:flex-end;
+    gap:8px;
+    margin-top:8px;
+  }
+
+  .td-mochi-dialog textarea{
+    flex:1;
+    min-width:0;
+    resize:none;
+    border:1px solid #d5e0e9;
+    border-radius:12px;
+    padding:11px;
+    background:#fff!important;
+    color:#172b43!important;
+    font-size:16px;
+  }
+
+  .td-mochi-dialog footer button{
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    display:grid;
+    place-items:center;
+    border:0;
+    border-radius:50%;
+    background:#17477f!important;
+    color:white!important;
+  }
+
+  .td-mochi-dialog button:disabled{
+    opacity:.5;
+    cursor:default;
+  }
+
+  .td-mochi-error{
+    color:#a4233a!important;
+    font-size:13px;
+    overflow-wrap:anywhere;
+  }
+
+  /* Blueprint architecture */
+
+  body #root .td-blueprint{
+    --line:#d8e2ec;
+    width:100%;
+    max-width:1320px;
+    margin:auto;
+    display:grid;
+    gap:17px;
+    min-width:0;
+    color:#172b43!important;
+    background:#fff!important;
+    border-radius:14px;
+    padding:18px;
+  }
+
+  body #root .td-blueprint *{
+    box-sizing:border-box;
+    -webkit-text-fill-color:currentColor!important;
+  }
+
+  .td-bp-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .td-bp-header h1{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0;
+    font-size:clamp(20px,3vw,27px);
+    color:#172b43!important;
+  }
+
+  .td-blueprint p{
+    color:#526478!important;
+    line-height:1.5;
+    margin:6px 0;
+  }
+
+  body #root .td-blueprint button:not(.td-bp-node){
+    background:#fff!important;
+    color:#214e80!important;
+    border:1px solid var(--line)!important;
+    border-radius:8px;
+    padding:8px 12px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font:inherit;
+  }
+
+  .td-bp-meta,.td-bp-legend{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    color:#526478!important;
+    font-size:12px;
+  }
+
+  .td-bp-meta span,.td-bp-legend span{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .td-bp-legend i{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:currentColor;
+  }
+
+  .td-bp-map{
+    display:grid;
+    gap:18px;
+    padding:17px;
+    background:#f4f8fc!important;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+
+  .td-bp-root{
+    display:grid;
+    justify-items:center;
+    position:relative;
+  }
+
+  .td-bp-root .td-bp-node{
+    width:min(320px,100%);
+  }
+
+  .td-bp-spine{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    max-width:640px;
+    width:100%;
+    margin:auto;
+    position:relative;
+  }
+
+  .td-bp-spine:before,.td-bp-branches:before{
+    content:"";
+    position:absolute;
+    top:-18px;
+    left:50%;
+    height:18px;
+    border-left:1px solid #86a5c4;
+  }
+
+  .td-bp-root:after{
+    content:"";
+    position:absolute;
+    bottom:-9px;
+    width:50%;
+    border-bottom:1px solid #86a5c4;
+  }
+
+  .td-bp-branches{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+    min-width:0;
+  }
+
+  body #root .td-blueprint .td-bp-node{
+    text-align:left;
+    display:grid;
+    align-content:start;
+    gap:6px;
+    min-width:0;
+    background:white!important;
+    color:#172b43!important;
+    border:1px solid #d6e1ec!important;
+    border-left:4px solid #94a3b8!important;
+    border-radius:9px;
+    padding:12px;
+    overflow-wrap:anywhere;
+    box-shadow:0 1px 3px #172b4309;
+  }
+
+  body #root .td-blueprint .td-bp-node.good{
+    border-left-color:#249660!important;
+  }
+
+  body #root .td-blueprint .td-bp-node.bad{
+    border-left-color:#c6354c!important;
+  }
+
+  body #root .td-blueprint .td-bp-node.warn{
+    border-left-color:#cc8c20!important;
+  }
+
+  body #root .td-blueprint .td-bp-node[aria-pressed=true]{
+    outline:2px solid #327cbf;
+    outline-offset:1px;
+  }
+
+  .td-bp-node>span{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:11px;
+    font-weight:650;
+  }
+
+  .td-bp-node strong{
+    font-size:14px;
+    color:#172b43!important;
+  }
+
+  .td-bp-node small{
+    color:#526478!important;
+    font-size:11px;
+    line-height:1.5;
+  }
+
+  .td-blueprint :is(.good>span,.td-bp-state.good,.td-bp-legend .good){
+    color:#197344!important;
+  }
+
+  .td-blueprint :is(.bad>span,.td-bp-state.bad,.td-bp-legend .bad){
+    color:#b1253c!important;
+  }
+
+  .td-blueprint :is(.warn>span,.td-bp-state.warn,.td-bp-legend .warn){
+    color:#8a5b0a!important;
+  }
+
+  .td-blueprint :is(.unknown>span,.td-bp-state.unknown,.td-bp-legend .unknown){
+    color:#65768b!important;
+  }
+
+  .td-bp-inspector,.td-bp-extra,.td-bp-knowledge{
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:14px;
+    background:white!important;
+    min-width:0;
+  }
+
+  .td-blueprint h2,.td-blueprint summary{
+    color:#172b43!important;
+    font-size:16px;
+    margin:0;
+    font-weight:700;
+  }
+
+  .td-blueprint small,.td-bp-footnote{
+    font-size:12px;
+    color:#526478!important;
+    line-height:1.5;
+  }
+
+  .td-bp-inspector>div:first-child,
+  .td-bp-service,
+  .td-bp-knowledge-list article{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+
+  .td-bp-state{
+    font-size:12px;
+    font-weight:650;
+  }
+
+  .td-bp-service,.td-bp-knowledge-list article{
+    padding:10px 0;
+    border-top:1px solid var(--line);
+  }
+
+  .td-bp-extra .td-bp-branches{
+    margin-top:12px;
+  }
+
+  .td-bp-extra .td-bp-branches:before{
+    display:none;
+  }
+
+  .td-blueprint .td-bp-event{
+    display:flex!important;
+    justify-content:space-between;
+    width:100%;
+    margin-top:6px;
+    flex-wrap:wrap;
+    text-align:left;
+  }
+
+  .td-bp-knowledge form{
+    display:grid;
+    gap:10px;
+    margin:12px 0;
+  }
+
+  .td-bp-knowledge label{
+    display:grid;
+    gap:5px;
+    color:#172b43!important;
+    font-size:13px;
+  }
+
+  .td-bp-knowledge label.td-bp-check{
+    display:flex;
+    align-items:center;
+  }
+
+  .td-bp-knowledge :is(input:not([type=checkbox]),textarea){
+    width:100%;
+    min-width:0;
+    padding:10px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:white!important;
+    color:#172b43!important;
+    font-size:16px;
+  }
+
+  .td-bp-knowledge-list article>div{
+    display:grid;
+    gap:4px;
+  }
+
+  .td-bp-spin{
+    animation:td-bp-rotate 1s linear infinite;
+  }
+
+  @keyframes td-bp-rotate{
+    to{transform:rotate(360deg)}
+  }
+
+  @media(max-width:767px){
+
+    body dialog.td-mochi-dialog{
+      inset:0!important;
+      width:100%!important;
+      height:100dvh!important;
+      max-width:100%!important;
+      max-height:100dvh!important;
+      border-radius:0!important;
+    }
+
+    body #root .td-blueprint{
+      padding:11px!important;
+      gap:12px;
+    }
+
+    .td-bp-map{padding:10px}
+
+    .td-bp-branches{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    body #root .td-blueprint .td-bp-node{
+      padding:9px!important;
+    }
+
+    .td-bp-node strong{font-size:12px}
+    .td-bp-node small{font-size:10px}
+  }
+
+  @media(max-width:340px){
+    .td-bp-branches{grid-template-columns:1fr}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .td-bp-spin{animation:none}
+  }
+}
+
+/* TD_MOCHI_EVOLUTION_V2 */
+
+@layer td-mochi-blueprint {
+
+  /* Keep Mochi inside the conversation-list footer. */
+
+  body #root .app-shell .td-chat
+  .td-chat-sidebar-footer {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    display:flex!important;
+    align-items:center!important;
+    flex-wrap:wrap!important;
+    flex:0 0 auto!important;
+    min-height:60px!important;
+    margin-top:auto!important;
+    padding:6px 12px!important;
+  }
+
+  body #root .app-shell .td-chat .td-chat-sidebar {
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+
+  body #root .app-shell .td-chat .td-chat-list {
+    flex:1 1 0!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+  }
+
+  body #root .app-shell .td-chat
+  .td-chat-sidebar-footer .td-mochi-launcher {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    float:none!important;
+    margin:0 0 0 auto!important;
+    flex:0 0 54px!important;
+    width:54px!important;
+    height:54px!important;
+    min-width:54px!important;
+    border-radius:50%!important;
+  }
+
+  /* Original dashboard Mochi, fitted as a portrait. */
+
+  .td-mochi-face {
+    position:relative!important;
+    overflow:hidden!important;
+    flex-shrink:0!important;
+    isolation:isolate;
+  }
+
+  .td-mochi-face .td-m8-stage,
+  .td-mochi-face .td-m8-pose {
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    transform:none!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+
+  .td-mochi-portrait,
+  .td-mochi-portrait *,
+  .td-mochi-portrait *::before,
+  .td-mochi-portrait *::after {
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .td-mochi-face .td-m8-cloud {
+    position:absolute!important;
+    top:50%!important;
+    left:50%!important;
+    bottom:auto!important;
+    right:auto!important;
+    margin:0!important;
+    transform-origin:center!important;
+    transform:translate(-50%,-50%)
+      scale(var(--td-portrait-scale,.45))!important;
+  }
+
+  /* Full-screen and compact modes. */
+
+  body dialog.td-mochi-dialog[data-mode="full"] {
+    inset:var(--td-vtop,0px) 0 auto!important;
+    width:100vw!important;
+    height:var(--td-vh,100dvh)!important;
+    max-width:none!important;
+    max-height:none!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+  }
+
+  body dialog.td-mochi-dialog[data-mode="compact"] {
+    inset:auto 18px 18px auto!important;
+    width:min(460px,calc(100vw - 36px))!important;
+    height:min(720px,calc(var(--td-vh,100dvh) - 36px))!important;
+    border-radius:18px!important;
+  }
+
+  body dialog.td-mochi-dialog>header {
+    position:relative!important;
+    flex:0 0 auto!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:12px!important;
+    background:#fff!important;
+    min-width:0!important;
+  }
+
+  .td-mochi-heading {
+    flex:1 1 auto;
+    min-width:0;
+  }
+
+  .td-mochi-heading small {
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  .td-mochi-dialog .td-mochi-control {
+    position:static!important;
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 34px!important;
+    width:34px!important;
+    height:36px!important;
+    padding:0!important;
+    background:#f2f5f9!important;
+    color:#193650!important;
+    border:1px solid #e0e6ed!important;
+    border-radius:9px!important;
+    cursor:pointer;
+  }
+
+  /* Premium static chat wallpaper. */
+
+  body dialog.td-mochi-dialog .td-mochi-feed {
+    flex:1 1 0!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    background-color:#eaf0f6!important;
+
+    background-image:
+      radial-gradient(
+        circle at 15% 20%,
+        #ffffffb0,
+        transparent 26%
+      ),
+      radial-gradient(
+        circle,
+        #54799818 1px,
+        transparent 1.5px
+      ),
+      repeating-linear-gradient(
+        135deg,
+        transparent 0 50px,
+        #54799808 50px 51px
+      )!important;
+
+    background-size:
+      100% 100%,
+      22px 22px,
+      100% 100%!important;
+
+    padding:clamp(12px,3vw,32px)!important;
+  }
+
+  .td-mochi-welcome {
+    width:min(360px,100%);
+    margin:auto;
+    border:1px solid #dfe8ef;
+    border-radius:22px;
+    padding:24px 16px!important;
+    background:#ffffffee;
+    box-shadow:0 8px 30px #1636500a;
+  }
+
+  .td-mochi-welcome>.td-mochi-face {
+    width:86px!important;
+    height:86px!important;
+    margin:0 auto 12px!important;
+  }
+
+  .td-mochi-dialog[data-mode="full"] .td-mochi-bubble {
+    max-width:min(78%,780px);
+  }
+
+  /* Three-dot menu and chat history. */
+
+  .td-mochi-menu {
+    position:absolute!important;
+    z-index:20!important;
+    top:66px!important;
+    right:10px!important;
+    width:min(310px,calc(100% - 20px))!important;
+    max-height:55%;
+    overflow-y:auto;
+    padding:7px;
+    background:#fff!important;
+    border:1px solid #dce5ee!important;
+    border-radius:12px;
+    box-shadow:0 12px 32px #172b4326;
+    color:#172b43!important;
+  }
+
+  .td-mochi-menu button {
+    display:flex!important;
+    align-items:center!important;
+    gap:9px!important;
+    width:100%!important;
+    text-align:left!important;
+    padding:11px!important;
+    border:0!important;
+    border-radius:8px!important;
+    background:white!important;
+    color:#172b43!important;
+    cursor:pointer;
+  }
+
+  .td-mochi-menu button:hover {
+    background:#eef4f9!important;
+  }
+
+  .td-mochi-menu>small,
+  .td-mochi-menu>p {
+    display:block;
+    padding:8px 10px;
+    color:#526478!important;
+  }
+
+  .td-mochi-menu .td-mochi-history-item {
+    display:grid!important;
+    gap:5px!important;
+    border-bottom:1px solid #eef1f5!important;
+    overflow-wrap:anywhere;
+  }
+
+  .td-mochi-dialog>footer {
+    position:static!important;
+    flex:0 0 auto!important;
+    padding-bottom:max(
+      12px,
+      env(safe-area-inset-bottom,0px)
+    )!important;
+  }
+
+  /* Complete app anatomy. */
+
+  .td-bp-group {
+    min-width:0;
+    position:relative;
+    padding:14px;
+    border:1px solid #d8e2ec;
+    background:#f8fafc!important;
+    border-radius:12px;
+  }
+
+  .td-bp-group>h2 {
+    margin:0 0 12px!important;
+    font-size:14px!important;
+    color:#172b43!important;
+  }
+
+  .td-bp-group .td-bp-branches::before {
+    display:none;
+  }
+
+  .td-bp-group .td-bp-branches {
+    grid-template-columns:repeat(
+      auto-fit,minmax(180px,1fr)
+    );
+  }
+
+  @media(max-width:767px){
+
+    body dialog.td-mochi-dialog[data-mode="compact"] {
+      inset:calc(var(--td-vtop,0px) + 12px)
+        8px auto 8px!important;
+      width:calc(100vw - 16px)!important;
+      height:calc(var(--td-vh,100dvh) - 24px)!important;
+      border-radius:15px!important;
+    }
+
+    body dialog.td-mochi-dialog>header {
+      gap:5px!important;
+      padding:10px!important;
+    }
+
+    .td-mochi-dialog .td-mochi-control {
+      flex-basis:32px!important;
+      width:32px!important;
+    }
+
+    .td-bp-group {
+      padding:9px;
+    }
+
+    .td-bp-group .td-bp-branches {
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+    }
+  }
+
+  @media(max-width:340px){
+    .td-bp-group .td-bp-branches {
+      grid-template-columns:1fr;
+    }
+  }
+
+}
+
+/* TD_MOCHI_INTELLIGENCE_STYLE_V1 */
+
+  @layer td-mochi-blueprint {
+
+    .td-mochi-face {
+      overflow:hidden!important;
+    }
+
+    .td-mochi-face .td-m8-cloud {
+      scale:1!important;
+      zoom:1!important;
+
+      transform:translate(-50%,-50%)
+        scale(var(--td-portrait-scale,.30))!important;
+
+      transform-origin:center center!important;
+    }
+
+    .td-mochi-open-module {
+      display:block!important;
+      margin-top:10px!important;
+      padding:8px 12px!important;
+      background:#edf4fb!important;
+      color:#17477f!important;
+      border:1px solid #cdddeb!important;
+      border-radius:8px!important;
+      font-size:13px!important;
+      cursor:pointer;
+    }
+
+    .td-mochi-teach {
+      display:grid!important;
+      gap:9px!important;
+      padding:8px!important;
+      min-width:0!important;
+    }
+
+    .td-mochi-teach input,
+    .td-mochi-teach textarea {
+      width:100%!important;
+      min-width:0!important;
+      padding:10px!important;
+      color:#172b43!important;
+      background:#f8fafc!important;
+      border:1px solid #d5e0e9!important;
+      border-radius:8px!important;
+      font-size:16px!important;
+    }
+
+    .td-mochi-teach button[type="submit"] {
+      background:#17477f!important;
+      color:white!important;
+      justify-content:center!important;
+    }
+  }
+  
+/* TD_MOCHI_PORTRAIT_V3 */
+
+
+@layer td-mochi-blueprint {
+
+  /* Stable avatar position */
+
+  body #root .app-shell .td-chat
+  .td-chat-sidebar-footer {
+
+    position:static!important;
+
+    inset:auto!important;
+
+    display:flex!important;
+    align-items:center!important;
+    flex-wrap:wrap!important;
+
+    flex:0 0 auto!important;
+
+    width:100%!important;
+
+    margin-top:auto!important;
+
+    transform:none!important;
+    translate:none!important;
+    animation:none!important;
+
+    box-sizing:border-box!important;
+  }
+
+  body #root .app-shell .td-chat
+  .td-chat-sidebar-footer .td-mochi-launcher {
+
+    position:static!important;
+    inset:auto!important;
+
+    display:grid!important;
+    place-items:center!important;
+
+    width:56px!important;
+    height:56px!important;
+
+    min-width:56px!important;
+    max-width:56px!important;
+
+    min-height:56px!important;
+    max-height:56px!important;
+
+    flex:0 0 56px!important;
+
+    aspect-ratio:1 / 1!important;
+
+    border-radius:50%!important;
+
+    padding:0!important;
+
+    margin:0 0 0 auto!important;
+
+    transform:none!important;
+    translate:none!important;
+    rotate:none!important;
+    scale:none!important;
+
+    animation:none!important;
+    transition:none!important;
+
+    background:#edf5fc!important;
+    border:1px solid #cfdfec!important;
+
+    box-shadow:
+      0 3px 10px #153c651c!important;
+
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+
+  /* Independent circular portrait */
+
+  .td-mochi-portrait-v3 {
+
+    position:relative!important;
+
+    display:block!important;
+
+    width:44px!important;
+    height:44px!important;
+
+    min-width:44px!important;
+    min-height:44px!important;
+
+    flex:0 0 44px!important;
+
+    aspect-ratio:1 / 1!important;
+
+    border-radius:50%!important;
+
+    overflow:hidden!important;
+
+    box-sizing:border-box!important;
+
+    background:
+      radial-gradient(
+        circle at 30% 20%,
+        #ffffff,
+        #e6f2fc 55%,
+        #c6dcef 100%
+      )!important;
+
+    transform:none!important;
+    animation:none!important;
+
+    isolation:isolate;
+  }
+
+  .td-mochi-portrait-v3 * {
+
+    position:absolute!important;
+
+    display:block!important;
+
+    box-sizing:border-box!important;
+
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+  }
+
+  /* Soft sculpted 3D marshmallow head */
+
+  .td-mochi-head-v3 {
+
+    left:10%!important;
+    top:15%!important;
+
+    width:80%!important;
+    height:73%!important;
+
+    border-radius:
+      48% 48% 45% 45% /
+      55% 55% 42% 42%!important;
+
+    background:
+
+      radial-gradient(
+        ellipse at 38% 17%,
+        #ffffff 0%,
+        #ffffff 18%,
+        #f7fbff 40%,
+        #e0edf7 72%,
+        #b7ccdf 100%
+      )!important;
+
+    box-shadow:
+
+      inset 0 2px 3px #ffffff,
+
+      inset 0 -3px 5px #6f91ad26,
+
+      0 3px 5px #29496738!important;
+  }
+
+  /* Glossy expressive eyes */
+
+  .td-mochi-eye-v3 {
+
+    width:14%!important;
+    height:24%!important;
+
+    top:40%!important;
+
+    border-radius:48%!important;
+
+    background:
+      linear-gradient(
+        150deg,
+        #425a72,
+        #122238 65%,
+        #07111c
+      )!important;
+
+    box-shadow:
+      0 1px 2px #182b4940!important;
+  }
+
+  .td-mochi-eye-v3.left {
+    left:25%!important;
+  }
+
+  .td-mochi-eye-v3.right {
+    right:25%!important;
+  }
+
+  .td-mochi-eye-v3::before {
+
+    content:"";
+
+    position:absolute!important;
+
+    top:12%;
+    left:18%;
+
+    width:40%;
+    height:30%;
+
+    background:white;
+
+    border-radius:50%;
+  }
+
+  /* Pink blush */
+
+  .td-mochi-cheek-v3 {
+
+    top:68%!important;
+
+    width:18%!important;
+    height:12%!important;
+
+    border-radius:50%!important;
+
+    background:
+      radial-gradient(
+        ellipse,
+        #f39eb7,
+        #f5b6cb 60%,
+        #f9dce7 100%
+      )!important;
+  }
+
+  .td-mochi-cheek-v3.left {
+    left:15%!important;
+  }
+
+  .td-mochi-cheek-v3.right {
+    right:15%!important;
+  }
+
+  /* Small happy smile */
+
+  .td-mochi-smile-v3 {
+
+    left:42%!important;
+    top:63%!important;
+
+    width:16%!important;
+    height:12%!important;
+
+    background:transparent!important;
+
+    border-bottom:2px solid #435570!important;
+
+    border-radius:0 0 50% 50%!important;
+  }
+
+  /* Larger portrait inside Mochi's welcome screen */
+
+  .td-mochi-welcome > .td-mochi-portrait-v3 {
+
+    width:84px!important;
+    height:84px!important;
+
+    min-width:84px!important;
+    min-height:84px!important;
+
+    margin:0 auto 14px!important;
+  }
+
+  /* Prevent mobile layout compression */
+
+  @media(max-width:767px){
+
+    body #root .app-shell
+    .td-chat:not(.td-chat-open)
+    > .td-chat-sidebar {
+
+      flex-direction:column!important;
+
+      min-height:0!important;
+
+      overflow:hidden!important;
+    }
+
+    body #root .app-shell .td-chat
+    .td-chat-sidebar-footer {
+
+      align-self:stretch!important;
+
+      padding:6px 12px!important;
+    }
+  }
+}
+
+
+/* TD_MOCHI_CLOUD_SYNC_STYLE */
+
+
+  @layer td-mochi-blueprint {
+
+    .td-mochi-sync-note {
+
+      padding:8px 12px!important;
+
+      border-radius:8px!important;
+
+      background:#e9f1f8!important;
+      color:#32516c!important;
+
+      font-size:12px!important;
+    }
+
+    .td-mochi-sync-actions {
+
+      display:flex!important;
+
+      flex-wrap:wrap!important;
+
+      gap:8px!important;
+
+      padding:8px!important;
+    }
+
+    .td-mochi-sync-actions button {
+
+      padding:8px 12px!important;
+
+      border:1px solid #cdddeb!important;
+
+      background:white!important;
+
+      color:#17477f!important;
+
+      border-radius:8px!important;
+
+      font-size:13px!important;
+    }
+
+  }
+  

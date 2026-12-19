@@ -99,7 +99,7 @@ export function DocumentMoreActions({
 
     function modalIsOpen() {
       return document.querySelector(
-        'dialog[open]:not(.td-k-mobile-inline-dialog:not(.td-k-mobile-dialog)), [role="dialog"][aria-modal="true"]'
+        'dialog[open]:not(.td-gesture-inline):not(.td-k-mobile-inline-dialog:not(.td-k-mobile-dialog)), [role="dialog"][aria-modal="true"]'
       );
     }
 

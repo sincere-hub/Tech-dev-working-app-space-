@@ -1,3 +1,6 @@
+import {ReviewQuestionEditor,ReviewEditPanel} from "./ProfileRequirements.jsx";
+import {Search,Download,ChevronRight,X} from "lucide-react";
+import {downloadCsv} from "../lib/reporting.js";
 import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useRef, useState } from "react";
 import { ClipboardCheck, Plus, RefreshCw } from "lucide-react";
@@ -60,7 +63,7 @@ const stage = row =>
         ? "Manager review"
         : "Self-assessment";
 
-function AssessmentForm({
+function AssessmentForm({ prompts=questions,
   kind,
   saved,
   busy,
@@ -75,7 +78,7 @@ function AssessmentForm({
         const fields = new FormData(event.currentTarget);
 
         const answers = Object.fromEntries(
-          Object.keys(questions[kind]).map(key => [
+          Object.keys(prompts[kind]).map(key => [
             key,
             String(fields.get(key) || "").trim(),
           ])
@@ -93,13 +96,13 @@ function AssessmentForm({
       }}
     >
       <fieldset disabled={busy}>
-        {Object.entries(questions[kind]).map(([key, label]) => (
+        {Object.entries(prompts[kind]).map(([key, label]) => (
           <label key={key}>
             {label}
             <textarea
               name={key}
               maxLength={3000}
-              defaultValue={saved?.answers?.[key] || ""}
+              defaultValue={saved?.custom_answers?.[key] || saved?.answers?.[key] || ""}
               required
             />
           </label>
@@ -168,17 +171,17 @@ function AssessmentForm({
   );
 }
 
-function Answers({ kind, saved }) {
+function Answers({kind,saved,prompts=questions}) {
   if (!saved) {
     return <p>No submitted assessment is available yet.</p>;
   }
 
   return (
     <div className="pr-answers">
-      {Object.entries(questions[kind]).map(([key, label]) => (
+      {Object.entries(prompts[kind]).map(([key, label]) => (
         <div key={key}>
           <h4>{label}</h4>
-          <p>{saved.answers?.[key] || "Not provided yet."}</p>
+          <p>{saved.custom_answers?.[key] || saved.answers?.[key] || "Not provided yet."}</p>
         </div>
       ))}
 
@@ -196,7 +199,7 @@ export default function PerformanceReviews({
   employees = [],
   userId,
   role = "employee",
-  records = [],
+  records = [],onRegisterLocalBack,
 }) {
   const [reviews, setReviews] = useState([]);
   const [assessments, setAssessments] = useState([]);
@@ -210,9 +213,52 @@ export default function PerformanceReviews({
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [editor, setEditor] = useState(false);
+  const [reviewQuestions,setReviewQuestions]=useState(questions);
   const [employeeChoice, setEmployeeChoice] = useState("");
   const [limit, setLimit] = useState(100);
   const [refreshKey, setRefreshKey] = useState(0);
+  const root=useRef(null),previousScroll=useRef(0);
+
+  const [wide,setWide]=useState(false);
+  const [detailOpen,setDetailOpen]=useState(false);
+  const [query,setQuery]=useState("");
+  const [stageFilter,setStageFilter]=useState("all");
+
+  useEffect(()=>{
+    const resize=()=>setWide((root.current?.clientWidth||0)>=1000);
+    resize();
+
+    if(typeof ResizeObserver!=="undefined"&&root.current){
+      const observer=new ResizeObserver(resize);
+      observer.observe(root.current);
+      return()=>observer.disconnect();
+    }
+
+    window.addEventListener("resize",resize);
+    return()=>window.removeEventListener("resize",resize);
+  },[]);
+
+  function closeDetail(){
+    setDetailOpen(false);
+    requestAnimationFrame(()=>window.scrollTo(0,previousScroll.current));
+  }
+
+  useEffect(()=>onRegisterLocalBack?.(()=>{
+    if(busy)return true;
+
+    if(editor){
+      setEditor(false);
+      return true;
+    }
+
+    if(!wide&&detailOpen){
+      closeDetail();
+      return true;
+    }
+
+    return false;
+  }),[onRegisterLocalBack,busy,editor,wide,detailOpen]);
+
 
   const locked = useRef(false);
   const createAttempt = useRef(null);
@@ -223,12 +269,12 @@ export default function PerformanceReviews({
     employees.find(person => person.id === id)?.display_name ||
     "Employee";
 
-  const visible = reviews.filter(row =>
-    scope === "all"
-      ? true
-      : scope === "lead"
-        ? row.reviewer_id === userId
-        : row.employee_id === userId
+  const visible=reviews.filter(row=>
+    (scope==="all"?true:
+      scope==="lead"?row.reviewer_id===userId:row.employee_id===userId)
+    &&(stageFilter==="all"||stage(row)===stageFilter)
+    &&[row.title,name(row.employee_id),name(row.reviewer_id)]
+      .join(" ").toLowerCase().includes(query.trim().toLowerCase())
   );
 
   const review =
@@ -373,6 +419,7 @@ export default function PerformanceReviews({
       p_start: fields.get("start"),
       p_end: fields.get("end"),
       p_due: fields.get("due"),
+      p_questions:reviewQuestions,
     };
 
     const signature = JSON.stringify(body);
@@ -388,7 +435,7 @@ export default function PerformanceReviews({
     }
 
     const id = await act(
-      "td_review_create",
+      "td_review_create_custom",
       {
         ...body,
         p_id: createAttempt.current.id,
@@ -402,12 +449,13 @@ export default function PerformanceReviews({
       setEmployeeChoice("");
       setScope(body.p_reviewer === userId ? "lead" : "all");
       setSelected(id);
+      setQuery("");setStageFilter("all");setDetailOpen(true);
     }
   }
 
   async function save(kind, answers, rating, submit) {
     return act(
-      "td_review_save",
+      "td_review_save_custom",
       {
         p_review: review.id,
         p_kind: kind,
@@ -433,14 +481,14 @@ export default function PerformanceReviews({
   ).length;
 
   return (
-    <section className="td-reviews">
+    <section ref={root} className="td-reviews td-engagement-workspace td-people-premium" data-module-id="people.performance">
       <header className="pr-hero">
         <div>
           <p className="pr-eyebrow">
             <ClipboardCheck size={17} />
             PEOPLE &amp; DEVELOPMENT
           </p>
-          <h2>Performance &amp; growth</h2>
+          <h2>Performance Reviews</h2>
           <p>
             Reflect on the work. Share useful feedback.
             Agree on what comes next.
@@ -454,7 +502,7 @@ export default function PerformanceReviews({
             disabled={busy}
             onClick={() => {
               createAttempt.current = null;
-              setEditor(true);
+              setReviewQuestions(questions);setEditor(true);
             }}
           >
             <Plus size={16} />
@@ -471,23 +519,23 @@ export default function PerformanceReviews({
         <p className="pr-success" role="status">{notice}</p>
       )}
 
-      <div className="pr-stats">
-        <div className="pr-panel">
-          <span>Reviews you can access</span>
-          <strong>{loading ? "—" : reviews.length}</strong>
-        </div>
-        <div className="pr-panel">
-          <span>Awaiting completion or acknowledgement</span>
-          <strong>{loading ? "—" : outstanding}</strong>
-        </div>
-        <div className="pr-panel">
-          <span>Feedback overdue</span>
-          <strong>{loading ? "—" : overdue}</strong>
-        </div>
-      </div>
-
-      <small>
-        Counts cover the loaded reviews. Assessments stay private
+      <div className="td-eng-stats">
+    {[
+      ["Reviews accessible",reviews.length,"Visible assigned reviews"],
+      ["Awaiting completion",outstanding,"Not yet acknowledged"],
+      ["Feedback shared",reviews.filter(r=>r.published_at).length,"Published manager feedback"],
+      ["Completion rate",reviews.length?
+        Math.round(reviews.filter(r=>r.acknowledged_at).length*100/reviews.length)+"%":"—",
+        "Acknowledged visible reviews"]
+    ].map(([title,value,note])=>
+      <article className="td-eng-stat" key={title}>
+        <p>{title}</p>
+        <strong>{loading?"—":value}</strong>
+        <small>{note}</small>
+      </article>
+    )}
+  </div>
+  <small>Counts cover the loaded reviews. Assessments stay private
         according to your role and review assignment.
       </small>
 
@@ -585,6 +633,7 @@ export default function PerformanceReviews({
                 </label>
               </div>
 
+              <ReviewQuestionEditor value={reviewQuestions} onChange={setReviewQuestions}/>
               {employeeChoice && (
                 <div className="pr-person">
                   <EmployeeAvatar
@@ -612,9 +661,43 @@ export default function PerformanceReviews({
         </section>
       )}
 
-      <div className="pr-toolbar">
-        <label>
-          Review view
+      <div className="pr-toolbar td-eng-toolbar">
+    <label className="td-eng-search">
+      <Search size={16}/>
+      <input
+        aria-label="Filter reviews"
+        placeholder="Filter reviews or colleagues…"
+        value={query}
+        onChange={e=>setQuery(e.target.value)}
+      />
+    </label>
+
+    <select
+      aria-label="Review stage"
+      value={stageFilter}
+      onChange={e=>setStageFilter(e.target.value)}
+    >
+      <option value="all">All stages</option>
+      {["Self-assessment","Manager review","Feedback shared","Acknowledged"]
+        .map(v=><option key={v}>{v}</option>)}
+    </select>
+
+    {manager&&
+      <button
+        type="button"
+        className="td-eng-button"
+        disabled={!visible.length}
+        onClick={()=>downloadCsv("techdev-review-status.csv",[
+          ["Colleague","Review","Reviewer","Stage","Due date"],
+          ...visible.map(r=>[
+            name(r.employee_id),r.title,name(r.reviewer_id),stage(r),r.due_on
+          ])
+        ])}
+      ><Download size={15}/>Export Status</button>
+    }
+
+    <label>
+      Review view
           <select
             name="performanceScope"
             value={scope}
@@ -639,7 +722,7 @@ export default function PerformanceReviews({
           disabled={busy || loading}
           onClick={() => setRefreshKey(value => value + 1)}
         >
-          <RefreshCw size={16} />
+          <RefreshCw size={16} className={loading?"td-eng-spinning":""}/>
           Refresh
         </button>
       </div>
@@ -661,31 +744,103 @@ export default function PerformanceReviews({
       )}
 
       {!!visible.length && (
-        <div className="pr-layout">
-          <aside className="pr-list" aria-label="Review periods">
-            {visible.map(row => (
-              <button
-                type="button"
-                className="pr-review-choice"
-                key={row.id}
-                aria-pressed={review?.id === row.id}
-                disabled={busy}
-                onClick={() => setSelected(row.id)}
-              >
-                <strong>{row.title}</strong>
-                <span>{name(row.employee_id)}</span>
-                <small>
-                  {stage(row)} · Due {date(row.due_on)}
-                </small>
-              </button>
-            ))}
-          </aside>
+        
+    <div className={"td-eng-content"+(wide?" td-eng-wide":"")}>
 
-          {review && (
+      {(wide||!detailOpen)&&
+        <section className="td-eng-card td-eng-list">
+          {wide?
+            <table className="td-eng-table td-hr-table">
+              <thead>
+                <tr>
+                  {["Reviewee / cycle","Stage","Reviewer","Progress","Due date"]
+                    .map(h=><th key={h}>{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {visible.map(row=>{
+                  const done=[
+                    row.self_submitted_at,
+                    row.published_at,
+                    row.acknowledged_at
+                  ].filter(Boolean).length;
+
+                  return (
+                    <tr
+                      key={row.id}
+                      data-selected={review?.id===row.id?"true":undefined}
+                      onClick={()=>{if(!busy)setSelected(row.id);}}
+                    >
+                      <td>
+                        <button
+                          type="button"
+                          className="td-eng-record-title"
+                          disabled={busy}
+                          onClick={e=>{
+                            e.stopPropagation();
+                            setSelected(row.id);
+                          }}
+                        >{name(row.employee_id)}</button>
+                        <small>{row.title}</small>
+                      </td>
+
+                      <td>
+                        <span
+                          className="td-eng-status"
+                          data-status={row.acknowledged_at?"done":"in_progress"}
+                        >{stage(row)}</span>
+                      </td>
+
+                      <td>{name(row.reviewer_id)}</td>
+                      <td>
+                        <progress value={done} max={3}/>
+                        <small>{done}/3 milestones</small>
+                      </td>
+                      <td>{date(row.due_on)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          :
+            <div className="td-eng-mobile-list">
+              {visible.map(row=>
+                <button
+                  type="button"
+                  className="td-eng-mobile-row"
+                  key={row.id}
+                  disabled={busy}
+                  onClick={()=>{
+                    previousScroll.current=window.scrollY;
+                    setSelected(row.id);
+                    setDetailOpen(true);
+                    window.scrollTo(0,0);
+                  }}
+                >
+                  <span className="td-eng-mobile-copy">
+                    <strong>{name(row.employee_id)}</strong>
+                    <span>{row.title}</span>
+                    <small>{stage(row)} · Due {date(row.due_on)}</small>
+                  </span>
+                  <ChevronRight size={18}/>
+                </button>
+              )}
+            </div>
+          }
+        </section>
+      }
+
+      {review&&(wide||detailOpen)&&(
+
             <section
               className="pr-detail"
               aria-label="Selected review"
             >
+    {!wide&&
+      <button type="button" className="td-eng-button" onClick={closeDetail}>
+        <X size={16}/>Close review
+      </button>
+    }
               <section className="pr-panel">
                 <div className="pr-toolbar">
                   <div className="pr-person">
@@ -712,6 +867,7 @@ export default function PerformanceReviews({
                   {date(review.due_on)}
                 </p>
 
+                {manager&&!review.self_submitted_at&&!review.published_at&&(role==="admin"||review.question_owner===userId||review.reviewer_id===userId||review.created_by===userId)&&<ReviewEditPanel key={review.id+":"+review.version} review={review} defaults={questions} busy={busy} onSave={body=>act("td_review_edit_custom",body,"Review updated.")}/>}
                 <div className="pr-steps">
                   {[
                     ["Self-assessment", review.self_submitted_at],
@@ -741,7 +897,7 @@ export default function PerformanceReviews({
                     {review.employee_id === userId &&
                     !review.self_submitted_at &&
                     !review.published_at ? (
-                      <AssessmentForm
+                      <AssessmentForm prompts={review.review_questions||questions}
                         key={review.id + review.version + "self"}
                         kind="self"
                         saved={self}
@@ -749,7 +905,7 @@ export default function PerformanceReviews({
                         onSave={save}
                       />
                     ) : review.self_submitted_at ? (
-                      <Answers kind="self" saved={self} />
+                      <Answers prompts={review.review_questions||questions} kind="self" saved={self} />
                     ) : (
                       <p>
                         The employee is preparing their
@@ -764,7 +920,7 @@ export default function PerformanceReviews({
                     {review.reviewer_id === userId &&
                     manager &&
                     !review.published_at ? (
-                      <AssessmentForm
+                      <AssessmentForm prompts={review.review_questions||questions}
                         key={review.id + review.version + "manager"}
                         kind="manager"
                         saved={feedback}
@@ -779,7 +935,7 @@ export default function PerformanceReviews({
                             ? "Published feedback"
                             : "Manager draft · not yet shared with the employee"}
                         </small>
-                        <Answers kind="manager" saved={feedback} />
+                        <Answers prompts={review.review_questions||questions} kind="manager" saved={feedback} />
                       </>
                     ) : (
                       <p>

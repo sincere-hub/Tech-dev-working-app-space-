@@ -1,3 +1,4 @@
+import {positionLabel,accessLabel} from "./ProfileRequirements.jsx";
 
 import {
   Children,
@@ -205,10 +206,10 @@ export default function EmployeeSelect({
           Boolean(child.props.disabled),
 
         role:
-          employeeRoleLabel(person?.role),
+          accessLabel(person),
 
         jobTitle:
-          person?.job_title || ""
+          person?positionLabel(person):""
 
       };
 
@@ -522,7 +523,7 @@ export default function EmployeeSelect({
 
       <EmployeeAvatar
 
-        employeeId={choice.employeeId}
+        employeeId={choice.employeeId} eager
 
         name={choice.label}
 

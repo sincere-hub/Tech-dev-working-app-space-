@@ -1,8 +1,11 @@
+import {reportBlueprintError} from "./blueprintTelemetry.js";
 import {supabase} from "./supabase.js";
 
 const recent = new Map();
 
 export function captureOperationsError(category) {
+    reportBlueprintError(category);
+
 
     if (!supabase) return;
 

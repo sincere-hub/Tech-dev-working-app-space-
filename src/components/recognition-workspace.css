@@ -1,0 +1,179 @@
+
+/* TD_RECOGNITION_V1 */
+
+@layer td-recognition {
+
+  #root .app-shell .td-recognition .td-eng-content.td-eng-wide {
+    grid-template-columns:minmax(0,1.72fr) minmax(280px,1fr)!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-table th:first-child {
+    width:21%!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-table th:nth-child(2) {
+    width:25%!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-table th:nth-child(3) {
+    width:17%!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-table th:nth-child(4) {
+    width:12%!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-table th:nth-child(5) {
+    width:12%!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-table th:nth-child(6) {
+    width:13%!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-table :is(th,td) {
+    padding:10px 7px!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-person {
+    display:flex!important;
+    align-items:center!important;
+    gap:7px!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-person .employee-avatar {
+    width:28px!important;
+    height:28px!important;
+    flex:0 0 28px!important;
+    border-radius:50%!important;
+    overflow:hidden!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-person .employee-avatar img {
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-person>span:last-child {
+    display:grid!important;
+    gap:2px!important;
+    min-width:0!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-person strong {
+    font-size:12px!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-person small {
+    font-size:11px!important;
+    color:#52677e!important;
+    margin:0!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-badge {
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:4px!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    padding:3px 6px!important;
+    border:1px solid #d5dfe9!important;
+    border-radius:20px!important;
+    background:#edf3f8!important;
+    color:#385877!important;
+    -webkit-text-fill-color:currentColor!important;
+    font-size:11px!important;
+    line-height:1.3!important;
+  }
+
+  .td-rec-badge svg {
+    flex-shrink:0!important;
+    width:12px!important;
+    height:12px!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-badge[data-badge="Impact Award"] {
+    background:#f2eafa!important;
+    color:#67468b!important;
+    border-color:#e5d8f1!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-badge:is(
+    [data-badge="Problem Solver"],
+    [data-badge="Culture Champion"]
+  ) {
+    background:#fcf5df!important;
+    color:#806120!important;
+    border-color:#ebdfb8!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-badge[data-badge="Innovator"] {
+    background:#e4f1f3!important;
+    color:#24616f!important;
+    border-color:#d1e5e9!important;
+  }
+
+  #root .app-shell .td-recognition .td-eng-status[data-status="pending_approval"] {
+    background:#fff2da!important;
+    color:#805b16!important;
+    border-color:#f1dfbb!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-recipient {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    flex-wrap:wrap!important;
+    margin:10px 0 4px!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-recipient .td-rec-person strong {
+    font-size:14px!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-detail-actions {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    margin-top:14px!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+  }
+
+  #root .app-shell .td-recognition .td-rec-mobile-row .td-rec-person {
+    margin-bottom:3px!important;
+  }
+
+  @media(max-width:767px) {
+
+    #root .app-shell .td-eng-tabs:has(>button:nth-child(3)) button {
+      flex:1 1 0!important;
+      min-width:0!important;
+      flex-wrap:wrap!important;
+      gap:4px!important;
+      padding:10px 3px!important;
+      font-size:11px!important;
+      line-height:1.35!important;
+    }
+
+    #root .app-shell .td-eng-tabs:has(>button:nth-child(3)) button svg {
+      display:none!important;
+    }
+
+    #root .app-shell .td-eng-tabs:has(>button:nth-child(3)) button span {
+      overflow-wrap:anywhere!important;
+      white-space:normal!important;
+    }
+
+    #root .app-shell .td-recognition .td-rec-detail-actions>button {
+      flex:1 1 140px!important;
+    }
+  }
+}

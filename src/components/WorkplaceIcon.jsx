@@ -94,6 +94,7 @@ const groupIcons = {
   platform: Code2,
   collaboration: MessageSquare,
   people: Users,
+  "people-growth": GraduationCap,
   security: ShieldCheck,
   data: Database,
   culture: Heart,

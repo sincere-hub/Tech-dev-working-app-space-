@@ -1,3 +1,4 @@
+import { documentDisplayName } from '../lib/documentDisplayName.js';
 import { useEffect, useRef, useState } from "react";
 import {
   Archive,
@@ -479,7 +480,7 @@ function download(version){
  return run(()=>downloadStoredFile(
   "legion-documents",
   version.metadata.storage_path,
-  version.metadata.file_name,
+  version.revision === latest.document_revision ? documentDisplayName(latest) : version.metadata.file_name,
   userId
  ));
 }
@@ -570,7 +571,7 @@ function download(version){
           <h3>{latest.title}</h3>
 
           <p className="td-wiki-help">
-            Current file: {latest.metadata.file_name}
+            Current file: {documentDisplayName(latest)}
             {" · "}version {latest.document_revision}
           </p>
 
@@ -664,7 +665,7 @@ Workspace storage limit applies. Keep this window open to retry.
                       </strong>
 
                       <p>
-                        {version.metadata.file_name}
+                        {version.revision === latest.document_revision ? documentDisplayName(latest) : version.metadata.file_name}
                         {" · "}
                         {sizeLabel(version.metadata.file_size)}
                       </p>

@@ -1,0 +1,350 @@
+
+@layer td-attendance-page-light {
+
+    /* WHITE ATTENDANCE WORKSPACE */
+
+    body #root .app-shell.view-attendance,
+    body #root .app-shell.view-attendance :is(
+        .main-area,
+        .page-content,
+        .workspace-controls,
+        .page-heading,
+        .td-time-records,
+        .panel-heading,
+        .table-wrap,
+        table,thead,tbody,tr,th,td,
+        .empty-state,
+        .calm-attendance-tools,
+        .td-att-status,
+        .td-dayoff-admin
+    ){
+        background:#fff !important;
+        background-image:none !important;
+        color:#172b43 !important;
+        border-color:#d9e2ec !important;
+        color-scheme:light !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content{
+        min-width:0 !important;
+        --calm-ink:#172b43 !important;
+        --calm-muted:#526478 !important;
+        --calm-line:#d9e2ec !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content :is(
+        h1,h2,h3,strong,summary,label,legend
+    ){
+        color:#172b43 !important;
+        -webkit-text-fill-color:currentColor !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content :is(
+        .eyebrow,
+        .page-description,
+        .panel-heading p,
+        .empty-state p,
+        .td-att-muted,
+        .td-dayoff-admin p
+    ){
+        color:#526478 !important;
+        -webkit-text-fill-color:currentColor !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content :is(
+        .td-time-records,
+        .calm-attendance-tools,
+        .td-dayoff-admin,
+        .td-att-status
+    ){
+        border:1px solid #d9e2ec !important;
+        border-radius:12px !important;
+        box-shadow:0 3px 12px #172b4309 !important;
+        min-width:0 !important;
+    }
+
+    body #root .app-shell.view-attendance .calm-attendance-tools{
+        padding:12px !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content :is(
+        .metric-chip,
+        .td-att-secondary,
+        .td-employee-picker > summary,
+        .td-employee-picker-options,
+        .td-employee-picker-options > button
+    ){
+        background:#f2f6fa !important;
+        color:#234870 !important;
+        border-color:#d1dce7 !important;
+        -webkit-text-fill-color:currentColor !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content :is(
+        input,select,textarea
+    ){
+        background:#fff !important;
+        color:#172b43 !important;
+        border-color:#c7d4e1 !important;
+        color-scheme:light !important;
+        -webkit-text-fill-color:currentColor !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content .td-att-error{
+        color:#a1253d !important;
+    }
+
+    body #root .app-shell.view-attendance .page-content .td-att-success{
+        color:#17603f !important;
+    }
+
+    /* PROFESSIONAL DESKTOP TABLE */
+
+    body #root .app-shell.view-attendance .td-time-records{
+        padding:0 !important;
+        width:100% !important;
+        max-width:100% !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records > .panel-heading{
+        padding:18px 20px !important;
+        border-bottom:1px solid #e2e8f0 !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records .table-wrap{
+        width:100% !important;
+        max-width:100% !important;
+        min-width:0 !important;
+        margin:0 !important;
+        border:0 !important;
+        border-radius:0 !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records table[data-td-mobile-records]{
+        width:100% !important;
+        max-width:100% !important;
+        min-width:0 !important;
+        margin:0 !important;
+        table-layout:auto !important;
+        border-spacing:0 !important;
+        border-collapse:separate !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records :is(th,td){
+        min-width:0 !important;
+        padding:13px 15px !important;
+        white-space:normal !important;
+        overflow-wrap:anywhere !important;
+        color:#172b43 !important;
+        -webkit-text-fill-color:currentColor !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records thead th{
+        background:#f5f7fa !important;
+        color:#526478 !important;
+        font-size:12px !important;
+        font-weight:650 !important;
+        border-bottom:1px solid #d9e2ec !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records tbody td{
+        border-bottom:1px solid #e6ebf1 !important;
+        font-size:13px !important;
+        line-height:1.5 !important;
+        font-variant-numeric:tabular-nums;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records tbody td:first-child{
+        font-weight:650 !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records tbody td:last-child{
+        font-weight:700 !important;
+        color:#17477f !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records tbody td small{
+        color:#526478 !important;
+        -webkit-text-fill-color:currentColor !important;
+        font-size:11px !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records .live-badge{
+        background:#eaf6ee !important;
+        color:#17603f !important;
+        border-color:#bedbc8 !important;
+        -webkit-text-fill-color:currentColor !important;
+        max-width:100% !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records .live-badge > i{
+        background:#228653 !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records .td-time-mobile-label{
+        display:none !important;
+    }
+
+    body #root .app-shell.view-attendance .td-time-records .td-time-cell-value{
+        min-width:0 !important;
+        max-width:100%;
+        overflow-wrap:anywhere;
+    }
+
+    /* WHITE ATTENDANCE SETTINGS */
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"],
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] :is(
+        header,
+        fieldset,
+        .td-att-selected,
+        .td-late-unlock,
+        .td-att-people
+    ){
+        background:#fff !important;
+        color:#172b43 !important;
+        border-color:#d9e2ec !important;
+        color-scheme:light !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] *{
+        -webkit-text-fill-color:currentColor !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] :is(h2,h3,strong,label,legend){
+        color:#172b43 !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] :is(.td-att-muted,.td-att-people small){
+        color:#526478 !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] :is(
+        input,
+        select,
+        textarea,
+        .td-att-secondary,
+        .td-att-icon,
+        .td-att-people > button
+    ){
+        background:#fff !important;
+        color:#172b43 !important;
+        border-color:#c7d4e1 !important;
+        color-scheme:light !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] .td-att-people > button.is-selected{
+        background:#edf4fb !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] .td-att-primary{
+        background:#17477f !important;
+        color:white !important;
+        border-color:#17477f !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] .td-att-error{
+        color:#a1253d !important;
+    }
+
+    body:has(#root .app-shell.view-attendance) .td-att-dialog[aria-label="Attendance settings"] .td-att-success{
+        color:#17603f !important;
+    }
+
+    /* MOBILE: NO HORIZONTAL SCROLLING */
+
+    @media(max-width:900px){
+
+        body #root .app-shell.view-attendance .td-time-records > .panel-heading{
+            gap:8px !important;
+            padding:14px !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records .table-wrap{
+            padding:10px !important;
+            box-sizing:border-box !important;
+            overflow:visible !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records table[data-td-mobile-records]{
+            display:block !important;
+            overflow:visible !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records table[data-td-mobile-records] thead{
+            position:absolute !important;
+            width:1px !important;
+            height:1px !important;
+            padding:0 !important;
+            margin:-1px !important;
+            overflow:hidden !important;
+            clip-path:inset(50%) !important;
+            white-space:nowrap !important;
+            border:0 !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records table[data-td-mobile-records] tbody{
+            display:grid !important;
+            gap:10px !important;
+            width:100% !important;
+            min-width:0 !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records table[data-td-mobile-records] tbody tr{
+            display:grid !important;
+            grid-template-columns:
+                repeat(2,minmax(0,1fr)) !important;
+
+            gap:12px 10px !important;
+            width:100% !important;
+            min-width:0 !important;
+            box-sizing:border-box !important;
+            padding:13px !important;
+
+            border:1px solid #dce4ed !important;
+            border-radius:10px !important;
+            background:#fff !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records table[data-td-mobile-records] tbody td{
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:flex-start !important;
+            gap:4px !important;
+
+            width:auto !important;
+            min-width:0 !important;
+            max-width:100% !important;
+
+            padding:0 !important;
+            margin:0 !important;
+            border:0 !important;
+
+            text-align:left !important;
+            white-space:normal !important;
+            overflow-wrap:anywhere !important;
+            font-size:13px !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records table[data-td-mobile-records] tbody td:last-child{
+            grid-column:1 / -1 !important;
+
+            flex-direction:row !important;
+            flex-wrap:wrap !important;
+            align-items:center !important;
+            justify-content:space-between !important;
+
+            padding-top:10px !important;
+            border-top:1px solid #e6ebf1 !important;
+        }
+
+        body #root .app-shell.view-attendance .td-time-records .td-time-mobile-label{
+            display:block !important;
+            font-size:11px !important;
+            font-weight:550 !important;
+            line-height:1.4 !important;
+            color:#526478 !important;
+            -webkit-text-fill-color:currentColor !important;
+        }
+    }
+}

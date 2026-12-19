@@ -1,3 +1,5 @@
+import {Plus,Search,Download,X,ChevronRight,ClipboardList} from "lucide-react";
+import {downloadCsv} from "../lib/reporting.js";
 import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -114,7 +116,7 @@ export default function OnboardingWorkspace({
   userId,
   isManager,
   records = [],
-  onNavigate,
+  onNavigate,onRegisterLocalBack,
 }) {
   const [plans, setPlans] = useState([]);
   const [selected, setSelected] = useState("");
@@ -124,6 +126,22 @@ export default function OnboardingWorkspace({
   const [notice, setNotice] = useState("");
   const [showArchived, setShowArchived] = useState(false);
   const [draft, setDraft] = useState(freshChecklist);
+    /* TD_ONBOARDING_JOURNEYS_V1 */
+
+    const root=useRef(null);
+    const scroll=useRef(0);
+    const formScroll=useRef(0);
+
+    const [wide,setWide]=useState(false);
+    const [tab,setTab]=useState("journeys");
+    const [building,setBuilding]=useState(false);
+    const [detail,setDetail]=useState(false);
+
+    const [query,setQuery]=useState("");
+    const [statusFilter,setStatusFilter]=useState("all");
+    const [stageFilter,setStageFilter]=useState("all");
+    const [ownerFilter,setOwnerFilter]=useState("all");
+  
 
   const requestId = useRef(null);
 
@@ -132,9 +150,53 @@ export default function OnboardingWorkspace({
   const person = id =>
     employees.find(row => row.id === id);
 
-  const available = plans.filter(
-    item => showArchived || !item.archived,
-  );
+  
+    const dateNow=today();
+
+    const summary=row=>{
+
+      const all=tasksOf(row);
+
+      const open=all
+        .filter(t=>!t.completed_at)
+        .sort((a,b)=>
+          a.due_date.localeCompare(b.due_date) ||
+          a.position-b.position
+        );
+
+      const done=all.length-open.length;
+      const late=open.filter(t=>t.due_date<dateNow).length;
+      const help=open.filter(t=>t.help_note?.trim()).length;
+      const next=open[0];
+
+      const status=
+        row.archived?"Archived":
+        all.length&&!open.length?"Completed":
+        late||help?"Needs attention":
+        row.start_date>dateNow?"Upcoming":
+        "On track";
+
+      return {
+        row,all,done,late,help,next,status,
+        progress:all.length?
+          Math.round(done*100/all.length):0
+      };
+    };
+
+    const summaries=plans.map(summary);
+
+    const available=summaries.filter(({row,status,next})=>
+      (showArchived||!row.archived)&&
+      (statusFilter==="all"||status===statusFilter)&&
+      (stageFilter==="all"||next?.phase===stageFilter)&&
+      (ownerFilter==="all"||next?.owner===ownerFilter)&&
+      [
+        person(row.employee_id)?.display_name,
+        person(row.employee_id)?.job_title,
+        next?.title
+      ].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+    ).map(item=>item.row);
+  
 
   const plan =
     available.find(row => row.id === selected) ||
@@ -261,7 +323,23 @@ export default function OnboardingWorkspace({
       form.reset();
       setDraft(freshChecklist());
       setSelected(data);
-      setShowArchived(false);
+
+   setShowArchived(false);
+   setQuery("");
+   setStatusFilter("all");
+   setStageFilter("all");
+   setOwnerFilter("all");
+
+   setTab("journeys");
+   setBuilding(false);
+   setDetail(true);
+
+   requestAnimationFrame(()=>
+     window.scrollTo({
+       top:formScroll.current,
+       behavior:"instant"
+     })
+   );
       setNotice(
         "Onboarding assigned. The employee can now open their checklist.",
       );
@@ -342,62 +420,325 @@ export default function OnboardingWorkspace({
     }
   }
 
-  return (
-    <section className="td-onboarding">
-      <header className="ob-hero">
-        <div>
-          <p className="ob-eyebrow">
-            <UserPlus size={16} aria-hidden="true" />
-            PEOPLE &amp; CULTURE
-          </p>
 
-          <h2>
-            {manager
-              ? "A great start, for everyone."
-              : "Your start at TechDev."}
-          </h2>
 
-          <p>
-            {manager
-              ? "Give new colleagues a clear path from their first day to their first month."
-              : "Your checklist, your team, and the steps that help you settle in."}
-          </p>
-        </div>
+  useEffect(()=>{
+
+    const update=()=>
+      setWide((root.current?.clientWidth||0)>=1000);
+
+    update();
+
+    if(typeof ResizeObserver!=="undefined"&&root.current){
+      const observer=new ResizeObserver(update);
+      observer.observe(root.current);
+      return()=>observer.disconnect();
+    }
+
+    window.addEventListener("resize",update);
+    return()=>window.removeEventListener("resize",update);
+
+  },[]);
+
+  const restore=ref=>
+    requestAnimationFrame(()=>
+      window.scrollTo({
+        top:ref.current,
+        behavior:"instant"
+      })
+    );
+
+  const closeBuilder=()=>{
+    setBuilding(false);
+    restore(formScroll);
+  };
+
+  const closeDetail=()=>{
+    setDetail(false);
+    restore(scroll);
+  };
+
+  useEffect(()=>onRegisterLocalBack?.(()=>{
+
+    if(busy)return true;
+
+    if(building){
+      closeBuilder();
+      return true;
+    }
+
+    if(!wide&&detail){
+      closeDetail();
+      return true;
+    }
+
+    if(tab!=="journeys"){
+      setTab("journeys");
+      return true;
+    }
+
+    return false;
+
+  }),[onRegisterLocalBack,busy,building,wide,detail,tab]);
+
+  const unarchived=summaries.filter(x=>!x.row.archived);
+
+  const active=unarchived.filter(
+    x=>x.status!=="Completed"
+  );
+
+  const total=unarchived.reduce(
+    (n,x)=>n+x.all.length,0
+  );
+
+  const done=unarchived.reduce(
+    (n,x)=>n+x.done,0
+  );
+
+  const attention=active.filter(
+    x=>x.late||x.help
+  ).length;
+
+  const localDate=value=>
+    new Intl.DateTimeFormat("en-CA",{
+      timeZone:"Africa/Johannesburg",
+      year:"numeric",
+      month:"2-digit",
+      day:"2-digit"
+    }).format(new Date(value));
+
+  const duration=summaries
+    .filter(x=>x.all.length&&x.done===x.all.length)
+    .map(x=>{
+
+      const last=x.all
+        .map(t=>Date.parse(t.completed_at))
+        .reduce((a,b)=>Math.max(a,b),0);
+
+      return Math.max(
+        0,
+        (
+          Date.parse(localDate(last))-
+          Date.parse(x.row.start_date)
+        )/86400000
+      );
+
+    }).filter(Number.isFinite);
+
+  const metrics=[
+    [
+      manager?"Active journeys":"My active journeys",
+      active.length,
+      "Unfinished, non-archived journeys"
+    ],
+    [
+      "Completion rate",
+      total?Math.round(done*100/total)+"%":"—",
+      done+" of "+total+" visible steps completed"
+    ],
+    [
+      "Needs attention",
+      attention,
+      "Journeys with overdue steps or help requests"
+    ],
+    [
+      "Avg. time to onboard",
+      duration.length?
+        (duration.reduce((a,b)=>a+b,0)/duration.length)
+          .toFixed(1)+" days":"—",
+      "Based on completed visible journeys"
+    ]
+  ];
+
+  const filtered=available.map(summary);
+
+  const showDetail=!!plan&&(wide||detail);
+
+  function clear(){
+    setQuery("");
+    setStatusFilter("all");
+    setStageFilter("all");
+    setOwnerFilter("all");
+    setShowArchived(false);
+  }
+
+  function selectJourney(id,reset=false){
+
+    if(busy||building)return;
+
+    if(reset)clear();
+
+    if(!wide){
+      scroll.current=window.scrollY;
+      window.scrollTo(0,0);
+    }
+
+    setSelected(id);
+    setDetail(true);
+    setTab("journeys");
+  }
+
+  function openBuilder(){
+
+    if(!manager||busy)return;
+
+    formScroll.current=window.scrollY;
+
+    requestId.current=null;
+
+    setDraft(freshChecklist());
+    setBuilding(true);
+    setTab("journeys");
+    setError("");
+
+    if(!wide)window.scrollTo(0,0);
+  }
+
+  function switchTab(next){
+
+    if(busy)return;
+
+    if(
+      building&&
+      !window.confirm("Discard the unassigned checklist?")
+    )return;
+
+    setBuilding(false);
+    setDetail(false);
+
+    if(next==="hr")clear();
+
+    setTab(next);
+  }
+
+  function exportJourneys(){
+
+    if(!manager||!filtered.length)return;
+
+    downloadCsv("techdev-onboarding-journeys.csv",[
+      [
+        "Colleague","Role","First day",
+        "Completed steps","Total steps",
+        "Current task","Current due date","Status"
+      ],
+
+      ...filtered.map(x=>[
+        person(x.row.employee_id)?.display_name||"Employee",
+        person(x.row.employee_id)?.job_title||"",
+        x.row.start_date,
+        x.done,
+        x.all.length,
+        x.next?.title||"",
+        x.next?.due_date||"",
+        x.status
+      ])
+    ]);
+  }
+
+  function colleague(row){
+
+    return (
+      <span className="td-onb-colleague">
+
+        <EmployeeAvatar
+          employeeId={row.employee_id}
+          interactive={false}
+        />
+
+        <span>
+          <strong>
+            {person(row.employee_id)?.display_name||"Employee"}
+          </strong>
+
+          <small>
+            {person(row.employee_id)?.job_title||"Employee"}
+          </small>
+        </span>
+
+      </span>
+    );
+  }
+
+  function statusPill(x){
+
+    return (
+      <span
+        className="td-eng-status"
+        data-status={
+          x.status==="Completed"?"done":
+          x.status==="On track"?"published":
+          x.status==="Needs attention"?"blocked":"open"
+        }
+      >
+        {x.status}
+      </span>
+    );
+  }
+
+  function progress(x){
+
+    return (
+      <span className="td-onb-progress">
+
+        <small>
+          {x.next?stages[x.next.phase]:"Complete"}
+        </small>
+
+        <progress
+          value={x.done}
+          max={x.all.length||1}
+          aria-label="Journey progress"
+        />
+
+        <small>
+          {x.done}/{x.all.length} steps · {x.progress}%
+        </small>
+
+      </span>
+    );
+  }
+
+  const support=showOverview=>(
+
+    <OnboardingActions
+      key={(plan?.id||"empty")+":"+showOverview}
+      plans={plans}
+      plan={plan}
+      employees={employees}
+      userId={userId}
+      isManager={manager}
+      showOverview={showOverview}
+      onSelect={id=>selectJourney(id,true)}
+      onRefresh={refresh}
+    />
+
+  );
+
+  const builder=(
+
+    <section className="ob-panel td-eng-card td-onb-builder">
+
+      <div className="td-eng-card-heading">
+
+        <h2>Journey builder · New assignment</h2>
 
         <button
-          className="ob-outline"
           type="button"
-          disabled={loading || !!busy}
-          onClick={refresh}
+          className="td-eng-icon-button"
+          aria-label="Cancel"
+          disabled={!!busy}
+          onClick={closeBuilder}
         >
-          <RefreshCw size={16} aria-hidden="true" />
-          Refresh
+          <X size={18}/>
         </button>
-      </header>
 
-      {error && (
-        <p className="ob-error" role="alert">
-          {error}
-        </p>
-      )}
+      </div>
 
-      {notice && (
-        <p className="ob-notice" role="status">
-          {notice}
-        </p>
-      )}
+      <p className="ob-muted">
+        TechDev Essentials · customise the checklist before assigning.
+      </p>
 
-      {manager && (
-        <details className="ob-panel ob-create">
-          <summary>
-            <UserPlus size={18} aria-hidden="true" />
-            Create a journey
-            <span>
-              TechDev essentials · customise before assigning
-            </span>
-          </summary>
-
-          <form onSubmit={create}>
+<form onSubmit={create} onInvalid={event=>event.target.closest("details")?.setAttribute("open","")}>
             <fieldset disabled={!!busy}>
               <div className="ob-fields">
                 <label>
@@ -597,88 +938,40 @@ export default function OnboardingWorkspace({
               </button>
             </fieldset>
           </form>
-        </details>
-      )}
 
-      {loading && (
-        <p role="status">
-          Loading onboarding journeys…
-        </p>
-      )}
+    </section>
 
-      <div className="ob-toolbar">
-        <label className="ob-picker">
-          {manager ? "Recent journeys" : "My journeys"}
+  );
 
-          <EmployeeSelect
-            value={plan?.id || ""}
-            onChange={event =>
-              setSelected(event.target.value)
-            }
-            disabled={!!busy}
-          >
-            <option value="">
-              {available.length
-                ? "Choose a journey"
-                : "No journey assigned"}
-            </option>
+  const inspector=(
 
-            {available.map(row => (
-              <option key={row.id} value={row.id} data-employee-id={row.employee_id}>
-                {person(row.employee_id)?.display_name ||
-                  "Employee"}
-                {" · "}
-                {displayDate(row.start_date)}
-                {row.archived ? " · Archived" : ""}
-              </option>
-            ))}
-          </EmployeeSelect>
-        </label>
+    <aside className="td-onb-inspector">
 
-        <label className="ob-archive">
-          <input
-            type="checkbox"
-            checked={showArchived}
-            onChange={event =>
-              setShowArchived(event.target.checked)
-            }
-          />
-          Include archived
-        </label>
+      <div className="td-eng-card ob-panel">
+
+        <div className="td-eng-card-heading">
+
+          <h2>Journey details</h2>
+
+          {!wide&&tab==="journeys"&&(
+            <button
+              type="button"
+              className="td-eng-icon-button"
+              aria-label="Close journey"
+              onClick={closeDetail}
+            >
+              <X size={18}/>
+            </button>
+          )}
+
+        </div>
+
+        {!plan&&<p>Select a journey to view its checklist.</p>}
+
       </div>
 
-      {!loading && !plan && (
-        <div className="ob-panel ob-empty">
-          <UserPlus size={30} aria-hidden="true" />
+      {tab!=="hr"&&plan&&support(false)}
 
-          <h3>
-            {manager
-              ? "A clear first step."
-              : "Your journey is on its way."}
-          </h3>
-
-          <p>
-            {manager
-              ? "Open Create a journey, choose a colleague and set their first day."
-              : "HR will assign your onboarding checklist here."}
-          </p>
-        </div>
-      )}
-{(!loading || plans.length > 0) && (
-  <OnboardingActions
-    key={plan?.id || "empty"}
-    plans={plans}
-    plan={plan}
-    employees={employees}
-    userId={userId}
-    isManager={manager}
-    onSelect={id => {
-      setSelected(id);
-      setShowArchived(false);
-    }}
-    onRefresh={refresh}
-  />
-)}
       {plan && (
         <>
           <div className="ob-panel ob-person">
@@ -875,26 +1168,497 @@ export default function OnboardingWorkspace({
         </>
       )}
 
-      {manager && plans.length === 100 && (
+
+
+    </aside>
+
+  );
+
+  return (
+
+    <section
+      ref={root}
+      className="td-onboarding td-engagement-workspace td-onboarding-premium"
+      data-module-id="people.onboarding"
+    >
+
+      <header className="td-eng-page-header">
+
+        <div className="td-eng-title-block">
+
+          <p>People &amp; culture / Onboarding journeys</p>
+
+          <div className="td-eng-title-row">
+
+            <h1>Onboarding Journeys</h1>
+
+            <span className="td-eng-count">
+              {active.length} active
+            </span>
+
+          </div>
+
+        </div>
+
+        <div className="td-eng-header-actions">
+
+          {manager&&(
+            <button
+              type="button"
+              className="td-eng-primary"
+              disabled={building||!!busy||loading}
+              onClick={openBuilder}
+            >
+              <Plus size={17}/>Create Journey
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="td-eng-icon-button"
+            aria-label="Refresh"
+            disabled={loading||!!busy}
+            onClick={refresh}
+          >
+            <RefreshCw
+              size={17}
+              className={loading?"td-eng-spinning":""}
+            />
+          </button>
+
+        </div>
+
+      </header>
+
+      {loading&&(
+        <p role="status" className="ob-muted">
+          Loading onboarding journeys…
+        </p>
+      )}
+
+      {error&&<p className="ob-error" role="alert">{error}</p>}
+
+      {notice&&<p className="ob-notice" role="status">{notice}</p>}
+
+      {(!building&&!showDetail||wide||tab!=="journeys")&&(
+
+        <div className="td-eng-stats">
+
+          {metrics.map(([title,value,caption])=>(
+
+            <article className="td-eng-stat" key={title}>
+              <p>{title}</p>
+              <strong>{value}</strong>
+              <small>{caption}</small>
+            </article>
+
+          ))}
+
+        </div>
+
+      )}
+
+      {manager&&(
+
+        <nav className="td-eng-tabs" aria-label="Onboarding views">
+
+          {[
+            ["journeys","Journeys"],
+            ["templates","Templates"],
+            ["hr","HR Overview"]
+          ].map(([id,label])=>(
+
+            <button
+              type="button"
+              key={id}
+              aria-current={tab===id?"page":undefined}
+              onClick={()=>switchTab(id)}
+            >
+              {label}
+
+              {id==="journeys"&&(
+                <small>{unarchived.length}</small>
+              )}
+
+            </button>
+
+          ))}
+
+        </nav>
+
+      )}
+
+      {tab==="templates"&&manager?(
+
+        <section className="ob-panel td-eng-card td-onb-template">
+
+          <div className="td-eng-card-heading">
+
+            <h2>TechDev Essentials Journey</h2>
+
+            <button
+              type="button"
+              className="td-eng-primary"
+              disabled={!!busy||loading}
+              onClick={openBuilder}
+            >
+              <Plus size={16}/>Use template
+            </button>
+
+          </div>
+
+          <p className="ob-muted">
+            {freshChecklist().length} onboarding steps · built-in checklist
+          </p>
+
+          {freshChecklist().map((item,index)=>(
+
+            <article className="td-onb-template-row" key={index}>
+
+              <span>
+
+                <strong>{index+1}. {item.title}</strong>
+
+                <small>
+                  {stages[item.phase]} ·
+                  {" "+(item.owner==="hr"?"HR / manager":"Employee")}
+                </small>
+
+              </span>
+
+              <small>Day {item.day}</small>
+
+            </article>
+
+          ))}
+
+        </section>
+
+      ):tab==="hr"&&manager?(
+
+        <div className={"td-eng-content"+(wide?" td-eng-wide":"")}>
+
+          <div className="td-onb-inspector">
+            {support(true)}
+          </div>
+
+          {inspector}
+
+        </div>
+
+      ):(
+
+        <>
+
+          {(!building&&!showDetail||wide)&&(
+
+            <div className="td-eng-toolbar">
+
+              <label className="td-eng-search">
+
+                <Search size={16}/>
+
+                <input
+                  aria-label="Filter journeys"
+                  placeholder="Filter journeys…"
+                  value={query}
+                  onChange={e=>setQuery(e.target.value)}
+                />
+
+              </label>
+
+              <select
+                aria-label="Status"
+                value={statusFilter}
+                onChange={e=>{
+                  setStatusFilter(e.target.value);
+                  if(e.target.value==="Archived")setShowArchived(true);
+                }}
+              >
+
+                <option value="all">All statuses</option>
+
+                {[
+                  "On track","Needs attention","Upcoming",
+                  "Completed","Archived"
+                ].map(v=><option key={v}>{v}</option>)}
+
+              </select>
+
+              <select
+                aria-label="Stage"
+                value={stageFilter}
+                onChange={e=>setStageFilter(e.target.value)}
+              >
+
+                <option value="all">All stages</option>
+
+                {Object.entries(stages).map(([k,v])=>(
+                  <option key={k} value={k}>{v}</option>
+                ))}
+
+              </select>
+
+              <select
+                aria-label="Current task owner"
+                value={ownerFilter}
+                onChange={e=>setOwnerFilter(e.target.value)}
+              >
+                <option value="all">All task owners</option>
+                <option value="employee">Employee</option>
+                <option value="hr">HR / manager</option>
+              </select>
+
+              <label className="ob-archive">
+                <input
+                  type="checkbox"
+                  checked={showArchived}
+                  onChange={e=>setShowArchived(e.target.checked)}
+                />
+                Include archived
+              </label>
+
+              {(query||
+                statusFilter!=="all"||
+                stageFilter!=="all"||
+                ownerFilter!=="all"||
+                showArchived)&&(
+
+                <button
+                  type="button"
+                  className="td-eng-button"
+                  onClick={clear}
+                >
+                  Clear filters
+                </button>
+
+              )}
+
+              {manager&&(
+
+                <div className="td-eng-toolbar-actions">
+
+                  <button
+                    type="button"
+                    className="td-eng-button"
+                    disabled={!filtered.length}
+                    onClick={exportJourneys}
+                  >
+                    <Download size={15}/>Export Journeys
+                  </button>
+
+                </div>
+
+              )}
+
+            </div>
+
+          )}
+
+          <div className={"td-eng-content"+(wide?" td-eng-wide":"")}>
+
+            {(!building&&!showDetail||wide)&&(
+
+              <section className="td-eng-card td-eng-list">
+
+                {!filtered.length?(
+
+                  <div className="td-eng-empty">
+
+                    <ClipboardList size={25}/>
+
+                    <strong>
+                      {loading?"Loading journeys…":
+                        plans.length?"No matching journeys":
+                        "No journeys assigned yet"}
+                    </strong>
+
+                    <p>
+                      {plans.length?"Try changing your filters.":
+                        manager?"Create a journey to welcome a new colleague.":
+                        "Your manager will assign your onboarding checklist here."}
+                    </p>
+
+                    {manager&&!loading&&!plans.length&&(
+
+                      <button
+                        type="button"
+                        className="td-eng-primary"
+                        onClick={openBuilder}
+                      >
+                        <Plus size={15}/>Create Journey
+                      </button>
+
+                    )}
+
+                  </div>
+
+                ):wide?(
+
+                  <table className="td-eng-table td-onb-table">
+
+                    <thead>
+
+                      <tr>
+
+                        {[
+                          "Colleague / role",
+                          "Stage progress",
+                          "Current task",
+                          "Due date",
+                          "Status"
+                        ].map(h=><th key={h}>{h}</th>)}
+
+                      </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                      {filtered.map(x=>(
+
+                        <tr
+                          key={x.row.id}
+                          data-selected={
+                            !building&&plan?.id===x.row.id?
+                              "true":undefined
+                          }
+                          onClick={()=>selectJourney(x.row.id)}
+                        >
+
+                          <td>
+
+                            <button
+                              type="button"
+                              className="td-onb-person-button"
+                              disabled={building||!!busy}
+                              onClick={e=>{
+                                e.stopPropagation();
+                                selectJourney(x.row.id);
+                              }}
+                            >
+                              {colleague(x.row)}
+                            </button>
+
+                          </td>
+
+                          <td>{progress(x)}</td>
+
+                          <td>
+                            {x.next?.title||"All steps completed"}
+                          </td>
+
+                          <td>
+                            {displayDate(x.next?.due_date)||"—"}
+                          </td>
+
+                          <td>{statusPill(x)}</td>
+
+                        </tr>
+
+                      ))}
+
+                    </tbody>
+
+                  </table>
+
+                ):(
+
+                  <div className="td-eng-mobile-list">
+
+                    {filtered.map(x=>(
+
+                      <button
+                        type="button"
+                        className="td-eng-mobile-row"
+                        key={x.row.id}
+                        onClick={()=>selectJourney(x.row.id)}
+                      >
+
+                        <span className="td-eng-mobile-copy">
+
+                          {colleague(x.row)}
+
+                          {progress(x)}
+
+                          <span>
+                            {x.next?.title||"All steps completed"}
+                          </span>
+
+                          <span className="td-eng-mobile-meta">
+
+                            {statusPill(x)}
+
+                            <span>
+                              {displayDate(x.next?.due_date)||
+                                "No outstanding due date"}
+                            </span>
+
+                          </span>
+
+                        </span>
+
+                        <ChevronRight size={18}/>
+
+                      </button>
+
+                    ))}
+
+                  </div>
+
+                )}
+
+              </section>
+
+            )}
+
+            {building?builder:showDetail?inspector:wide?(
+
+              <aside className="td-eng-card td-eng-inspector">
+
+                <div className="td-eng-empty">
+                  <strong>Journey details</strong>
+                  <p>Select a colleague's journey.</p>
+                </div>
+
+              </aside>
+
+            ):null}
+
+          </div>
+
+        </>
+
+      )}
+
+      {manager&&plans.length===100&&(
         <small className="ob-muted">
-          Showing the 100 most recent journeys.
+          Showing the 100 most recent visible journeys.
         </small>
       )}
 
-      {!!legacy.length && (
+      {!!legacy.length&&(
+
         <details className="ob-panel">
+
           <summary>
             Earlier onboarding notes ({legacy.length})
           </summary>
 
-          {legacy.map(row => (
+          {legacy.map(row=>(
+
             <article key={row.id}>
               <h4>{row.title}</h4>
               <p>{row.description}</p>
             </article>
+
           ))}
+
         </details>
+
       )}
+
     </section>
+
   );
 }

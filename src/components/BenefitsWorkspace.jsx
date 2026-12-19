@@ -1,3 +1,5 @@
+import {Plus,Search,Download,ChevronRight,X} from "lucide-react";
+import {downloadCsv} from "../lib/reporting.js";
 import { useEffect, useRef, useState } from "react";
 import { Gift, RefreshCw, ArrowUpRight } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
@@ -32,7 +34,7 @@ export default function BenefitsWorkspace({
   employees = [],
   userId,
   isManager,
-  records = [],
+  records = [],onRegisterLocalBack,
 }) {
   const [offers, setOffers] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -46,6 +48,16 @@ export default function BenefitsWorkspace({
   const [editing, setEditing] = useState(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [chosen, setChosen] = useState("");
+  const root=useRef(null);
+  const previousScroll=useRef(0);
+
+  const [wide,setWide]=useState(false);
+  const [offerDetail,setOfferDetail]=useState(false);
+  const [offerChoice,setOfferChoice]=useState("");
+  const [publishedFilter,setPublishedFilter]=useState("all");
+  const [balance,setBalance]=useState(null);
+  const [balancesRevision,setBalancesRevision]=useState(0);
+
 
   const offerId = useRef(null);
   const requestId = useRef(null);
@@ -59,6 +71,8 @@ export default function BenefitsWorkspace({
 
   const visible = offers.filter(row =>
     (category === "all" || category === row.category) &&
+    (publishedFilter==="all" ||
+      row.active===(publishedFilter==="active")) &&
     `${row.title} ${row.summary} ${row.eligibility}`
       .toLowerCase()
       .includes(search.trim().toLowerCase()),
@@ -116,6 +130,7 @@ export default function BenefitsWorkspace({
   }, [userId]);
 
   async function refresh() {
+    setBalancesRevision(value=>value+1);
     setLoading(true);
     setError("");
 
@@ -240,89 +255,117 @@ export default function BenefitsWorkspace({
     });
   }
 
-  return (
-    <section className="td-benefits">
-      <header className="bf-hero">
-        <div>
-          <p className="bf-eyebrow">
-            <Gift size={17} aria-hidden="true" />
-            PEOPLE &amp; CULTURE
-          </p>
-          <h2>Benefits, made clear.</h2>
-          <p>Understand the support available and get answers from HR.</p>
-        </div>
 
-        <button
-          className="bf-outline"
-          type="button"
-          disabled={loading || busy}
-          onClick={refresh}
-        >
-          <RefreshCw size={16} aria-hidden="true" />
-          Refresh
-        </button>
-      </header>
-<BenefitAllowances
-  offers={offers}
-  employees={employees}
-  userId={userId}
-  isManager={manager}
-/>
-      {error && <p className="bf-error" role="alert">{error}</p>}
-      {notice && <p className="bf-notice" role="status">{notice}</p>}
+  useEffect(()=>{
+    const resize=()=>setWide((root.current?.clientWidth||0)>=1000);
+    resize();
 
-      <div className="bf-stats">
-        <div>
-          <span>Published benefits</span>
-          <strong>{loading ? "—" : active.length}</strong>
-        </div>
-        <div>
-          <span>
-            {manager ? "Open requests in this view" : "My open requests"}
-          </span>
-          <strong>
-            {loading
-              ? "—"
-              : requests.filter(row =>
-                  ["open", "reviewing"].includes(row.status),
-                ).length}
-          </strong>
-        </div>
-      </div>
+    if(typeof ResizeObserver!=="undefined"&&root.current){
+      const observer=new ResizeObserver(resize);
+      observer.observe(root.current);
+      return()=>observer.disconnect();
+    }
 
-      <nav className="bf-toolbar" aria-label="Benefits views">
-        <div className="bf-switch">
-          {[
-            ["catalogue", "Benefits catalogue"],
-            ["requests", manager ? "HR requests" : "My requests"],
-          ].map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={view === key}
-              onClick={() => setView(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+    window.addEventListener("resize",resize);
+    return()=>window.removeEventListener("resize",resize);
+  },[]);
 
-        {manager && (
-          <button
-            className="bf-primary"
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              setEditing(null);
-              offerId.current = null;
-              setEditorOpen(true);
-            }}
-          >
-            Publish a benefit
-          </button>
-        )}
-      </nav>
+  const selectedOffer=visible.find(row=>row.id===offerChoice)||
+    (wide?visible[0]:null);
 
+  const showOffer=!!selectedOffer&&(wide||offerDetail);
+
+  function closeDetail(){
+    setOfferDetail(false);
+    requestAnimationFrame(()=>window.scrollTo(0,previousScroll.current));
+  }
+
+  useEffect(()=>onRegisterLocalBack?.(()=>{
+    if(busy)return true;
+
+    if(editorOpen){
+      setEditorOpen(false);
+      setEditing(null);
+      return true;
+    }
+
+    if(!wide&&offerDetail){
+      closeDetail();
+      return true;
+    }
+
+    if(view!=="catalogue"){
+      setView("catalogue");
+      return true;
+    }
+
+    return false;
+  }),[onRegisterLocalBack,busy,editorOpen,wide,offerDetail,view]);
+
+  const money=cents=>new Intl.NumberFormat("en-ZA",{
+    style:"currency",
+    currency:"ZAR"
+  }).format(cents/100);
+
+  const metrics=[
+    ["Published benefits",loading?"—":active.length,"Visible benefit catalogue"],
+    ["Allocated allowances",balance?money(balance.budget):"—","Current visible period budgets"],
+    ["Open requests",loading?"—":
+      requests.filter(r=>["open","reviewing"].includes(r.status)).length+
+      (balance?.pending||0),"HR questions and loaded pending support"],
+    ["Utilisation rate",balance?.budget?
+      (100*balance.approved/balance.budget).toFixed(1)+"%":"—",
+      "Approved support, not payments"]
+  ];
+
+  function selectOffer(row){
+    if(editorOpen||busy)return;
+
+    previousScroll.current=window.scrollY;
+    setOfferChoice(row.id);
+    setOfferDetail(true);
+
+    if(!wide)window.scrollTo(0,0);
+  }
+
+  function openEditor(row=null){
+    setEditing(row);
+    offerId.current=null;
+    setEditorOpen(true);
+    setView("catalogue");
+
+    if(!wide)window.scrollTo(0,0);
+  }
+
+  function switchView(next){
+    if(busy)return;
+    if(editorOpen&&!window.confirm("Discard unsaved benefit changes?"))return;
+
+    setEditorOpen(false);
+    setOfferDetail(false);
+    setView(next);
+  }
+
+  function allowanceLabel(row){
+    const current=balance?.byBenefit?.[row.id];
+
+    return !balance?"—":
+      current?current.count+" current · "+money(current.budget):
+        "None assigned";
+  }
+
+  const exportCatalogue=()=>{
+    if(manager)downloadCsv("techdev-benefits.csv",[
+      ["Benefit","Category","Eligibility","Current allocations","Status"],
+      ...visible.map(r=>[
+        r.title,categories[r.category],r.eligibility,
+        allowanceLabel(r),r.active?"Published":"Paused"
+      ])
+    ]);
+  };
+
+  const editor=(
+    <>
       {manager && editorOpen && (
         <section className="bf-panel">
           <h3>{editing ? "Edit benefit" : "Publish a benefit"}</h3>
@@ -423,126 +466,284 @@ export default function BenefitsWorkspace({
         </section>
       )}
 
-      {loading && (
-        <p role="status">Loading benefits and requests…</p>
-      )}
 
-      {view === "catalogue" && (
-        <>
-          <div className="bf-fields bf-panel">
-            <label>
-              Search benefits
+    </>
+  );
+
+  return (
+    <section
+      ref={root}
+      className="td-benefits td-engagement-workspace td-people-premium"
+      data-module-id="people.benefits"
+    >
+      <header className="td-eng-page-header">
+        <div className="td-eng-title-block">
+          <p>People &amp; Growth / Benefits &amp; Allowances</p>
+          <div className="td-eng-title-row">
+            <h1>Benefits</h1>
+          </div>
+        </div>
+
+        <div className="td-eng-header-actions">
+          {manager&&
+            <button
+              type="button"
+              className="td-eng-primary"
+              disabled={busy||editorOpen}
+              onClick={()=>openEditor()}
+            >
+              <Plus size={17}/>Publish Benefit
+            </button>
+          }
+
+          <button
+            type="button"
+            className="td-eng-icon-button"
+            aria-label="Refresh benefits"
+            disabled={busy||loading}
+            onClick={refresh}
+          >
+            <RefreshCw size={17} className={loading?"td-eng-spinning":""}/>
+          </button>
+        </div>
+      </header>
+
+      {error&&<p className="bf-error" role="alert">{error}</p>}
+      {notice&&<p className="bf-notice" role="status">{notice}</p>}
+      {loading&&<p role="status">Loading benefits…</p>}
+
+      <div className="td-eng-stats">
+        {metrics.map(([title,value,note])=>
+          <article className="td-eng-stat" key={title}>
+            <p>{title}</p>
+            <strong>{value}</strong>
+            <small>{note}</small>
+          </article>
+        )}
+      </div>
+
+      <nav className="td-eng-tabs" aria-label="Benefits views">
+        {[
+          ["catalogue","Benefits Catalogue"],
+          ["allowances","Allowances & Support"],
+          ["requests",manager?"HR Requests":"My Requests"]
+        ].map(([key,label])=>
+          <button
+            type="button"
+            key={key}
+            aria-current={view===key?"page":undefined}
+            onClick={()=>switchView(key)}
+          >{label}</button>
+        )}
+      </nav>
+
+      <div hidden={view!=="allowances"} className="td-people-hidden">
+        <BenefitAllowances
+          offers={offers}
+          employees={employees}
+          userId={userId}
+          isManager={manager}
+          onSummary={setBalance}
+          balancesRevision={balancesRevision}
+        />
+      </div>
+
+      {view==="catalogue"&&<>
+        {(!editorOpen&&!showOffer||wide)&&
+          <div className="td-eng-toolbar">
+            <label className="td-eng-search">
+              <Search size={16}/>
               <input
-                type="search"
                 value={search}
-                placeholder="Search name, support or eligibility…"
-                onChange={event => setSearch(event.target.value)}
+                aria-label="Search benefits"
+                placeholder="Search benefits…"
+                onChange={e=>setSearch(e.target.value)}
               />
             </label>
 
-            <label>
-              Category
-              <select
-                value={category}
-                onChange={event => setCategory(event.target.value)}
+            <select
+              aria-label="Benefit category"
+              value={category}
+              onChange={e=>setCategory(e.target.value)}
+            >
+              <option value="all">All categories</option>
+              {Object.entries(categories).map(([k,v])=>
+                <option key={k} value={k}>{v}</option>
+              )}
+            </select>
+
+            <select
+              aria-label="Benefit status"
+              value={publishedFilter}
+              onChange={e=>setPublishedFilter(e.target.value)}
+            >
+              <option value="all">All statuses</option>
+              <option value="active">Published</option>
+              <option value="paused">Paused</option>
+            </select>
+
+            {manager&&
+              <button
+                className="td-eng-button"
+                type="button"
+                disabled={!visible.length}
+                onClick={exportCatalogue}
               >
-                <option value="all">All categories</option>
-                {Object.entries(categories).map(([key, label]) => (
-                  <option key={key} value={key}>{label}</option>
-                ))}
-              </select>
-            </label>
+                <Download size={15}/>Export Catalogue
+              </button>
+            }
           </div>
+        }
 
-          {!loading && !visible.length && (
-            <div className="bf-panel bf-empty">
-              <Gift size={30} aria-hidden="true" />
-              <h3>
-                {offers.length
-                  ? "No matching benefits"
-                  : "Your benefits belong here."}
-              </h3>
-              <p>
-                {offers.length
-                  ? "Try another search or category."
-                  : manager
-                    ? "Publish the benefits TechDev actually offers, with clear eligibility and access instructions."
-                    : "HR will publish the company’s benefits here."}
-              </p>
-            </div>
-          )}
+        <div className={"td-eng-content"+(wide?" td-eng-wide":"")}>
 
-          <div className="bf-grid">
-            {visible.map(offer => (
-              <article className="bf-panel bf-card" key={offer.id}>
-                <header>
-                  <span className="bf-pill">
-                    {categories[offer.category]}
-                  </span>
-                  {!offer.active && (
-                    <span className="bf-pill">Paused</span>
-                  )}
-                </header>
-
-                <h3>{offer.title}</h3>
-                <p>{offer.summary}</p>
-
-                <details>
-                  <summary>Eligibility &amp; how to access</summary>
-                  <h4>Who it’s for</h4>
-                  <p>{offer.eligibility}</p>
-                  <h4>How to access it</h4>
-                  <p>{offer.instructions}</p>
-
-                  {safeExternalUrl(offer.resource_url) && (
-                    <a
-                      href={safeExternalUrl(offer.resource_url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Official resource
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  )}
-                </details>
-
-                <small>Updated {date(offer.updated_at)}</small>
-
-                <div className="bf-buttons">
-                  {offer.active && (
+          {(!editorOpen&&!showOffer||wide)&&
+            <section className="td-eng-card td-eng-list">
+              {!visible.length?
+                <div className="td-eng-empty">
+                  <Gift size={24}/>
+                  <strong>{offers.length?
+                    "No matching benefits":"No benefits published yet"}</strong>
+                  <p>{offers.length?
+                    "Try another filter.":"Published benefits will appear here."}</p>
+                </div>
+              :wide?
+                <table className="td-eng-table td-hr-table">
+                  <thead>
+                    <tr>
+                      {["Benefit name","Category","Eligibility","Allocated","Status"]
+                        .map(h=><th key={h}>{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visible.map(r=>
+                      <tr
+                        key={r.id}
+                        data-selected={selectedOffer?.id===r.id&&!editorOpen?"true":undefined}
+                        onClick={()=>selectOffer(r)}
+                      >
+                        <td>
+                          <button
+                            type="button"
+                            className="td-eng-record-title"
+                            disabled={editorOpen}
+                            onClick={e=>{
+                              e.stopPropagation();
+                              selectOffer(r);
+                            }}
+                          >{r.title}</button>
+                        </td>
+                        <td>{categories[r.category]}</td>
+                        <td>{r.eligibility}</td>
+                        <td>{allowanceLabel(r)}</td>
+                        <td>
+                          <span
+                            className="td-eng-status"
+                            data-status={r.active?"published":"archived"}
+                          >{r.active?"Published":"Paused"}</span>
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              :
+                <div className="td-eng-mobile-list">
+                  {visible.map(r=>
                     <button
-                      className="bf-primary"
+                      className="td-eng-mobile-row"
                       type="button"
-                      onClick={() => {
-                        setChosen(offer.id);
-                        requestId.current = null;
-                        setView("requests");
-                      }}
+                      key={r.id}
+                      onClick={()=>selectOffer(r)}
                     >
-                      Ask HR or request benefit
-                    </button>
-                  )}
-
-                  {manager && (
-                    <button
-                      className="bf-outline"
-                      type="button"
-                      disabled={busy}
-                      onClick={() => {
-                        setEditing(offer);
-                        setEditorOpen(true);
-                      }}
-                    >
-                      Edit
+                      <span className="td-eng-mobile-copy">
+                        <strong>{r.title}</strong>
+                        <span>{categories[r.category]} · {r.active?"Published":"Paused"}</span>
+                        <small>{allowanceLabel(r)}</small>
+                      </span>
+                      <ChevronRight size={18}/>
                     </button>
                   )}
                 </div>
-              </article>
-            ))}
-          </div>
-        </>
-      )}
+              }
+            </section>
+          }
 
+          {editorOpen?editor:showOffer?
+            <aside className="td-eng-card td-eng-inspector">
+              <div className="td-eng-card-heading">
+                <h2>{selectedOffer.title}</h2>
+                {!wide&&
+                  <button
+                    type="button"
+                    className="td-eng-icon-button"
+                    aria-label="Close benefit"
+                    onClick={closeDetail}
+                  ><X size={18}/></button>
+                }
+              </div>
+
+              <p className="td-eng-note">
+                {categories[selectedOffer.category]} · {selectedOffer.active?"Published":"Paused"}
+              </p>
+
+              <p>{selectedOffer.summary}</p>
+
+              <div className="td-eng-description">
+                <h3>Eligibility</h3>
+                <p>{selectedOffer.eligibility}</p>
+                <h3>How to access</h3>
+                <p>{selectedOffer.instructions}</p>
+              </div>
+
+              {safeExternalUrl(selectedOffer.resource_url)&&
+                <a
+                  className="td-eng-button"
+                  href={safeExternalUrl(selectedOffer.resource_url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Official resource <ArrowUpRight size={15}/></a>
+              }
+
+              <p className="td-eng-note">{allowanceLabel(selectedOffer)}</p>
+
+              <div className="bf-buttons">
+                {selectedOffer.active&&
+                  <button
+                    type="button"
+                    className="td-eng-primary"
+                    onClick={()=>{
+                      setChosen(selectedOffer.id);
+                      requestId.current=null;
+                      switchView("requests");
+                    }}
+                  >Ask HR / Request benefit</button>
+                }
+
+                {manager&&<>
+                  <button
+                    type="button"
+                    className="td-eng-button"
+                    onClick={()=>openEditor(selectedOffer)}
+                  >Edit benefit</button>
+
+                  <button
+                    type="button"
+                    className="td-eng-button"
+                    onClick={()=>switchView("allowances")}
+                  >Assign allowance</button>
+                </>}
+              </div>
+            </aside>
+          :wide?
+            <aside className="td-eng-card td-eng-inspector">
+              <div className="td-eng-empty">
+                <strong>Benefit details</strong>
+                <p>Select a benefit to view its information.</p>
+              </div>
+            </aside>
+          :null}
+        </div>
+      </>}
       {view === "requests" && (
         <>
           {!!active.length && (

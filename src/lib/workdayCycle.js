@@ -169,296 +169,207 @@ function publicHolidays(year) {
 // TD_CALENDAR_ATTENDANCE_V8
 
 export function dashboardWorkdayCycle({
-
     sessions=[],
     shifts=[],
+    leaves=[],
+    companyDays=[],
     now,
     from,
     to,
     createdAt,
- cutoffAt=null
+    cutoffAt=null
 }) {
+    const joined=Date.parse(createdAt);
 
-    const days = new Set();
-    const worked = new Set();
-
-    const end = Math.min(now,to);
-    const today = sastDay(now);
-
-    const holidays = new Map();
-
-    function isHoliday(day) {
-
-        const year =
-            new Date(day+OFFSET).getUTCFullYear();
-
-        if (!holidays.has(year)) {
-
-            const dates = new Set();
-
-            function add(timestamp) {
-
-                dates.add(timestamp);
-
-                // Sunday holidays are observed on Monday.
-
-                if (
-                    new Date(timestamp).getUTCDay()===0
-                ) {
-                    dates.add(timestamp+DAY);
-                }
-            }
-
-            const fixed = [
-
-                [1,1],
-                [3,21],
-                [4,27],
-                [5,1],
-                [6,16],
-                [8,9],
-                [9,24],
-                [12,16],
-                [12,25],
-                [12,26]
-
-            ];
-
-            for (const [month,date] of fixed) {
-
-                add(Date.UTC(year,month-1,date));
-
-            }
-
-            // Calculate Easter Sunday.
-
-            const a=year%19;
-            const b=Math.floor(year/100);
-            const c=year%100;
-            const d=Math.floor(b/4);
-            const e=b%4;
-            const f=Math.floor((b+8)/25);
-            const g=Math.floor((b-f+1)/3);
-
-            const h=(19*a+b-d-g+15)%30;
-
-            const i=Math.floor(c/4);
-            const k=c%4;
-
-            const l=(32+2*e+2*i-h-k)%7;
-
-            const m=Math.floor(
-                (a+11*h+22*l)/451
-            );
-
-            const month=Math.floor(
-                (h+l-7*m+114)/31
-            );
-
-            const date=(h+l-7*m+114)%31+1;
-
-            const easter=Date.UTC(
-                year,month-1,date
-            );
-
-            add(easter-2*DAY);
-            add(easter+DAY);
-
-            // Extraordinary election holiday.
-
-            if (year===2026) {
-
-                add(Date.UTC(2026,10,4));
-
-            }
-
-            holidays.set(year,dates);
-        }
-
-        return holidays.get(year).has(
-            day+OFFSET
-        );
-    }
-
-    // Count the entire selected calendar period.
-    // Include today, but never future dates.
-
-    for (
-        let day=sastDay(from);
-        day<=today && day<to;
-        day+=DAY
+    if (
+        ![joined,now,from,to].every(Number.isFinite) ||
+        to<=from
     ) {
-
-        const weekday =
-            new Date(day+OFFSET).getUTCDay();
-
-        if (
-            weekday>=1 &&
-            weekday<=5 &&
-            !isHoliday(day)
-        ) {
-
-            days.add(day);
-
-        }
+        throw new Error("Employee attendance dates unavailable.");
     }
 
-    // Count unique dates with genuine clock-ins.
-    // An old unclosed session must not automatically
-    // mark subsequent days as worked.
-
-    for (const row of sessions) {
-
-        const start = Date.parse(
-            row.clocked_in_at
-        );
-
-        if (
-            !Number.isFinite(start) ||
-            start>now ||
-            start<from ||
-            start>=to
-        ) continue;
-
-        if (row.clocked_out_at) {
-
-            const stop = Date.parse(
-                row.clocked_out_at
-            );
-
-            if (
-                !Number.isFinite(stop) ||
-                stop<start
-            ) continue;
+    const out={
+        worked:0,
+        notWorked:0,
+        leave:0,
+        pending:0,
+        total:0,
+        shiftStats:{
+            assigned:0,
+            attended:0,
+            missed:0,
+            excused:0,
+            upcoming:0,
+            inProgress:0
         }
-
-        const day = sastDay(start);
-
-        if (days.has(day)) {
-
-            worked.add(day);
-
-        }
-    }
-
-    // Preserve separate assigned shift analytics.
-
-    const intervals = sessions.map(row=>[
-
-        Date.parse(row.clocked_in_at),
-
-        row.clocked_out_at
-            ?Date.parse(row.clocked_out_at)
-            :now
-
-    ]).filter(([a,b])=>
-
-        Number.isFinite(a) &&
-        Number.isFinite(b) &&
-        b>a
-
-    );
-
-    const joined = Date.parse(createdAt);
-
-    const shiftFirst = Number.isFinite(joined)
-
-        ?Math.max(from,sastDay(joined))
-        :from;
-
-    const shiftStats = {
-
-        assigned:0,
-        attended:0,
-        missed:0,
-        upcoming:0,
-        inProgress:0
-
     };
 
-    for (const row of shifts) {
+    if(joined>now || joined>=to) return out;
+
+    const today=sastDay(now);
+    const joinedDay=sastDay(joined);
+    const first=Math.max(sastDay(from),joinedDay);
+
+    const approved=leaves.filter(
+        row=>row.status==="approved"
+    );
+
+    function covers(rows,day){
+        const key=localDateKey(day);
+
+        return rows.some(row=>
+            row.start_date &&
+            row.end_date &&
+            row.start_date<=key &&
+            key<=row.end_date
+        );
+    }
+
+    const workedDays=new Set();
+    const intervals=[];
+
+    for(const row of sessions){
+
+        const a=Date.parse(row.clocked_in_at);
+
+        const b=row.clocked_out_at
+            ? Date.parse(row.clocked_out_at)
+            : Math.min(now,sastDay(a)+DAY);
+
+        if(
+            !Number.isFinite(a) ||
+            !Number.isFinite(b) ||
+            a<joined ||
+            a>now ||
+            b<a
+        ) continue;
+
+        if(a>=from && a<to){
+            workedDays.add(sastDay(a));
+        }
+
+        if(b>a){
+            intervals.push([a,Math.min(b,now)]);
+        }
+    }
+
+    const cutoff=Date.parse(cutoffAt);
+
+    const deadline=
+        Number.isFinite(cutoff) &&
+        cutoff>=today &&
+        cutoff<=today+DAY
+            ? cutoff
+            : today+DAY;
+
+    for(
+        let day=first;
+        day<to && day<=today;
+        day+=DAY
+    ){
+
+        const date=new Date(day+OFFSET);
+        const weekday=date.getUTCDay();
+
+        // Exclude weekends and days off.
+
+        if(
+            weekday===0 ||
+            weekday===6 ||
+            publicHolidays(
+                date.getUTCFullYear()
+            ).has(localDateKey(day)) ||
+            covers(companyDays,day)
+        ) continue;
+
+        if(workedDays.has(day)){
+
+            out.worked++;
+
+        }else if(covers(approved,day)){
+
+            out.leave++;
+
+        }else if(day===today && now<deadline){
+
+            out.pending++;
+
+        }else if(day!==joinedDay){
+
+            // Never penalise a newly registered
+            // employee for their registration day.
+
+            out.notWorked++;
+        }
+    }
+
+    out.total=
+        out.worked+
+        out.notWorked+
+        out.leave;
+
+    // Calculate assigned shifts separately.
+
+    const stats=out.shiftStats;
+
+    for(const row of shifts){
 
         const a=Date.parse(row.starts_at);
         const b=Date.parse(row.ends_at);
 
-        if (
-            !(b>a) ||
-            a>=to ||
-            b<=shiftFirst
+        const start=Math.max(a,from,joined);
+        const end=Math.min(b,to);
+
+        if(
+            !Number.isFinite(a) ||
+            !Number.isFinite(b) ||
+            b<=a ||
+            end<=start
         ) continue;
 
-        shiftStats.assigned++;
+        stats.assigned++;
 
-        if (a>=now) {
+        if(a>=now){
 
-            shiftStats.upcoming++;
+            stats.upcoming++;
 
-        } else if (b>now) {
+        }else if(b>now){
 
-            shiftStats.inProgress++;
+            stats.inProgress++;
 
-        } else {
+        }else if(
+            intervals.some(([x,y])=>
+                Math.max(x,start)<Math.min(y,end)
+            )
+        ){
 
-            const overlap=intervals.some(([x,y])=>
+            stats.attended++;
 
-                Math.max(x,a,shiftFirst) <
-                Math.min(y,b,to,now)
+        }else{
 
-            );
+            let excused=true;
 
-            if (overlap) {
+            for(
+                let day=sastDay(start);
+                day<end;
+                day+=DAY
+            ){
 
-                shiftStats.attended++;
-
-            } else {
-
-                shiftStats.missed++;
-
+                if(
+                    !covers(approved,day) &&
+                    !covers(companyDays,day)
+                ){
+                    excused=false;
+                    break;
+                }
             }
+
+            if(excused) stats.excused++;
+            else stats.missed++;
         }
     }
 
-    
-
-        /* TD_CUTOFF_ANALYTICS_V1 */
-
-        const deadline=cutoffAt
-
-            ?Date.parse(cutoffAt)
-
-            :today+DAY;
-
-        const pending=Boolean(
-
-            days.has(today) &&
-
-            !worked.has(today) &&
-
-            now<deadline
-
-        )?1:0;
-
-        if(pending){
-
-            days.delete(today);
-
-        }
-
-        return {
-
-            pending,
-
-        
-
-        worked:worked.size,
-
-        notWorked:days.size-worked.size,
-
-        total:days.size,
-
-        shiftStats
-
-    };
+    return out;
 }
 
 

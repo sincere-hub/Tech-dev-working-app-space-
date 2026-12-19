@@ -1,0 +1,207 @@
+
+@layer td-task-page-light {
+
+    body #root .app-shell.view-tasks,
+    body #root .app-shell.view-tasks :is(
+        .main-area,
+        .page-content,
+        .workspace-controls,
+        .td-task-workspace,
+        .td-task-page-heading,
+        .td-task-stat,
+        .calm-tabs,
+        .td-task-search-bar,
+        .calm-task-list,
+        .calm-task,
+        .calm-task-detail,
+        .calm-empty,
+        .td-team-task-area,
+        .calm-manager-create,
+        .td-task-board,
+        .tdtb-header,
+        .tdtb-progress-area,
+        .tdtb-columns,
+        .tdtb-list,
+        .tdtb-row,
+        .tdtb-footer,
+        .tdtb-empty,
+        .td-assign-task,
+        .tdaf-header,
+        .tdaf-form
+    ){
+        background:#fff !important;
+        background-image:none !important;
+        color:#172b43 !important;
+        border-color:#d9e2ec !important;
+        color-scheme:light !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace{
+        --calm-ink:#172b43 !important;
+        --calm-muted:#526478 !important;
+        --calm-line:#d9e2ec !important;
+        --board-text:#172b43 !important;
+        --board-muted:#526478 !important;
+        --board-line:#d9e2ec !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace *{
+        -webkit-text-fill-color:currentColor !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        h1,h2,h3,h4,strong,label,summary,
+        .tdtb-person,
+        .tdtb-person > span:last-child,
+        .tdtb-date,
+        .tdtb-columns > span,
+        .td-picker-identity,
+        .tdaf-field > span
+    ){
+        color:#172b43 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        p,small,
+        .tdtb-label,
+        .tdtb-eyebrow,
+        .tdtb-subtitle,
+        .tdtb-progress-label,
+        .td-task-page-heading > svg,
+        .td-task-section-heading > span,
+        .tdtb-saving,
+        .tdtb-total
+    ){
+        color:#526478 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .td-task-page-heading,
+        .td-task-stat,
+        .td-task-board,
+        .td-assign-task,
+        .calm-empty,
+        .calm-task-list,
+        .td-task-search-bar
+    ){
+        border:1px solid #d9e2ec !important;
+        box-shadow:0 2px 8px #10243c08 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        input,textarea,select,option,
+        .td-picker-trigger,
+        .tdtb-select
+    ){
+        background:#fff !important;
+        color:#172b43 !important;
+        border-color:#c5d3e1 !important;
+        color-scheme:light !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace
+    :is(input,textarea)::placeholder{
+        color:#66778b !important;
+        opacity:1 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .calm-tabs button,
+        .calm-task-open,
+        .td-task-search-bar button,
+        .tdtb-check,
+        .calm-manager-create > summary
+    ){
+        background:#fff !important;
+        color:#214e80 !important;
+        border-color:#c5d3e1 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace
+    .calm-tabs button[aria-pressed="true"]{
+        background:#edf4fb !important;
+        color:#17477f !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .tdtb-total,
+        .calm-tabs small,
+        .tdtb-priority,
+        .tdtb-status,
+        .tdaf-icon
+    ){
+        background:#eef3f8 !important;
+        color:#38536e !important;
+        border-color:#d2dce7 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace .tdtb-progress{
+        background:#e5ebf2 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace .tdtb-progress > span{
+        background:#2871bd !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .tdtb-status-done,
+        .td-task-state.state-done,
+        .stat-complete strong
+    ){
+        color:#17603f !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace .tdtb-status-done{
+        background:#e9f5ee !important;
+        border-color:#b6d9c5 !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .tdtb-status-in_progress,
+        .td-task-state.state-in_progress,
+        .stat-progress strong
+    ){
+        color:#20558c !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .tdtb-overdue,
+        .tdtb-priority.is-high,
+        .is-overdue,
+        .td-task-priority.is-high,
+        .stat-overdue strong,
+        .calm-error,
+        .tdtb-row-error
+    ){
+        color:#aa263d !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace .tdtb-priority.is-high{
+        background:#fff0f1 !important;
+        border-color:#efc7ce !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .tdtb-claim,
+        .tdaf-submit,
+        .calm-action
+    ){
+        background:#17477f !important;
+        color:#fff !important;
+        border-color:#17477f !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace .tdtb-check.is-done,
+    body #root .app-shell.view-tasks .td-task-workspace
+    .calm-check[aria-pressed="true"]::before{
+        background:#24734d !important;
+        border-color:#24734d !important;
+    }
+
+    body #root .app-shell.view-tasks .td-task-workspace :is(
+        .tdtb-check.is-done svg,
+        .calm-check[aria-pressed="true"] svg
+    ){
+        color:#fff !important;
+    }
+}

@@ -26,7 +26,8 @@ const labels = {
   last_sign_in_at: "Last sign-in",
   banned_until: "Account suspension until",
   email_confirmed_at: "Email verified",
-  phone_confirmed_at: "Phone verified",
+  phone: "Phone",
+  phone_confirmed_at: "Login phone verified",
   employee_id: "Employee",
   assignee_id: "Assigned to",
   created_by: "Created by",
@@ -110,7 +111,7 @@ function Fields({ values, people }) {
   return (
     <dl className="employee-report-fields">
       {Object.entries(values)
-        .filter(([key]) => key !== "photo_path")
+        .filter(([key]) => !["photo_path","phone_confirmed_at"].includes(key))
         .map(([key, value]) => (
           <div className="employee-report-field" key={key}>
             <dt>{labels[key] || humanize(key)}</dt>
@@ -185,7 +186,7 @@ export default function EmployeeReport({
         }
 
         const { data, error: reportError } = await supabase
-          .rpc("get_employee_report", {
+          .rpc(section === "profile" ? "get_employee_report_with_phone" : "get_employee_report", {
             p_employee_id: employee.id,
             p_section: section,
             p_page: page

@@ -60,7 +60,25 @@ export default function MochiWander() {
           <span className="td-m8-arm left"/>
           <span className="td-m8-arm right"/>
 
-          <div className="td-m8-cloud">
+          <MochiCloud/>
+
+          <span className="td-m8-confused">?</span>
+
+        </div>
+
+      </div>
+
+      <span className="td-m8-message">
+        ✓ All clear!
+      </span>
+
+    </div>
+
+  );
+
+}
+
+export function MochiCloud(){return (<div className="td-m8-cloud">
 
             <span className="td-m8-puff a"/>
             <span className="td-m8-puff b"/>
@@ -80,20 +98,4 @@ export default function MochiWander() {
 
             </div>
 
-          </div>
-
-          <span className="td-m8-confused">?</span>
-
-        </div>
-
-      </div>
-
-      <span className="td-m8-message">
-        ✓ All clear!
-      </span>
-
-    </div>
-
-  );
-
-}
+          </div>);}
