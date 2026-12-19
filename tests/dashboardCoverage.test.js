@@ -91,6 +91,7 @@ test("weekend shifts are recorded separately from calendar attendance",()=>{
     assigned:3,
     attended:1,
     missed:1,
+    excused:0,
     upcoming:1,
     inProgress:0
 
@@ -144,7 +145,7 @@ test("October contains 22 standard working days",()=>{
 
         to:Date.parse("2026-11-01T00:00:00+02:00"),
 
-        createdAt:"2026-10-29T08:00:00+02:00",
+        createdAt:"2026-09-30T08:00:00+02:00",
 
         sessions:[],
         shifts:[]
@@ -175,4 +176,17 @@ test("November excludes the configured election holiday",()=>{
 
     assert.equal(result.total,20);
     assert.equal(result.notWorked,20);
+});
+
+test("late October signup is not penalized for earlier dates or signup day", () => {
+  const result = dashboardWorkdayCycle({
+    now: t("2026-12-01T18:00:00"),
+    from: t("2026-10-01T00:00:00"),
+    to: t("2026-11-01T00:00:00"),
+    createdAt: "2026-10-29T08:00:00+02:00"
+  });
+
+  assert.equal(result.total, 1);
+  assert.equal(result.worked, 0);
+  assert.equal(result.notWorked, 1);
 });
