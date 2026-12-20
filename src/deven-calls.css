@@ -184,7 +184,7 @@
 
   /* FULL-SCREEN DEVEN CALL */
 
-  body dialog.td-mochi-dialog[open]:has(.td-mo-call) {
+  html body dialog.td-mochi-dialog[open]:has(> .td-mo-call) {
 
     position:fixed!important;
     inset:0!important;
@@ -202,12 +202,19 @@
     border-radius:0!important;
 
     transform:none!important;
+    box-sizing:border-box!important;
     overflow:hidden!important;
 
     background:#071321!important;
   }
 
-  body .td-mo-call {
+  /* Keep chat mounted, but out of layout and keyboard navigation during a call. */
+  html body dialog.td-mochi-dialog[open]:has(> .td-mo-call)
+  > :is(header, .td-mochi-feed, footer) {
+    display:none!important;
+  }
+
+  html body dialog.td-mochi-dialog[open] > .td-mo-call {
 
     position:absolute!important;
     inset:0!important;
@@ -220,8 +227,8 @@
 
     z-index:100!important;
 
-    display:flex!important;
-    flex-direction:column!important;
+    display:grid!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
 
     box-sizing:border-box!important;
 
@@ -230,9 +237,9 @@
     border-radius:0!important;
 
     padding:
-      max(18px,env(safe-area-inset-top))
+      max(10px,env(safe-area-inset-top))
       clamp(16px,4vw,54px)
-      max(18px,env(safe-area-inset-bottom))
+      max(10px,env(safe-area-inset-bottom))
       !important;
 
     background:

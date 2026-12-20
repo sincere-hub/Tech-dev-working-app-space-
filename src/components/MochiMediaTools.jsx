@@ -111,6 +111,7 @@ export default function MochiMediaTools({userId,
     if (!panel) return;
 
     setMediaSlots({
+      panel,
       note: panel.querySelector("[data-td-mo-note-slot]"),
       calls: panel.querySelector("[data-td-mo-call-slot]")
     });
@@ -725,7 +726,7 @@ connectMochiMeter(session,incomingStream);
       </div>
     </div>}
 
-    {["voice", "video"].includes(mode) && (
+    {mediaSlots.panel && ["voice", "video"].includes(mode) && createMochiPortal(
       <section className="td-mo-call" aria-label="Deven call">
         <div className="td-mo-call-top">
           <span>{mode === "video" ? "Video call" : "Voice call"}</span>
@@ -766,7 +767,8 @@ connectMochiMeter(session,incomingStream);
             <PhoneOff size={19}/> End call
           </button>
         </div>
-      </section>
+      </section>,
+      mediaSlots.panel
     )}
 
     {message && !["voice", "video"].includes(mode) &&
