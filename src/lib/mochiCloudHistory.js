@@ -109,7 +109,7 @@ export function useMochiCloudHistory(userId,open){
             Array.isArray(local)&&
             local.length&&
             window.confirm(
-              "Mochi history can now sync to your TechDev account. Import previous conversations stored on this device?"
+              "Deven history can now sync to your TechDev account. Import previous conversations stored on this device?"
             )
           ){
 

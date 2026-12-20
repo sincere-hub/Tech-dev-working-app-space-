@@ -55,7 +55,7 @@ export default function NotificationSettings({
 
     try {
       await (
-        status.enabled
+        (status.enabled || status.preferredEnabled)
           ? disableDeviceNotifications(owner)
           : enableDeviceNotifications(owner)
       );
@@ -107,8 +107,7 @@ export default function NotificationSettings({
               (
                 status.blocked
                   ? "Blocked in your browser's site settings."
-                  : status.enabled
-                    ? "Enabled on this device."
+                  : status.enabled ? "Enabled on this device."
                     : "Off on this device."
               )}
         </p>
@@ -122,7 +121,7 @@ export default function NotificationSettings({
           >
             {busy === "notifications"
               ? "Saving..."
-              : status.enabled
+              : (status.enabled || status.preferredEnabled)
                 ? "Disable notifications"
                 : "Enable notifications"}
           </button>

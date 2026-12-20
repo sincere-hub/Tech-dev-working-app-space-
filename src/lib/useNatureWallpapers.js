@@ -87,15 +87,30 @@ function wallpaperCandidates(photo) {
             connection?.effectiveType || ""
         );
 
-    const maximum = reducedData ? 500 : mobile ? 960 : 3840;
+    const maximum = reducedData
+        ? 500
+        : mobile
+          ? Math.min(
+              1920,
+              Math.max(
+                1280,
+                Math.ceil(
+                  Math.max(
+                    window.innerWidth,
+                    window.innerHeight
+                  ) *
+                  Math.min(window.devicePixelRatio||1,2)
+                )
+              )
+            )
+          : 3840;
 
     const current = original.pathname.match(
         /\/(\d+)px-[^/]+$/
     );
 
     const nativeWidth =
-        Number(photo.originalWidth) ||
-        Number(current?.[1]) || 0;
+        Number(photo.originalWidth) || 0;
 
     const candidates = [];
 
@@ -113,7 +128,7 @@ function wallpaperCandidates(photo) {
     }
 
     if (current && original.pathname.includes("/thumb/")) {
-        for (const width of [3840,1920,1280,960,500,330,250]) {
+        for (const width of [3840,2560,1920,1600,1280,960,500,330,250]) {
             if (width > maximum) continue;
             if (nativeWidth && width > nativeWidth) continue;
 

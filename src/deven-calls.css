@@ -1,0 +1,757 @@
+
+
+@layer td-mochi-blueprint {
+
+  /* LIVE TECHDEV GLOBE PROFILE */
+
+  body .td-deven-profile {
+
+    display:inline-grid!important;
+    place-items:center!important;
+    position:relative!important;
+
+    width:44px!important;
+    height:44px!important;
+
+    min-width:44px!important;
+    min-height:44px!important;
+
+    max-width:none!important;
+    max-height:none!important;
+
+    flex-shrink:0!important;
+    aspect-ratio:1!important;
+
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+
+    border:1px solid #365c73!important;
+    border-radius:50%!important;
+
+    background:radial-gradient(
+      circle at 50% 40%,
+      #153b53,
+      #081827 74%
+    )!important;
+
+    transform:none!important;
+  }
+
+  body .td-deven-profile .techdev-globe {
+
+    display:block!important;
+
+    width:85%!important;
+    height:85%!important;
+  }
+
+  body .td-deven-profile .techdev-globe svg {
+
+    width:100%!important;
+    height:100%!important;
+    overflow:visible!important;
+  }
+
+  .td-deven-profile svg > g:has(
+    > path[stroke-width="4"]
+  ) {
+    filter:none!important;
+  }
+
+  /* DETACH AND REASSEMBLE GLOBE RINGS */
+
+  .td-deven-profile svg
+  path[stroke="#19D8FF"][stroke-width="4"],
+
+  .td-deven-profile svg
+  path[stroke="#19D8FF"][stroke-width="6"] {
+
+    transform-box:fill-box;
+    transform-origin:center;
+
+    animation:
+      td-deven-detach 8s ease-in-out infinite
+      !important;
+
+    --travel-x:23px;
+    --travel-y:-19px;
+    --turn:13deg;
+  }
+
+  .td-deven-profile svg
+  path[stroke-width="6"]:nth-of-type(2) {
+
+    --travel-x:-28px;
+    --travel-y:3px;
+    --turn:-22deg;
+  }
+
+  .td-deven-profile svg
+  path[stroke-width="6"]:nth-of-type(3) {
+
+    --travel-x:18px;
+    --travel-y:27px;
+    --turn:20deg;
+  }
+
+  .td-deven-profile svg
+  path[stroke-width="6"]:nth-of-type(4) {
+
+    --travel-x:-12px;
+    --travel-y:-18px;
+    --turn:-16deg;
+  }
+
+  .td-deven-profile svg g:has(> circle) {
+
+    transform-box:fill-box;
+    transform-origin:center;
+
+    animation:
+      td-deven-detach 8s ease-in-out infinite
+      !important;
+
+    --travel-x:15px;
+    --travel-y:-14px;
+    --turn:0deg;
+  }
+
+  .td-deven-profile svg
+  g:has(> circle):nth-of-type(even) {
+
+    --travel-x:-15px;
+    --travel-y:14px;
+  }
+
+  @keyframes td-deven-detach {
+
+    0%,18%,79%,100% {
+
+      transform:
+        translate(0,0)
+        rotate(0);
+    }
+
+    40%,54% {
+
+      transform:
+        translate(
+          var(--travel-x),
+          var(--travel-y)
+        )
+        rotate(var(--turn));
+    }
+
+    67% {
+
+      transform:
+        translate(0,0)
+        rotate(0);
+    }
+  }
+
+  /* DEVEN CHAT LAUNCHER */
+
+  body #root .td-chat .td-mochi-launcher {
+
+    display:grid!important;
+    place-items:center!important;
+
+    box-sizing:border-box!important;
+
+    width:52px!important;
+    height:52px!important;
+
+    min-width:52px!important;
+    min-height:52px!important;
+
+    flex-shrink:0!important;
+    aspect-ratio:1!important;
+
+    padding:3px!important;
+
+    border-radius:50%!important;
+    border:1px solid #5099bb!important;
+
+    background:#0a1929!important;
+  }
+
+  body .td-mochi-welcome > .td-deven-profile {
+
+    width:82px!important;
+    height:82px!important;
+  }
+
+  /* FULL-SCREEN DEVEN CALL */
+
+  body dialog.td-mochi-dialog[open]:has(.td-mo-call) {
+
+    position:fixed!important;
+    inset:0!important;
+
+    width:100vw!important;
+    height:100dvh!important;
+
+    max-width:none!important;
+    max-height:none!important;
+
+    margin:0!important;
+    padding:0!important;
+
+    border:0!important;
+    border-radius:0!important;
+
+    transform:none!important;
+    overflow:hidden!important;
+
+    background:#071321!important;
+  }
+
+  body .td-mo-call {
+
+    position:absolute!important;
+    inset:0!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    min-height:0!important;
+    max-height:none!important;
+
+    z-index:100!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+
+    box-sizing:border-box!important;
+
+    overflow:hidden!important;
+    border:0!important;
+    border-radius:0!important;
+
+    padding:
+      max(18px,env(safe-area-inset-top))
+      clamp(16px,4vw,54px)
+      max(18px,env(safe-area-inset-bottom))
+      !important;
+
+    background:
+
+      radial-gradient(
+        ellipse at 50% 35%,
+        #173e56 0%,
+        transparent 58%
+      ),
+
+      linear-gradient(
+        145deg,
+        #101c31,
+        #071321 70%
+      )!important;
+
+    color:#edf7ff!important;
+  }
+
+  body .td-mo-call
+  :is(h2,h3,strong,p,small,span) {
+
+    color:inherit!important;
+  }
+
+  body .td-mo-call-top {
+
+    flex:0 0 auto!important;
+
+    background:transparent!important;
+    color:#edf7ff!important;
+  }
+
+  body .td-mo-call-body {
+
+    flex:1 1 auto!important;
+    min-height:0!important;
+    width:100%!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+
+    align-items:center!important;
+    justify-content:safe center!important;
+
+    gap:16px!important;
+
+    overflow:auto!important;
+
+    background:transparent!important;
+  }
+
+  /* PROFESSIONAL CIRCULAR AI PORTRAIT */
+
+  body .td-mo-call-avatar {
+
+    box-sizing:border-box!important;
+
+    display:grid!important;
+    place-items:center!important;
+
+    width:clamp(150px,24vw,245px)!important;
+    height:clamp(150px,24vw,245px)!important;
+
+    flex-shrink:0!important;
+    aspect-ratio:1!important;
+
+    padding:5px!important;
+
+    overflow:hidden!important;
+
+    border:1px solid #498aa5!important;
+    border-radius:50%!important;
+
+    background:#091d2e!important;
+
+    box-shadow:0 10px 40px #0004!important;
+  }
+
+  body .td-mo-call-avatar .td-deven-profile {
+
+    width:100%!important;
+    height:100%!important;
+    border:0!important;
+  }
+
+  body .td-deven-digital-face {
+
+    position:relative!important;
+    width:100%!important;
+    height:100%!important;
+
+    display:block!important;
+
+    overflow:hidden!important;
+
+    border-radius:50%!important;
+    background:#071321!important;
+  }
+
+  body .td-deven-digital-face > img {
+
+    display:block!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    object-fit:cover!important;
+
+    border-radius:50%!important;
+  }
+
+  body .td-deven-digital-face > canvas {
+
+    position:absolute!important;
+    inset:0!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    pointer-events:none!important;
+  }
+
+  body .td-mo-camera:not(.hidden) {
+
+    flex-shrink:0!important;
+
+    width:clamp(130px,22vw,300px)!important;
+
+    max-width:100%!important;
+    max-height:23dvh!important;
+
+    aspect-ratio:4/3!important;
+    object-fit:cover!important;
+
+    border:1px solid #45677d!important;
+    border-radius:16px!important;
+  }
+
+  body .td-mo-call audio {
+
+    max-width:100%!important;
+  }
+
+  /* DEVEN CALL CONTROL BUTTONS */
+
+  body .td-mo-call-controls {
+
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+
+    flex-wrap:wrap!important;
+    flex-shrink:0!important;
+
+    gap:12px!important;
+    padding:16px 0!important;
+
+    background:transparent!important;
+  }
+
+  body .td-mo-call-controls button:has(svg) {
+
+    display:grid!important;
+    place-items:center!important;
+
+    box-sizing:border-box!important;
+
+    width:56px!important;
+    height:56px!important;
+    min-width:56px!important;
+
+    flex:0 0 56px!important;
+
+    padding:0!important;
+    aspect-ratio:1!important;
+
+    border:1px solid #55768b!important;
+    border-radius:50%!important;
+
+    background:#223a50!important;
+    color:#fff!important;
+
+    font-size:0!important;
+  }
+
+  body .td-mo-call-controls button svg {
+
+    width:23px!important;
+    height:23px!important;
+  }
+
+  body .td-mo-call-controls button:is(
+    .danger,
+    .td-mo-end,
+    [aria-label="End call"],
+    [title="End call"]
+  ),
+
+  body .td-mo-call-controls
+  button:has(svg.lucide-phone-off) {
+
+    background:#c9344d!important;
+    border-color:#e66e7d!important;
+  }
+
+  /* FULL-SCREEN EMPLOYEE VOICE AND VIDEO CALL */
+
+  body .td-call-layer:not(.is-minimized) {
+
+    position:fixed!important;
+    inset:0!important;
+    z-index:10000!important;
+
+    width:100vw!important;
+    height:100dvh!important;
+
+    max-width:none!important;
+    max-height:none!important;
+
+    margin:0!important;
+
+    padding:
+      max(16px,env(safe-area-inset-top))
+      clamp(12px,3vw,40px)
+      max(16px,env(safe-area-inset-bottom))
+      !important;
+
+    box-sizing:border-box!important;
+
+    border:0!important;
+    border-radius:0!important;
+
+    transform:none!important;
+    overflow:auto!important;
+
+    background:
+
+      radial-gradient(
+        ellipse at 50% 40%,
+        #17394e,
+        transparent 70%
+      ),
+
+      #091522!important;
+
+    color:#edf7ff!important;
+  }
+
+  body .td-call-layer > header {
+
+    flex-shrink:0!important;
+
+    background:transparent!important;
+  }
+
+  body .td-call-tools {
+
+    flex-shrink:0!important;
+
+    background:#ffffff09!important;
+
+    border:1px solid #ffffff15!important;
+  }
+
+  body .td-call-media {
+
+    min-height:0!important;
+    flex:1 1 auto!important;
+
+    background:transparent!important;
+    border-radius:0!important;
+  }
+
+  body .td-call-grid {
+
+    flex:1 1 auto!important;
+
+    min-height:120px!important;
+
+    overflow:hidden!important;
+  }
+
+  /* REAL EMPLOYEE CIRCULAR AVATARS */
+
+  body .td-call-person {
+
+    position:relative!important;
+
+    min-width:0!important;
+    min-height:0!important;
+
+    width:100%!important;
+    height:100%!important;
+  }
+
+  body .td-call-person .lk-participant-tile {
+
+    height:100%!important;
+
+    background:#122538!important;
+    border-radius:18px!important;
+  }
+
+  body .td-call-person-photo {
+
+    display:grid!important;
+    place-items:center!important;
+
+    position:absolute!important;
+    inset:0!important;
+
+    pointer-events:none!important;
+
+    z-index:2!important;
+  }
+
+  body .td-call-person:has(.td-call-person-photo)
+  .lk-participant-placeholder {
+
+    visibility:hidden!important;
+  }
+
+  body .td-call-person-photo .employee-avatar {
+
+    display:grid!important;
+    place-items:center!important;
+
+    width:clamp(64px,14vw,150px)!important;
+    height:clamp(64px,14vw,150px)!important;
+
+    aspect-ratio:1!important;
+    flex-shrink:0!important;
+
+    overflow:hidden!important;
+
+    border:2px solid #719aaf!important;
+    border-radius:50%!important;
+
+    background:#29465a!important;
+    color:#fff!important;
+
+    font-size:28px!important;
+  }
+
+  body .td-call-person-photo .employee-avatar img {
+
+    width:100%!important;
+    height:100%!important;
+
+    object-fit:cover!important;
+
+    border-radius:50%!important;
+  }
+
+  /* EMPLOYEE CIRCULAR CALL CONTROL BAR */
+
+  body .td-call-media-controls,
+
+  body .td-call-media-controls .lk-control-bar {
+
+    background:transparent!important;
+
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+
+    flex-wrap:wrap!important;
+
+    gap:12px!important;
+
+    border:0!important;
+    flex-shrink:0!important;
+  }
+
+  body .td-call-media-controls .lk-button:has(svg),
+
+  body .td-call-layer [data-td-circle],
+
+  body .td-call-incoming [data-td-circle] {
+
+    display:grid!important;
+    place-items:center!important;
+
+    box-sizing:border-box!important;
+
+    width:52px!important;
+    height:52px!important;
+    min-width:52px!important;
+
+    aspect-ratio:1!important;
+
+    padding:0!important;
+
+    border-radius:50%!important;
+
+    border:1px solid #58778b!important;
+
+    color:#fff!important;
+    background:#233c50!important;
+  }
+
+  body .td-call-media-controls
+  .lk-button:has(svg) {
+
+    font-size:0!important;
+  }
+
+  body .td-call-layer
+  .td-call-danger[data-td-circle],
+
+  body .td-call-media-controls .td-call-danger,
+
+  body .td-call-incoming
+  .td-call-danger[data-td-circle] {
+
+    background:#cb354d!important;
+
+    border-color:#e16a7b!important;
+    color:#fff!important;
+  }
+
+  body .td-call-incoming [aria-label="Answer"] {
+
+    background:#21805e!important;
+    border-color:#55c49d!important;
+  }
+
+  /* INTERNAL CHAT HEADER CALL BUTTON */
+
+  body #root .app-shell .td-chat
+  .td-chat-header-actions
+  summary.td-call-menu-trigger {
+
+    display:grid!important;
+    place-items:center!important;
+
+    width:40px!important;
+    height:40px!important;
+    min-width:40px!important;
+
+    aspect-ratio:1!important;
+
+    padding:0!important;
+    border-radius:50%!important;
+
+    border:1px solid #65839a66!important;
+
+    background:#294359!important;
+    color:#fff!important;
+  }
+
+  body .td-call-menu-trigger > svg:nth-child(2) {
+
+    display:none!important;
+  }
+
+  body .td-call-dropdown-panel button svg {
+
+    box-sizing:content-box!important;
+
+    padding:7px!important;
+
+    border-radius:50%!important;
+
+    background:#28465c!important;
+  }
+
+  /* RESPONSIVE MOBILE CALLS */
+
+  @media(max-width:760px) {
+
+    body .td-mo-call-avatar {
+
+      width:min(45vw,23dvh,190px)!important;
+      height:min(45vw,23dvh,190px)!important;
+    }
+
+    body .td-call-tools {
+
+      max-height:22dvh!important;
+      overflow:auto!important;
+    }
+
+    body .td-call-grid {
+
+      min-height:120px!important;
+    }
+
+    body .td-call-media-controls {
+
+      gap:8px!important;
+    }
+
+    body .td-mo-call-controls {
+
+      gap:10px!important;
+    }
+
+    body .td-mo-call-controls button:has(svg) {
+
+      width:50px!important;
+      height:50px!important;
+      min-width:50px!important;
+
+      flex:0 0 50px!important;
+    }
+  }
+
+  /* ACCESSIBILITY AND MOTION PREFERENCES */
+
+  @media(prefers-reduced-motion:reduce) {
+
+    .td-deven-profile svg path,
+
+    .td-deven-profile svg g {
+
+      animation:none!important;
+    }
+  }
+}
+

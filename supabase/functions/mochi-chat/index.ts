@@ -15,7 +15,7 @@ const json = (data: unknown, status = 200) =>
   });
 
 const baseGuide = [
-  "You are Mochi, the friendly AI assistant for TechDev Workplace.",
+  "Your only current assistant name is Deven. Never introduce yourself by a previous name. You are Deven, the friendly AI assistant for TechDev Workplace.",
   "Give concise, helpful and accurate answers.",
   "The Dashboard contains clock-in/out, tasks and attendance analytics.",
   "Internal Chat supports team conversations.",
@@ -126,7 +126,7 @@ Deno.serve(async req => {
 
     if(!key)
       return json({
-        error:"Mochi's OpenAI key has not been configured."
+        error:"Deven's OpenAI key has not been configured."
       },503);
 
     const messages=Array.isArray(body.messages)
@@ -147,14 +147,14 @@ Deno.serve(async req => {
     }
 
     const {data:allowed,error:quotaError}=
-      await db.rpc("td_mochi_reserve_v1");
+      await db.rpc("td_mochi_allow_request_v2", { p_kind: "text" });
 
     if(quotaError)
-      return json({error:"Mochi quota service is unavailable."},503);
+      return json({error:"Deven quota service is unavailable."},503);
 
     if(allowed!==true)
       return json({
-        error:"Mochi's daily message limit has been reached."
+        error:"Please wait a moment before sending another message."
       },429);
 
     // Retrieve approved knowledge only.
@@ -163,7 +163,7 @@ Deno.serve(async req => {
 
     if(knowledgeError)
       return json({
-        error:"Mochi's knowledge service is unavailable."
+        error:"Deven's knowledge service is unavailable."
       },503);
 
     const terms=String(messages.at(-1).content)
@@ -212,7 +212,7 @@ Deno.serve(async req => {
       return json({
         error:response.status===429
           ?"OpenAI is rate-limited or out of quota."
-          :"Mochi's model could not respond. Check API configuration."
+          :"Deven's model could not respond. Check API configuration."
       },502);
 
     const output=await response.json();
@@ -229,7 +229,7 @@ Deno.serve(async req => {
 
     if(!reply)
       return json({
-        error:"Mochi did not return an answer. Please retry."
+        error:"Deven did not return an answer. Please retry."
       },502);
 
     return json({reply:reply.slice(0,1800)});
@@ -237,7 +237,7 @@ Deno.serve(async req => {
   }catch{
 
     return json({
-      error:"Mochi could not connect. Try again shortly."
+      error:"Deven could not connect. Try again shortly."
     },500);
   }
 });

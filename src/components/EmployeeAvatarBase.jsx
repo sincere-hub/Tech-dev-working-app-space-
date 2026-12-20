@@ -28,147 +28,541 @@ function initials(name) {
 }
 
 
-async function loadPhotos(){
-  const rows=[];
 
-  for(let offset=0;;offset+=1000){
+/* TD_AVATAR_RECOVERY_V3 */
 
-    const {data,error}=await supabase
+async function loadEmployeePhotoRows() {
+
+  const rows = [];
+
+  for (let offset = 0; ; offset += 1000) {
+
+    const { data, error } = await supabase
       .from("employee_profile_photos")
       .select("employee_id,path")
       .order("employee_id")
-      .range(offset,offset+999);
+      .range(offset, offset + 999);
 
-    if(error)throw error;
+    if (error) throw error;
 
-    rows.push(...(data||[]));
+    rows.push(...(data || []));
 
-    if(!data||data.length<1000)break;
+    if (!data || data.length < 1000) break;
+
   }
 
-  const approved=rows.filter(row=>
-    typeof row.path==="string"&&
-    row.path.startsWith(row.employee_id+"/")&&
-    row.path.length<=180
+  return rows.filter(row =>
+
+    typeof row.path === "string" &&
+
+    row.path.startsWith(
+      row.employee_id + "/"
+    ) &&
+
+    row.path.length <= 180
+
   );
 
-  const signedByPath=new Map();
-  const storage=supabase.storage.from("employee-avatars");
-
-  for(let offset=0;offset<approved.length;offset+=100){
-
-    const paths=approved
-      .slice(offset,offset+100)
-      .map(row=>row.path);
-
-    try{
-      const {data,error}=await storage.createSignedUrls(
-        paths,
-        3600
-      );
-
-      if(!error){
-        for(const item of data||[]){
-          if(!item.error&&item.path&&item.signedUrl){
-            signedByPath.set(item.path,item.signedUrl);
-          }
-        }
-      }
-    }catch{
-      // Retry unavailable photos individually.
-    }
-
-    const missing=paths.filter(path=>!signedByPath.has(path));
-
-    for(let index=0;index<missing.length;index+=10){
-
-      await Promise.allSettled(
-        missing.slice(index,index+10).map(async path=>{
-          const {data,error}=await storage.createSignedUrl(
-            path,
-            3600
-          );
-
-          if(!error&&data?.signedUrl){
-            signedByPath.set(path,data.signedUrl);
-          }
-        })
-      );
-    }
-  }
-
-  return Object.fromEntries(
-    approved.map(row=>[
-      row.employee_id,
-      signedByPath.get(row.path)||""
-    ])
-  );
 }
 
-function useEmployeePhotos(userId,ownAvatarSrc) {
+function useEmployeePhotos(userId, ownAvatarSrc) {
+
   const [state, setState] = useState({
     owner: "",
     photos: {}
   });
 
+  const retryRef = useRef(() => {});
+  const refreshRef = useRef(() => {});
+
   useEffect(() => {
+
     if (!userId || !supabase) return;
 
     let live = true;
-    let request = 0;
+    let busy = false;
+    let again = false;
     let debounce;
+    let nextRefresh = 0;
+
+    const records = new Map();
+    const retryQueue = new Map();
+    const lastAttempt = new Map();
+
+    const URL_LIFETIME = 3600000;
+    const RENEW_BEFORE = 600000;
+
+    function publish() {
+
+      if (!live) return;
+
+      const photos = {};
+
+      for (const [id, item] of records) {
+
+        if (
+          item.url &&
+          item.expiresAt > Date.now()
+        ) {
+
+          photos[id] = item.url;
+
+        }
+
+      }
+
+      setState(previous => {
+
+        const oldKeys = Object.keys(previous.photos);
+        const newKeys = Object.keys(photos);
+
+        const unchanged =
+          previous.owner === userId &&
+          oldKeys.length === newKeys.length &&
+          newKeys.every(
+            id => previous.photos[id] === photos[id]
+          );
+
+        return unchanged
+          ? previous
+          : {
+              owner: userId,
+              photos
+            };
+
+      });
+
+    }
 
     async function refresh() {
-      const current = ++request;
+
+      if (!live) return;
+
+      if (busy) {
+
+        again = true;
+        return;
+
+      }
+
+      if (!navigator.onLine) {
+
+        nextRefresh = Date.now() + 30000;
+        return;
+
+      }
+
+      busy = true;
+
+      let retrySoon = false;
 
       try {
-        const photos = await loadPhotos();
-        if (live && current === request) {
-          setState({ owner: userId, photos });
+
+        const rows = await loadEmployeePhotoRows();
+
+        if (!live) return;
+
+        const approved = new Map(
+          rows.map(row => [
+            row.employee_id,
+            row.path
+          ])
+        );
+
+        // Remove photos only when the database
+        // confirms that they were deleted or replaced.
+
+        for (const [id, record] of records) {
+
+          if (
+            !approved.has(id) ||
+            approved.get(id) !== record.path
+          ) {
+
+            records.delete(id);
+
+          }
+
         }
-      } catch {
-        if (live && current === request) {
-          setState(previous=>previous.owner===userId?previous:{owner:userId,photos:{}});
+
+        for (const id of retryQueue.keys()) {
+
+          if (!approved.has(id)) {
+            retryQueue.delete(id);
+          }
+
         }
+
+        const required = rows.filter(row => {
+
+          const old = records.get(row.employee_id);
+
+          const retryAt = retryQueue.get(
+            row.employee_id
+          );
+
+          return (
+
+            !old ||
+
+            old.expiresAt - Date.now()
+              < RENEW_BEFORE ||
+
+            (
+              retryAt !== undefined &&
+              retryAt <= Date.now()
+            )
+
+          );
+
+        });
+
+        const storage = supabase.storage
+          .from("employee-avatars");
+
+        for (
+          let offset = 0;
+          offset < required.length;
+          offset += 100
+        ) {
+
+          const batch = required.slice(
+            offset,
+            offset + 100
+          );
+
+          const paths = batch.map(
+            row => row.path
+          );
+
+          const signed = new Map();
+          const issuedAt = Date.now();
+
+          for (const row of batch) {
+
+            lastAttempt.set(
+              row.employee_id,
+              issuedAt
+            );
+
+          }
+
+          try {
+
+            const { data, error } =
+              await storage.createSignedUrls(
+                paths,
+                3600
+              );
+
+            if (!error) {
+
+              for (const item of data || []) {
+
+                if (
+                  !item.error &&
+                  item.path &&
+                  item.signedUrl
+                ) {
+
+                  signed.set(
+                    item.path,
+                    item.signedUrl
+                  );
+
+                }
+
+              }
+
+            }
+
+          } catch {
+            // Continue with individual recovery.
+          }
+
+          if (!live) return;
+
+          // Recover individual missing photos
+          // without affecting other employees.
+
+          const missing = paths.filter(
+            path => !signed.has(path)
+          );
+
+          for (
+            let index = 0;
+            index < missing.length;
+            index += 5
+          ) {
+
+            await Promise.allSettled(
+
+              missing.slice(index, index + 5)
+                .map(async path => {
+
+                  const { data, error } =
+                    await storage.createSignedUrl(
+                      path,
+                      3600
+                    );
+
+                  if (!error && data?.signedUrl) {
+
+                    signed.set(
+                      path,
+                      data.signedUrl
+                    );
+
+                  }
+
+                })
+
+            );
+
+            if (!live) return;
+
+          }
+
+          for (const row of batch) {
+
+            const url = signed.get(row.path);
+
+            if (!url) {
+
+              retrySoon = true;
+
+              // Never overwrite a previously
+              // valid avatar with an empty string.
+
+              retryQueue.set(
+                row.employee_id,
+                Date.now() + 30000
+              );
+
+              continue;
+
+            }
+
+            records.set(row.employee_id, {
+
+              path: row.path,
+              url,
+              expiresAt: issuedAt + URL_LIFETIME
+
+            });
+
+            retryQueue.delete(row.employee_id);
+
+          }
+
+        }
+
+        publish();
+
+      } catch (error) {
+
+        retrySoon = true;
+
+        console.warn(
+          "Employee photos will recover automatically:",
+          error.message
+        );
+
+        // Preserve all still-valid previous photos.
+
+        publish();
+
+      } finally {
+
+        busy = false;
+
+        nextRefresh = Date.now() + (
+          retrySoon
+            ? 30000
+            : 5 * 60 * 1000
+        );
+
+        if (live && again) {
+
+          again = false;
+
+          scheduleRefresh();
+
+        }
+
       }
+
     }
 
     function scheduleRefresh() {
-      window.clearTimeout(debounce);
-      debounce = window.setTimeout(refresh, 250);
+
+      if (!live) return;
+
+      clearTimeout(debounce);
+
+      debounce = setTimeout(
+        refresh,
+        300
+      );
+
     }
+
+    refreshRef.current = scheduleRefresh;
+
+    retryRef.current = (id, failedUrl) => {
+
+      if (!live) return;
+
+      const record = records.get(id);
+
+      if (record && record.url !== failedUrl) {
+        return;
+      }
+
+      const earliest = Math.max(
+        Date.now(),
+        (lastAttempt.get(id) || 0) + 30000
+      );
+
+      retryQueue.set(id, earliest);
+
+      if (earliest <= Date.now()) {
+
+        scheduleRefresh();
+
+      }
+
+    };
 
     refresh();
 
     const channel = supabase
-      .channel(`employee-photos-${userId}`)
-      .on("postgres_changes", {
-        event: "*",
-        schema: "public",
-        table: "employee_profile_photos"
-      }, scheduleRefresh)
+      .channel("employee-photo-recovery-" + userId)
+
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "employee_profile_photos"
+        },
+        scheduleRefresh
+      )
+
       .subscribe(status => {
-        if (status === "SUBSCRIBED") scheduleRefresh();
+
+        if (status === "SUBSCRIBED") {
+
+          scheduleRefresh();
+
+        }
+
       });
 
-    const timer = window.setInterval(
-      refresh, 45 * 60 * 1000
+    const timer = setInterval(() => {
+
+      if (document.hidden) return;
+
+      const pendingRetry = Array.from(
+        retryQueue.values()
+      ).some(time => time <= Date.now());
+
+      if (
+        pendingRetry ||
+        Date.now() >= nextRefresh
+      ) {
+
+        refresh();
+
+      }
+
+    }, 30000);
+
+    function handleVisibility() {
+
+      if (!document.hidden) {
+
+        scheduleRefresh();
+
+      }
+
+    }
+
+    window.addEventListener(
+      "online",
+      scheduleRefresh
     );
 
-    window.addEventListener("focus", scheduleRefresh);
-    window.addEventListener("online", scheduleRefresh);
+    window.addEventListener(
+      "focus",
+      scheduleRefresh
+    );
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibility
+    );
 
     return () => {
+
       live = false;
-      request++;
-      window.clearTimeout(debounce);
-      window.clearInterval(timer);
-      window.removeEventListener("focus", scheduleRefresh);
-      window.removeEventListener("online", scheduleRefresh);
+
+      retryRef.current = () => {};
+      refreshRef.current = () => {};
+
+      clearInterval(timer);
+      clearTimeout(debounce);
+
+      records.clear();
+      retryQueue.clear();
+      lastAttempt.clear();
+
+      window.removeEventListener(
+        "online",
+        scheduleRefresh
+      );
+
+      window.removeEventListener(
+        "focus",
+        scheduleRefresh
+      );
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibility
+      );
+
       supabase.removeChannel(channel);
+
     };
-  }, [userId,ownAvatarSrc]);
-  return state.owner === userId ? state.photos : {};
+
+  }, [userId]);
+
+  // Refresh after the user's own photo changes,
+  // without destroying everyone else's cache.
+
+  useEffect(() => {
+
+    if (userId && ownAvatarSrc) {
+
+      refreshRef.current();
+
+    }
+
+  }, [userId, ownAvatarSrc]);
+
+  return {
+
+    photos:
+      state.owner === userId
+        ? state.photos
+        : {},
+
+    retryPhoto: (id, url) =>
+      retryRef.current(id, url)
+
+  };
+
 }
 
 export function EmployeeProfilesProvider({
@@ -177,7 +571,10 @@ export function EmployeeProfilesProvider({
   employees = [],ownAvatarSrc,
   children
 }) {
-  const loadedPhotos=useEmployeePhotos(userId,ownAvatarSrc);
+  const {
+      photos: loadedPhotos,
+      retryPhoto
+    } = useEmployeePhotos(userId, ownAvatarSrc);
   const photos=ownAvatarSrc&&userId?{...loadedPhotos,[userId]:ownAvatarSrc}:loadedPhotos;
   const [selection, setSelection] = useState(null);
 
@@ -191,7 +588,8 @@ export function EmployeeProfilesProvider({
     : null;
 
   const value = {
-    photos,
+      photos,
+      retryPhoto,
     byId,
     open: id => setSelection({ owner: userId, id })
   };
@@ -233,7 +631,16 @@ export default function EmployeeAvatar({ eager=false,
       alt=""
       loading={eager?"eager":"lazy"}
       draggable={false}
-      onError={() => setFailed(src)}
+      onError={() => {
+
+      setFailed(src);
+
+      context?.retryPhoto?.(
+        employeeId,
+        src
+      );
+
+    }}
     />
   ) : (
     <UserRound size={20} aria-hidden="true"/>
@@ -263,6 +670,9 @@ function EmployeePhotoDialog({
   employee, src, onClose, isAdmin, viewerId, employees,
   isManager = false
 }) {
+
+    const photoContext = useContext(ProfilesContext);
+
   const dialog = useRef(null);
   const [failed, setFailed] = useState("");
   const [showReport, setShowReport] = useState(false);
@@ -330,7 +740,16 @@ function EmployeePhotoDialog({
               key={src}
               src={src}
               alt={`${employee.display_name}'s profile photo`}
-              onError={() => setFailed(src)}
+              onError={() => {
+
+      setFailed(src);
+
+      photoContext?.retryPhoto?.(
+        employee.id,
+        src
+      );
+
+    }}
             />
           ) : (
             <div

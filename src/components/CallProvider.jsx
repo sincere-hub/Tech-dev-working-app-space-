@@ -1,3 +1,6 @@
+import DevenCallControls from "./DevenCallControls.jsx";
+import {Phone as TDAnswerCall, PhoneOff as TDEndCall} from "lucide-react";
+import {createPortal as tdCallPortal} from "react-dom";
 import { ChevronDown as CallChevron } from "lucide-react";
 import EmployeeSelect from "./EmployeeSelect.jsx";
 import {
@@ -690,9 +693,7 @@ export default function CallProvider({
                 true,
               )
             }
-          >
-            Answer
-          </button>
+           data-td-circle="true" aria-label="Answer" title="Answer"><TDAnswerCall size={23}/></button>
 
           <button
             type="button"
@@ -704,14 +705,12 @@ export default function CallProvider({
                 { callId: incoming.call.id },
               )
             }
-          >
-            Decline
-          </button>
+           data-td-circle="true" aria-label="Decline" title="Decline"><TDEndCall size={23}/></button>
         </div>
       )}
 
       {active && (
-        <section
+        tdCallPortal((<section
           className={`td-call-layer${
             minimized ? " is-minimized" : ""
           }`}
@@ -746,12 +745,18 @@ export default function CallProvider({
               type="button"
               className="td-call-danger"
               onClick={leave}
-            >
-              Leave
-            </button>
+             data-td-circle="true" aria-label="Leave" title="Leave"><TDEndCall size={23}/></button>
           </header>
 
           <div className="td-call-tools">
+    {/* TD_DEVEN_SHARED_CALL_V1 */}
+    <DevenCallControls
+      key={active.callId}
+      callId={active.callId}
+      userId={userId}
+      active={call?.state === "active"}
+    />
+  
             <div className="td-call-add">
               <input
                 aria-label="Find a colleague to invite"
@@ -900,7 +905,7 @@ export default function CallProvider({
               onError={mediaError}
             />
           </Suspense>
-        </section>
+        </section>),document.body)
       )}
 
       {historyOpen && (

@@ -1,0 +1,199 @@
+
+/* Stable composer and fully visible mention list */
+
+html body #root .app-shell .td-chat
+.td-chat-composer {
+
+  position: relative !important;
+  overflow: visible !important;
+
+  flex: 0 0 auto !important;
+
+  animation: none !important;
+  transition: none !important;
+
+}
+
+html body #root .app-shell .td-chat
+.td-chat-tools-host .lc-tools.td-mentions-open {
+
+  position: absolute !important;
+
+  top: auto !important;
+  bottom: calc(100% + 5px) !important;
+
+  left: 8px !important;
+  right: 8px !important;
+
+  width: auto !important;
+
+  box-sizing: border-box !important;
+
+  max-height: var(
+    --td-mention-max-height,
+    280px
+  ) !important;
+
+  min-height: 0 !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+
+  padding: 6px !important;
+
+  z-index: 40 !important;
+
+  border-radius: 10px !important;
+
+  animation: none !important;
+  transition: none !important;
+
+}
+
+html body #root .td-chat
+.lc-tools.td-mentions-open[hidden] {
+
+  display: none !important;
+
+}
+
+html body #root .td-chat .lc-mentions {
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+
+  gap: 3px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+}
+
+html body #root .td-chat
+.lc-mentions button {
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: flex-start !important;
+  justify-content: center !important;
+
+  flex: 0 0 auto !important;
+
+  min-height: 48px !important;
+  width: 100% !important;
+
+  margin: 0 !important;
+  padding: 7px 10px !important;
+
+  box-sizing: border-box !important;
+
+  text-align: left !important;
+
+  opacity: 1 !important;
+
+}
+
+html body #root .td-chat
+.lc-mentions button strong {
+
+  display: block !important;
+
+  font-size: 13px !important;
+  line-height: 18px !important;
+
+  overflow-wrap: anywhere !important;
+
+}
+
+html body #root .td-chat
+.lc-mentions button span {
+
+  display: block !important;
+
+  font-size: 11px !important;
+  line-height: 16px !important;
+
+  overflow-wrap: anywhere !important;
+
+}
+
+html body #root .td-chat
+.lc-mentions button.is-selected {
+
+  background: #d8e9f8 !important;
+  color: #123b60 !important;
+  border: 1px solid #92b8d7 !important;
+
+}
+
+html body #root .td-chat
+.lc-mentions button.is-selected :is(strong,span) {
+
+  color: #123b60 !important;
+  -webkit-text-fill-color: #123b60 !important;
+
+}
+
+@media (max-width: 767px) {
+
+  html body #root .app-shell .td-chat {
+
+    top: var(--td-chat-top, 72px) !important;
+
+    height: var(
+      --td-chat-height,
+      calc(100dvh - 144px)
+    ) !important;
+
+    max-height: var(
+      --td-chat-height,
+      calc(100dvh - 144px)
+    ) !important;
+
+    bottom: auto !important;
+
+    transition: none !important;
+    animation: none !important;
+
+  }
+
+  html body #root .app-shell
+  .td-chat .td-chat-compose-row textarea {
+
+    font-size: 16px !important;
+
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+  html body #root .td-chat .lc-mentions > small {
+
+    display: none !important;
+
+  }
+
+  .app-shell:has(.td-chat-keyboard-open)
+  :is(.td-bottom-nav,.mobile-nav) {
+
+    visibility: hidden !important;
+    pointer-events: none !important;
+
+  }
+
+}
+

@@ -1,0 +1,585 @@
+
+
+@layer td-mochi-blueprint {
+
+  /* Stable circular profile geometry. */
+
+  html body .td-deven-profile.td-deven-live {
+
+    position:relative!important;
+    display:grid!important;
+    place-items:center!important;
+
+    width:var(--deven-size,44px)!important;
+    height:var(--deven-size,44px)!important;
+
+    min-width:0!important;
+    min-height:0!important;
+
+    max-width:none!important;
+    max-height:none!important;
+
+    box-sizing:border-box!important;
+
+    flex-shrink:0!important;
+    aspect-ratio:1!important;
+
+    padding:0!important;
+    margin:0!important;
+
+    overflow:hidden!important;
+
+    border-radius:50%!important;
+
+    border:1px solid #33566a!important;
+
+    background:radial-gradient(
+      circle,
+      #122d40,
+      #071019 76%
+    )!important;
+
+    transform:none!important;
+  }
+
+  html body .td-deven-live .td-deven-wire{
+
+    display:block!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    margin:0!important;
+
+    overflow:visible!important;
+  }
+
+  html body .td-deven-live .td-deven-wire svg{
+
+    display:block!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    overflow:visible!important;
+  }
+
+  /* Disable the older CSS globe motion.
+     The actual SVG rings now animate directly. */
+
+  html body .td-deven-live svg *{
+
+    animation:none!important;
+    transition:none!important;
+  }
+
+  /* Fix launcher positioning and oval shape. */
+
+  html body #root .app-shell .td-chat
+  button.td-mochi-launcher{
+
+    position:static!important;
+
+    inset:auto!important;
+    transform:none!important;
+
+    display:grid!important;
+    place-items:center!important;
+
+    box-sizing:border-box!important;
+
+    width:52px!important;
+    height:52px!important;
+
+    min-width:52px!important;
+    min-height:52px!important;
+
+    max-width:52px!important;
+    max-height:52px!important;
+
+    flex:0 0 52px!important;
+    flex-shrink:0!important;
+
+    aspect-ratio:1!important;
+
+    align-self:center!important;
+    justify-self:end!important;
+
+    margin:0 0 0 auto!important;
+    padding:3px!important;
+
+    border-radius:50%!important;
+
+    border:1px solid #4c9cbd!important;
+
+    background:#0a1620!important;
+  }
+
+  html body #root .td-chat
+  .td-mochi-launcher .td-deven-live{
+
+    --deven-size:44px;
+  }
+
+  html body .td-chat-sidebar-footer:has(
+    > .td-mochi-launcher
+  ){
+
+    display:flex!important;
+    align-items:center!important;
+
+    flex-wrap:wrap!important;
+
+    gap:8px!important;
+
+    min-width:0!important;
+  }
+
+  /* Clickable profile button. */
+
+  html body button.td-deven-profile-button{
+
+    display:grid!important;
+    place-items:center!important;
+
+    box-sizing:border-box!important;
+
+    width:44px!important;
+    height:44px!important;
+
+    min-width:44px!important;
+    min-height:44px!important;
+
+    flex:0 0 44px!important;
+
+    aspect-ratio:1!important;
+
+    padding:0!important;
+    margin:0!important;
+
+    border:0!important;
+    border-radius:50%!important;
+
+    background:transparent!important;
+
+    overflow:hidden!important;
+
+    cursor:pointer!important;
+  }
+
+  html body .td-mochi-welcome
+  button.td-deven-profile-button{
+
+    width:76px!important;
+    height:76px!important;
+
+    margin:0 auto 14px!important;
+
+    --deven-size:76px;
+  }
+
+  /* Full profile preview. */
+
+  html body dialog.td-deven-profile-viewer[open]{
+
+    position:fixed!important;
+
+    inset:0!important;
+    margin:auto!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+
+    align-items:center!important;
+    justify-content:center!important;
+
+    box-sizing:border-box!important;
+
+    width:min(440px,calc(100vw - 28px))!important;
+    max-width:calc(100vw - 28px)!important;
+
+    height:auto!important;
+    max-height:90dvh!important;
+
+    overflow:auto!important;
+
+    padding:42px 24px 26px!important;
+
+    border:1px solid #28485a!important;
+    border-radius:22px!important;
+
+    background:#080c12!important;
+    color:#f1f7fa!important;
+
+    text-align:center!important;
+
+    box-shadow:0 20px 80px #0009!important;
+  }
+
+  html body .td-deven-profile-viewer::backdrop{
+
+    background:#000c!important;
+  }
+
+  html body .td-deven-profile-preview{
+
+    width:min(270px,70vw)!important;
+
+    aspect-ratio:1!important;
+
+    display:grid!important;
+    place-items:center!important;
+
+    margin:0 auto 20px!important;
+
+    --deven-size:min(270px,70vw);
+  }
+
+  html body .td-deven-profile-viewer h2{
+
+    margin:0!important;
+
+    font-size:25px!important;
+    font-weight:650!important;
+
+    color:#f5f8fc!important;
+  }
+
+  html body .td-deven-profile-viewer p{
+
+    margin:8px 0 0!important;
+
+    color:#9aafbe!important;
+    font-size:13px!important;
+  }
+
+  html body .td-deven-profile-close{
+
+    position:absolute!important;
+    top:12px!important;
+    right:12px!important;
+
+    display:grid!important;
+    place-items:center!important;
+
+    width:40px!important;
+    height:40px!important;
+
+    padding:0!important;
+
+    border:1px solid #324653!important;
+    border-radius:50%!important;
+
+    background:#18232d!important;
+    color:#fff!important;
+  }
+
+  /* BLACK DEVEN CHAT ONLY */
+
+  html body dialog.td-mochi-dialog[open]:not(
+    :has(.td-mo-call)
+  ){
+
+    background:#050608!important;
+    color:#eef3f7!important;
+
+    color-scheme:dark!important;
+
+    border-color:#28323b!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  > header{
+
+    background:#0a0b0e!important;
+    color:#eef3f7!important;
+
+    border-bottom:1px solid #252c33!important;
+
+    align-items:center!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  :is(h2,h3,h4,strong){
+
+    color:#f0f5fa!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  :is(small,.td-mochi-welcome p){
+
+    color:#a0aebc!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  .td-mochi-feed{
+
+    background:#050608!important;
+    background-image:none!important;
+
+    color:#e9eef4!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  .td-mochi-welcome{
+
+    color:#e9eef4!important;
+    background:transparent!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  .td-mochi-bubble.assistant{
+
+    background:#16191e!important;
+
+    color:#f0f3f7!important;
+
+    border:1px solid #282e35!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  .td-mochi-bubble.user{
+
+    background:#163b4d!important;
+
+    color:#f2faff!important;
+
+    border-color:#27596e!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  > footer{
+
+    background:#0a0b0e!important;
+
+    color:#b1bec9!important;
+
+    border-top:1px solid #252c33!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  textarea{
+
+    background:#14171b!important;
+
+    color:#fff!important;
+
+    border-color:#303840!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  textarea::placeholder{
+
+    color:#8995a0!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  .td-mochi-prompts button{
+
+    background:#14191e!important;
+    color:#e2edf4!important;
+
+    border:1px solid #313e48!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  .td-mochi-close{
+
+    background:#1b232b!important;
+    color:#fff!important;
+
+    border-radius:50%!important;
+  }
+
+  html body dialog.td-mochi-dialog
+  .td-mochi-error{
+
+    color:#ff9ba5!important;
+  }
+
+  /* Voice-call globe is still naturally circular. */
+
+  html body .td-mo-call-avatar .td-deven-live{
+
+    width:100%!important;
+    height:100%!important;
+
+    border:0!important;
+  }
+
+  /* Speaking digital face. */
+
+  html body .td-deven-digital-face{
+
+    position:relative!important;
+
+    aspect-ratio:1!important;
+
+    border-radius:50%!important;
+
+    overflow:hidden!important;
+  }
+
+  html body .td-deven-digital-face img{
+
+    display:block!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    object-fit:cover!important;
+  }
+
+  html body .td-deven-digital-face canvas{
+
+    position:absolute!important;
+    inset:0!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    pointer-events:none!important;
+  }
+
+  html body .td-mo-call-avatar:has(
+    .td-deven-digital-face[data-speaking="true"]
+  ){
+
+    border-color:#63d9ec!important;
+
+    box-shadow:
+      0 0 0 4px #33c7e51a,
+      0 0 24px #32c7e52a!important;
+  }
+
+  /* Mobile alignment. */
+
+  @media(max-width:760px){
+
+    html body #root .app-shell .td-chat
+    button.td-mochi-launcher{
+
+      width:48px!important;
+      height:48px!important;
+
+      min-width:48px!important;
+      min-height:48px!important;
+
+      max-width:48px!important;
+      max-height:48px!important;
+
+      flex:0 0 48px!important;
+
+      margin-left:auto!important;
+
+      border-radius:50%!important;
+    }
+
+    html body #root .td-chat
+    .td-mochi-launcher .td-deven-live{
+
+      --deven-size:40px;
+    }
+
+    html body dialog.td-mochi-dialog > header{
+
+      gap:10px!important;
+      flex-wrap:nowrap!important;
+    }
+  }
+
+}
+
+
+@layer td-mochi-blueprint {
+
+  @media(max-width:767px) {
+
+    html body #root .app-shell .td-chat
+    button.td-mochi-launcher {
+
+      position:static!important;
+      inset:auto!important;
+      transform:none!important;
+
+      display:grid!important;
+      place-items:center!important;
+
+      grid-template-columns:1fr!important;
+      grid-template-rows:1fr!important;
+
+      width:48px!important;
+      height:48px!important;
+
+      min-width:48px!important;
+      min-height:48px!important;
+
+      max-width:48px!important;
+      max-height:48px!important;
+
+      padding:0!important;
+
+      flex:0 0 48px!important;
+
+      border-radius:50%!important;
+      box-sizing:border-box!important;
+      overflow:hidden!important;
+    }
+
+    html body #root .td-chat
+    .td-mochi-launcher .td-deven-live {
+
+      position:relative!important;
+
+      display:grid!important;
+      place-items:center!important;
+
+      width:42px!important;
+      height:42px!important;
+
+      min-width:42px!important;
+      min-height:42px!important;
+
+      margin:0!important;
+      padding:0!important;
+
+      transform:none!important;
+      border-radius:50%!important;
+    }
+
+    html body dialog.td-mochi-dialog
+    header .td-deven-profile-button {
+
+      display:grid!important;
+      place-items:center!important;
+
+      width:44px!important;
+      height:44px!important;
+
+      flex:0 0 44px!important;
+
+      margin:0!important;
+      padding:0!important;
+
+      align-self:center!important;
+      border-radius:50%!important;
+    }
+
+    html body .td-deven-live .td-deven-wire {
+
+      display:grid!important;
+      place-items:center!important;
+
+      width:100%!important;
+      height:100%!important;
+
+      margin:0!important;
+      padding:0!important;
+
+      transform:none!important;
+    }
+
+  }
+
+}
+

@@ -1,3 +1,5 @@
+/* TD_CHAT_UNREAD_BADGES_V1 */
+import ChatUnreadBadge from "./ChatUnreadBadge.jsx";
 import {PositionText} from "./ProfileRequirements.jsx";
 import {groupPeopleNavigation} from "../lib/peopleGrowth.js";
 import { useEffect, useRef, useState } from "react";
@@ -10,7 +12,7 @@ import {
 import AdminBuildButton from "./AdminBuildButton.jsx";
 import WorkplaceIcon from "./WorkplaceIcon.jsx";
 
-export default function NavigationDrawer({
+export default function NavigationDrawer({ userId,
   open,
   items,
   activeView,
@@ -411,6 +413,9 @@ export default function NavigationDrawer({
 <span className="td-menu-tool-label">
   {module.title}
 </span>
+    {module.id === "collaboration.chat" && (
+      <ChatUnreadBadge userId={userId}/>
+    )}
 
 <ArrowRight
   size={14}

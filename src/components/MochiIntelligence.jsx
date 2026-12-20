@@ -330,7 +330,7 @@ export function MochiTeach({suggestion,onBack}){
         Back to options
       </button>
 
-      <strong>Teach Mochi a useful tip</strong>
+      <strong>Teach Deven a useful tip</strong>
 
       <small>
         Only share verified, non-confidential guidance.

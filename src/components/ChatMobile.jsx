@@ -1,3 +1,4 @@
+/* TD_DEVEN_REPLY_IDENTITY_V1 */
 import {
   useEffect,
   useRef,
@@ -8,43 +9,49 @@ import { Reply, X } from "lucide-react";
 import { chatCall } from "../lib/companyChat.js";
 import "./chat-mobile.css";
 
+
+
+/* TD_CHAT_KEYBOARD_STABLE_ANCHOR_V3 */
+
 export function useChatViewport(root) {
+
   useEffect(() => {
+
     const node = root.current;
 
     if (!node) return;
 
-    const viewport = window.visualViewport;
-    const bar = document.querySelector(".topbar");
-    const nav = document.querySelector(".mobile-nav");
+    const vv = window.visualViewport;
 
     let frame = 0;
+    let keyboard = false;
     let width = window.innerWidth;
 
     let baseline = Math.max(
       window.innerHeight,
-      viewport?.height || 0
+      vv?.height || 0
     );
 
-    let barHeight =
-      bar?.getBoundingClientRect().height ||
-      bar?.offsetHeight ||
-      0;
+    let top = Math.max(
+      0,
+      document.querySelector(".topbar")
+        ?.getBoundingClientRect().bottom || 0
+    );
 
-    let navHeight =
-      nav?.getBoundingClientRect().height ||
-      nav?.offsetHeight ||
-      0;
+    function pixels(name, amount) {
 
-    function setPixels(name, value) {
-      const next = `${Math.round(value)}px`;
+      const value = Math.round(amount) + "px";
 
-      if (node.style.getPropertyValue(name) !== next) {
-        node.style.setProperty(name, next);
+      if (node.style.getPropertyValue(name) !== value) {
+
+        node.style.setProperty(name, value);
+
       }
+
     }
 
     function measure() {
+
       frame = 0;
 
       const mobile = window.matchMedia(
@@ -52,6 +59,7 @@ export function useChatViewport(root) {
       ).matches;
 
       if (!mobile) {
+
         node.style.removeProperty("--td-chat-top");
         node.style.removeProperty("--td-chat-height");
 
@@ -60,78 +68,123 @@ export function useChatViewport(root) {
         );
 
         return;
+
       }
 
-      const visibleHeight =
-        viewport?.height || window.innerHeight;
-
-      if (window.innerWidth !== width) {
-        width = window.innerWidth;
-
-        baseline = Math.max(
-          window.innerHeight,
-          visibleHeight
-        );
-
-        barHeight =
-          bar?.getBoundingClientRect().height ||
-          bar?.offsetHeight ||
-          0;
-
-        navHeight =
-          nav?.getBoundingClientRect().height ||
-          nav?.offsetHeight ||
-          0;
-      }
-
-      baseline = Math.max(
-        baseline,
-        window.innerHeight,
-        visibleHeight
-      );
+      const height =
+        vv?.height || window.innerHeight;
 
       const editing =
         node.contains(document.activeElement) &&
         document.activeElement?.matches(
-          "input,textarea,[contenteditable='true']"
+          'textarea,input,[contenteditable="true"]'
         );
 
-      const keyboard = Boolean(
-        editing &&
-        Math.abs((viewport?.scale || 1) - 1) < 0.05 &&
-        baseline - visibleHeight > 140
+      if (Math.abs(width - window.innerWidth) > 40) {
+
+        width = window.innerWidth;
+
+        baseline = Math.max(
+          height,
+          window.innerHeight
+        );
+
+      }
+
+      baseline = Math.max(
+        baseline,
+        height,
+        window.innerHeight
       );
 
-      setPixels("--td-chat-top", barHeight);
+      const reduced = baseline - height;
 
-      setPixels(
-        "--td-chat-height",
-        Math.max(
+      if (editing && reduced > 110) {
+
+        keyboard = true;
+
+      } else if (reduced < 65) {
+
+        keyboard = false;
+
+      }
+
+      // Freeze the header anchor during typing.
+      // Do not chase visualViewport scroll offsets.
+
+      if (!editing && !keyboard) {
+
+        top = Math.max(
+
           0,
-          visibleHeight -
-            barHeight -
-            (keyboard ? 0 : navHeight)
-        )
+
+          document.querySelector(".topbar")
+            ?.getBoundingClientRect().bottom || 0
+
+        );
+
+      }
+
+      const nav = document.querySelector(
+        ".td-bottom-nav, .mobile-nav"
       );
+
+      const navHeight = keyboard
+        ? 0
+        : nav?.getBoundingClientRect().height || 0;
+
+      const chatHeight = Math.max(
+
+        0,
+
+        height - top - navHeight
+
+      );
+
+      pixels("--td-chat-top", top);
+      pixels("--td-chat-height", chatHeight);
 
       node.classList.toggle(
         "td-chat-keyboard-open",
         keyboard
       );
+
     }
 
     function schedule() {
+
       if (!frame) {
+
         frame = requestAnimationFrame(measure);
+
       }
+
     }
 
-    window.addEventListener("resize", schedule);
-    viewport?.addEventListener("resize", schedule);
+    window.addEventListener(
+      "resize",
+      schedule
+    );
+
+    vv?.addEventListener(
+      "resize",
+      schedule
+    );
+
+    node.addEventListener(
+      "focusin",
+      schedule
+    );
+
+    node.addEventListener(
+      "focusout",
+      schedule
+    );
 
     schedule();
 
     return () => {
+
       cancelAnimationFrame(frame);
 
       window.removeEventListener(
@@ -139,25 +192,38 @@ export function useChatViewport(root) {
         schedule
       );
 
-      viewport?.removeEventListener(
+      vv?.removeEventListener(
         "resize",
+        schedule
+      );
+
+      node.removeEventListener(
+        "focusin",
+        schedule
+      );
+
+      node.removeEventListener(
+        "focusout",
         schedule
       );
 
       node.style.removeProperty("--td-chat-top");
       node.style.removeProperty("--td-chat-height");
 
-      node.classList.remove(
-        "td-chat-keyboard-open"
-      );
+      node.classList.remove("td-chat-keyboard-open");
+
     };
+
   }, [root]);
+
 }
 
 export function replyPreview(message) {
   return {
     reply_to: message.id,
-    reply_sender: message.sender_id,
+    reply_sender: message.deven_request_id
+      ? "techdev-deven-assistant"
+      : message.sender_id,
     reply_body:
       message.kind === "voice"
         ? "Voice note"
@@ -266,7 +332,9 @@ export function ReplyQuote({
 
   const author = quote.reply_deleted
     ? "Original message"
-    : quote.reply_sender === userId
+    : quote.reply_sender === "techdev-deven-assistant"
+      ? "Deven"
+      : quote.reply_sender === userId
       ? "You"
       : people.get(quote.reply_sender)
           ?.display_name || "Former employee";

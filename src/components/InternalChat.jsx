@@ -1,3 +1,16 @@
+/* TD_DEVEN_GROUP_FOLLOWUPS_V1 */
+/* TD_STABLE_CHAT_INPUT_V1 */
+
+/* TD_DEVEN_GROUP_CHAT_V1 */
+
+import {
+  GroupDevenAvatar,
+  GroupDevenRetry,
+  requestGroupDeven,
+  hasDevenMention
+} from "./GroupDeven.jsx";
+
+import {useDevenInbox} from "./DevenBriefing.jsx";
 import MochiLauncher from "./MochiLauncher.jsx";
 import {positionLabel} from "./ProfileRequirements.jsx";
 
@@ -146,7 +159,7 @@ function CompanyChat({onNavigate,
   records = [],
   interactions = [],
 }) {
-  const inbox = useChatInbox(userId);
+  const inbox=useDevenInbox(userId);
 
   const [selected, setSelected] = useState("");
   const [awaiting, setAwaiting] = useState("");
@@ -563,10 +576,10 @@ const room = inbox.rooms.find(
       if (item.kind === "voice") {
         await uploadChatVoice(userId, item);
       } else {
-        await chatCall(
-  userId,
-  item.reply_to
-    ? "td_chat_send_reply_v1"
+        const savedMessageId = await chatCall(
+      userId,
+      item.reply_to
+        ? "td_chat_send_reply_v1"
     : "td_chat_send",
   {
     p_room: item.room_id,
@@ -578,6 +591,29 @@ const room = inbox.rooms.find(
       : {}),
   },
 );
+
+    const targetGroup = inbox.rooms.find(
+      r => r.room_id === item.room_id
+    );
+
+    if (
+      ["group", "company", "direct"].includes(targetGroup?.kind) &&
+      (hasDevenMention(item.body) || item.deven_reply) &&
+
+      savedMessageId
+    ) {
+      requestGroupDeven(userId, savedMessageId)
+        .then(() => inbox.refresh())
+        .catch(failure => {
+          if (alive.current) {
+            setError(
+              failure.message ||
+              "Deven could not respond. Retry from your message."
+            );
+          }
+        });
+    }
+
       }
 
       if (alive.current) {
@@ -641,6 +677,11 @@ const room = inbox.rooms.find(
       blob: voice?.blob,
       duration_ms: voice?.duration_ms,
       reply_to: !voice && reply ? reply.id : null,
+
+    deven_reply: Boolean(
+      !voice && reply?.deven_request_id
+    ),
+
       reply_preview:
       !voice && reply ? replyPreview(reply) : null,
     };
@@ -1298,6 +1339,12 @@ useEffect(() => {
 }, [busy, draft, activity.stopTyping]);
 
   const tools = useChatTools({
+      allowDeven:
+    ["group", "company", "direct"].includes(room.kind) &&
+    room.is_member &&
+    !room.blocked_by_me &&
+    !room.blocked_by_other,
+
     draft,
     setDraft,
     input,
@@ -1722,16 +1769,29 @@ useEffect(() => {
                 message.created_at,
                 calendar,
               );
-              const mine =
-                message.sender_id === userId;
-              const author =
-                people.get(message.sender_id)
-                  ?.display_name ||
-                "Former employee";
+              const fromDeven = Boolean(message.deven_request_id);
+
+    const mine =
+      !fromDeven && message.sender_id === userId;
+              const author = fromDeven
+      ? "Deven"
+      : people.get(message.sender_id)?.display_name ||
+        "Former employee";
               const status = messageStatus(message);
-const quote = message.local
-  ? message.reply_preview
-  : replies.byId.get(message.id);
+const originalQuote = message.local
+      ? message.reply_preview
+      : replies.byId.get(message.id);
+
+    const quote = originalQuote &&
+      all.some(row =>
+        row.id === originalQuote.reply_to &&
+        row.deven_request_id
+      )
+      ? {
+          ...originalQuote,
+          reply_sender: "techdev-deven-assistant"
+        }
+      : originalQuote;
               return (
                 <Fragment
                   key={message.client_id}
@@ -1761,11 +1821,13 @@ const quote = message.local
   data-chat-message={message.id}
 >
                     {!mine && (
-                      <EmployeeAvatar
-                        employeeId={message.sender_id}
-                        name={author}
-                      />
-                    )}
+      fromDeven
+        ? <GroupDevenAvatar/>
+        : <EmployeeAvatar
+            employeeId={message.sender_id}
+            name={author}
+          />
+    )}
 
                     <div
                       className={`td-chat-bubble${
@@ -1775,8 +1837,13 @@ const quote = message.local
                       }`}
                     >
                       {!mine && (
-                        <strong>{author}</strong>
-                      )}
+      <strong className={fromDeven ? "td-deven-group-name" : undefined}>
+        {author}
+        {fromDeven && (
+          <span className="td-deven-group-ai-label">AI</span>
+        )}
+      </strong>
+    )}
 {!message.deleted_at && (
   <ReplyQuote
     quote={quote}
@@ -1784,7 +1851,27 @@ const quote = message.local
     userId={userId}
   />
 )}
-                      {message.attachment && !message.deleted_at && ((
+                      {["group", "company", "direct"].includes(room.kind) &&
+      mine &&
+      !message.local &&
+      !message.deleted_at &&
+      (hasDevenMention(message.body) ||
+      all.some(row =>
+        row.id === quote?.reply_to &&
+        row.deven_request_id
+      )
+    ) &&
+      !all.some(row =>
+        row.deven_request_id === message.id
+      ) && (
+        <GroupDevenRetry
+          userId={userId}
+          messageId={message.id}
+          onComplete={refresh}
+        />
+      )}
+
+    {message.attachment && !message.deleted_at && ((
   /^(image\/(jpeg|png|webp|gif))$/i.test(
     message.attachment?.mime || ""
   )
@@ -1991,7 +2078,15 @@ if (draft.trim() && !busy) {
             />
           </div>
 
-          <div className="td-chat-compose-row">
+          {["group", "company", "direct"].includes(room.kind) &&
+      (hasDevenMention(draft) || Boolean(reply?.deven_request_id)) && (
+        <small className="td-deven-group-notice">
+          Deven will receive this message through OpenAI
+          and reply in this conversation.
+        </small>
+      )}
+
+    <div className="td-chat-compose-row">
 <ChatMediaUpload userId={userId} roomId={room.room_id} disabled={busy} onSent={() => { nearBottom.current = true; setPages([null]); refresh(); }} />
             <button
               type="button"
@@ -2011,9 +2106,13 @@ if (draft.trim() && !busy) {
               rows={1}
               maxLength={2000}
               required
-              disabled={busy}
+              aria-busy={busy}
               aria-label="Message"
-              placeholder="Write a message…"
+              placeholder={
+      ["group", "company", "direct"].includes(room.kind)
+        ? "Message or mention @Deven…"
+        : "Write a message…"
+    }
               value={draft}
               onChange={event => {
               tools.change(event);

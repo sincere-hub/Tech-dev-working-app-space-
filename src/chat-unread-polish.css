@@ -1,0 +1,143 @@
+
+/* TD_CHAT_UNREAD_BADGES_V1 */
+
+.td-chat-unread-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  min-width: 19px !important;
+  height: 19px !important;
+  padding: 0 5px !important;
+
+  box-sizing: border-box !important;
+  border-radius: 999px !important;
+
+  background: #087dcb !important;
+  color: #ffffff !important;
+
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  line-height: 1 !important;
+
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+
+  box-shadow: 0 2px 6px #00000020;
+}
+
+.td-chat-nav-icon {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+.td-chat-nav-icon > .td-chat-unread-badge {
+  position: absolute !important;
+  top: -7px !important;
+  right: -13px !important;
+  z-index: 5 !important;
+}
+
+.td-pc-sidebar nav button > .td-chat-unread-badge {
+  margin-left: auto !important;
+}
+
+/* TD_DEVEN_POINTED_MESSAGE_BUBBLES */
+
+html body dialog.td-mochi-dialog
+.td-mochi-feed .td-mochi-bubble {
+  position: relative !important;
+  overflow: visible !important;
+
+  max-width: 85% !important;
+  padding: 11px 13px !important;
+
+  border: 0 !important;
+  border-radius: 9px !important;
+
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere !important;
+
+  transform: none !important;
+}
+
+/* Employee messages */
+
+html body dialog.td-mochi-dialog
+.td-mochi-feed .td-mochi-bubble.user {
+  align-self: flex-end !important;
+
+  background: #174a75 !important;
+  color: #ffffff !important;
+
+  border-top-right-radius: 0 !important;
+  margin-right: 8px !important;
+}
+
+html body dialog.td-mochi-dialog
+.td-mochi-feed .td-mochi-bubble.user::before {
+  content: "" !important;
+
+  position: absolute !important;
+  top: 0 !important;
+  right: -9px !important;
+
+  width: 10px !important;
+  height: 13px !important;
+
+  background: #174a75 !important;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    0 100%
+  ) !important;
+
+  pointer-events: none !important;
+}
+
+/* Deven's messages */
+
+html body dialog.td-mochi-dialog
+.td-mochi-feed .td-mochi-bubble.assistant {
+  align-self: flex-start !important;
+
+  background: #182633 !important;
+  color: #f2f7fc !important;
+
+  border-top-left-radius: 0 !important;
+  margin-left: 8px !important;
+}
+
+html body dialog.td-mochi-dialog
+.td-mochi-feed .td-mochi-bubble.assistant::before {
+  content: "" !important;
+
+  position: absolute !important;
+  top: 0 !important;
+  left: -9px !important;
+
+  width: 10px !important;
+  height: 13px !important;
+
+  background: #182633 !important;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%
+  ) !important;
+
+  pointer-events: none !important;
+}
+
+@media (max-width: 767px) {
+  html body dialog.td-mochi-dialog
+  .td-mochi-feed .td-mochi-bubble {
+    max-width: 86% !important;
+    font-size: 14px !important;
+  }
+}

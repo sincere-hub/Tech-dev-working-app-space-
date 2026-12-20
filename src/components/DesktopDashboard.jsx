@@ -1,3 +1,5 @@
+/* TD_CHAT_UNREAD_BADGES_V1 */
+import ChatUnreadBadge from "./ChatUnreadBadge.jsx";
 import {PositionText} from "./ProfileRequirements.jsx";
 import MochiWander from "./MochiWander.jsx";
 import DeveloperRoadmap from "./DeveloperRoadmap.jsx";
@@ -384,7 +386,10 @@ export default function DesktopDashboard({
               }
             >
               <Icon size={17}/>
-              {label}
+    <span>{label}</span>
+    {id === "chat" && (
+      <ChatUnreadBadge userId={employeeId}/>
+    )}
             </button>
           )}
         </nav>

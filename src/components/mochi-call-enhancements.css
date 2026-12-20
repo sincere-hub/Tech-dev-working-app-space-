@@ -1,0 +1,148 @@
+
+/* Reuse the existing Internal Chat wallpaper. */
+
+body dialog.td-mochi-dialog[data-td-mochi-wallpaper]
+.td-mochi-feed,
+body .td-mochi-dialog[data-td-mochi-wallpaper]
+.td-mochi-feed {
+  background-color:#20344c!important;
+  background-image:
+    linear-gradient(#0d20344d,#0d20344d),
+    var(--td-mochi-wallpaper)!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+}
+
+body .td-mochi-dialog[data-td-mochi-wallpaper]
+.td-mochi-welcome {
+  padding:18px!important;
+  background:#f9fcffeb!important;
+  color:#142235!important;
+  border:1px solid #ffffff75!important;
+  border-radius:16px!important;
+  backdrop-filter:none!important;
+}
+
+body .td-mochi-dialog[data-td-mochi-wallpaper]
+.td-mochi-bubble.assistant {
+  background:#fff!important;
+  color:#172b43!important;
+}
+
+body .td-mochi-dialog[data-td-mochi-wallpaper]
+.td-mochi-bubble.user {
+  background:#183e68!important;
+  color:#fff!important;
+}
+
+/* The fullscreen option is desktop-only. */
+
+@media(max-width:767px),
+      (max-width:1024px) and (pointer:coarse) {
+
+  body .td-mochi-dialog [data-td-mochi-desktop-only],
+  body .td-mochi-dialog [data-td-mo-desktop-fullscreen],
+  body .td-mochi-dialog button[aria-label*="full screen" i],
+  body .td-mochi-dialog button[aria-label*="fullscreen" i],
+  body .td-mochi-dialog button[title*="full screen" i],
+  body .td-mochi-dialog button[title*="fullscreen" i],
+  body .td-mochi-dialog button:has(.lucide-maximize),
+  body .td-mochi-dialog button:has(.lucide-maximize-2),
+  body .td-mochi-dialog button:has(.lucide-minimize),
+  body .td-mochi-dialog button:has(.lucide-minimize-2),
+  body .td-mochi-dialog button:has(.lucide-expand),
+  body .td-mochi-dialog button:has(.lucide-shrink) {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+
+}
+
+/* Pixel avatar. */
+
+body .td-mochi-dialog .td-mo-call-avatar:has(.td-mo-pixel-art) {
+  width:min(190px,65vw)!important;
+  height:auto!important;
+  aspect-ratio:1!important;
+  flex-shrink:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#0c1d35,#20486d)!important;
+  border:1px solid #5485a3!important;
+  box-shadow:0 10px 24px #142c5024!important;
+  overflow:hidden!important;
+}
+
+body .td-mo-pixel-art {
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1!important;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+
+/* Private call summary cards. */
+
+body .td-mochi-dialog .td-mo-summary-list {
+  display:grid!important;
+  gap:9px;
+  width:100%;
+  min-width:0;
+}
+
+body .td-mochi-dialog .td-mo-summary-card,
+body .td-mochi-dialog .td-mo-summary-older,
+body .td-mochi-dialog .td-mo-summary-status {
+  background:#fff!important;
+  border:1px solid #d8e2ec!important;
+  border-radius:12px!important;
+  padding:13px!important;
+  color:#20354c!important;
+  overflow-wrap:anywhere;
+}
+
+body .td-mochi-dialog .td-mo-summary-card summary {
+  display:grid;
+  gap:4px;
+  cursor:pointer;
+  color:#183a61!important;
+}
+
+body .td-mochi-dialog .td-mo-summary-card p {
+  white-space:pre-wrap;
+  margin:10px 0!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+  color:#20354c!important;
+}
+
+body .td-mochi-dialog .td-mo-summary-card small {
+  color:#65758a!important;
+}
+
+body .td-mochi-dialog .td-mo-summary-delete,
+body .td-mochi-dialog .td-mo-summary-status button {
+  background:#f0f4f8!important;
+  color:#34506d!important;
+  border:1px solid #dbe4ed!important;
+  width:auto!important;
+  min-height:34px!important;
+  border-radius:7px!important;
+  padding:7px 10px!important;
+  font-size:12px!important;
+}
+
+body .td-mo-summary-status button {
+  display:block;
+  margin-top:8px;
+}
+
+body .td-mo-summary-older > .td-mo-summary-card {
+  margin-top:8px;
+}
+

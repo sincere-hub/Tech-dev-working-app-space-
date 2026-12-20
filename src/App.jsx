@@ -1,3 +1,12 @@
+
+/* TD_PHONE_BACK_NAVIGATION_V1 */
+
+import usePhoneBackNavigation from "./lib/usePhoneBackNavigation.js";
+
+/* TD_CHAT_UNREAD_BADGES_V1 */
+import ChatUnreadBadge from "./components/ChatUnreadBadge.jsx";
+import DeviceNotificationRestore from "./components/DeviceNotificationRestore.jsx";
+import DevenBriefingProvider from "./components/DevenBriefing.jsx";
 import {setBlueprintModule} from "./lib/blueprintTelemetry.js";
 import {useProfileRequest,RequiredProfile,ProfileRequestAdmin,PositionText,ProfilePersonalInformation} from "./components/ProfileRequirements.jsx";
 import {getPeopleHub} from "./lib/peopleGrowth.js";
@@ -745,7 +754,123 @@ useEffect(() => {
 
         },[]);
 
-        function handlePageBack() {
+        
+    usePhoneBackNavigation({
+      enabled: Boolean(
+        userId &&
+        profile?.id === userId &&
+        !loading &&
+        !passwordRecovery
+      ),
+
+      onBack: () => {
+
+        // Close the hamburger menu first.
+
+        if (mobileMenuOpen) {
+          closeMenu();
+          return;
+        }
+
+        // Keep an active voice or video call connected.
+
+        const activeCall = Array.from(
+          document.querySelectorAll(
+            ".td-call-layer:not(.is-minimized), .td-mo-call"
+          )
+        ).find(node =>
+          node.getClientRects().length > 0 &&
+          getComputedStyle(node).visibility !== "hidden"
+        );
+
+        if (activeCall) return;
+
+        // Close the currently active dialog.
+        // Respect its existing cancel behaviour.
+
+        const dialogs = Array.from(
+          document.querySelectorAll("dialog[open]")
+        );
+
+        const dialog =
+          document.activeElement?.closest?.("dialog[open]") ||
+          dialogs.at(-1);
+
+        if (dialog) {
+
+          if (typeof dialog.requestClose === "function") {
+            dialog.requestClose();
+          } else {
+
+            const cancel = new Event("cancel", {
+              cancelable: true
+            });
+
+            if (dialog.dispatchEvent(cancel)) {
+              dialog.close();
+            }
+
+          }
+
+          return;
+        }
+
+        // Close document and file previews.
+
+        const previewClose = Array.from(
+          document.querySelectorAll(
+            'button[aria-label="Close preview"],' +
+            'button[aria-label="Close document preview"]'
+          )
+        ).reverse().find(button =>
+          !button.disabled &&
+          button.getClientRects().length > 0
+        );
+
+        if (previewClose) {
+          previewClose.click();
+          return;
+        }
+
+        // Return from a conversation to the chat list.
+
+        if (
+          activeView === "suite" &&
+          suiteModule === "collaboration.chat"
+        ) {
+
+          const chatBack = Array.from(
+            document.querySelectorAll(
+              'button[aria-label="Back to chats"]'
+            )
+          ).find(button =>
+            !button.disabled &&
+            button.getClientRects().length > 0
+          );
+
+          if (chatBack) {
+            chatBack.click();
+            return;
+          }
+
+        }
+
+        // Dashboard is the root of the workspace.
+        // Do not exit the app from here.
+
+        if (activeView === "overview") {
+          return;
+        }
+
+        // Use the existing workspace navigation system.
+
+        handlePageBack();
+
+      }
+    });
+
+    function handlePageBack() {
+    
 
             if (localBackRef.current?.()) {
                 return;
@@ -2306,7 +2431,10 @@ async function uploadAvatar(file) {
 async function signOut() {
   clearOfflineWorkspace();
   try {
-    await disableDeviceNotifications(userId);
+    await disableDeviceNotifications(
+      userId,
+      {preservePreference:true}
+    );
   } catch {
     console.warn("Device notification cleanup could not be completed.");
   }
@@ -2359,8 +2487,25 @@ if (!session) return <AuthScreen />;
   userId={userId}
   employees={data.employees}
 >
-<NavigationDrawer
-  jobTitle={profile?.job_title}
+
+      <DeviceNotificationRestore
+        key={userId}
+        userId={userId}
+      />
+
+    
+
+      <DevenBriefingProvider
+        key={userId}
+        userId={userId}
+        workspace={data}
+        loading={dataLoading}
+        onNavigate={navigate}
+      >
+
+    
+<NavigationDrawer userId={userId}
+jobTitle={profile?.job_title}
   key={userId}
   open={mobileMenuOpen}
   items={visibleNavigation}
@@ -2518,7 +2663,7 @@ if (!session) return <AuthScreen />;
  <NavItem item={{id:"overview",label:"Dashboard",icon:LayoutDashboard}} active={activeView === "overview" && !mobileMenuOpen} onClick={() => navigate("overview")} mobile />
  <NavItem item={{id:"tasks",label:"Tasks",icon:CheckCheck}} active={activeView === "tasks" && !mobileMenuOpen} onClick={() => navigate("tasks")} mobile />
  <NavItem item={{id:"attendance",label:"Time & attendance",icon:Clock3}} active={activeView === "attendance" && !mobileMenuOpen} onClick={() => navigate("attendance")} mobile />
- <NavItem item={{id:"chat",label:"Chat",icon:MessageCircle}} active={activeView === "suite" && suiteModule === "collaboration.chat" && !mobileMenuOpen} onClick={openChat} mobile />
+ <NavItem userId={userId} item={{id:"chat",label:"Chat",icon:MessageCircle}} active={activeView === "suite" && suiteModule === "collaboration.chat" && !mobileMenuOpen} onClick={openChat} mobile />
  </nav>
       {devTestsOpen &&
   profile?.id === userId &&
@@ -2531,7 +2676,7 @@ if (!session) return <AuthScreen />;
   )}
   <ChatDelivery userId={userId} />
           {toast && <div className="toast" role="status"><Check size={16} />{toast}</div>}
-      </CallProvider>
+      </DevenBriefingProvider></CallProvider>
       </EmployeeProfilesProvider>
     </div>
   );
@@ -2693,9 +2838,12 @@ function initials(name) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
 }
 
-function NavItem({ item, active, onClick, mobile = false }) {
+function NavItem({ item, active, onClick, mobile = false, userId }) {
   const Icon = item.icon;
-  return <button className={`${mobile ? "mobile-nav-item" : "side-nav-item"}${active ? " active" : ""}`} aria-current={active ? "page" : undefined} onClick={onClick}><Icon size={18} /><span>{item.label}</span></button>;
+  return <button className={`${mobile ? "mobile-nav-item" : "side-nav-item"}${active ? " active" : ""}`} aria-current={active ? "page" : undefined} onClick={onClick}><span className="td-chat-nav-icon">
+      <Icon size={18}/>
+      {item.id === "chat" && <ChatUnreadBadge userId={userId}/>}
+    </span><span>{item.label}</span></button>;
 }
 
 function PageHeading({ eyebrow, title, description, action }) {

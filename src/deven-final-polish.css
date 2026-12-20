@@ -1,0 +1,430 @@
+
+
+@layer td-mochi-blueprint {
+
+  /* Center Deven without old mascot positioning. */
+
+  html body .td-deven-profile.td-deven-live {
+
+    position:relative!important;
+    inset:auto!important;
+
+    display:grid!important;
+    place-items:center!important;
+
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+
+    aspect-ratio:1!important;
+
+    min-width:0!important;
+    min-height:0!important;
+
+    margin:0!important;
+    padding:0!important;
+
+    align-self:center!important;
+    justify-self:center!important;
+
+    transform:none!important;
+    translate:none!important;
+
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    border-radius:50%!important;
+
+    box-shadow:none!important;
+    filter:none!important;
+  }
+
+  html body .td-deven-live > .td-deven-wire {
+
+    position:relative!important;
+    inset:auto!important;
+
+    display:block!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    min-width:0!important;
+    min-height:0!important;
+
+    margin:0!important;
+    padding:0!important;
+
+    transform:none!important;
+    translate:none!important;
+  }
+
+  html body .td-deven-wire > svg {
+
+    display:block!important;
+    position:relative!important;
+
+    width:100%!important;
+    height:100%!important;
+
+    margin:0!important;
+
+    filter:none!important;
+  }
+
+  /* Launcher alignment. */
+
+  html body #root .app-shell .td-chat
+  button.td-mochi-launcher {
+
+    display:flex!important;
+
+    align-items:center!important;
+    justify-content:center!important;
+
+    padding:0!important;
+
+    aspect-ratio:1!important;
+    border-radius:50%!important;
+
+    transform:none!important;
+    translate:none!important;
+
+    overflow:hidden!important;
+  }
+
+  html body #root .app-shell .td-chat
+  button.td-mochi-launcher > .td-deven-live {
+
+    width:calc(100% - 6px)!important;
+    height:calc(100% - 6px)!important;
+
+    flex:none!important;
+
+    margin:0!important;
+  }
+
+  /* Consistent chat header avatar. */
+
+  html body dialog.td-mochi-dialog[open] > header {
+
+    display:flex!important;
+
+    align-items:center!important;
+    flex-wrap:nowrap!important;
+
+    gap:10px!important;
+
+    min-width:0!important;
+
+    background:#10161e!important;
+    color:#f4f7fa!important;
+
+    border-color:#2b3946!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  header button.td-deven-profile-button {
+
+    display:grid!important;
+    place-items:center!important;
+
+    width:44px!important;
+    height:44px!important;
+
+    min-width:44px!important;
+    min-height:44px!important;
+
+    max-width:44px!important;
+    max-height:44px!important;
+
+    flex:0 0 44px!important;
+
+    position:relative!important;
+    inset:auto!important;
+
+    padding:0!important;
+    margin:0!important;
+
+    transform:none!important;
+    translate:none!important;
+
+    border-radius:50%!important;
+    box-sizing:border-box!important;
+
+    overflow:hidden!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  header .td-deven-profile-button > .td-deven-live {
+
+    width:100%!important;
+    height:100%!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-heading {
+
+    flex:1 1 auto!important;
+    min-width:0!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-heading h2 {
+
+    color:#f5f8fc!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-heading small {
+
+    color:#a0b6c8!important;
+  }
+
+  /* DARK, VISIBLE CHAT BACKGROUND */
+
+  html body dialog.td-mochi-dialog[open]:not(
+    :has(.td-mo-call)
+  ) {
+
+    background:#101820!important;
+    color:#f1f5f8!important;
+
+    color-scheme:dark!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  div.td-mochi-feed.td-deven-feed {
+
+    background-color:#152430!important;
+
+    background-image:
+
+      radial-gradient(
+        circle,
+        rgba(121,191,223,.15) 1px,
+        transparent 1.5px
+      ),
+
+      linear-gradient(
+        145deg,
+        #243e50 0%,
+        #142532 48%,
+        #101b27 100%
+      )!important;
+
+    background-size:
+      19px 19px,
+      100% 100%!important;
+
+    background-position:center!important;
+
+    color:#eef4f8!important;
+  }
+
+  /* Readable chat bubbles. */
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-bubble.assistant {
+
+    background:#222d38!important;
+    color:#f5f8fb!important;
+
+    border:1px solid #425260!important;
+
+    line-height:1.65!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-bubble.user {
+
+    background:#17465e!important;
+    color:#f7fbff!important;
+
+    border-color:#31647b!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-bubble :is(strong,b,code) {
+
+    color:#f6fbff!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-bubble code {
+
+    background:#111923!important;
+    border-radius:4px!important;
+    padding:2px 4px!important;
+  }
+
+  /* Menus, call summaries and status messages. */
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-menu {
+
+    background:#19232e!important;
+    color:#f0f5fa!important;
+
+    border-color:#394b5b!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-mochi-menu button {
+
+    background:#202c38!important;
+    color:#f0f5fa!important;
+
+    border-color:#3b4d5c!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-deven-call-history:empty {
+
+    display:none!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-deven-call-history {
+
+    min-width:0!important;
+    max-width:100%!important;
+
+    padding:12px!important;
+
+    border:1px solid #3a5061!important;
+    border-radius:14px!important;
+
+    background:#192530!important;
+    color:#ecf3f8!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-deven-call-history :is(
+    div,article,section,details
+  ) {
+
+    background-color:#192530!important;
+    background-image:none!important;
+
+    color:#eaf1f7!important;
+
+    border-color:#3b4b59!important;
+
+    min-width:0!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-deven-call-history :is(
+    p,span,strong,b,h2,h3,h4,li,summary
+  ) {
+
+    color:#f0f5fa!important;
+
+    -webkit-text-fill-color:currentColor!important;
+
+    text-shadow:none!important;
+
+    opacity:1!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-deven-call-history :is(small,time) {
+
+    color:#b0c3d3!important;
+    opacity:1!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  .td-deven-call-history button {
+
+    background:#273747!important;
+    color:#f1f6fa!important;
+
+    border:1px solid #43596c!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  :is(
+    .td-mochi-sync-note,
+    [class*="td-mo-"][class*="status"]
+  ) {
+
+    color:#b7cddd!important;
+
+    -webkit-text-fill-color:currentColor!important;
+
+    opacity:1!important;
+  }
+
+  /* Composer */
+
+  html body dialog.td-mochi-dialog[open] > footer {
+
+    background:#10161e!important;
+    color:#c3d0dc!important;
+
+    border-color:#354652!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  textarea {
+
+    background:#1c2833!important;
+    color:#f4f8fb!important;
+
+    border-color:#435564!important;
+  }
+
+  html body dialog.td-mochi-dialog[open]
+  textarea::placeholder {
+
+    color:#a7b9c9!important;
+    opacity:1!important;
+  }
+
+  /* Short, narrow phone screens. */
+
+  @media(max-width:767px) {
+
+    html body #root .app-shell .td-chat
+    button.td-mochi-launcher {
+
+      width:48px!important;
+      height:48px!important;
+
+      min-width:48px!important;
+      min-height:48px!important;
+
+      max-width:48px!important;
+      max-height:48px!important;
+
+      flex:0 0 48px!important;
+    }
+
+    html body dialog.td-mochi-dialog[open]
+    > header {
+
+      padding:12px!important;
+      gap:8px!important;
+    }
+
+    html body dialog.td-mochi-dialog[open]
+    header [data-td-mochi-desktop-only] {
+
+      display:none!important;
+    }
+
+    html body dialog.td-mochi-dialog[open]
+    header .td-mochi-heading {
+
+      min-width:0!important;
+    }
+
+    html body dialog.td-mochi-dialog[open]
+    header .td-mochi-control {
+
+      flex-shrink:0!important;
+    }
+  }
+}
+

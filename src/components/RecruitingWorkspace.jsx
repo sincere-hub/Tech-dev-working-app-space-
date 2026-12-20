@@ -1,3 +1,4 @@
+import RecruitmentDesk from "./RecruitmentDesk.jsx";
 import EmployeeSelect from "./EmployeeSelect.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -664,85 +665,87 @@ export default function RecruitingWorkspace({
     );
   }
 
-  return (
-    <section className="td-recruiting">
-      <header className="rc-hero">
-        <div>
-          <p className="rc-kicker">
-            <BriefcaseBusiness size={17} />
-            PEOPLE &amp; TALENT
-          </p>
-          <h2>Build your next team</h2>
-          <p>
-            Clear vacancies. Focused conversations.
-            Hiring decisions with a record.
-          </p>
-        </div>
+  
+  /* TD_RECRUITMENT_DESK_V1 */
 
-        <button
-          type="button"
-          className="rc-primary"
-          disabled={busy || loading}
-          onClick={() => {
-            jobAttempt.current = null;
-            setJobEditor("new");
-            setAdding(false);
-          }}
-        >
-          <Plus size={16} />
-          New vacancy
-        </button>
-      </header>
+  return <RecruitmentDesk
+    jobs={jobs}
+    job={job}
+    rows={rows}
+    shown={shown}
+    candidateId={candidateId}
+    candidate={candidate}
 
-      {error && (
-        <p className="rc-error" role="alert">{error}</p>
-      )}
+    userId={userId}
+    role={role}
+    refresh={refresh}
 
-      {notice && (
-        <p className="rc-success" role="status">{notice}</p>
-      )}
+    jobLimit={jobLimit}
+    candidateLimit={candidateLimit}
 
-      <div className="rc-toolbar">
-        <label>
-          Vacancy
-          <select
-            name="recruitingVacancy"
-            value={job?.id || ""}
-            disabled={busy || loading}
-            onChange={event => {
-              setJobId(event.target.value);
-              setCandidateId("");
-              setJobEditor("");
-              setAdding(false);
-              setQuery("");
-              setCandidateLimit(200);
-            }}
-          >
-            <option value="" disabled>Choose a vacancy</option>
-            {jobs.map(row => (
-              <option key={row.id} value={row.id}>
-                {row.title} · {row.status}
-              </option>
-            ))}
-          </select>
-        </label>
+    ready={ready}
+    loading={loading}
+    candidateLoading={candidateLoading}
 
-        <button
-          type="button"
-          className="rc-outline"
-          disabled={busy || loading || candidateLoading}
-          onClick={() => setRefresh(value => value + 1)}
-        >
-          <RefreshCw size={16} />
-          Refresh
-        </button>
-      </div>
+    busy={busy}
+    error={error}
+    notice={notice}
 
-      {loading && <p role="status">Loading vacancies…</p>}
+    personName={personName}
+    query={query}
+    filter={filter}
 
-      {(jobEditor === "new" ||
-        (jobEditor === "edit" && job)) && (
-        <VacancyForm
+    onQuery={setQuery}
+    onFilter={setFilter}
+
+    onResetView={()=>{
+      setCandidateId("");
+      setQuery("");
+      setFilter("all");
+    }}
+
+    onRefresh={()=>setRefresh(v=>v+1)}
+    onMoreJobs={()=>setJobLimit(v=>v+100)}
+    onMoreCandidates={()=>setCandidateLimit(v=>v+200)}
+
+    onSelectJob={id=>{
+      setJobId(id);
+      setCandidateId("");
+      setJobEditor("");
+      setAdding(false);
+      setQuery("");
+      setCandidateLimit(200);
+    }}
+
+    onSelectCandidate={id=>{
+      setCandidateId(id);
+      setJobEditor("");
+      setAdding(false);
+    }}
+
+    onNew={()=>{
+      jobAttempt.current=null;
+      setJobEditor("new");
+      setAdding(false);
+      setCandidateId("");
+    }}
+
+    onEdit={()=>{
+      setJobEditor("edit");
+      setAdding(false);
+      setCandidateId("");
+    }}
+
+    onAdd={()=>{
+      candidateAttempt.current=null;
+      setAdding(true);
+      setJobEditor("");
+      setCandidateId("");
+    }}
+
+    vacancyForm={
+      (jobEditor==="new"||(jobEditor==="edit"&&job))
+        ?(<VacancyForm
           key={
             jobEditor === "edit"
               ? job.id + job.version
@@ -755,250 +758,24 @@ export default function RecruitingWorkspace({
           busy={busy || loading}
           onSave={saveJob}
           onCancel={() => setJobEditor("")}
-        />
-      )}
+        />)
+        :null
+    }
 
-      {!loading && !jobs.length && !jobEditor && (
-        <div className="rc-panel rc-empty">
-          <BriefcaseBusiness size={32} />
-          <h3>Start with the role you need to fill</h3>
-          <p>
-            Create a vacancy, name its hiring owner and define
-            the requirements before adding applications.
-          </p>
-        </div>
-      )}
-
-      {job && (
-        <>
-          <section className="rc-panel">
-            <div className="rc-toolbar">
-              <div>
-                <p className="rc-kicker">
-                  {job.status.toUpperCase()} VACANCY
-                </p>
-                <h3>{job.title}</h3>
-                <p>
-                  {job.location} · {modes[job.work_mode]} ·{" "}
-                  {employment[job.employment]}
-                </p>
-              </div>
-
-              <div className="rc-actions">
-                <button
-                  type="button"
-                  className="rc-outline"
-                  disabled={busy || loading}
-                  onClick={() => {
-                    setJobEditor("edit");
-                    setAdding(false);
-                  }}
-                >
-                  Edit vacancy
-                </button>
-
-                <button
-                  type="button"
-                  className="rc-primary"
-                  disabled={
-                    busy || loading || job.status !== "open"
-                  }
-                  onClick={() => {
-                    candidateAttempt.current = null;
-                    setAdding(true);
-                    setJobEditor("");
-                  }}
-                >
-                  <Plus size={16} />
-                  Add candidate
-                </button>
-              </div>
-            </div>
-
-            <div className="rc-owner">
-              <EmployeeAvatar
-                employeeId={job.owner_id}
-                interactive={false}
-              />
-              <span>
-                Hiring owner:{" "}
-                <strong>{personName(job.owner_id)}</strong>
-              </span>
-            </div>
-
-            <details>
-              <summary>
-                Responsibilities &amp; assessment criteria
-              </summary>
-              <p>{job.requirements}</p>
-            </details>
-
-            <small>
-              Private hiring records · visible to the vacancy owner
-              and admins. Applications are entered by the hiring team.
-            </small>
-
-            {job.status !== "open" && (
-              <p>
-                Set this vacancy to Open to add or update candidates.
-              </p>
-            )}
-          </section>
-
-          <div className="rc-stats">
-            <div className="rc-panel">
-              <span>Active applications</span>
-              <strong>
-                {ready
-                  ? rows.filter(
-                      row =>
-                        row.disposition === "active" &&
-                        row.stage !== "hired"
-                    ).length
-                  : "—"}
-              </strong>
-            </div>
-
-            <div className="rc-panel">
-              <span>Confirmed hires</span>
-              <strong>
-                {ready
-                  ? rows.filter(row => row.stage === "hired").length
-                  : "—"}
-              </strong>
-            </div>
-
-            <div className="rc-panel">
-              <span>Follow-ups overdue</span>
-              <strong>
-                {ready
-                  ? rows.filter(
-                      row =>
-                        row.disposition === "active" &&
-                        row.stage !== "hired" &&
-                        row.follow_on &&
-                        row.follow_on < today()
-                    ).length
-                  : "—"}
-              </strong>
-            </div>
-          </div>
-
-          {adding && (
-            <CandidateForm
+    candidateForm={
+      adding&&job
+        ?(<CandidateForm
               key={job.id}
               busy={busy || loading}
               onSave={addCandidate}
               onCancel={() => setAdding(false)}
-            />
-          )}
+            />)
+        :null
+    }
 
-          <div className="rc-toolbar">
-            <label className="rc-search">
-              <span>
-                <Search size={14} />
-                Find an application
-              </span>
-              <input
-                name="candidateSearch"
-                value={query}
-                onChange={event => setQuery(event.target.value)}
-                placeholder="Name, email or phone"
-              />
-            </label>
-
-            <label>
-              Show
-              <select
-                name="candidateFilter"
-                value={filter}
-                onChange={event => setFilter(event.target.value)}
-              >
-                <option value="active">Active applications</option>
-                <option value="hired">Hired</option>
-                <option value="rejected">Rejected</option>
-                <option value="withdrawn">Withdrawn</option>
-                <option value="all">All applications</option>
-              </select>
-            </label>
-          </div>
-
-          <small>
-            Counts and search cover the applications loaded for this
-            vacancy. Select a candidate card to review or update it.
-          </small>
-
-          {candidateLoading && (
-            <p role="status">Loading applications…</p>
-          )}
-
-          {ready && !shown.length && (
-            <div className="rc-panel rc-empty">
-              <h3>No applications in this view</h3>
-              <p>
-                Add a candidate to an open vacancy, or change
-                your search and filter.
-              </p>
-            </div>
-          )}
-
-          {ready && !!shown.length && (
-            <div
-              className="rc-board"
-              role="region"
-              aria-label="Candidate pipeline"
-              tabIndex={0}
-            >
-              {Object.entries(stages).map(([key, title]) => (
-                <section className="rc-column" key={key}>
-                  <header>
-                    <h4>{title}</h4>
-                    <span>
-                      {shown.filter(row => row.stage === key).length}
-                    </span>
-                  </header>
-
-                  {shown
-                    .filter(row => row.stage === key)
-                    .map(row => (
-                      <button
-                        type="button"
-                        className="rc-candidate"
-                        key={row.id}
-                        aria-pressed={candidateId === row.id}
-                        disabled={busy || loading}
-                        onClick={() => setCandidateId(row.id)}
-                      >
-                        <strong>{row.full_name}</strong>
-                        <small>{sources[row.source]}</small>
-                        <span className="rc-badge">
-                          {label(row)}
-                        </span>
-
-                        {row.next_action && (
-                          <p>{row.next_action}</p>
-                        )}
-
-                        {row.follow_on && (
-                          <small
-                            className={
-                              row.follow_on < today()
-                                ? "rc-overdue"
-                                : ""
-                            }
-                          >
-                            Follow up {date(row.follow_on)}
-                          </small>
-                        )}
-                      </button>
-                    ))}
-                </section>
-              ))}
-            </div>
-          )}
-
-          {candidate && (
-            <section className="rc-panel">
+    candidateDetail={
+      candidate
+        ?(<section className="rc-panel">
               <div className="rc-toolbar">
                 <div>
                   <p className="rc-kicker">CANDIDATE DETAILS</p>
@@ -1156,34 +933,9 @@ export default function RecruitingWorkspace({
                 Showing the latest 20 entries.
                 Earlier history remains stored.
               </small>
-            </section>
-          )}
+            </section>)
+        :null
+    }
+  />;
 
-          {rows.length >= candidateLimit && (
-            <button
-              type="button"
-              className="rc-outline"
-              disabled={busy || candidateLoading}
-              onClick={() =>
-                setCandidateLimit(value => value + 200)
-              }
-            >
-              Load more applications
-            </button>
-          )}
-        </>
-      )}
-
-      {jobs.length >= jobLimit && (
-        <button
-          type="button"
-          className="rc-outline"
-          disabled={busy || loading}
-          onClick={() => setJobLimit(value => value + 100)}
-        >
-          Load more vacancies
-        </button>
-      )}
-    </section>
-  );
 }

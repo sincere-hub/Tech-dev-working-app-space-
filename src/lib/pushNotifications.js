@@ -119,7 +119,7 @@ async function existingSubscription() {
   return timed(registration.pushManager.getSubscription());
 }
 
-export async function getDeviceNotificationStatus(userId) {
+async function getDeviceNotificationStatusRaw(userId) {
   const problem = notificationSupportError();
 
   if (problem) {
@@ -155,7 +155,7 @@ export async function getDeviceNotificationStatus(userId) {
   };
 }
 
-export async function enableDeviceNotifications(userId) {
+async function enableDeviceNotificationsRaw(userId) {
   const problem = notificationSupportError();
   if (problem) throw new Error(problem);
 
@@ -265,7 +265,7 @@ export async function enableDeviceNotifications(userId) {
   }
 }
 
-export async function disableDeviceNotifications(userId) {
+async function disableDeviceNotificationsRaw(userId) {
   if (notificationSupportError()) return;
 
   const subscription = await existingSubscription();
@@ -304,3 +304,210 @@ export async function disableDeviceNotifications(userId) {
 
   if (problem) throw problem;
 }
+
+// TD_PERSISTENT_NOTIFICATIONS_V1
+
+function notificationPreferenceKey(userId){
+
+  return "techdev:device-notification-preference:"+userId;
+}
+
+function readNotificationPreference(userId){
+
+  if(!userId)return null;
+
+  try{
+
+    return localStorage.getItem(
+      notificationPreferenceKey(userId)
+    );
+
+  }catch{
+
+    return null;
+  }
+}
+
+function saveNotificationPreference(userId,value){
+
+  if(!userId)return;
+
+  try{
+
+    localStorage.setItem(
+      notificationPreferenceKey(userId),
+      value
+    );
+
+  }catch{}
+}
+
+// Keep notification operations serialized.
+// Prevent automatic restoration fighting a manual switch.
+
+let notificationQueue=Promise.resolve();
+
+function queueNotification(operation){
+
+  const result=notificationQueue.then(
+    operation,
+    operation
+  );
+
+  notificationQueue=result.catch(()=>{});
+
+  return result;
+}
+
+export function enableDeviceNotifications(userId){
+
+  return queueNotification(async()=>{
+
+    await enableDeviceNotificationsRaw(userId);
+
+    // Explicit employee preference.
+
+    saveNotificationPreference(userId,"enabled");
+  });
+}
+
+export function disableDeviceNotifications(
+  userId,
+  options={}
+){
+
+  return queueNotification(async()=>{
+
+    // Signing out suspends delivery but does not
+    // permanently turn off the employee's preference.
+
+    if(options.preservePreference){
+
+      if(
+        readNotificationPreference(userId)===null
+      ){
+
+        try{
+
+          const status=
+            await getDeviceNotificationStatusRaw(userId);
+
+          if(status.enabled){
+
+            saveNotificationPreference(
+              userId,"enabled"
+            );
+          }
+
+        }catch{}
+      }
+
+    }else{
+
+      // Only an intentional disable records "disabled".
+
+      saveNotificationPreference(userId,"disabled");
+    }
+
+    await disableDeviceNotificationsRaw(userId);
+  });
+}
+
+export function restoreDeviceNotifications(userId){
+
+  return queueNotification(async()=>{
+
+    if(
+      !userId ||
+      notificationSupportError() ||
+      Notification.permission!=="granted"
+    )return;
+
+    if(
+      readNotificationPreference(userId)!=="enabled"
+    )return;
+
+    const status=
+      await getDeviceNotificationStatusRaw(userId);
+
+    if(!status.enabled){
+
+      // Browser permission is already granted:
+      // no new permission prompt is opened.
+
+      await enableDeviceNotificationsRaw(userId);
+    }
+  });
+}
+
+export function getDeviceNotificationStatus(userId){
+
+  return queueNotification(async()=>{
+
+    let status=
+      await getDeviceNotificationStatusRaw(userId);
+
+    let preference=
+      readNotificationPreference(userId);
+
+    // Migrate already-enabled devices.
+
+    if(preference===null&&status.enabled){
+
+      saveNotificationPreference(
+        userId,"enabled"
+      );
+
+      preference="enabled";
+    }
+
+    // Restore an existing preference after refresh
+    // or after the same employee signs back in.
+
+    if(
+
+      preference==="enabled" &&
+
+      !status.enabled &&
+
+      status.supported &&
+
+      Notification.permission==="granted"
+
+    ){
+
+      try{
+
+        await enableDeviceNotificationsRaw(userId);
+
+        status=
+          await getDeviceNotificationStatusRaw(userId);
+
+      }catch{
+
+        status={
+          ...status,
+
+          message:
+            "Notifications are enabled in your preferences. Delivery could not reconnect yet."
+        };
+      }
+    }
+
+    if(preference==="enabled"&&status.blocked){
+
+      status.message=
+        "Your notification preference is enabled, but browser permission is blocked. Allow notifications in your browser settings.";
+    }
+
+    return {
+
+      ...status,
+
+      preferredEnabled:
+        preference==="enabled"
+    };
+
+  });
+}
+

@@ -7,3 +7,6 @@ dist/
 *.pem
 preview-targets.local.json
 .techdev-pc-backup-*/
+
+.deven-venv/
+__pycache__/

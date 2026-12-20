@@ -1,3 +1,13 @@
+
+/* TD_DEVEN_MENTION_AVATAR_V1 */
+
+import { GroupDevenAvatar } from "./GroupDeven.jsx";
+
+
+/* TD_STABLE_MENTION_PANEL_V1 */
+import { useLayoutEffect, useRef } from "react";
+import "./chat-input-stability.css";
+/* TD_DEVEN_GROUP_MENTIONS_V1 */
 import { useMemo, useState } from "react";
 import emojiData from "@emoji-mart/data";
 
@@ -111,6 +121,7 @@ export function mentionRange(text, caret) {
 }
 
 export function useChatTools({
+      allowDeven = false,
   draft,
   setDraft,
   input,
@@ -123,8 +134,23 @@ export function useChatTools({
   const [note, setNote] = useState("");
 
   const people = useMemo(
-    () => mentionPeople(employees),
-    [employees]
+    () => {
+      const members = mentionPeople(employees);
+
+      if (!allowDeven) return members;
+
+      return [
+        {
+          id: "techdev-deven-assistant",
+          display_name: "Deven · AI Assistant",
+          handle: "Deven"
+        },
+        ...members.filter(person =>
+          person.handle.toLowerCase() !== "deven"
+        )
+      ];
+    },
+    [employees, allowDeven]
   );
 
   const range = mentionRange(draft, caret);
@@ -170,13 +196,33 @@ export function useChatTools({
     setHidden(`${next}:${position}`);
     setNote("");
 
+    
+    const editor = input.current;
+
+    if (
+      editor &&
+      document.activeElement !== editor
+    ) {
+      editor.focus({ preventScroll: true });
+    }
+
     window.requestAnimationFrame(() => {
-      input.current?.focus();
-      input.current?.setSelectionRange(
-        position,
-        position
-      );
+
+      if (
+        editor &&
+        input.current === editor &&
+        document.activeElement === editor
+      ) {
+
+        editor.setSelectionRange(
+          position,
+          position
+        );
+
+      }
+
     });
+
   }
 
   function choose(person) {
@@ -310,6 +356,142 @@ export default function ChatTools({
   emojiOpen,
   busy,
 }) {
+
+    const popup = useRef(null);
+
+    const suggestionKey = tools.suggestions
+      .map(person => person.id)
+      .join("|");
+
+    useLayoutEffect(() => {
+
+      const panel = popup.current;
+
+      if (!panel || !tools.open) return;
+
+      const viewport = window.visualViewport;
+
+      let frame = 0;
+
+      function measure() {
+
+        frame = 0;
+
+        const composer = panel.closest(
+          ".td-chat-composer"
+        );
+
+        const room = panel.closest(
+          ".td-chat-room"
+        );
+
+        if (!composer || !room) return;
+
+        const top = Math.max(
+          room.getBoundingClientRect().top,
+          viewport?.offsetTop || 0
+        );
+
+        const bottom =
+          composer.getBoundingClientRect().top;
+
+        const available = Math.max(
+          0,
+          Math.floor(bottom - top - 12)
+        );
+
+        panel.style.setProperty(
+          "--td-mention-max-height",
+          Math.min(360, available) + "px"
+        );
+
+      }
+
+      function schedule() {
+
+        if (!frame) {
+
+          frame = requestAnimationFrame(measure);
+
+        }
+
+      }
+
+      // Always start with the first matching employee.
+
+      panel.scrollTop = 0;
+
+      measure();
+
+      window.addEventListener("resize", schedule);
+
+      viewport?.addEventListener("resize", schedule);
+      viewport?.addEventListener("scroll", schedule);
+
+      return () => {
+
+        cancelAnimationFrame(frame);
+
+        window.removeEventListener(
+          "resize",
+          schedule
+        );
+
+        viewport?.removeEventListener(
+          "resize",
+          schedule
+        );
+
+        viewport?.removeEventListener(
+          "scroll",
+          schedule
+        );
+
+        panel.style.removeProperty(
+          "--td-mention-max-height"
+        );
+
+      };
+
+    }, [tools.open, suggestionKey, emojiOpen]);
+
+    useLayoutEffect(() => {
+
+      const panel = popup.current;
+
+      if (!panel || !tools.open) return;
+
+      const selected = panel.querySelector(
+        '[aria-selected="true"]'
+      );
+
+      if (!selected) return;
+
+      const bounds = panel.getBoundingClientRect();
+      const row = selected.getBoundingClientRect();
+
+      // Scroll only the suggestions.
+      // Never scroll or reposition the entire phone screen.
+
+      if (tools.selected === 0) {
+
+        panel.scrollTop = 0;
+
+      } else if (row.bottom > bounds.bottom) {
+
+        panel.scrollTop +=
+          row.bottom - bounds.bottom + 6;
+
+      } else if (row.top < bounds.top) {
+
+        panel.scrollTop -=
+          bounds.top - row.top + 6;
+
+      }
+
+    }, [tools.open, tools.selected, suggestionKey]);
+
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [limit, setLimit] = useState(80);
@@ -324,7 +506,10 @@ export default function ChatTools({
 
   return (
     <div
-      className="lc-tools"
+      ref={popup}
+     className={"lc-tools" + (
+       tools.open ? " td-mentions-open" : ""
+     )}
       hidden={!tools.open && !emojiOpen && !tools.note}
     >
       {tools.open && (
@@ -332,14 +517,14 @@ export default function ChatTools({
           className="lc-mentions"
           role="listbox"
           id="lc-mention-list"
-          aria-label="Mention an employee"
+          aria-label="Mention someone"
         >
           <small>
-            Choose an employee · Enter or Tab to select
+            Choose a person or assistant · Enter or Tab to select
           </small>
 
           {!tools.suggestions.length && (
-            <p>No matching employee.</p>
+            <p>No matching person or assistant.</p>
           )}
 
           {tools.suggestions.map((person, index) => (
@@ -354,11 +539,38 @@ export default function ChatTools({
               }
               id={`lc-mention-${index}`}
               key={person.id}
-              onMouseDown={event => event.preventDefault()}
+              onPointerDown={event => {
+      event.preventDefault();
+    }}
+    onMouseDown={event => event.preventDefault()}
               onClick={() => tools.choose(person)}
             >
-              <strong>{person.display_name}</strong>
-              <span>@{person.handle}</span>
+              
+    {person.id === "techdev-deven-assistant" ? (
+
+      <span className="td-deven-mention-entry">
+
+        <GroupDevenAvatar/>
+
+        <span className="td-deven-mention-copy">
+
+          <strong>Deven</strong>
+
+          <small>@Deven · AI Assistant</small>
+
+        </span>
+
+      </span>
+
+    ) : (
+
+      <>
+        <strong>{person.display_name}</strong>
+        <span>@{person.handle}</span>
+      </>
+
+    )}
+
             </button>
           ))}
         </div>

@@ -10,7 +10,6 @@ export const workplaceGroups = [
       { id: "platform.code-review", title: "Code review & code search", description: "Track review requests and searchable engineering references.", action: "Add review or reference", provider: "Repository content and code-review providers are not connected." },
       { id: "platform.testing", title: "Testing", description: "Track test plans, runs, results, and follow-up work.", action: "Record test run" },
       { id: "platform.deployments", title: "Deployment, rollback & feature flags", description: "Check Render releases, open rollback controls, and manage feature flags.",},
-      { id:"platform.blueprint", title:"Live app blueprint", description:"Inspect live dependencies and application errors." },
       { id: "platform.operations", title: "Monitoring, incidents & on-call", description: "Track operational signals, incidents, and on-call handoffs.", action: "Log operational item", provider: "Live monitoring, paging, and incident integrations are not connected." },
     ],
   },

@@ -1,4 +1,4 @@
-import AppBlueprint from "./AppBlueprint.jsx";
+
 import {EmployeeDirectoryDetails} from "./ProfileRequirements.jsx";
 import PeopleRecordsWorkspace from "./PeopleRecordsWorkspace.jsx";
 import {getPeopleHub,groupPeopleNavigation} from "../lib/peopleGrowth.js";
@@ -172,7 +172,7 @@ if (selectedModule?.id === "platform.code-review") {
   if (selectedModule?.id === "platform.deployments") {
     return <ReleaseWorkspace key={userId} records={records} />;
   }
-  if (selectedModule?.id === "platform.blueprint") { return <AppBlueprint key={userId} role={role} />; }
+  
   if (selectedModule?.id === "platform.operations") {
     return (
       <OperationsWorkspace

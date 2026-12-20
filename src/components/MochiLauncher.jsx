@@ -1,3 +1,10 @@
+import DevenVisualGuard from "./DevenVisualGuard.jsx";
+import {useDevenBriefing,DevenBriefingPanel} from "./DevenBriefing.jsx";
+import {DevenProfileButton} from "./DevenIdentity.jsx";
+import {DevenGlobe} from "./DevenIdentity.jsx";
+/* TD_MOCHI_APPEARANCE_V2 */
+import {MochiAppearance,MochiCallHistory} from "./MochiCallEnhancements.jsx";
+import MochiMediaTools from "./MochiMediaTools.jsx";
 // TD_MOCHI_CLOUD_HISTORY_V1
 import {useMochiCloudHistory} from "../lib/mochiCloudHistory.js";
 // TD_MOCHI_INTELLIGENCE_V1
@@ -30,29 +37,7 @@ import {reportBlueprintError} from "../lib/blueprintTelemetry.js";
 
 
 export 
-function MochiFace(){
-
-  return (
-    <span
-      className="td-mochi-portrait-v3"
-      aria-hidden="true"
-    >
-
-      <span className="td-mochi-head-v3">
-
-        <span className="td-mochi-eye-v3 left"/>
-        <span className="td-mochi-eye-v3 right"/>
-
-        <span className="td-mochi-cheek-v3 left"/>
-        <span className="td-mochi-cheek-v3 right"/>
-
-        <span className="td-mochi-smile-v3"/>
-
-      </span>
-
-    </span>
-  );
-}
+function MochiFace(){return <DevenGlobe/>;}
 
 
 const keyFor=userId=>"td-mochi-history-v2:"+userId;
@@ -91,6 +76,24 @@ const externalAllowed=useRef(false);
   const [active,setActive]=useState(null);
 
   const [open,setOpen]=useState(false);
+
+      const devenBriefing=useDevenBriefing();
+
+      useEffect(()=>{
+
+        if(devenBriefing.openRequested){
+
+          setOpen(true);
+
+          devenBriefing.consumeOpen();
+        }
+
+      },[
+        devenBriefing.openRequested,
+        devenBriefing.consumeOpen
+      ]);
+
+    
 
   const [full,setFull]=useState(
     ()=>window.innerWidth<768
@@ -246,7 +249,7 @@ const externalAllowed=useRef(false);
         if(
           lock.current||
           !window.confirm(
-            "Clear all Mochi conversations on every device?"
+            "Clear all Deven conversations on every device?"
           )
         )return;
 
@@ -446,7 +449,7 @@ const externalAllowed=useRef(false);
             ){
 
               throw Error(
-                "Your account changed. Please reopen Mochi."
+                "Your account changed. Please reopen Deven."
               );
 
             }
@@ -476,7 +479,7 @@ const externalAllowed=useRef(false);
 
               throw Error(
                 detail?.error||
-                "Mochi could not connect."
+                "Deven could not connect."
               );
 
             }
@@ -543,7 +546,7 @@ const externalAllowed=useRef(false);
               setDraft(content);
 
               setError(
-                err.message||"Mochi could not respond."
+                err.message||"Deven could not respond."
               );
 
             }
@@ -583,8 +586,8 @@ const externalAllowed=useRef(false);
     <button
       type="button"
       className="td-mochi-launcher"
-      aria-label="Chat with Mochi"
-      title="Chat with Mochi"
+      aria-label="Chat with Deven"
+      title="Chat with Deven"
       onClick={()=>setOpen(true)}
     >
       <MochiFace/>
@@ -596,7 +599,7 @@ const externalAllowed=useRef(false);
         ref={dialog}
         className="td-mochi-dialog"
         data-mode={full?"full":"compact"}
-        aria-label="Mochi assistant"
+        aria-label="Deven assistant"
         onCancel={e=>{
           e.preventDefault();
           if(menu)setMenu("");
@@ -604,17 +607,20 @@ const externalAllowed=useRef(false);
         }}
         onClose={close}
       >
+      <MochiAppearance/>
+<DevenVisualGuard/>
+
 
         <header>
 
-          <MochiFace/>
+          <DevenProfileButton/>
 
           <div className="td-mochi-heading">
-            <h2>Mochi</h2>
+            <h2>Deven</h2>
             <small>TechDev assistant</small>
           </div>
 
-          <button
+          <button data-td-mochi-desktop-only="" data-td-mo-desktop-fullscreen=""
             type="button"
             className="td-mochi-control"
             aria-label={full?"Exit full screen":"Full screen"}
@@ -626,10 +632,11 @@ const externalAllowed=useRef(false);
               :<Maximize2 size={18}/>}
           </button>
 
-          <button
+          <span className="td-mo-call-slot" data-td-mo-call-slot />
+<button
             type="button"
             className="td-mochi-control"
-            aria-label="Mochi options"
+            aria-label="Deven options"
             aria-expanded={Boolean(menu)}
             onClick={()=>setMenu(v=>v?"":"options")}
           >
@@ -639,7 +646,7 @@ const externalAllowed=useRef(false);
           <button
             type="button"
             className="td-mochi-control"
-            aria-label="Close Mochi"
+            aria-label="Close Deven"
             onClick={close}
           >
             <X size={20}/>
@@ -670,7 +677,7 @@ const externalAllowed=useRef(false);
                 <History size={17}/> Chat history
               </button>
 
-            <button type="button" disabled={busy} onClick={()=>setMenu("teach")}>Teach Mochi</button></>:<>
+            <button type="button" disabled={busy} onClick={()=>setMenu("teach")}>Teach Deven</button></>:<>
 
               <button
                 type="button"
@@ -719,19 +726,21 @@ const externalAllowed=useRef(false);
         )}
 
         <div
-          className="td-mochi-feed"
+          className="td-mochi-feed td-deven-feed"
           ref={feed}
           role="log"
           aria-live="polite"
           onClick={()=>menu&&setMenu("")}
         >
 
+          <DevenBriefingPanel onClose={close}/>
+
           {!messages.length&&(
             <div className="td-mochi-welcome">
 
-              <MochiFace/>
+              <DevenProfileButton/>
 
-              <h3>Hey! I'm Mochi.</h3>
+              <h3>Hey! I'm Deven.</h3>
               <MochiStarter userId={userId} employees={employees}/>
 
               <div className="td-mochi-prompts">
@@ -758,7 +767,7 @@ const externalAllowed=useRef(false);
             className={"td-mochi-bubble "+m.role}
             key={i}
           >
-            {m.content}
+            {m.role==="assistant" ? renderDevenText(m.content) : m.content}
 
             {m.target&&onNavigate&&
               getPages(role).some(p=>p.id===m.target)&&(
@@ -834,7 +843,11 @@ const externalAllowed=useRef(false);
         </div>
 
       )}
-      </div>
+      
+        <div className="td-deven-call-history">
+       <MochiCallHistory userId={userId}/>
+     </div>
+</div>
 
         <footer>
 
@@ -842,14 +855,21 @@ const externalAllowed=useRef(false);
             History syncs to your TechDev account. General AI questions use an external service. Avoid confidential information.
           </small>
 
-          <form onSubmit={send}>
+          
+        <MochiMediaTools userId={userId}
+          disabled={busy}
+          portrait={<MochiFace/>}
+          hasDraft={Boolean(draft.trim())}
+          onTranscript={value => setDraft(value)}
+        />
+        <form onSubmit={send}>
 
             <textarea
               value={draft}
               maxLength={1800}
               rows={2}
-              placeholder="Message Mochi…"
-              aria-label="Message Mochi"
+              placeholder="Message Deven…"
+              aria-label="Message Deven"
               onChange={e=>setDraft(e.target.value)}
               onKeyDown={e=>{
                 if(
@@ -863,7 +883,8 @@ const externalAllowed=useRef(false);
               }}
             />
 
-            <button
+            <span className="td-mo-note-slot" data-td-mo-note-slot />
+<button
               type="submit"
               disabled={busy||!ready||Boolean(pending)||!draft.trim()}
               aria-label="Send message"
@@ -882,4 +903,33 @@ const externalAllowed=useRef(false);
     )}
 
   </>;
+}
+
+
+function renderDevenText(value) {
+
+  if(typeof value !== "string") {
+    return value;
+  }
+
+  return value
+    .split(/(\*\*[^*\n]+\*\*|\x60[^\x60\n]+\x60)/g)
+    .map((part,index)=>{
+
+      if(
+        part.startsWith("**") &&
+        part.endsWith("**")
+      ){
+        return <strong key={index}>{part.slice(2,-2)}</strong>;
+      }
+
+      if(
+        part.charCodeAt(0)===96 &&
+        part.charCodeAt(part.length-1)===96
+      ){
+        return <code key={index}>{part.slice(1,-1)}</code>;
+      }
+
+      return part;
+    });
 }

@@ -1,3 +1,12 @@
+import {Phone as TDAnswerCall, PhoneOff as TDEndCall} from "lucide-react";
+
+import EmployeeAvatar from "./EmployeeAvatar.jsx";
+
+import {
+  useTrackRefContext as tdTrackContext,
+  useIsMuted as tdTrackMuted
+} from "@livekit/components-react";
+
 import {
   LiveKitRoom,
   GridLayout,
@@ -48,7 +57,7 @@ function Stage({ onLeave }) {
 
       <div className="td-call-grid">
         <GridLayout tracks={tracks}>
-          <ParticipantTile />
+          <TDProfileParticipant />
         </GridLayout>
       </div>
 
@@ -63,9 +72,7 @@ function Stage({ onLeave }) {
           type="button"
           className="td-call-danger"
           onClick={onLeave}
-        >
-          Leave call
-        </button>
+         data-td-circle="true" aria-label="Leave call" title="Leave call"><TDEndCall size={23}/></button>
       </div>
     </>
   );
@@ -91,5 +98,36 @@ export default function CallMedia({
     >
       <Stage onLeave={onLeave} />
     </LiveKitRoom>
+  );
+}
+
+function TDProfileParticipant() {
+
+  const track=tdTrackContext();
+  const muted=tdTrackMuted(track);
+
+  const participant=track.participant;
+
+  const cameraOff=!track.publication || muted;
+
+  return (
+    <div className="td-call-person">
+
+      <ParticipantTile trackRef={track}/>
+
+      {cameraOff && (
+
+        <div className="td-call-person-photo">
+
+          <EmployeeAvatar
+            employeeId={participant.identity}
+            name={participant.name || "Employee"}
+            interactive={false}
+          />
+
+        </div>
+      )}
+
+    </div>
   );
 }
