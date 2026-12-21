@@ -1,4 +1,4 @@
-import IdpSelfService from "./IdpSelfService.jsx";
+import IdpPlatformWorkbench from "./IdpPlatformWorkbench.jsx";
 import { useId, useRef, useState } from "react";
 import {
   Check, ChevronDown, ExternalLink, Layers3, Search,
@@ -433,4 +433,4 @@ function LegacyInternalDeveloperPlatform({
   );
 }
 /* TD_IDP_SELF_SERVICE_V1 */
-export default function InternalDeveloperPlatform(props){return <IdpSelfService {...props} />;}
+export default function InternalDeveloperPlatform(props){return <IdpPlatformWorkbench key={props.userId} {...props} />;}

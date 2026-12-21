@@ -1,0 +1,53 @@
+/* White Notifications page and cards, without changing other screens. */
+@layer td-enterprise {
+  html body #root .app-shell.view-notices,
+  html body #root .app-shell.view-notices :is(.main-area, .page-content, .workspace-controls,
+    .td-notification-center, .td-notification-heading, .td-notification-list,
+    .td-notification-item, .td-notification-row, .td-notification-body, .td-notification-empty,
+    .td-notification-editor input, .td-notification-editor textarea) {
+    background: #fff !important;
+    background-image: none !important;
+    color-scheme: light !important;
+  }
+
+  html body #root .app-shell.view-notices :is(.td-notification-heading,
+    .td-notification-list, .td-notification-item, .td-notification-body,
+    .td-notification-editor input, .td-notification-editor textarea) {
+    border-color: #dbe4ee !important;
+  }
+
+  html body #root .app-shell.view-notices :is(.td-notification-heading h1, .td-notification-copy strong,
+    .td-notification-empty strong, .td-notification-section-label strong,
+    .td-notification-editor input, .td-notification-editor textarea) {
+    color: #15283e !important;
+    -webkit-text-fill-color: #15283e !important;
+  }
+
+  html body #root .app-shell.view-notices :is(.td-notification-heading p, .td-notification-copy small,
+    .td-notification-body > p, .td-notification-empty p) {
+    color: #526479 !important;
+    -webkit-text-fill-color: #526479 !important;
+  }
+
+  html body #root .app-shell.view-notices .td-notification-heading-icon {
+    color: #24558a !important;
+    stroke: currentColor !important;
+  }
+  html body #root .app-shell.view-notices .td-notification-total {
+    background: #eff5fc !important;
+    border-color: #dbe4ee !important;
+    color: #17477f !important;
+    -webkit-text-fill-color: #17477f !important;
+  }
+  html body #root .app-shell.view-notices .td-notification-item.is-unread {
+    box-shadow: none !important;
+    border-inline-start: 3px solid #24558a !important;
+  }
+  html body #root .app-shell.view-notices .td-notification-row {
+    background: transparent !important;
+  }
+  html body #root .app-shell.view-notices .td-notification-open:focus-visible {
+    outline: 2px solid #24558a !important;
+    outline-offset: 2px;
+  }
+}

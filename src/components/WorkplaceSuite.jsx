@@ -2,7 +2,7 @@
 import {EmployeeDirectoryDetails} from "./ProfileRequirements.jsx";
 import PeopleRecordsWorkspace from "./PeopleRecordsWorkspace.jsx";
 import {getPeopleHub,groupPeopleNavigation} from "../lib/peopleGrowth.js";
-import InternalSocialWorkspace from "./InternalSocialWorkspace.jsx";
+import Socialite from "./Socialite.jsx";
 import RecognitionWorkspace from "./RecognitionWorkspace.jsx";
 import CultureEngagementWorkspace from "./CultureEngagementWorkspace.jsx";
 import CultureFeedbackHeader from "./CultureFeedbackHeader.jsx";
@@ -237,6 +237,8 @@ if (selectedModule?.id === "platform.build-systems") {
   if (selectedModule?.id === "platform.internal-platform") {
     return (
       <InternalDeveloperPlatform
+        onBack={()=>onNavigate("suite")}
+        onRegisterLocalBack={onRegisterLocalBack}
         module={selectedModule}
         records={records}
         employees={employees}
@@ -755,7 +757,7 @@ if (
     /* TD_SOCIAL_WORKSPACE_V1 */
 
     if(selectedModule.id==="culture.social"){
-      return <InternalSocialWorkspace
+      return <Socialite
         key={userId+":social"}
         module={selectedModule}
         records={records}

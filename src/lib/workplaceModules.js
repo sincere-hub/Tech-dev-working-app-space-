@@ -81,7 +81,7 @@ export const workplaceGroups = [
       { id: "culture.feedback", title: "Employee feedback", description: "Share workplace feedback with the appropriate visibility.", action: "Share feedback", employeeCreate: true },
       { id: "culture.surveys", title: "Employee surveys", description: "Publish rating questions, collect employee responses, and review results.", action: "Add survey", employeeCreate: true },
       { id: "culture.wellness", title: "Wellness", description: "Share well-being resources and track participation activities.", action: "Add wellness resource", employeeCreate: true },
-      { id: "culture.social", title: "Internal social network", description: "Share company updates and employee community posts.", action: "Create post", employeeCreate: true },
+      { id: "culture.social", title: "Socialite", description: "Share company updates and employee community posts.", action: "Create post", employeeCreate: true },
     ],
   },
 ];

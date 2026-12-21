@@ -473,7 +473,7 @@ export function ChatDeleteMenu({
   );
 }
 
-export function ChatStatuses({ userId, employees = [] }) {
+export function ChatStatuses({ userId, employees = [], triggerContent = "Status", initialStatusId = "", createOnOpen = false, dialogTitle = "Status" }) {
   const [open, setOpen] = useState(false);
   const [compose, setCompose] = useState(false);
   const [feed, setFeed] = useState({ posts: [], offset: 0 });
@@ -582,7 +582,7 @@ export function ChatStatuses({ userId, employees = [] }) {
         p_id: post.id,
       }).catch(failure => setError(failure.message));
     }
-  }, [open, selected, userId]);
+  }, [open, selected, userId, post?.id]);
 
   function startPost() {
     setCompose(true);
@@ -609,17 +609,18 @@ export function ChatStatuses({ userId, employees = [] }) {
         type="button"
         aria-haspopup="dialog"
         aria-pressed={open}
-        onClick={() => {
-          setOpen(true);
-          setSelected("");
+        onClick={()=>{
+        setOpen(true);
+        if(createOnOpen)startPost();
+        else{
+          setSelected(initialStatusId);
           setError("");
-        }}
-      >
-        Status
-      </button>
+        }
+      }}
+      >{triggerContent}</button>
 
       {open && (
-        <SharingDialog title="Status" busy={busy} onClose={close}>
+        <SharingDialog title={dialogTitle} busy={busy} onClose={close}>
           {error && (
             <p className="td-sharing-error" role="alert">{error}</p>
           )}

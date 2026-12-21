@@ -1,32 +1,50 @@
-import {useState} from "react";
+import {useId,useRef,useState} from "react";
 import {Download,RefreshCw} from "lucide-react";
 import {applyTechDevUpdate,promptTechDevInstall,useTechDevPwa} from "../lib/techdevPwa.js";
 import "./techdev-pwa.css";
 
 export function InstallTechDevMenuItem(){
-  const {installed}=useTechDevPwa();
-  const [hint,setHint]=useState("");
-  if(installed) return null;
-  async function install(){
-    const result=await promptTechDevInstall();
-    if(result==="accepted"){
-      setHint("Follow your phone’s install prompt to finish.");
-      return;
-    }
-    if(result==="dismissed") return;
-    const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||
-      (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-    if(!window.isSecureContext){
-      setHint("Open TechDev’s deployed HTTPS address to install it. An HTTP link to your PC won’t work.");
-    }else{
-      setHint(apple
-        ?"In Safari, tap Share → Add to Home Screen. Turn on Open as Web App, then tap Add."
-        :"In Chrome, tap ⋮ → Install app or Add to Home screen. If it’s missing, open TechDev in a regular Chrome tab.");
+  const { installed, installable, runningAsApp } = useTechDevPwa();
+  const id = useId();
+  const inFlight = useRef(false);
+  const [open,setOpen] = useState(false);
+  const [outcome,setOutcome] = useState("");
+  if (runningAsApp) return null;
+
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(navigator.userAgent);
+  const help = !window.isSecureContext
+    ? "Open TechDev’s deployed HTTPS address in your browser first."
+    : apple
+      ? "In Safari, use Share → Add to Home Screen → Open as Web App → Add."
+      : android
+        ? "In Chrome, tap ⋮ → Install app or Add to Home screen."
+        : "In Chrome or Edge, open the browser menu and look for Install or Apps.";
+
+  async function handleInstall() {
+    if (installed || !installable) { setOpen(value => !value); return; }
+    if (inFlight.current) return;
+    inFlight.current = true;
+    try {
+      setOutcome(await promptTechDevInstall());
+      setOpen(true);
+    } finally {
+      inFlight.current = false;
     }
   }
+
   return <div className="td-pwa-install">
-    <button type="button" onClick={install}><Download size={18} aria-hidden="true"/> Install TechDev</button>
-    {hint&&<p role="status">{hint}</p>}
+    <button type="button" aria-expanded={open} aria-controls={id} onClick={handleInstall}>
+      <Download size={18} aria-hidden="true"/> {installed ? "TechDev installed" : "Install TechDev"}
+    </button>
+    <div id={id} role="status" hidden={!open}>
+      <p>{installed
+        ? "Open TechDev from your home screen or app launcher."
+        : outcome === "accepted"
+          ? "Check your app launcher once the browser finishes installing TechDev."
+          : (outcome === "dismissed" ? "Install cancelled. " : "") + help}</p>
+    </div>
   </div>;
 }
 

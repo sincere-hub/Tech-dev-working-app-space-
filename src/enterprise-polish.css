@@ -6234,7 +6234,7 @@
       display: grid !important;
 
       grid-template-columns:
-        repeat(4, minmax(0, 1fr)) !important;
+        repeat(var(--td-phone-nav-count, 4), minmax(0, 1fr)) !important;
 
       position: fixed !important;
       inset: auto 0 0 !important;

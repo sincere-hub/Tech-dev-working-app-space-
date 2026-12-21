@@ -136,10 +136,14 @@ function RoleRow({
         null,
         own
           ? "You · your admin role is protected"
-          : `Current role: ${
-              roles[person.role] || person.role
-            }`,
+          : null,
       ),
+    ),
+
+    h(
+      "span",
+      { className: "ar-current", "data-role": person.role },
+      roles[person.role] || person.role,
     ),
 
     h(
@@ -181,8 +185,13 @@ export default function AdminRoles({
   userId,
   onChanged,
   onBanEmployees,
+  employees = [],
 }) {
   const headingId = useId();
+  const counts = employees.reduce((totals, person) => {
+    if (!person.is_banned && Object.hasOwn(totals,person.role)) totals[person.role]++;
+    return totals;
+  }, {employee:0,manager:0,admin:0});
 
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
@@ -452,6 +461,7 @@ export default function AdminRoles({
         "p",
         null,
         h("strong", null, "Employee"),
+        h("span", { className: "ar-count" }, counts.employee + " active"),
         "Standard staff access.",
       ),
 
@@ -459,6 +469,7 @@ export default function AdminRoles({
         "p",
         null,
         h("strong", null, "Manager"),
+        h("span", { className: "ar-count" }, counts.manager + " active"),
         "Team management and reviews.",
       ),
 
@@ -466,6 +477,7 @@ export default function AdminRoles({
         "p",
         null,
         h("strong", null, "Admin"),
+        h("span", { className: "ar-count" }, counts.admin + " active"),
         "Company administration and role management.",
       ),
     ),

@@ -83,3 +83,5 @@ import "./deven-refinement.css";
 import "./deven-final-polish.css";
 
 import "./deven-intelligence-polish.css";
+
+import "./socialite.css";

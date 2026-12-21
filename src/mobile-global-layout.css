@@ -223,7 +223,7 @@
       transform: none !important;
       border-radius: 0 !important;
       grid-template-columns:
-        repeat(4, minmax(0, 1fr)) !important;
+        repeat(var(--td-phone-nav-count, 4), minmax(0, 1fr)) !important;
     }
 
     /* FORMS AND LONG CONTENT */

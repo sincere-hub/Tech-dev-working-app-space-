@@ -11,6 +11,13 @@ const headers={
 const reply=(status:number,body:unknown)=>
   Response.json(body,{status,headers});
 
+const redeployPrefix='Redeploy pending since ';
+const activeRedeploy=(value:unknown)=>{
+  if(typeof value!=='string'||!value.startsWith(redeployPrefix))return false;
+  const stamp=Date.parse(value.slice(redeployPrefix.length));
+  return Number.isFinite(stamp)&&Date.now()-stamp<90000;
+};
+
 const checked=async(query:any)=>{
   const {data,error}=await query;
   if(error)throw Error(error.message);
@@ -52,7 +59,7 @@ Deno.serve(async req=>{
 
     const body=JSON.parse(raw),action=body.action;
 
-    if(!['test','create','status','delete'].includes(action))
+    if(!['test','create','status','delete','details','redeploy'].includes(action))
       return reply(400,{error:'Unknown action.'});
 
     const admin=await checked(user.rpc('td_idp_admin'));
@@ -73,6 +80,12 @@ Deno.serve(async req=>{
       if(env.requested_by!==auth.user.id&&!admin)
         return reply(403,{error:'Access denied.'});
 
+      if(env.removed_at)
+        return reply(404,{error:'Environment is no longer available.'});
+
+      if(action==='status'&&env.status==='provisioning'&&activeRedeploy(env.last_error))
+        return reply(200,env);
+
       if(action==='status'&&[
         'pending','approved','rejected','deleted','deleting'
       ].includes(env.status))return reply(200,env);
@@ -84,6 +97,19 @@ Deno.serve(async req=>{
       user.from('td_idp_providers').select('*')
         .eq('id',env?.provider_id||body.id).single()
     );
+
+    if(action==='details'&&(provider.kind!=='render'||!env.external_id||env.status==='deleted')){
+      return reply(200,{
+        provider:provider.kind,provider_connected:Boolean(provider.tested_at),status:env.status,
+        region:null,url:null,branch:env.branch||null,last_deployed_at:null,deploys:[],
+        redeploy_supported:false,logs_available:false,secrets_available:false
+      });
+    }
+    if(action==='redeploy'&&(
+      provider.kind!=='render'||!provider.tested_at||!env.external_id||
+      !['ready','failed'].includes(env.status)||
+      !['development','staging','preview'].includes(env.tier)
+    ))return reply(409,{error:'Redeploy is only available on a tested Render preview or staging environment, with no action in progress.'});
 
     if(provider.kind==='webhook'){
       const host=new URL(webhookUrl(provider.endpoint)).hostname;
@@ -111,6 +137,43 @@ Deno.serve(async req=>{
     );
 
     if(!key)throw Error('Provider credentials are missing.');
+
+    if(action==='details')
+      return reply(200,await providerAction(provider,key,'details',env));
+
+    if(action==='redeploy'){
+      const lock=redeployPrefix+new Date().toISOString();
+      const originalStatus=env.status;
+      const claim=await checked(
+        db.from('td_idp_environments')
+          .update({status:'provisioning',last_error:lock})
+          .eq('id',env.id).eq('status',originalStatus)
+          .eq('external_id',env.external_id).eq('provider_id',provider.id)
+          .select('id').maybeSingle()
+      );
+      if(!claim)return reply(409,{error:'Environment changed. Refresh before retrying.'});
+
+      try{
+        const result=await providerAction(provider,key,'redeploy',env);
+        const saved=await checked(
+          db.from('td_idp_environments')
+            .update({...result,last_error:null})
+            .eq('id',env.id).eq('status','provisioning').eq('last_error',lock)
+            .select('*').maybeSingle()
+        );
+        if(!saved)
+          throw Error('Render accepted the deploy but the environment changed. Check Render before retrying.');
+        return reply(200,saved);
+      }catch(error){
+        if((error as any)?.safeToCancel){
+          await db.from('td_idp_environments')
+            .update({status:originalStatus,last_error:String((error as any)?.message||'Deploy rejected.').slice(0,500)})
+            .eq('id',env.id).eq('status','provisioning').eq('last_error',lock);
+          throw error;
+        }
+        return reply(409,{error:'Redeploy was not confirmed. Check the Render dashboard before attempting another deploy.'});
+      }
+    }
 
     if(action==='test'){
       await checked(

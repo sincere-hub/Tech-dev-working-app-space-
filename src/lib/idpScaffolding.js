@@ -1,6 +1,8 @@
 export const starters=[
   {id:'static-site@1',name:'Static website',description:'HTML, CSS and JavaScript. No build dependencies.'},
-  {id:'node-api@1',name:'Node HTTP API',description:'JSON endpoints, health check and a Node test. No framework dependency.'}
+  {id:'node-api@1',name:'Node HTTP API',description:'JSON endpoints, health check and a Node test. No framework dependency.'},
+  {id:'node-worker@1',name:'Node job worker',description:'A runnable worker, a replaceable job source, and a handler test.'},
+  {id:'node-fullstack@1',name:'Node full-stack app',description:'A web interface, JSON endpoint and HTTP tests in one service.'}
 ];
 
 export function scaffold(slug,template,description='') {
@@ -42,6 +44,23 @@ export function scaffold(slug,template,description='') {
     });
   }
 
+  if(template==='node-worker@1'){
+    files['README.md']='# '+slug+'\n\n'+description+'\n\nRun `npm test`, then `npm start` for a heartbeat job example. Connect your own queue before using it in production.\n';
+    files['package.json']=json({name:slug,version:'0.1.0',private:true,type:'module',engines:{node:'>=22'},scripts:{start:'node worker.js',test:'node --test'}});
+    files['app.js']='export function runJob(job){if(job?.type!=="heartbeat")throw Error("Unknown job type");return {id:job.id,status:"completed"};}\n';
+    delete files['server.js'];
+    files['worker.js']='import {runJob} from "./app.js";\nlet id=0;const tick=()=>console.log(JSON.stringify(runJob({type:"heartbeat",id:++id})));\ntick();const interval=setInterval(tick,10000);\nfor(const event of ["SIGINT","SIGTERM"])process.once(event,()=>clearInterval(interval));\n';
+    files['app.test.js']='import test from "node:test";import assert from "node:assert/strict";import {runJob} from "./app.js";test("runs heartbeat jobs",()=>{assert.deepEqual(runJob({type:"heartbeat",id:1}),{id:1,status:"completed"});assert.throws(()=>runJob({type:"unknown"}));});\n';
+  }
+  if(template==='node-fullstack@1'){
+    files['README.md']='# '+slug+'\n\n'+description+'\n\nRun `npm test`, then `npm start` and open http://localhost:3000. The shell calls /health on the same origin.\n';
+    const markup='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+slug+'</title><main><h1>'+slug+'</h1><p id="status">Checking API…</p></main><script src="/client.js"></script></html>';
+    const browser='const el=document.getElementById("status");fetch("/health").then(r=>{if(!r.ok)throw Error("API unavailable");return r.json();}).then(v=>{el.textContent=v.ok?"API connected":"API unavailable"}).catch(()=>{el.textContent="API unavailable"});';
+    files['app.js']='export function handle(req,res){if(req.method!=="GET"){res.writeHead(405,{Allow:"GET"});return res.end();}if(req.url==="/"){res.setHeader("Content-Type","text/html; charset=utf-8");return res.end('+JSON.stringify(markup)+');}if(req.url==="/client.js"){res.setHeader("Content-Type","text/javascript; charset=utf-8");return res.end('+JSON.stringify(browser)+');}res.setHeader("Content-Type","application/json");if(req.url==="/health")return res.end(JSON.stringify({ok:true}));res.statusCode=404;return res.end(JSON.stringify({error:"Not found"}));}\n';
+  }
+  if(template!=='static-site@1')files['idp.json']=json({
+    runtime:'server',kind:template==='node-worker@1'?'worker':'api',build_command:'npm test',publish_dir:'.'
+  });
   return files;
 }
 
@@ -68,7 +87,7 @@ export function projectZip(slug,files) {
   };
 
   for(const [path,content]of Object.entries(files)) {
-    if(!/^[a-zA-Z0-9_.-]+$/.test(path)||path==='..')
+    if(path.length>240||path.split('/').some(part=>! /^[a-zA-Z0-9_.-]{1,120}$/.test(part)||part==='.'||part==='..'||part.endsWith('.')||/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part)))
       throw Error('Invalid generated file path.');
 
     const name=encoder.encode(slug+'/'+path);

@@ -49,6 +49,8 @@ export async function providerAction(provider,key,action,env={},send=fetch) {
   }
 
   if(provider.kind==='webhook') {
+    if(action==='redeploy'||action==='details')
+      throw Error('Deployment telemetry and redeploy are not available for this webhook provider.');
     const result=await request(webhookUrl(provider.endpoint),'POST',{
       version:1,
       action,
@@ -125,6 +127,81 @@ export async function providerAction(provider,key,action,env={},send=fetch) {
     return {ok:true};
   }
 
+  const failedPhases=['build_failed','update_failed','pre_deploy_failed','canceled','deactivated'];
+  const phaseStatus=phase=>phase==='live'?'ready':failedPhases.includes(phase)?'failed':'building';
+
+  function verify(service) {
+    if(!/^srv-[a-zA-Z0-9]+$/.test(service?.id||'')||
+      service.name!==name||service.ownerId!==provider.owner_ref||
+      (env.external_id&&service.id!==env.external_id))
+      throw Error('Render service ownership could not be verified.');
+  }
+
+  if(action==='details'||action==='redeploy'){
+    if(!env.external_id) throw Error('Provision this environment first.');
+    let service,deploys,path;
+    try{
+      service=await find();
+      verify(service);
+      if(service.type!=='static_site')
+        throw Error('This adapter only manages TechDev Render static-site previews.');
+      path=base+'/'+encodeURIComponent(service.id)+'/deploys';
+      const list=await request(path+'?limit=10');
+      if(!Array.isArray(list)) throw Error('Render returned an invalid deployment history.');
+
+      const stamp=value=>typeof value==='string'&&value.length<=40&&
+        Number.isFinite(Date.parse(value))?new Date(value).toISOString():null;
+      deploys=list.slice(0,10).flatMap(row=>{
+        const d=row?.deploy;
+        const id=/^dep-[a-zA-Z0-9]+$/.test(d?.id||'')?d.id:null;
+        const status=/^[a-z_]{2,40}$/.test(d?.status||'')?d.status:null;
+        if(!id||!status) return [];
+        return [{
+          id,status,created_at:stamp(d.createdAt),started_at:stamp(d.startedAt),
+          finished_at:stamp(d.finishedAt),
+          commit:/^[a-f0-9]{7,64}$/i.test(d.commit?.id||'')?d.commit.id:null,
+          trigger:/^[a-z_]{2,40}$/.test(d.trigger||'')?d.trigger:null
+        }];
+      }).sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
+
+      if(action==='redeploy'&&list.length&&!deploys.length)
+        throw Error('Render deployment history could not be verified. Check Render before redeploying.');
+
+      if(action==='redeploy'&&(
+        service.suspended==='suspended'||
+        (deploys.length&&phaseStatus(deploys[0].status)==='building')
+      ))throw Error('Render is suspended or already has a deployment in progress.');
+    }catch(error){
+      if(action==='redeploy'&&error instanceof Error)error.safeToCancel=true;
+      throw error;
+    }
+
+    if(action==='details'){
+      const url=https(service.serviceDetails?.url||service.url);
+      const lastLive=deploys.find(row=>row.status==='live'&&row.finished_at);
+      const status=service.suspended==='suspended'?'stopped':
+        deploys.length?phaseStatus(deploys[0].status):'unknown';
+      return {
+        provider:'render',provider_connected:Boolean(provider.tested_at),
+        url,status:status==='ready'&&!url?'building':status,
+        branch:typeof service.branch==='string'?service.branch.slice(0,150):env.branch||null,
+        region:typeof service.serviceDetails?.region==='string'?service.serviceDetails.region.slice(0,80):null,
+        last_deployed_at:lastLive?.finished_at||null,
+        deploys,redeploy_supported:true,logs_available:false,secrets_available:false
+      };
+    }
+
+    // Render defaults to the latest commit on the configured branch; keep its build cache.
+    const response=await request(path,'POST',{clearCache:'do_not_clear'});
+    const deploy=response?.deploy||response;
+    if(!/^dep-[a-zA-Z0-9]+$/.test(deploy?.id||''))
+      throw Error('Render did not confirm the deployment ID. Check the Render dashboard before retrying.');
+    return {
+      status:'building',external_id:service.id,
+      url:https(service.serviceDetails?.url||service.url)
+    };
+  }
+
   let service=await find();
 
   if(action==='create'&&!service){
@@ -162,8 +239,7 @@ export async function providerAction(provider,key,action,env={},send=fetch) {
     url:null
   };
 
-  if(service.name!==name||service.ownerId!==provider.owner_ref)
-    throw Error('Render service ownership could not be verified.');
+  verify(service);
 
   if(action==='delete'){
     await request(base+'/'+encodeURIComponent(service.id),'DELETE');
@@ -175,12 +251,7 @@ export async function providerAction(provider,key,action,env={},send=fetch) {
   );
 
   const phase=deploys?.[0]?.deploy?.status;
-  const status=phase==='live'
-    ?'ready'
-    :[
-      'build_failed','update_failed','pre_deploy_failed',
-      'canceled','deactivated'
-    ].includes(phase)?'failed':'building';
+  const status=phaseStatus(phase);
 
   const url=https(service.serviceDetails?.url||service.url);
 

@@ -208,7 +208,7 @@ export default function NavigationDrawer({ userId,
       ...group,
 
       modules: group.modules.filter(module =>
-        /* TD_PC_SEARCH_MENU_V1 */ (phoneMenu || module.id !== "collaboration.search") && ((!(phoneMenu || activeView === "overview") || module.id !== "collaboration.chat") &&
+        /* TD_PC_SEARCH_MENU_V1 */ (!phoneMenu || module.id !== "culture.social") && (phoneMenu || module.id !== "collaboration.search") && ((!(phoneMenu || activeView === "overview") || module.id !== "collaboration.chat") &&
         (
           !module.nativeView ||
           ["directory", "search"].includes(
@@ -299,7 +299,7 @@ export default function NavigationDrawer({ userId,
               event.currentTarget.scrollTop;
           }}
         >
-          {phoneMenu && <InstallTechDevMenuItem />}
+          <InstallTechDevMenuItem key="install-techdev" />
           <nav
             aria-label="Workspace pages"
             className="drawer-pages"

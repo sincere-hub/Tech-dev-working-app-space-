@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 const listeners = new Set();
 const watched = new WeakSet();
-let state = {installable:false,installed:false,waiting:null,applying:false,updateError:""};
+let state = {installable:false,installed:false,runningAsApp:false,waiting:null,applying:false,updateError:""};
 let promptEvent;
 let started = false;
 let refreshing = false;
@@ -24,10 +24,17 @@ export function useTechDevPwa() {
 export function startTechDevPwa() {
   if(started) return;
   started=true;
-  const display=window.matchMedia("(display-mode: standalone)");
-  const updateMode=()=>publish({installed:display.matches||navigator.standalone===true||state.installed});
+  const appModes = ["standalone","minimal-ui","window-controls-overlay"]
+    .map(mode => window.matchMedia("(display-mode: " + mode + ")"));
+  const updateMode = () => publish({
+    runningAsApp: navigator.standalone === true || appModes.some(mode => mode.matches)
+  });
   updateMode();
-  display.addEventListener?.("change",updateMode);
+  for (const mode of appModes) {
+    if (mode.addEventListener) mode.addEventListener("change",updateMode);
+    else mode.addListener?.(updateMode);
+  }
+  window.addEventListener("pageshow",updateMode);
   window.addEventListener("beforeinstallprompt",event=>{
     event.preventDefault();
     promptEvent=event;

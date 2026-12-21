@@ -1,0 +1,143 @@
+.dm-invite,
+.dm-card{
+  min-width:0;
+  display:grid;
+  gap:8px;
+  padding:12px;
+  border:1px solid #d9e1e8;
+  border-radius:12px;
+  background:#fff;
+  color:#172637;
+}
+
+.dm-invite label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  line-height:1.4;
+}
+
+.dm-results{
+  display:grid;
+  gap:10px;
+  min-width:0;
+  margin:12px 0;
+}
+
+.dm-results h2{
+  font-size:16px;
+  margin:0;
+}
+
+.dm-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.dm-head strong{
+  overflow-wrap:anywhere;
+}
+
+.dm-head span{
+  font-size:12px;
+  color:#087787;
+}
+
+.dm-card p,
+.dm-invite p{
+  margin:0;
+  overflow-wrap:anywhere;
+}
+
+.dm-card small{
+  font-size:12px;
+  color:#526677;
+}
+
+.dm-card button,
+.dm-invite button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  justify-self:start;
+  gap:8px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  background:#10253e;
+  color:white;
+  padding:10px 13px;
+  min-height:40px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.dm-card button svg,
+.dm-invite button svg{
+  flex:none;
+}
+
+.dm-card details summary{
+  cursor:pointer;
+  font-weight:600;
+}
+
+.dm-card .dm-minutes{
+  white-space:pre-wrap;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+.dm-chat .dm-card{
+  background:#102337!important;
+  color:#f7fbff!important;
+  width:min(100%,560px);
+  max-width:100%;
+  box-sizing:border-box;
+}
+
+.dm-chat .dm-head span,
+.dm-chat .dm-card small{
+  color:#a9dae4;
+}
+
+.dm-chat .dm-card p,
+.dm-chat .dm-card summary{
+  color:#f7fbff!important;
+}
+
+.dm-spin{
+  animation:dm-spin 1s linear infinite;
+}
+
+@keyframes dm-spin{
+  to{transform:rotate(360deg)}
+}
+
+@media(max-width:600px){
+
+  .dm-head{
+    gap:5px;
+  }
+
+  .dm-card button,
+  .dm-invite button{
+    max-width:100%;
+  }
+
+  .dm-chat .dm-card{
+    padding:12px;
+    width:100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .dm-spin{
+    animation:none;
+  }
+
+}

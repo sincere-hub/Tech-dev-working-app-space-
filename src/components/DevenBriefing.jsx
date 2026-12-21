@@ -195,7 +195,7 @@ export default function DevenBriefingProvider({
 
       add(
         "social:"+post.id,
-        "Internal social network",
+        "Socialite",
         post.title||"Recent company social update",
         "suite",
         "culture.social"

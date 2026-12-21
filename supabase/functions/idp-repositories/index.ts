@@ -62,7 +62,7 @@ Deno.serve(async req=>{
    {auth:{persistSession:false}}
   );
 
-  const access=await accessibleRepositories(action==='list');
+  const access=await accessibleRepositories(action==='list'||action==='inventory');
 
   async function gh(
    endpoint:string,method='GET',payload?:unknown,missing=false
@@ -96,10 +96,26 @@ Deno.serve(async req=>{
    return response.status===204?null:response.json();
   }
 
-  if(action==='list'){
+  if(action==='scaffold_templates'){
+   const policy=await checked(
+    user.from('td_idp_repo_policy').select('allow_scaffolding').single()
+   );
+   // Expose only private templates verified by the connected GitHub installation.
+   const permitted=Boolean(admin||policy?.allow_scaffolding);
+   return reply(200,{
+    remote_enabled:permitted&&Boolean(access.token&&Deno.env.get("TD_GITHUB_APP_INSTALLATION_ID")),
+    templates:permitted?access.repositories
+     .filter(repo=>repo.private===true&&repo.template===true)
+     .map(repo=>({slug:repo.slug,org:repo.slug.split('/')[0],visibility:'private'})):[],
+    notice:!permitted?'An admin must enable private repository scaffolding.':
+     !access.token?'Connect the GitHub App to scaffold private repositories.':null
+   });
+  }
+
+  if(action==='list'||action==='inventory'){
    let notice='';
 
-   if(admin&&
+   if(action==='list'&&body.adopt_render===true&&admin&&
     !(await checked(
      user.from('td_idp_providers').select('id').limit(1)
     )).length&&secret('TD_RENDER_API_KEY')){
@@ -137,15 +153,21 @@ Deno.serve(async req=>{
     }
    }
 
+   const providers=await checked(
+    user.from('td_idp_providers').select('id,name,kind,owner_ref,tested_at').order('name')
+   );
+   const render=providers.find((provider:any)=>provider.kind==='render');
+   const connection_notice=render
+    ? (render.tested_at?'':'Render is configured but has not passed a connection test.')
+    : (!secret('TD_RENDER_OWNER_ID')&&!secret('TD_RENDER_SERVICE_ID')
+      ? 'No Render connection. Add the Render workspace owner ID or set up a compatible provider.'
+      : 'Render configuration is available but not connected. An admin can connect and test it.');
    return reply(200,{
     repositories:access.repositories,
     policy:await checked(
      user.from('td_idp_repo_policy').select('*').single()
     ),
-    providers:await checked(
-     user.from('td_idp_providers').select('*').order('name')
-    ),
-    notice
+    providers,notice,connection_notice
    });
   }
 
@@ -257,11 +279,20 @@ Deno.serve(async req=>{
 
    return {
     branch,branches,roots,config,
-    is_template:metadata.is_template===true,name:metadata.name
+    is_template:metadata.is_template===true,private:metadata.private===true,name:metadata.name
    };
   }
 
-  if(action==='inspect')return reply(200,await inspect());
+  if(action==='inspect'){
+   const info=await inspect();
+   let visible_uses=null;
+   if(info.is_template){
+    const usage=await user.from('td_idp_repo_jobs').select('id',{head:true,count:'exact'})
+      .eq('template',repo.slug).eq('status','created');
+    if(!usage.error&&Number.isSafeInteger(usage.count))visible_uses=usage.count;
+   }
+   return reply(200,{...info,visible_uses});
+  }
 
   async function register(
    info:any,
@@ -321,7 +352,19 @@ Deno.serve(async req=>{
    ));
   }
 
-  if(action==='scaffold'){
+  if(action==='scaffold'||action==='scaffold_register'){
+   const staged=body.defer_registration===true||action==='scaffold_register';
+   const [org]=repo.slug.split('/');
+   if(staged&&(metadata.private!==true||!access.token||
+      !Deno.env.get('TD_GITHUB_APP_INSTALLATION_ID')||
+      String(body.org||'').toLowerCase()!==org.toLowerCase()))
+    return reply(403,{error:'Choose a verified private template from the same connected GitHub organisation.',outcome:'not_created'});
+
+   if(staged&&!admin&&!(await checked(
+    user.from('td_idp_repo_policy').select('allow_scaffolding').single()
+   ))?.allow_scaffolding)
+    return reply(403,{error:'An admin must enable private repository scaffolding.',outcome:'not_created'});
+
    if(!metadata.is_template){
     throw Error(
      'Choose a GitHub template repository. An admin can enable '+
@@ -341,7 +384,15 @@ Deno.serve(async req=>{
     p_owner:repo.slug.split('/')[0],p_name:body.name
    }));
 
+   if(staged&&(String(job.owner_name||'').toLowerCase()!==org.toLowerCase()||
+      String(job.name||'')!==String(body.name||'')||
+      String(job.template||'').toLowerCase()!==repo.slug.toLowerCase()))
+    throw Error('The saved repository job does not match this request.');
+
    if(job.status==='created')return reply(200,job);
+
+   if(action==='scaffold_register'&&job.status==='reserved')
+    return reply(409,{error:'A verified private repository has not been created for this job.'});
 
    if(job.status==='failed'){
     throw Error(
@@ -376,6 +427,10 @@ Deno.serve(async req=>{
       status:(e as any).definite?'failed':'unknown',
       last_error:(e as Error).message
      }).eq('id',job.id).eq('status','creating');
+     if(staged)return reply((e as any).definite?422:503,{
+      error:'GitHub did not confirm repository creation.',
+      outcome:(e as any).definite?'not_created':'unknown'
+     });
      throw e;
     }
    }else{
@@ -391,9 +446,16 @@ Deno.serve(async req=>{
     }
    }
 
-   const id=await register(
-    info,'https://github.com/'+job.owner_name+'/'+job.name,job.name
-   );
+   const repoUrl='https://github.com/'+job.owner_name+'/'+job.name;
+   if(staged&&(
+      created?.private!==true||
+      String(created?.full_name||'').toLowerCase()!==(job.owner_name+'/'+job.name).toLowerCase()
+   ))throw Error('GitHub did not confirm the expected private repository.');
+
+   if(action==='scaffold'&&body.defer_registration===true)
+    return reply(200,{repository_url:repoUrl,owner:job.owner_name,name:job.name,private:true});
+
+   const id=await register(info,repoUrl,job.name);
 
    const result=await checked(
     db.from('td_idp_repo_jobs').update({
@@ -403,7 +465,29 @@ Deno.serve(async req=>{
     }).eq('id',job.id).select('*').single()
    );
 
-   return reply(200,result);
+   let metadata_applied=false,metadata_notice='';
+   if(admin&&body.catalog&&typeof body.catalog==='object'&&!Array.isArray(body.catalog)){
+    const desired=body.catalog;
+    const title=typeof desired.title==='string'?desired.title.trim():'';
+    const owner=typeof desired.owner_id==='string'?desired.owner_id.trim():'';
+    const description=typeof desired.description==='string'?desired.description.trim():'';
+    if(title&&title.length<=180&&description.length<=3000&&
+      ['development','production','deprecated'].includes(desired.lifecycle)&&
+      (!owner||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(owner))){
+     try{
+      const row=await checked(user.from('td_idp_services').select('*').eq('id',id).single());
+      await checked(user.rpc('td_idp_save_service',{p:{
+       id,slug:row.slug,title,owner_id:owner||row.owner_id,kind:row.kind,
+       lifecycle:desired.lifecycle,repository:row.repository,docs:row.docs||'',
+       build_command:row.build_command,publish_dir:row.publish_dir,description
+      }}));
+      metadata_applied=true;
+     }catch{
+      metadata_notice='The repository and service were created. Review the requested metadata in the catalog.';
+     }
+    }
+   }
+   return reply(200,{...result,metadata_applied,metadata_notice});
   }
 
   throw Error('Unknown repository action.');

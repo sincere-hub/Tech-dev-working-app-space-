@@ -1,0 +1,11 @@
+#root .app-shell .td-platform .td-scaffold {display:grid;gap:12px;}
+#root .app-shell .td-platform .td-scaffold [aria-pressed="true"] {background:#eaf3ff;border-color:#9ebede;color:#164a7d;}
+#root .app-shell .td-platform .td-scaffold :is(form,section,details) {min-width:0;}
+#root .app-shell .td-platform .td-scaffold section[aria-label] {display:grid;gap:9px;}
+#root .app-shell .td-platform .td-scaffold pre {max-height:min(35vh,330px);overflow:auto;margin:0;padding:8px;background:#f3f7fb;border:1px solid var(--tdp-line);border-radius:7px;color:#12253a;white-space:pre-wrap;}
+#root .app-shell .td-platform .td-scaffold :is(ol,ul) {margin:0;padding-inline-start:20px;color:var(--tdp-muted);font-size:12px;}
+#root .app-shell .td-platform .td-scaffold li+li {margin-top:5px;}
+#root .app-shell .td-platform .td-scaffold summary svg {vertical-align:middle;}
+#root .app-shell .td-platform .td-scaffold .td-scaffold-field-error {color:#8a2440;}
+#root .app-shell .td-platform .td-scaffold [aria-invalid="true"] {border-color:#bb5470!important;}
+#root .app-shell .td-platform .td-scaffold-progress {border:1px solid var(--tdp-line);border-radius:8px;background:#f7faff;padding:9px;}

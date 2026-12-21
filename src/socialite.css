@@ -1,0 +1,875 @@
+
+/* SOCIALITE — TECHDEV */
+
+#root .app-shell .td-socialite {
+  --sl-bg:#f1f4f7;
+  --sl-card:#ffffff;
+  --sl-ink:#182436;
+  --sl-muted:#526174;
+  --sl-line:#dce4eb;
+  --sl-accent:#087c92;
+
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
+  padding:16px;
+  min-width:0;
+  color:var(--sl-ink)!important;
+  background:var(--sl-bg)!important;
+  border-radius:16px;
+  box-sizing:border-box;
+  text-align:left;
+}
+
+#root .app-shell .td-socialite *,
+body .sl-dialog * {
+  box-sizing:border-box;
+  min-width:0;
+}
+
+#root .app-shell .td-socialite
+:is(h1,h2,h3,p,small,strong,label,span),
+body .sl-dialog
+:is(h1,h2,h3,p,small,strong,label,span) {
+  color:inherit;
+}
+
+#root .app-shell .td-socialite h1 {
+  font-size:clamp(23px,3vw,32px);
+  line-height:1.15;
+  margin:0;
+  color:#fff!important;
+}
+
+#root .app-shell .td-socialite h2 {
+  font-size:16px;
+  line-height:1.3;
+  margin:0;
+  color:var(--sl-ink)!important;
+}
+
+#root .app-shell .td-socialite h3 {
+  font-size:16px;
+  margin:0 0 8px;
+  color:var(--sl-ink)!important;
+}
+
+#root .app-shell .td-socialite button,
+body .sl-dialog button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:1px solid #d7e0e8!important;
+  background:#fff!important;
+  color:#182436!important;
+  min-height:36px;
+  padding:7px 12px;
+  border-radius:9px!important;
+  white-space:normal;
+  box-shadow:none!important;
+  cursor:pointer;
+  font:inherit;
+  text-align:center;
+  max-width:100%;
+  transform:none!important;
+}
+
+#root .app-shell .td-socialite button:disabled,
+body .sl-dialog button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+#root .app-shell .td-socialite button:hover,
+body .sl-dialog button:hover {
+  background:#edf5f8!important;
+}
+
+#root .app-shell .td-socialite .sl-primary,
+body .sl-dialog .sl-primary {
+  background:#12334f!important;
+  color:white!important;
+  border-color:#12334f!important;
+  font-weight:650;
+}
+
+/* Socialite header */
+
+#root .app-shell .td-socialite .sl-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:24px;
+  background:linear-gradient(
+    115deg,#101d32,#153958
+  )!important;
+  border-radius:13px;
+  color:white!important;
+}
+
+#root .app-shell .td-socialite .sl-top p {
+  margin:6px 0 0;
+  color:#c7d8e7!important;
+  font-size:13px;
+}
+
+#root .app-shell .td-socialite .sl-top .sl-primary {
+  background:#fff!important;
+  color:#153958!important;
+  border:none!important;
+  flex-shrink:0;
+}
+
+/* Navigation */
+
+#root .app-shell .td-socialite .sl-tabs {
+  position:static!important;
+  display:flex!important;
+  gap:4px;
+  flex-wrap:wrap;
+  padding:8px 0;
+  border-bottom:1px solid var(--sl-line);
+  background:transparent!important;
+}
+
+#root .app-shell .td-socialite .sl-tabs button {
+  flex:1 1 auto;
+  border:none!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  font-size:12px;
+  position:relative;
+  min-height:42px;
+}
+
+#root .app-shell .td-socialite
+.sl-tabs button[aria-current] {
+  background:#e0f2f6!important;
+  color:#075f74!important;
+  font-weight:700;
+}
+
+#root .app-shell .td-socialite .sl-tabs b {
+  font-size:10px;
+  color:#fff!important;
+  background:#0a7187;
+  padding:2px 5px;
+  border-radius:10px;
+}
+
+/* Search */
+
+#root .app-shell .td-socialite .sl-tools {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:14px 0;
+}
+
+#root .app-shell .td-socialite .sl-tools label {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex:1;
+  background:white!important;
+  color:#526174!important;
+  border:1px solid var(--sl-line);
+  padding:0 12px;
+  border-radius:9px;
+}
+
+#root .app-shell .td-socialite input,
+#root .app-shell .td-socialite textarea,
+body .sl-dialog :is(input,textarea,select) {
+  width:100%;
+  max-width:100%;
+  padding:10px;
+  border:1px solid #d5dfe9!important;
+  border-radius:8px;
+  background:#fff!important;
+  color:#172434!important;
+  font:inherit;
+  outline-color:#139bb7;
+  box-shadow:none!important;
+}
+
+#root .app-shell .td-socialite .sl-tools input {
+  border:0!important;
+  background:white!important;
+}
+
+/* Feed structure */
+
+#root .app-shell .td-socialite .sl-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px,290px);
+  gap:18px;
+  align-items:start;
+}
+
+#root .app-shell .td-socialite
+:is(.sl-stream,.sl-sidebar) {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
+  width:100%;
+}
+
+#root .app-shell .td-socialite .sl-card {
+  min-width:0;
+  width:100%;
+  background:#fff!important;
+  color:#182436!important;
+  border:1px solid var(--sl-line)!important;
+  border-radius:13px;
+  padding:15px;
+  box-shadow:0 2px 6px #132c4210;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+#root .app-shell .td-socialite .sl-section-head,
+body .sl-dialog .sl-section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+/* Stories */
+
+#root .app-shell .td-socialite .sl-story-row {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:12px 0 3px;
+  scrollbar-width:thin;
+}
+
+#root .app-shell .td-socialite .sl-story-row>button {
+  display:flex;
+  flex:0 0 96px;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  background:#f2f6fa!important;
+  border:1px solid var(--sl-line)!important;
+  height:120px;
+  font-size:12px;
+  padding:8px;
+  overflow:hidden;
+}
+
+#root .app-shell .td-socialite
+.sl-story-row>button>span:last-child {
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+#root .app-shell .td-socialite .sl-story-plus {
+  display:grid;
+  place-items:center;
+  width:54px;
+  height:54px;
+  flex-shrink:0;
+  border-radius:50%;
+  color:white!important;
+  background:#153958;
+}
+
+/* Circular employee avatars */
+
+#root .app-shell .td-socialite .sl-avatar,
+body .sl-dialog .sl-avatar {
+  display:inline-grid!important;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:50%;
+  overflow:hidden;
+  background:#e5edf3;
+  aspect-ratio:1;
+}
+
+#root .app-shell .td-socialite .sl-avatar .employee-avatar,
+body .sl-dialog .sl-avatar .employee-avatar {
+  display:grid!important;
+  place-items:center;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  border-radius:50%!important;
+  aspect-ratio:1;
+  overflow:hidden;
+}
+
+#root .app-shell .td-socialite .sl-avatar img,
+body .sl-dialog .sl-avatar img {
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border-radius:50%;
+}
+
+/* Post composer */
+
+#root .app-shell .td-socialite .sl-compose {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+#root .app-shell .td-socialite
+.sl-compose>button:nth-child(2) {
+  flex:1;
+  justify-content:flex-start;
+  text-align:left;
+  background:#f2f6fa!important;
+}
+
+/* Posts */
+
+#root .app-shell .td-socialite .sl-post-head,
+body .sl-dialog .sl-post-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+#root .app-shell .td-socialite .sl-post-head>div {
+  flex:1;
+}
+
+#root .app-shell .td-socialite .sl-person-name {
+  border:0!important;
+  background:transparent!important;
+  padding:0;
+  text-align:left;
+  justify-content:flex-start;
+  align-items:start;
+  flex-direction:column;
+  min-height:0;
+  font-weight:650;
+  overflow-wrap:anywhere;
+}
+
+#root .app-shell .td-socialite
+:is(.sl-post-head,.sl-person,.sl-profile,.sl-notice,.sl-comment)
+small {
+  display:block;
+  color:var(--sl-muted)!important;
+  font-size:11px;
+  margin-top:3px;
+}
+
+#root .app-shell .td-socialite .sl-caption {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  line-height:1.6;
+  margin:4px 0 12px;
+  color:#182436!important;
+}
+
+#root .app-shell .td-socialite a {
+  color:#076c86!important;
+  overflow-wrap:anywhere;
+}
+
+/* Post menu */
+
+#root .app-shell .td-socialite .sl-menu {
+  position:relative;
+  margin-left:auto;
+  flex-shrink:0;
+}
+
+#root .app-shell .td-socialite .sl-menu summary {
+  cursor:pointer;
+  list-style:none;
+  padding:6px 10px;
+  border-radius:8px;
+  background:#f1f5f8;
+  color:#182436!important;
+}
+
+#root .app-shell .td-socialite .sl-menu>div {
+  position:absolute;
+  right:0;
+  top:100%;
+  width:160px;
+  padding:6px;
+  background:#fff!important;
+  border:1px solid var(--sl-line);
+  box-shadow:0 5px 20px #14283925;
+  border-radius:9px;
+  z-index:8;
+}
+
+#root .app-shell .td-socialite .sl-menu button {
+  width:100%;
+  margin:2px 0;
+}
+
+/* Photos and videos */
+
+#root .app-shell .td-socialite .sl-media {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+  margin:10px 0;
+}
+
+#root .app-shell .td-socialite .sl-media.sl-single {
+  grid-template-columns:minmax(0,1fr);
+}
+
+#root .app-shell .td-socialite .sl-media-item {
+  background:#eff4f8;
+  min-height:85px;
+  border-radius:10px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+
+#root .app-shell .td-socialite
+.sl-media-item :is(img,video) {
+  display:block;
+  width:100%;
+  max-height:min(620px,70vh);
+  object-fit:contain;
+  border-radius:8px;
+}
+
+#root .app-shell .td-socialite .sl-image {
+  border:0!important;
+  padding:0!important;
+  display:block;
+  width:100%;
+  background:transparent!important;
+}
+
+#root .app-shell .td-socialite .sl-reel video {
+  max-height:70vh;
+  background:#0c1726;
+}
+
+/* Reactions */
+
+#root .app-shell .td-socialite .sl-counts {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  color:#526174;
+  font-size:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--sl-line);
+}
+
+#root .app-shell .td-socialite .sl-actions {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+  padding:8px 0;
+}
+
+#root .app-shell .td-socialite .sl-actions button {
+  min-width:36px;
+  padding:6px;
+}
+
+#root .app-shell .td-socialite
+.sl-actions button[aria-pressed=true] {
+  border-color:#0892a9!important;
+  background:#e0f6fa!important;
+}
+
+#root .app-shell .td-socialite
+.sl-actions button:last-child span {
+  font-size:12px;
+}
+
+/* Comments */
+
+#root .app-shell .td-socialite .sl-comments {
+  border-top:1px solid var(--sl-line);
+  padding-top:10px;
+}
+
+#root .app-shell .td-socialite .sl-comment-toggle {
+  width:100%;
+  border:0!important;
+  background:#f3f6f9!important;
+}
+
+#root .app-shell .td-socialite .sl-comment-list {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:10px 0;
+}
+
+#root .app-shell .td-socialite .sl-comment {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:13px;
+}
+
+#root .app-shell .td-socialite .sl-comment>div {
+  flex:1;
+  padding:10px;
+  background:#f1f5f8;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+
+#root .app-shell .td-socialite .sl-comment p {
+  white-space:pre-wrap;
+  margin:5px 0;
+}
+
+#root .app-shell .td-socialite .sl-reply {
+  margin-left:18px;
+  border-left:2px solid #cbdde6;
+  padding-left:8px;
+}
+
+#root .app-shell .td-socialite .sl-comment small button {
+  padding:0;
+  border:none!important;
+  min-height:0;
+  background:transparent!important;
+}
+
+#root .app-shell .td-socialite .sl-comments form {
+  display:flex;
+  align-items:flex-end;
+  gap:7px;
+  margin-top:10px;
+}
+
+/* Profiles and connections */
+
+#root .app-shell .td-socialite .sl-profile {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+#root .app-shell .td-socialite .sl-profile>div {
+  flex:1;
+  overflow-wrap:anywhere;
+}
+
+#root .app-shell .td-socialite .sl-profile button {
+  margin-top:8px;
+}
+
+#root .app-shell .td-socialite .sl-person {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:12px 0;
+  border-bottom:1px solid var(--sl-line);
+}
+
+#root .app-shell .td-socialite .sl-person:last-child {
+  border-bottom:0;
+}
+
+#root .app-shell .td-socialite .sl-person .sl-person-name {
+  flex:1;
+}
+
+#root .app-shell .td-socialite .sl-person>div {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:4px;
+}
+
+/* Notifications */
+
+#root .app-shell .td-socialite .sl-notice {
+  display:flex;
+  width:100%;
+  justify-content:flex-start;
+  text-align:left;
+  margin-top:8px;
+}
+
+#root .app-shell .td-socialite .sl-notice.sl-unread {
+  background:#e7f4f7!important;
+}
+
+/* Empty states and messaging */
+
+#root .app-shell .td-socialite .sl-empty {
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:32px 12px;
+  color:#526174!important;
+}
+
+#root .app-shell .td-socialite .sl-empty p {
+  margin:5px 0;
+}
+
+#root .app-shell .td-socialite .sl-pages {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+}
+
+#root .app-shell .td-socialite .sl-alert,
+body .sl-dialog .sl-alert {
+  background:#fff0f0!important;
+  color:#9b2525!important;
+  border:1px solid #f1bcbc;
+  border-radius:8px;
+  padding:12px;
+  overflow-wrap:anywhere;
+}
+
+#root .app-shell .td-socialite .sl-info {
+  background:#e3f4ec!important;
+  color:#176940!important;
+  padding:10px;
+  border-radius:8px;
+}
+
+/* Overlay dialogs */
+
+body dialog.sl-dialog {
+  width:min(610px,calc(100vw - 24px))!important;
+  max-width:none!important;
+  max-height:calc(100dvh - 24px)!important;
+  overflow:auto!important;
+  border:1px solid #d3dce5!important;
+  background:#fff!important;
+  color:#182436!important;
+  padding:18px!important;
+  border-radius:15px!important;
+  margin:auto;
+  box-shadow:0 14px 70px #07142566;
+}
+
+body dialog.sl-dialog::backdrop {
+  background:#071323b8;
+}
+
+body .sl-dialog>header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #dce4eb;
+  padding-bottom:12px;
+  background:#fff!important;
+  color:#182436!important;
+}
+
+body .sl-dialog .sl-form {
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  padding-top:14px;
+  background:white!important;
+}
+
+body .sl-dialog .sl-form label {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  color:#182436!important;
+  font-size:13px;
+}
+
+body .sl-dialog .sl-form footer {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  background:white!important;
+}
+
+body .sl-dialog .sl-file {
+  border:1px dashed #9dafbf;
+  border-radius:9px;
+  padding:12px;
+  overflow-wrap:anywhere;
+}
+
+body .sl-dialog .sl-large-image {
+  display:block;
+  width:100%;
+  max-height:75vh;
+  object-fit:contain;
+  margin-top:12px;
+}
+
+body .sl-dialog .sl-share-people {
+  max-height:260px;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+body .sl-dialog .sl-share-people button {
+  justify-content:flex-start;
+  text-align:left;
+}
+
+.sl-spinning {
+  animation:sl-spin .9s linear infinite;
+}
+
+@keyframes sl-spin {
+  to { transform:rotate(360deg); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .sl-spinning { animation:none; }
+}
+
+/* Tablets */
+
+@media(max-width:1000px) {
+
+  #root .app-shell .td-socialite .sl-layout {
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  #root .app-shell .td-socialite .sl-sidebar {
+    display:none;
+  }
+
+}
+
+/* Phones */
+
+@media(max-width:767px) {
+
+  #root .app-shell .td-socialite {
+    padding:10px;
+    max-width:100%;
+    border-radius:10px;
+  }
+
+  #root .app-shell .td-socialite .sl-top {
+    padding:15px;
+    gap:8px;
+  }
+
+  #root .app-shell .td-socialite .sl-top .sl-primary {
+    padding:8px;
+    font-size:12px;
+  }
+
+  #root .app-shell .td-socialite .sl-tabs {
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:2px;
+  }
+
+  #root .app-shell .td-socialite .sl-tabs button {
+    flex-direction:column;
+    font-size:10px;
+    min-height:52px;
+    padding:4px 2px;
+    gap:3px;
+  }
+
+  #root .app-shell .td-socialite .sl-card {
+    padding:12px;
+  }
+
+  #root .app-shell .td-socialite .sl-person {
+    flex-wrap:wrap;
+  }
+
+  #root .app-shell .td-socialite .sl-person>div {
+    flex-basis:100%;
+  }
+
+  /* Five equally sized footer navigation buttons */
+
+  #root .app-shell.organised-shell.calm-workspace
+  .td-bottom-nav.td-socialite-footer {
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:0!important;
+  }
+
+  #root .app-shell.organised-shell.calm-workspace
+  .td-bottom-nav.td-socialite-footer .mobile-nav-item {
+    min-width:0!important;
+    width:100%!important;
+    padding-inline:1px!important;
+    gap:4px!important;
+  }
+
+  #root .app-shell.organised-shell.calm-workspace
+  .td-bottom-nav.td-socialite-footer
+  .mobile-nav-item>span:last-child {
+    font-size:clamp(8px,2.45vw,11px)!important;
+    white-space:normal!important;
+    text-align:center;
+    line-height:1.1!important;
+    overflow-wrap:normal;
+  }
+
+}
+
+
+
+/* TD_SOCIALITE_FOOTER_DATA_V1 */
+
+@media(max-width:767px){
+
+  #root .app-shell.organised-shell.calm-workspace
+  [data-td-socialite-footer="true"],
+
+  #root .app-shell
+  [data-td-socialite-footer="true"]{
+
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:0!important;
+
+  }
+
+  #root .app-shell.organised-shell.calm-workspace
+  [data-td-socialite-footer="true"] .mobile-nav-item{
+
+    width:100%!important;
+    min-width:0!important;
+    padding-inline:1px!important;
+    gap:4px!important;
+
+  }
+
+  #root .app-shell.organised-shell.calm-workspace
+  [data-td-socialite-footer="true"]
+  .mobile-nav-item>span:last-child{
+
+    font-size:clamp(8px,2.45vw,11px)!important;
+    line-height:1.1!important;
+    white-space:normal!important;
+    text-align:center!important;
+
+  }
+}
+

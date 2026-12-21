@@ -1,3 +1,4 @@
+import {devenMeetingIntent,DevenMeetingResults} from "./DevenMeetings.jsx";
 /* TD_DEVEN_VOICE_CHAT_V1 */
 import {
   saveDevenVoice,
@@ -481,7 +482,8 @@ const externalAllowed=useRef(false);
     const tdVoiceChoice = (...args) =>
       tdVoiceRequested || shouldDevenSpeak(...args);
 
-    let answer=await localAnswer({
+    let answer=await devenMeetingIntent({content,userId,threadId:id,requestId:turnId});
+if(!answer)answer=await localAnswer({
             question:content,
             userId,
             employees,
@@ -1005,7 +1007,8 @@ const externalAllowed=useRef(false);
           </div>
         ))}
 
-          {devenSummaryStatus&&(
+          <DevenMeetingResults userId={userId} threadId={active} inChat/>
+{devenSummaryStatus&&(
       <div className="td-deven-summary-pending" role="status">
         {devenSummaryStatus.message}
 

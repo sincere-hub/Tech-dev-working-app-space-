@@ -76,6 +76,7 @@ import TechDevGlobe from "./components/TechDevGlobe.jsx";
 import { ChatDelivery } from "./lib/companyChat.js";
 import useWorkspaceNavigation from "./lib/useWorkspaceNavigation.js";
 import AdminRoles from "./components/AdminRoles.jsx";
+import "./components/admin-console.css";
 import AdminBans from "./components/AdminBans.jsx";
 import useEmployeeAccess from "./lib/useEmployeeAccess.js";
 import TaskAssignment from "./components/TaskAssignment.jsx";
@@ -690,6 +691,9 @@ useEffect(() => {
   setDevTestsOpen(false);
 }, [session?.user?.id]);
   const [loading, setLoading] = useState(true);
+  const [authRestoreFailed,setAuthRestoreFailed]=useState(false);
+  const [authRestoreAttempt,setAuthRestoreAttempt]=useState(0);
+  const authRestoreVersion=useRef(0);
   const [dataLoading, setDataLoading] = useState(false);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
@@ -882,6 +886,16 @@ useEffect(() => {
 
         function openProfile() { navigate("profile"); }
   function openChat() { navigate("suite", "collaboration.chat"); }
+  const socialLinkOpened = useRef(null);
+  useEffect(()=>{
+    if(!userId||profile?.id!==userId||socialLinkOpened.current===userId)return;
+    const id=new URLSearchParams(window.location.search).get("socialite");
+    if(id&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)){
+      socialLinkOpened.current=userId;
+      navigate("suite","culture.social");
+    }
+  },[userId,profile?.id,navigate]);
+
 
 usePushNavigation({
   ready: Boolean(
@@ -1208,37 +1222,43 @@ function openActivityItem(activity) {
   useEffect(() => {
     if (!supabaseConfigured) return undefined;
     let live = true;
-    withTimeout(() => supabase.auth.getSession()).then(({ data: authData, error: sessionError }) => {
-      if (!live) return;
-      if (sessionError) setError(getErrorMessage(sessionError));
-      authUserIdRef.current = authData?.session?.user?.id || null;
-      setSession(authData?.session || null);
-      if (!authData?.session) setLoading(false);
-    }).catch(sessionError => {
-      if (live) { setError(getErrorMessage(sessionError)); setLoading(false); }
-    });
-    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
-      if (event === "SIGNED_OUT") {
-  clearOfflineWorkspace();
-}
-      if (event === "PASSWORD_RECOVERY") setPasswordRecovery(true);
-      const changedUser = authUserIdRef.current !== (nextSession?.user?.id || null);
-      authUserIdRef.current = nextSession?.user?.id || null;
-      setSession(nextSession);
-      if (nextSession) {
-        if (changedUser) setLoading(true);
-      } else {
-        workspaceGeneration.current++;
+    const before=authRestoreVersion.current;
+    const apply=(event,nextSession)=>{
+      if(!live)return;
+      authRestoreVersion.current+=1;
+      setAuthRestoreFailed(false);
+      if(event==="SIGNED_OUT")clearOfflineWorkspace();
+      if(event==="PASSWORD_RECOVERY")setPasswordRecovery(true);
+      const id=nextSession?.user?.id||null, changed=authUserIdRef.current!==id;
+      authUserIdRef.current=id;
+      setSession(nextSession||null);
+      if(nextSession){
+        if(changed)setLoading(true);
+      }else{
+        workspaceGeneration.current+=1;
         setProfile(null);
         setData({ employees: [], tasks: [], announcements: [], timeEntries: [], shifts: [], leaveRequests: [], shiftRequests: [], payslips: [], workplaceRecords: [], interactions: [] });
         setLoading(false);
       }
-    });
-    return () => {
-      live = false;
-      listener.subscription.unsubscribe();
     };
-  }, []);
+    const {data:listener}=supabase.auth.onAuthStateChange((event,nextSession)=>{
+      if(event==="INITIAL_SESSION"&&(!nextSession||authRestoreVersion.current!==before))return;
+      apply(event,nextSession);
+    });
+    withTimeout(()=>supabase.auth.getSession()).then(({data,error})=>{
+      if(!live||authRestoreVersion.current!==before)return;
+      if(error)throw error;
+      apply("RESTORED",data?.session??null);
+    }).catch(error=>{
+      if(!live||authRestoreVersion.current!==before)return;
+      if(error?.name==="AuthSessionMissingError"||["session_not_found","refresh_token_not_found","refresh_token_already_used"].includes(error?.code)){
+        apply("SIGNED_OUT",null);return;
+      }
+      setAuthRestoreFailed(true);setLoading(false);
+    });
+    return()=>{live=false;listener.subscription.unsubscribe();};
+  },[authRestoreAttempt]);
+
 
  useEffect(() => {
   function handleOffline() {
@@ -1255,6 +1275,7 @@ function openActivityItem(activity) {
     }
 
     reconnectInFlight.current = true;
+    const restoreVersion=authRestoreVersion.current;
 
     try {
       const {
@@ -1264,8 +1285,10 @@ function openActivityItem(activity) {
         () => supabase.auth.getSession()
       );
 
+      if (restoreVersion!==authRestoreVersion.current) return;
       if (sessionError) throw sessionError;
 
+      setAuthRestoreFailed(false);
       setSession(authData?.session || null);
 
       if (authData?.session) {
@@ -1696,7 +1719,7 @@ async function deleteAnnouncement(announcement) {
     return result;
   }
 
-  async function submitWorkplaceRecord(module, event, platformRecord = null) {
+  async function submitWorkplaceRecord(module, event, platformRecord = null, socialExtras = null) {
     if(isDecisionModule(module.id)){
       event.preventDefault();
       if(!session?.user?.id||!canAccessWorkplaceModule(module.id,profile?.role)||!isManager){
@@ -1727,7 +1750,7 @@ async function deleteAnnouncement(announcement) {
       event.preventDefault();
 
       const form=event.currentTarget;
-      const fields=new FormData(form);
+      const fields=socialExtras?.fields||new FormData(form);
       const editing=platformRecord;
 
       if(editing && (
@@ -1744,6 +1767,14 @@ async function deleteAnnouncement(announcement) {
       const resourceUrl=String(fields.get("resource_url")||"").trim();
 
       const draft=event.nativeEvent?.submitter?.value==="draft";
+      const socialFormat=["post","story","reel"].includes(socialExtras?.format)?socialExtras.format:(editing?.metadata?.social_format||"post");
+      const media=[...(editing?.metadata?.social_media||[]),...(socialExtras?.media||[])];
+      const sharedId=socialExtras?.sharedId||editing?.metadata?.social_shared_post||null;
+      const original=sharedId?data.workplaceRecords.find(row=>row.id===sharedId&&row.module_id==="culture.social"&&row.status==="published"&&row.visibility==="company"&&row.metadata?.social_format!=="story"):null;
+      if(sharedId&&!original){setError("This post is no longer available to share.");return null;}
+      if(media.length>6||media.reduce((total,item)=>total+Number(item.size||0),0)>41943040){
+        setError("Posts can attach up to six files or 40 MiB in total.");return null;
+      }
 
       const requestedStatus=
         fields.get("post_status")==="pending_approval"
@@ -1760,7 +1791,7 @@ async function deleteAnnouncement(announcement) {
         title.length>180 ||
         description.length>5000 ||
         category.length>180 ||
-        (!draft&&!description)
+        (!draft&&!description&&!media.length&&!original)
       ){
         setError("A title and a post message are required when publishing. Check the field lengths.");
         return null;
@@ -1784,6 +1815,12 @@ async function deleteAnnouncement(announcement) {
           field_value:category,
           resource_url:resourceUrl,
           social_draft:draft,
+          social_format:socialFormat,
+          social_media:media,
+          ...(sharedId?{social_shared_post:sharedId}:{}),
+          ...(socialFormat==="story"&&nextStatus==="published"?{
+            social_expires_at:editing?.metadata?.social_expires_at||new Date((Date.parse(editing?.created_at)||Date.now())+86400000).toISOString()
+          }:{}),
           social_visibility:intendedVisibility,
           social_published_at:nextStatus==="published"?
             (
@@ -1803,6 +1840,7 @@ async function deleteAnnouncement(announcement) {
             .eq("id",editing.id)
             .eq("module_id","culture.social")
             .eq("status",editing.status)
+            .eq("updated_at",editing.updated_at)
             .select("id").single():
           table.insert({
             ...changes,
@@ -2485,6 +2523,15 @@ if (!session && loading) {
   return <StartupScreen isOnline={isOnline} />;
 }
 
+if (!session && authRestoreFailed) return (
+  <main className="setup-screen"><section className="setup-card" aria-labelledby="restore-session-title">
+    <h1 id="restore-session-title">Couldn’t check your session</h1>
+    <p>Check your connection and try again. You do not need to enter your password to retry.</p>
+    <button type="button" className="primary-button" onClick={()=>{
+      setAuthRestoreFailed(false);setLoading(true);setAuthRestoreAttempt(value=>value+1);
+    }}>Retry</button>
+  </section></main>
+);
 if (!session) return <AuthScreen />;
   if (passwordRecovery) return <PasswordRecovery onComplete={() => { setPasswordRecovery(false); setToast("Your password has been updated."); }} />;
   if(!profileRequest.state || profileRequest.state.required) return <RequiredProfile request={profileRequest} onSignOut={signOut} onSaved={()=>loadWorkspace(session.user)}/>;
@@ -2496,11 +2543,12 @@ if (!session) return <AuthScreen />;
   const employeeRequests = data.leaveRequests.filter(request => isManager || request.employee_id === userId);
   const employeeShiftRequests = data.shiftRequests.filter(request => isManager || request.employee_id === userId);
   const upcomingShifts = data.shifts.filter(shift => isManager || shift.employee_id === userId);
-  const heading = activeView === "suite" && getPeopleHub(suiteModule) ? getPeopleHub(suiteModule).title : activeView === "suite" && suiteModule === "people.onboarding" ? "Onboarding Journeys" : activeView === "suite" && suiteModule === "culture.social" ? "Internal Social Network" : activeView === "suite" && suiteModule === "culture.recognition" ? "Recognition" : activeView === "suite" && suiteModule === "culture.wellness" ? "Wellness & Resources" : activeView === "suite" && ["culture.feedback","culture.surveys"].includes(suiteModule) ? "Feedback & Survey" : activeView === "suite" && ["culture.feedback","culture.surveys","culture.wellness"].includes(suiteModule) ? "Feedback & Survey" : activeView === "profile" ? "Profile" : visibleNavigation.find(item => item.id === activeView)?.label || (activeView === "activity" ? "Company activity" : "Dashboard");
+  const heading = activeView === "suite" && getPeopleHub(suiteModule) ? getPeopleHub(suiteModule).title : activeView === "suite" && suiteModule === "people.onboarding" ? "Onboarding Journeys" : activeView === "suite" && suiteModule === "culture.social" ? "Socialite" : activeView === "suite" && suiteModule === "culture.recognition" ? "Recognition" : activeView === "suite" && suiteModule === "culture.wellness" ? "Wellness & Resources" : activeView === "suite" && ["culture.feedback","culture.surveys"].includes(suiteModule) ? "Feedback & Survey" : activeView === "suite" && ["culture.feedback","culture.surveys","culture.wellness"].includes(suiteModule) ? "Feedback & Survey" : activeView === "profile" ? "Profile" : visibleNavigation.find(item => item.id === activeView)?.label || (activeView === "activity" ? "Company activity" : "Dashboard");
+  const administration = activeView === "manager" && isManager && suiteModule !== "employee-bans";
   const firstName = displayName.split(" ")[0];
 
   return (
-    <div className={`app-shell organised-shell calm-workspace td-dashboard-layout view-${activeView}`}>
+    <div className={`app-shell organised-shell calm-workspace td-dashboard-layout view-${activeView}${administration ? " td-admin-console" : ""}`}>
 <EmployeeProfilesProvider
   userId={userId} ownAvatarSrc={avatarSrc}
   role={profile?.role || "employee"}
@@ -2545,10 +2593,34 @@ jobTitle={profile?.job_title}
   onOpenDevTests={() => setDevTestsOpen(true)}
 />
       <main className="main-area" inert={mobileMenuOpen ? true : undefined}>
+        {administration && <aside className="td-admin-rail">
+          <div className="td-admin-brand"><BrandMark /><strong>TECH DEV</strong></div>
+          <nav aria-label="Administration navigation">
+            {navigation.filter(item => ["overview","tasks","attendance","leave","payslips","notices"].includes(item.id)).map(({id,label,icon:Icon}) =>
+              <button key={id} type="button" onClick={() => navigate(id)}><Icon size={18} aria-hidden="true" />{label}</button>)}
+            <button type="button" onClick={openChat}><MessageCircle size={18} aria-hidden="true" />Internal Chat</button>
+            <button type="button" aria-current="page" onClick={() => navigate("manager")}><ShieldCheck size={18} aria-hidden="true" />Administration</button>
+          </nav>
+          <button className="td-admin-more" type="button" onClick={toggleNavigation}><Menu size={18} aria-hidden="true" />Workspace menu</button>
+        </aside>}
         <header className="topbar">
           <div className="topbar-left"><button className="icon-button menu-trigger" aria-label="Open menu" aria-expanded={mobileMenuOpen} aria-controls="workspace-menu" onClick={toggleNavigation}><Menu size={21} /></button><Brand compact /><span className="desktop-page-name">{heading}</span></div>
+          {administration && <div className="td-admin-heading">
+            <h1>Administration &amp; Manager Tools</h1>
+            <p>TechDev Workspace · {profile.role === "admin" ? "Role Management & Team Operations" : "Team Operations"}</p>
+          </div>}
           <nav className="desktop-primary-nav" aria-label="Primary navigation">{navigation.filter(item => ["overview", "tasks", "attendance"].includes(item.id)).map(item => <NavItem key={item.id} item={item} active={activeView === item.id} onClick={() => navigate(item.id)} />)}</nav>
           <div className="topbar-right">
+            {administration && <form className="td-admin-search" role="search" onSubmit={event => {
+              event.preventDefault();
+              const query = String(new FormData(event.currentTarget).get("query") || "").trim();
+              if (!query) return;
+              setDesktopSearch({owner:userId,query,kind:""});
+              navigate("suite","collaboration.search");
+            }}>
+              <input name="query" type="search" required maxLength={120} aria-label="Search workspace" placeholder="Search workspace…" />
+              <button type="submit" aria-label="Run workspace search"><Search size={17} /></button>
+            </form>}
 <CompanyNoticeBell userId={userId} noticesOpen={activeView === 'notices'} announcements={announcements} loading={dataLoading} onOpen={() => navigate('notices')} />
 <button type="button" className="top-avatar td-profile-trigger" aria-label="Open your profile" onClick={openProfile}>
  <span>{initials(displayName)}</span>{avatarSrc && <img key={avatarSrc} src={avatarSrc} alt="" onError={event => { event.currentTarget.hidden = true; }} />}
@@ -2639,6 +2711,7 @@ jobTitle={profile?.job_title}
       <AdminRoles
         key={userId}
         userId={userId}
+        employees={data.employees}
         onBanEmployees={() =>
           navigate("manager", "employee-bans")
         }
@@ -2683,11 +2756,12 @@ jobTitle={profile?.job_title}
           </fieldset>
         </div>
       </main>
-      <nav className="mobile-nav td-bottom-nav" aria-label="Main navigation" inert={mobileMenuOpen ? true : undefined}>
+      <nav data-td-socialite-footer="true" className="mobile-nav td-bottom-nav td-socialite-nav" style={{"--td-phone-nav-count":5}} aria-label="Main navigation" inert={mobileMenuOpen ? true : undefined}>
  <NavItem item={{id:"overview",label:"Dashboard",icon:LayoutDashboard}} active={activeView === "overview" && !mobileMenuOpen} onClick={() => navigate("overview")} mobile />
  <NavItem item={{id:"tasks",label:"Tasks",icon:CheckCheck}} active={activeView === "tasks" && !mobileMenuOpen} onClick={() => navigate("tasks")} mobile />
  <NavItem item={{id:"attendance",label:"Time & attendance",icon:Clock3}} active={activeView === "attendance" && !mobileMenuOpen} onClick={() => navigate("attendance")} mobile />
- <NavItem userId={userId} item={{id:"chat",label:"Chat",icon:MessageCircle}} active={activeView === "suite" && suiteModule === "collaboration.chat" && !mobileMenuOpen} onClick={openChat} mobile />
+ <NavItem userId={userId} item={{id:"chat",label:"Chats",icon:MessageCircle}} active={activeView === "suite" && suiteModule === "collaboration.chat" && !mobileMenuOpen} onClick={openChat} mobile />
+ <NavItem item={{id:"socialite",label:"Socialite",icon:Users}} active={activeView === "suite" && suiteModule === "culture.social" && !mobileMenuOpen} onClick={() => navigate("suite","culture.social")} mobile />
  </nav>
       {devTestsOpen &&
   profile?.id === userId &&
@@ -3205,7 +3279,7 @@ function TaskRow({ task, employee, onChange, onClaim, managerMode = false }) {
   <EmployeeAvatar employeeId={task.assignee_id} />
 )}
     <div className="task-copy"><strong>{task.title}</strong><span>{task.due_date ? `Due ${formatDate(task.due_date)}` : "No due date"}{managerMode ? ` · ${employee?.display_name || "Open task pool"}` : ""}</span></div>
-    {managerMode && <span className={`priority-pill${task.priority === "high" ? " priority-high" : ""}`}>{task.priority}</span>}
+    {managerMode && <><span className={`priority-pill${task.priority === "high" ? " priority-high" : ""}`}>{task.priority}</span><span className="td-admin-task-status" data-status={task.status}>{statusLabel}</span></>}
     {canClaim && <button className="outline-button task-claim" onClick={() => onClaim(task)}>Claim task <ArrowRight size={13} /></button>}
     {!managerMode && !canClaim && <label className="task-select"><span className="sr-only">Task status</span><select aria-label={`Progress for ${task.title}`} value={task.status} onChange={event => onChange(task, event.target.value)}><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select><span>{statusLabel}</span></label>}
   </div>;
@@ -3600,25 +3674,37 @@ function PayslipsView({ isManager, payslips, employees, employeeId, onDownload, 
 }
 
 function ManagerView({ tasks, announcements, employees, requests, shiftRequests, shifts, onTask, onUpdateTask, onAnnouncement, onReview, onShift, onView }) {
+  const [compose, setCompose] = useState("task");
   const openTasks = tasks.filter(task => task.status !== "done").length;
-  const pending = requests.filter(item => item.status === "pending").length + shiftRequests.filter(item => item.status === "pending").length;
+  const pendingLeave = requests.filter(item => item.status === "pending").length + shiftRequests.filter(item => item.status === "pending").length;
   return (
   <section className="td-manager-workspace">
-    <PageHeading eyebrow="TEAM OPERATIONS" title="Manager tools" description="Keep people, work, and team communication moving together." action={<span className="live-badge"><ShieldCheck size={14} /> Manager access</span>} />
-    <div className="stat-grid"><Stat label="Team members" value={employees.length} detail="Active employee accounts" /><Stat label="Open tasks" value={openTasks} detail={`${tasks.filter(task => task.status === "done").length} complete`} /><Stat label="Requests to review" value={pending} detail="Leave and shift requests" /></div>
-    <div className="manager-grid spaced-card">
-      <div className="stack-column">
-<TaskAssignment
+    <div className="manager-grid td-admin-operations">
+      <section className="td-admin-compose" aria-label="Assign Task & Share Update">
+        <header><h2>Assign Task &amp; Share Update</h2><p>Set clear expectations and keep your team moving forward.</p></header>
+        <div className="td-admin-segments" role="group" aria-label="Choose what to create">
+          <button type="button" aria-pressed={compose === "task"} onClick={() => setCompose("task")}>Assign task</button>
+          <button type="button" aria-pressed={compose === "update"} onClick={() => setCompose("update")}>Share update</button>
+        </div>
+        <div hidden={compose !== "task"}><TaskAssignment
   employees={employees}
   onSubmit={onTask}
-/>
+/></div>
+        <div hidden={compose !== "update"}><Card title="Share a team update" subtitle="Announcements are visible to everyone in the workspace."><form className="form-grid" onSubmit={onAnnouncement}><Field label="Headline"><input name="title" required maxLength={120} placeholder="What should the team know?" /></Field><Field label="Message"><textarea className="wide-field" name="body" required maxLength={2000} placeholder="Share a helpful update, reminder, or notice." /></Field><button className="primary-button form-action" type="submit"><Megaphone size={15} /> Publish update</button></form></Card></div>
+      </section>
+      <div className="td-admin-progress">
         <Card title="Team task progress" subtitle="Review ownership and completion across your team." action={<button className="text-action" onClick={() => onView("tasks")}>Task board <ArrowRight size={14} /></button>}>
           {tasks.length ? <div className="task-list">{tasks.slice(0, 8).map(task => <TaskRow key={task.id} task={task} employee={employees.find(employee => employee.id === task.assignee_id)} onChange={onUpdateTask} managerMode />)}</div> : <EmptyState icon={CheckCheck} title="No tasks assigned" text="Create the first team task above." />}
         </Card>
+        <dl className="td-admin-metrics">
+          <div><dt>Team members</dt><dd>{employees.length}</dd></div>
+          <div><dt>Open tasks</dt><dd>{openTasks}</dd></div>
+          <div><dt>Completed</dt><dd>{tasks.length - openTasks}</dd></div>
+          <div><dt>Requests pending</dt><dd>{pendingLeave}</dd></div>
+        </dl>
       </div>
-      <div className="stack-column">
-        <Card title="Share a team update" subtitle="Announcements are visible to everyone in the workspace."><form className="form-grid" onSubmit={onAnnouncement}><Field label="Headline"><input name="title" required maxLength={120} placeholder="What should the team know?" /></Field><Field label="Message"><textarea className="wide-field" name="body" required maxLength={2000} placeholder="Share a helpful update, reminder, or notice." /></Field><button className="primary-button form-action" type="submit"><Megaphone size={15} /> Publish update</button></form></Card>
-        <Card title="Recent updates" subtitle="Latest company-wide notices.">{announcements.length ? <div className="announcement-list">{announcements.slice(0, 4).map(item => <button
+    </div>
+    <details className="td-admin-recent"><summary>Recent team updates</summary><Card title="Recent updates" subtitle="Latest company-wide notices.">{announcements.length ? <div className="announcement-list">{announcements.slice(0, 4).map(item => <button
     type="button"
     key={item.id}
     className="outline-button"
@@ -3626,9 +3712,7 @@ function ManagerView({ tasks, announcements, employees, requests, shiftRequests,
   >
     {item.title||"Company notice"}
     <ArrowRight size={15}/>
-  </button>)}</div> : <EmptyState icon={Megaphone} title="No announcements yet" text="Share an update with your team." />}</Card>
-      </div>
-    </div>
+  </button>)}</div> : <EmptyState icon={Megaphone} title="No announcements yet" text="Share an update with your team." />}</Card></details>
     <div className="content-columns spaced-card">
       <Card title="Leave requests" subtitle="Review employee time-off requests." action={<span className="metric-chip">{requests.filter(request => request.status === "pending").length} pending</span>}>{requests.length ? <div className="request-list">{requests.map(request => <RequestRow key={request.id} title={`${request.employee?.display_name || "Employee"} · ${requestTypes[request.leave_type] || request.leave_type}`} details={`${formatDateRange(request.start_date, request.end_date)} · ${weekdaysBetween(request.start_date, request.end_date)} weekdays${request.note ? ` · ${request.note}` : ""}`} status={request.status} isManager onReview={status => onReview("leave", request.id, status)} />)}</div> : <EmptyState icon={CalendarDays} title="No leave requests" text="Employee requests will appear here." />}</Card>
       <Card title="Upcoming shifts" subtitle={`${shifts.length} published shifts across the team.`} action={<button className="text-action" onClick={() => onView("leave")}>Schedule <ArrowRight size={14} /></button>}>{shifts.length ? <div className="shift-list">{shifts.slice(0, 6).map(shift => <ShiftRow key={shift.id} shift={shift} showEmployee />)}</div> : <EmptyState icon={Clock3} title="No shifts published" text="Open Leave & schedule to publish shifts." />}</Card>

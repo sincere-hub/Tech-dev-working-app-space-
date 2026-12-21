@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { createPrivateKey, sign } from "node:crypto";
 
-type Repo = { slug: string; private?: boolean };
+type Repo = { slug: string; private?: boolean; template?: boolean };
 
 const slugPattern = /^[\w-]+\/[\w.-]+$/;
 const env = (name: string) => Deno.env.get(name) || "";
@@ -65,6 +65,7 @@ async function loadRepositories(appId: string, installationId: string, pem: stri
         repositories.set(repo.full_name.toLowerCase(), {
           slug: repo.full_name,
           private: repo.private === true,
+          template: repo.is_template === true,
         });
       }
     }

@@ -1,3 +1,4 @@
+import {DevenMeetingInvite,DevenMeetingResults} from "./DevenMeetings.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
@@ -728,7 +729,8 @@ export default function MeetingWorkspace({
         into your workspace.
       </p>
 
-      <div className="mt-list">
+      <DevenMeetingResults userId={userId}/>
+<div className="mt-list">
         {visible.map(record => {
           const data = meetingData(record);
           const state = meetingState(record, now);
@@ -912,7 +914,8 @@ export default function MeetingWorkspace({
                 </div>
               )}
 
-              {onInteract && (
+              {link&&!["past","cancelled"].includes(state)&&<DevenMeetingInvite record={record}/>}
+{onInteract && (
                 <RecordInteraction
                   record={record}
                   interactions={interactions}

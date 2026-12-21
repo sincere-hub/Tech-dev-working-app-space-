@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import EmployeeAvatar from "./EmployeeAvatar.jsx";
+import "./notification-light.css";
 
 import useNoticeReadState
   from "../lib/useNoticeReadState.js";
