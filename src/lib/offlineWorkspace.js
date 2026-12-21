@@ -1,3 +1,5 @@
+import { watchTechDevUpdates } from "./techdevPwa.js";
+
 const project = String(
   import.meta.env.VITE_SUPABASE_URL || "unconfigured"
 );
@@ -190,6 +192,7 @@ export function registerOfflineShell() {
         updateViaCache: "none",
       }
     )
+    .then(watchTechDevUpdates)
     .catch(error => {
       console.warn(
         "Legion offline setup:",

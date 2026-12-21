@@ -1,3 +1,38 @@
+import "./communication-repair.css";
+import {useState as useTDMediaState} from "react";
+import {
+  useLocalParticipant as useTDMediaParticipant,
+  MediaDeviceMenu as TDMediaDeviceMenu
+} from "@livekit/components-react";
+import {
+  Mic as TDMic,
+  MicOff as TDMicOff,
+  Video as TDVideo,
+  VideoOff as TDVideoOff
+} from "lucide-react";
+
+import { useEffect as useTDControlsEffect } from "react";
+import {
+  useLocalParticipant as useTDCallParticipant
+} from "@livekit/components-react";
+
+/* TD_COMPANY_CALL_MODE_V1 */
+
+function TDCompanyCallMode(){
+
+  const {isCameraEnabled}=useTDCallParticipant();
+
+  return (
+    <div className="td-company-call-mode" role="status">
+      {isCameraEnabled
+        ?"Video enabled · Tap camera to switch to voice"
+        :"Voice only · Tap camera to enable video"}
+    </div>
+  );
+}
+
+/* TD_PREMIUM_CALL_MEDIA_V1 */
+import {PhoneOff as TDCallLeaveIcon} from "lucide-react";
 import {Phone as TDAnswerCall, PhoneOff as TDEndCall} from "lucide-react";
 
 import EmployeeAvatar from "./EmployeeAvatar.jsx";
@@ -34,7 +69,13 @@ const controls = {
   leave: false,
 };
 
-function Stage({ onLeave }) {
+function Stage({ onLeave, onControlsReady }) {
+      useTDControlsEffect(() => {
+        onControlsReady?.(true);
+
+        return () => onControlsReady?.(false);
+      }, [onControlsReady]);
+    
   const tracks = useTracks([
     {
       source: Track.Source.Camera,
@@ -65,14 +106,20 @@ function Stage({ onLeave }) {
 
       <StartAudio label="Tap to hear the call" />
 
-      <div className="td-call-media-controls">
-        <ControlBar controls={controls} />
+      
+<div className="td-call-media-controls">
+        <TDProfessionalMediaControls/>
 
         <button
-          type="button"
-          className="td-call-danger"
-          onClick={onLeave}
-         data-td-circle="true" aria-label="Leave call" title="Leave call"><TDEndCall size={23}/></button>
+        type="button"
+        className="td-call-danger td-call-hangup"
+        onClick={onLeave}
+        aria-label="Leave call"
+        title="Leave call"
+      >
+        <TDCallLeaveIcon size={22} aria-hidden="true"/>
+        <span>Leave call</span>
+      </button>
       </div>
     </>
   );
@@ -80,8 +127,9 @@ function Stage({ onLeave }) {
 
 export default function CallMedia({
   connection,
-  onLeave,
-  onError,
+     onLeave,
+     onError,
+     onControlsReady,
 }) {
   return (
     <LiveKitRoom
@@ -96,7 +144,10 @@ export default function CallMedia({
       onDisconnected={onLeave}
       onError={onError}
     >
-      <Stage onLeave={onLeave} />
+      <Stage
+      onLeave={onLeave}
+      onControlsReady={onControlsReady}
+    />
     </LiveKitRoom>
   );
 }
@@ -128,6 +179,96 @@ function TDProfileParticipant() {
         </div>
       )}
 
+    </div>
+  );
+}
+
+
+/* TD_CALL_TOOLBAR_V4 */
+
+function TDProfessionalMediaControls() {
+  const {
+    localParticipant,
+    isMicrophoneEnabled,
+    isCameraEnabled
+  } = useTDMediaParticipant();
+
+  const [changing, setChanging] = useTDMediaState("");
+  const [failure, setFailure] = useTDMediaState("");
+
+  async function toggle(kind) {
+    if (changing) return;
+
+    setChanging(kind);
+    setFailure("");
+
+    try {
+      if (kind === "camera") {
+        await localParticipant.setCameraEnabled(
+          !isCameraEnabled
+        );
+      } else {
+        await localParticipant.setMicrophoneEnabled(
+          !isMicrophoneEnabled
+        );
+      }
+    } catch (error) {
+      setFailure(
+        kind === "camera"
+          ? "Camera unavailable. Check permissions and camera access."
+          : "Microphone unavailable. Check permissions."
+      );
+    } finally {
+      setChanging("");
+    }
+  }
+
+  return (
+    <div className="td-cx-controls">
+
+      <div className="td-cx-group">
+        <button
+          type="button"
+          className={"td-cx-circle" + (!isMicrophoneEnabled ? " is-off" : "")}
+          disabled={Boolean(changing)}
+          aria-label={isMicrophoneEnabled ? "Mute microphone" : "Unmute microphone"}
+          title={isMicrophoneEnabled ? "Mute microphone" : "Unmute microphone"}
+          onClick={() => toggle("microphone")}
+        >
+          {isMicrophoneEnabled ? <TDMic/> : <TDMicOff/>}
+        </button>
+
+        <div className="td-cx-device">
+          <TDMediaDeviceMenu kind="audioinput"/>
+        </div>
+      </div>
+
+      <div className="td-cx-group">
+        <button
+          type="button"
+          className={"td-cx-circle" + (!isCameraEnabled ? " is-off" : "")}
+          disabled={Boolean(changing)}
+          aria-label={isCameraEnabled ? "Switch to voice" : "Switch to video"}
+          title={isCameraEnabled ? "Switch to voice" : "Switch to video"}
+          onClick={() => toggle("camera")}
+        >
+          {isCameraEnabled ? <TDVideo/> : <TDVideoOff/>}
+        </button>
+
+        <div className="td-cx-device">
+          <TDMediaDeviceMenu kind="videoinput"/>
+        </div>
+      </div>
+
+      <div className="td-cx-status" role="status">
+        {failure || (
+          changing
+            ? "Updating…"
+            : isCameraEnabled
+              ? "Camera on"
+              : "Voice only"
+        )}
+      </div>
     </div>
   );
 }

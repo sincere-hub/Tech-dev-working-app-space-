@@ -1,0 +1,58 @@
+#root .app-shell .td-dd {
+  --dd-ink:#172b43;--dd-muted:#50657c;--dd-line:#d8e2ee;
+  box-sizing:border-box;min-width:0;width:100%;max-width:1360px;
+  margin:0 auto;padding:clamp(10px,2vw,22px);display:grid;gap:14px;
+  color:var(--dd-ink);background:#f2f6fb;border:1px solid var(--dd-line);border-radius:16px;
+}
+.td-dd * {box-sizing:border-box}
+#root .app-shell .td-dd .td-dd-header {
+  background:#142942;color:#f5f9ff;border-radius:12px;padding:clamp(14px,2.4vw,24px);
+  display:grid;gap:12px;
+}
+.td-dd-heading {display:flex;align-items:center;min-width:0;gap:12px}
+.td-dd-symbol {flex:none;display:grid;place-items:center;width:41px;height:41px;border-radius:9px;background:#294966;color:#d7ebff}
+#root .app-shell .td-dd .td-dd-header :is(h1,p) {margin:0;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#root .app-shell .td-dd .td-dd-heading p {font-size:12px;color:#c3d7eb!important;-webkit-text-fill-color:#c3d7eb!important}
+.td-dd-heading h1 {font-size:clamp(21px,3vw,32px);line-height:1.15;letter-spacing:-.025em}
+#root .app-shell .td-dd .td-dd-intro {font-size:14px;line-height:1.5;max-width:74ch}
+.td-dd-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#root .app-shell .td-dd :is(button,.td-dd-actions a) {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+  border:1px solid #c7d7e8;border-radius:8px;padding:8px 12px;
+  background:#f4f8fd;color:#163d65!important;-webkit-text-fill-color:#163d65!important;font:inherit;cursor:pointer
+}
+#root .app-shell .td-dd button.td-dd-primary {background:#20578d;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#2a6aa4}
+#root .app-shell .td-dd button.td-dd-delete {background:#fff2f3;color:#9d283d!important;-webkit-text-fill-color:#9d283d!important}
+#root .app-shell .td-dd button:disabled {opacity:.65;cursor:wait}
+#root .app-shell .td-dd :is(button,input,select,textarea,a):focus-visible {outline:2px solid #235d9b!important;outline-offset:2px}
+#root .app-shell .td-dd .td-dd-card {
+  min-width:0;background:#fff;color:var(--dd-ink);border:1px solid var(--dd-line);
+  border-radius:11px;padding:clamp(12px,1.8vw,19px);margin:0;
+}
+#root .app-shell .td-dd .td-dd-card :is(h2,p,label,dt,dd,strong) {color:var(--dd-ink);overflow-wrap:anywhere}
+.td-dd-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
+.td-dd-record {display:grid;gap:10px}
+.td-dd-record p,.td-dd-record h2,.td-dd-filters p,.td-dd-form h2 {margin:0}
+.td-dd-record-title {display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:7px}
+.td-dd-record-title h2,.td-dd-form h2 {font-size:18px;line-height:1.3}
+.td-dd-record-title span {border-radius:20px;padding:3px 9px;background:#e9f1fb;color:#274e75;font-size:12px}
+.td-dd-record-title span[data-status="done"] {background:#e4f6ec;color:#187146}
+.td-dd-record dl {display:grid;gap:7px;margin:0}
+.td-dd-record dl > div {display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,2fr);gap:8px}
+.td-dd-record dt {font-weight:650}.td-dd-record dd {margin:0;white-space:pre-wrap}
+.td-dd-rates {display:grid;gap:8px;padding:10px;border-radius:8px;background:#f0f6fd}
+.td-dd-rates div {display:grid;gap:3px}.td-dd-rates meter {display:block;width:100%;height:11px}
+.td-dd-filters,.td-dd-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.td-dd-filters p,.td-dd-wide {grid-column:1/-1}
+#root .app-shell .td-dd label {min-width:0;display:grid;gap:5px;font-size:13px;font-weight:650}
+#root .app-shell .td-dd :is(input,select,textarea) {
+  min-width:0;width:100%;min-height:44px;background:#f8fbff;color:#172b43!important;
+  -webkit-text-fill-color:#172b43!important;border:1px solid #bccddd;border-radius:8px;padding:9px;font:inherit
+}
+#root .app-shell .td-dd textarea {resize:vertical}
+#root .app-shell .td-dd .td-dd-note {margin:0;color:var(--dd-muted);font-size:13px}
+#root .app-shell .td-dd .td-dd-error {margin:0;color:#99273e!important}
+@media(max-width:620px) {
+  .td-dd :is(.td-dd-grid,.td-dd-filters,.td-dd-form) {grid-template-columns:minmax(0,1fr)}
+  #root .app-shell .td-dd :is(input,select,textarea) {font-size:16px}
+}

@@ -31,6 +31,8 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import MotionPerformance from "./components/MotionPerformance.jsx";
 import { registerOfflineShell } from "./lib/offlineWorkspace.js";
+import { startTechDevPwa } from "./lib/techdevPwa.js";
+import { TechDevUpdateNotice } from "./components/TechDevInstall.jsx";
 import "./styles.css";
 import "./calm-workspace.css";
 import "./workspace-appearance.css";
@@ -53,7 +55,8 @@ class AppBoundary extends React.Component {
     return this.props.children;
   }
 }
-createRoot(document.getElementById("root")).render(<AppBoundary><MotionPerformance /><App /><OperationsPager /></AppBoundary>);
+startTechDevPwa();
+createRoot(document.getElementById("root")).render(<AppBoundary><MotionPerformance /><App /><OperationsPager /><TechDevUpdateNotice /></AppBoundary>);
 registerOfflineShell();
 import "./pc-forest-theme.css";
 

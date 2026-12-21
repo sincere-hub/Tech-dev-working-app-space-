@@ -1,3 +1,4 @@
+import "./communication-repair.css";
 /* TD_DEVEN_GROUP_FOLLOWUPS_V1 */
 /* TD_STABLE_CHAT_INPUT_V1 */
 
@@ -89,10 +90,7 @@ import {
   chatPersonLabel,
 } from "../lib/chatPersonLabel.js";
 import ChatPresenceLabel from "./ChatPresenceLabel.jsx";
-import ChatAiReview, {
-  ChatAiAdminButton,
-  ChatAiNotice,
-} from "./ChatAiReview.jsx";
+import { ChatAiNotice } from "./ChatAiReview.jsx";
 import { ChatCallButtons, ChatCallHistoryItem } from "./CallProvider.jsx";
 import {
   useChatViewport,
@@ -166,7 +164,6 @@ function CompanyChat({onNavigate,
   const [tab, setTab] = useState("chats");
   const [query, setQuery] = useState("");
   const [groupOpen, setGroupOpen] = useState(false);
-  const [safetyOpen, setSafetyOpen] = useState(false);
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState("");
   const [drafts, setDrafts] = useState({});
@@ -401,14 +398,7 @@ function CompanyChat({onNavigate,
   );
 const room = inbox.rooms.find(
   item =>
-    item.room_id === selected &&
-    (
-      item.is_member ||
-      (
-        inbox.role === "admin" &&
-        item.kind !== "direct"
-      )
-    ),
+    item.room_id === selected && item.is_member,
 );
 
   const admin = inbox.role === "admin";
@@ -418,15 +408,7 @@ const room = inbox.rooms.find(
   const search = query.trim().toLowerCase();
 
   const rooms = inbox.rooms
-    .filter(item =>
-  tab === "review"
-    ? (
-        admin &&
-        !item.is_member &&
-        item.kind !== "direct"
-      )
-    : item.is_member,
-)
+    .filter(item => item.is_member)
     .filter(item =>
       `${roomTitle(item, people, userId)} ${
         item.last_body || ""
@@ -795,9 +777,6 @@ const room = inbox.rooms.find(
           {[
             ["chats", "Chats"],
             ["people", "People"],
-            ...(admin
-             ? [["review", "Group review"]]
-              : []),
           ].map(([id, label]) => (
             <button
               type="button"
@@ -813,12 +792,6 @@ const room = inbox.rooms.find(
           ))}
 
         </div>
-{admin && (
-  <ChatAiAdminButton
-    userId={userId}
-    onOpen={() => setSafetyOpen(true)}
-  />
-)}
         <label className="td-chat-search">
           <Search size={17} />
           <input
@@ -968,9 +941,7 @@ const room = inbox.rooms.find(
               ? contacts.length
               : rooms.length) && (
               <p className="td-chat-empty">
-                {tab === "review"
-                  ? "No other conversations to review."
-                  : "No matches. Open People to start a conversation."}
+                No matches. Open People to start a conversation.
               </p>
             )}
         </div>
@@ -1150,14 +1121,6 @@ const room = inbox.rooms.find(
           </span>
         </div>
       )}
-{safetyOpen && admin && (
-  <ChatAiReview
-    key={userId}
-    userId={userId}
-    employees={employees}
-    onClose={() => setSafetyOpen(false)}
-  />
-)}
       {groupOpen && (
         <GroupDialog
           userId={userId}
@@ -1759,7 +1722,7 @@ useEffect(() => {
               !local.length && (
               <div className="td-chat-empty">
                 <MessageSquare size={32} />
-                <p>Start the conversation.</p>
+                <p className="td-chat-start-prompt" style={{color:"#ffffff",WebkitTextFillColor:"#ffffff",opacity:1}}>Start the conversation.</p>
               </div>
             )}
 

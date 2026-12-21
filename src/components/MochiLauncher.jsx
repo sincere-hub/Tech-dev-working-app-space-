@@ -1,9 +1,27 @@
+/* TD_DEVEN_VOICE_CHAT_V1 */
+import {
+  saveDevenVoice,
+  understandDevenVoice,
+  shouldDevenSpeak,
+  createDevenVoiceReply,
+  useDevenVoiceNotes,
+  mergeDevenVoiceTimeline,
+  DevenVoiceMessage,
+  DevenMessageReceipt,
+  clearDevenVoiceNotes
+} from "./DevenVoiceNotes.jsx";
+
+import {
+  useDevenTimeline,
+  DevenSummaryMessage
+} from "./DevenTimeline.jsx";
+/* TD_DEVEN_INLINE_SUMMARIES_V1 */
 import DevenVisualGuard from "./DevenVisualGuard.jsx";
 import {useDevenBriefing,DevenBriefingPanel} from "./DevenBriefing.jsx";
 import {DevenProfileButton} from "./DevenIdentity.jsx";
 import {DevenGlobe} from "./DevenIdentity.jsx";
 /* TD_MOCHI_APPEARANCE_V2 */
-import {MochiAppearance,MochiCallHistory} from "./MochiCallEnhancements.jsx";
+import {MochiAppearance} from "./MochiCallEnhancements.jsx";
 import MochiMediaTools from "./MochiMediaTools.jsx";
 // TD_MOCHI_CLOUD_HISTORY_V1
 import {useMochiCloudHistory} from "../lib/mochiCloudHistory.js";
@@ -121,6 +139,12 @@ const externalAllowed=useRef(false);
 
       const [pending,setPending]=useState(null);
 
+      const [voiceStatus,setVoiceStatus]=useState("");
+
+      const voiceNotes=useDevenVoiceNotes(
+        userId,open
+      );
+
       const initialized=useRef(false);
 
       const stored=
@@ -131,6 +155,33 @@ const externalAllowed=useRef(false);
         !stored.some(m=>m.turnId===pending.turnId)
           ?[...stored,...pending.messages]
           :stored;
+
+      const {
+        timeline:devenTimeline,
+        status:devenSummaryStatus,
+        remove:removeDevenSummary,
+        lastSummaryId
+      }=useDevenTimeline(
+        userId,
+        open,
+        active,
+        threads,
+        messages
+      );
+
+      useEffect(()=>{
+
+        if(!open||!lastSummaryId)return;
+
+        const frame=requestAnimationFrame(()=>{
+          if(feed.current){
+            feed.current.scrollTop=feed.current.scrollHeight;
+          }
+        });
+
+        return()=>cancelAnimationFrame(frame);
+
+      },[open,active,lastSummaryId]);
 
       useEffect(()=>{
 
@@ -260,6 +311,7 @@ const externalAllowed=useRef(false);
         try{
 
           await clear();
+     await clearDevenVoiceNotes(userId);
 
           initialized.current=true;
 
@@ -322,18 +374,25 @@ const externalAllowed=useRef(false);
       
 
   
-      async function send(e){
+      async function send(e,voiceRequest=null){
 
-        e.preventDefault();
+        e?.preventDefault?.();
 
-        const content=draft.trim();
+        let content=voiceRequest
+      ?"Voice note"
+      :draft.trim();
 
         if(
           !content||
           lock.current||
           pending||
           !ready
-        )return;
+        ){
+          if(voiceRequest){
+            throw Error("Wait for Deven to finish first.");
+          }
+          return;
+        }
 
         const existing=threads.find(
           t=>t.id===active
@@ -354,7 +413,7 @@ const externalAllowed=useRef(false);
           generation,
 
           messages:[
-            {role:"user",content}
+            {role:"user",content,turnId}
           ],
 
           complete:false
@@ -364,17 +423,65 @@ const externalAllowed=useRef(false);
 
         setBusy(true);
         setError("");
-        setDraft("");
+        if(!voiceRequest)setDraft("");
         setMenu("");
         setActive(id);
         setPending(base);
 
         let completed=false;
+     let voiceSaved=false;
         let externalSent=false;
 
         try{
 
-          let answer=await localAnswer({
+          if(voiceRequest){
+
+        setVoiceStatus("Sending voice note…");
+
+        await saveDevenVoice({
+          userId,
+          threadId:id,
+          turnId,
+          role:"user",
+          blob:voiceRequest.blob
+        });
+
+        voiceSaved=true;
+
+        voiceRequest.onUploaded?.();
+
+        setVoiceStatus("Listening to voice note…");
+
+        content=await understandDevenVoice(
+          voiceRequest.blob
+        );
+      }
+
+      setVoiceStatus("typing…");
+
+      /* TD_DEVEN_VOICE_INTENT_V4 */
+
+    const voiceWords = /(?:voi[cxz]e|vioce|voiec|vocie)\s*(?:note|message|reply)|audio\s*(?:note|message|reply)|(?:speak|talk)\s+(?:to|with)\s+me|read\s+aloud|say\s+it\s+aloud|reply\s+(?:with|in)\s+(?:audio|voice)/i;
+
+    const previousVoiceRequest = (existing?.messages || [])
+      .slice(-4)
+      .some(item =>
+        item.role === "user" &&
+        voiceWords.test(item.content || "")
+      );
+
+    const voiceFollowUp =
+      /^(?:can|could|will|would)\s+you\s+(?:do\s+it\s+)?now(?:svg)?[?.!]*$/i
+      .test(content.trim());
+
+    const tdVoiceRequested =
+      voiceWords.test(content) ||
+      (previousVoiceRequest && voiceFollowUp);
+
+    const tdVoiceChoice = (...args) =>
+      tdVoiceRequested || shouldDevenSpeak(...args);
+
+    let answer=await localAnswer({
             question:content,
             userId,
             employees,
@@ -419,7 +526,7 @@ const externalAllowed=useRef(false);
               )){
 
                 setPending(null);
-                setDraft(content);
+                if(!voiceRequest)setDraft(content);
 
                 return;
               }
@@ -441,7 +548,16 @@ const externalAllowed=useRef(false);
 
             }));
 
-            const {data:sessionData}=
+            if (tdVoiceRequested && history.length) {
+      history[history.length - 1].content =
+        content.slice(0,1400) +
+        "\nThe app supports synthesized voice notes. " +
+        "Respond naturally in short, speakable prose. " +
+        "Do not claim that audio is unavailable. " +
+        "The application will synthesize your response.";
+    }
+
+    const {data:sessionData}=
               await supabase.auth.getSession();
 
             if(
@@ -511,11 +627,71 @@ const externalAllowed=useRef(false);
 
           }
 
-          const turn={
+          if (tdVoiceRequested && externalSent && pair[1]) {
+      const reply = String(pair[1].content || "");
+
+      if (
+        /can't|cannot|can’t|unable|not able|don't have|do not have/i.test(reply) &&
+        /audio|voice|record/i.test(reply)
+      ) {
+        pair[1] = {
+          ...pair[1],
+          content:
+            "Of course! It's Deven. I'm here and ready to chat. What would you like to talk about?"
+        };
+      }
+    }
+
+    if (externalSent && tdVoiceChoice(
+        content,
+        pair.find(item=>item.role==="assistant")?.content,
+        Boolean(voiceRequest)
+      )
+    ){
+
+      try{
+
+        setVoiceStatus("recording voice message…");
+
+        const answer=pair.find(
+          item=>item.role==="assistant"
+        );
+
+        const blob=await createDevenVoiceReply(
+          answer.content
+        );
+
+        await saveDevenVoice({
+          userId,
+          threadId:id,
+          turnId,
+          role:"assistant",
+          blob
+        });
+
+      }catch (tdVoiceError) {
+          if (alive.current) {
+            setError(
+              "Voice note unavailable: " +
+              (tdVoiceError?.message || "Please try again.")
+            );
+          }
+        
+
+        // If voice generation fails, preserve
+        // the original assistant text answer.
+
+      }
+
+      setVoiceStatus("");
+
+    }
+
+    const turn={
 
             ...base,
 
-            messages:pair,
+            messages:pair.map(item=>({...item,turnId})),
 
             complete:true
 
@@ -543,7 +719,7 @@ const externalAllowed=useRef(false);
             }else{
 
               setPending(null);
-              setDraft(content);
+              if(!voiceRequest)setDraft(content);
 
               setError(
                 err.message||"Deven could not respond."
@@ -565,9 +741,13 @@ const externalAllowed=useRef(false);
 
           }
 
-        }finally{
+          if(voiceRequest&&!voiceSaved){
+          throw err;
+        }
 
-          lock.current=false;
+      }finally{
+        setVoiceStatus("");
+        lock.current=false;
 
           if(alive.current)setBusy(false);
 
@@ -735,7 +915,7 @@ const externalAllowed=useRef(false);
 
           <DevenBriefingPanel onClose={close}/>
 
-          {!messages.length&&(
+          {!devenTimeline.length&&(
             <div className="td-mochi-welcome">
 
               <DevenProfileButton/>
@@ -762,12 +942,44 @@ const externalAllowed=useRef(false);
             </div>
           )}
 
-          {messages.map((m,i)=>(
+          {mergeDevenVoiceTimeline(
+      devenTimeline,
+      voiceNotes,
+      active,
+      threads
+    ).map(({m,i,summary,voice})=>(
+          summary ? (
+            <DevenSummaryMessage
+              key={"call:"+summary.id}
+              row={summary}
+              onRemove={removeDevenSummary}
+            />
+          ) :
           <div
             className={"td-mochi-bubble "+m.role}
             key={i}
           >
-            {m.role==="assistant" ? renderDevenText(m.content) : m.content}
+            {voice
+      ?<DevenVoiceMessage note={voice}/>
+      :m.role==="assistant"
+      ?renderDevenText(m.content)
+      :m.content}
+
+    {m.role==="user"&&(
+      <DevenMessageReceipt
+        seen={
+          stored.some(item=>
+            item.role==="assistant"&&
+            item.turnId===m.turnId&&
+            Boolean(m.turnId)
+          )||
+          Boolean(
+            pending?.complete&&
+            pending.turnId===m.turnId
+          )
+        }
+      />
+    )}
 
             {m.target&&onNavigate&&
               getPages(role).some(p=>p.id===m.target)&&(
@@ -793,13 +1005,30 @@ const externalAllowed=useRef(false);
           </div>
         ))}
 
-          {busy&&(
+          {devenSummaryStatus&&(
+      <div className="td-deven-summary-pending" role="status">
+        {devenSummaryStatus.message}
+
+        {devenSummaryStatus.retry&&(
+          <button
+            type="button"
+            onClick={devenSummaryStatus.retry}
+          >
+            Retry summary
+          </button>
+        )}
+      </div>
+    )}
+
+    {busy&&(
             <div className="td-mochi-bubble assistant">
               <LoaderCircle
                 size={16}
                 className="td-bp-spin"
               />
-              {" Thinking…"}
+              <span className="td-deven-activity">
+      {voiceStatus||"typing…"}
+    </span>
             </div>
           )}
 
@@ -845,7 +1074,7 @@ const externalAllowed=useRef(false);
       )}
       
         <div className="td-deven-call-history">
-       <MochiCallHistory userId={userId}/>
+       
      </div>
 </div>
 
@@ -856,11 +1085,13 @@ const externalAllowed=useRef(false);
           </small>
 
           
-        <MochiMediaTools userId={userId}
+        <MochiMediaTools userId={userId} threadId={active}
           disabled={busy}
           portrait={<MochiFace/>}
           hasDraft={Boolean(draft.trim())}
-          onTranscript={value => setDraft(value)}
+          onVoiceNote={(blob,onUploaded)=>
+      send(null,{blob,onUploaded})
+    }
         />
         <form onSubmit={send}>
 

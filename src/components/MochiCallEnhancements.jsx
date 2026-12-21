@@ -1,3 +1,4 @@
+import {recordDevenPosition} from "../lib/devenTimeline.js";
 import {useEffect,useRef,useState} from "react";
 import {supabase} from "../lib/supabase.js";
 import "./mochi-call-enhancements.css";
@@ -289,6 +290,26 @@ export function submitMochiSummary(session){
 
       c.fragments=[];
       c.ids.clear();
+
+      // TD_DEVEN_SAVE_SUMMARY_POSITION_V1
+      await recordDevenPosition({
+        accountId:c.accountId,
+        kind:"call",
+        ref:c.id,
+        threadId:c.threadId
+      });
+
+      const savedId=data.summary?.id||data.id;
+
+      if(savedId&&savedId!==c.id){
+
+        await recordDevenPosition({
+          accountId:c.accountId,
+          kind:"call",
+          ref:savedId,
+          threadId:c.threadId
+        });
+      }
 
       emit(c.accountId,"saved","Call summary saved.");
 

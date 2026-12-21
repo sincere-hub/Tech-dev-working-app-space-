@@ -1,0 +1,22 @@
+.td-pwa-install {padding:10px 0;min-width:0}
+#root .app-shell .td-pwa-install > button,.td-pwa-install > button {
+  display:flex;align-items:center;gap:9px;min-height:46px;width:100%;padding:8px 12px;
+  border:1px solid #31577d;border-radius:9px;background:#183b5e;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:left;font:inherit;
+}
+.td-pwa-install p {padding:0 5px;margin:8px 0 0;line-height:1.45;font-size:13px;color:inherit;overflow-wrap:anywhere}
+.td-pwa-update {
+  display:none;position:fixed;z-index:11000;inset:auto 12px max(88px,calc(env(safe-area-inset-bottom) + 76px));
+  margin:auto;width:min(calc(100% - 24px),420px);box-sizing:border-box;padding:12px;
+  background:#122941;color:#f6faff;border:1px solid #507295;border-radius:12px;box-shadow:0 10px 32px #0004;
+}
+.td-pwa-update [role="status"] {display:grid;gap:4px}
+.td-pwa-update span {font-size:13px;line-height:1.4;color:#d1e2f2}
+.td-pwa-update-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.td-pwa-update button {
+  display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:5px 10px;
+  color:#143557;background:#eaf4ff;border:1px solid #b8cfe6;border-radius:7px;font:inherit
+}
+.td-pwa-update button:last-child {background:transparent;color:#f6faff;border-color:#627d99}
+.td-pwa-install button:focus-visible,.td-pwa-update button:focus-visible {outline:2px solid #8ebffa;outline-offset:2px}
+@media(max-width:767px),(display-mode:standalone) {.td-pwa-update {display:block}}

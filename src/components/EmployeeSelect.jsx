@@ -1,3 +1,4 @@
+import "./communication-repair.css";
 import {positionLabel,accessLabel} from "./ProfileRequirements.jsx";
 
 import {

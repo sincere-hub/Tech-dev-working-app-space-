@@ -1,4 +1,5 @@
-import DevenCallControls from "./DevenCallControls.jsx";
+/* TD_PREMIUM_COMPANY_CALLS_V1 */
+import "./premium-company-calls.css";
 import {Phone as TDAnswerCall, PhoneOff as TDEndCall} from "lucide-react";
 import {createPortal as tdCallPortal} from "react-dom";
 import { ChevronDown as CallChevron } from "lucide-react";
@@ -260,6 +261,8 @@ export default function CallProvider({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [minimized, setMinimized] = useState(false);
+  /* TD_SINGLE_LEAVE_V3 */
+  const [tdControlsReady, setTDControlsReady] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyItem, setHistoryItem] = useState(null);
   const [query, setQuery] = useState("");
@@ -741,34 +744,22 @@ export default function CallProvider({
               {minimized ? "Open call" : "Minimize"}
             </button>
 
-            <button
+            {(!tdControlsReady || minimized) && (
+      <button
               type="button"
               className="td-call-danger"
               onClick={leave}
              data-td-circle="true" aria-label="Leave" title="Leave"><TDEndCall size={23}/></button>
+    )}
           </header>
 
           <div className="td-call-tools">
-    {/* TD_DEVEN_SHARED_CALL_V1 */}
-    <DevenCallControls
-      key={active.callId}
-      callId={active.callId}
-      userId={userId}
-      active={call?.state === "active"}
-    />
+    
   
             <div className="td-call-add">
-              <input
-                aria-label="Find a colleague to invite"
-                placeholder="Find a colleague…"
-                value={query}
-                onChange={event =>
-                  setQuery(event.target.value)
-                }
-              />
 
               <EmployeeSelect
-                aria-label="Invite colleague"
+                aria-label="Add participant"
                 value=""
                 disabled={
                   busy ||
@@ -783,7 +774,7 @@ export default function CallProvider({
                   }
                 }}
               >
-                <option value="">Add someone…</option>
+                <option value="">Add participant</option>
 
                 {available.map(person => (
                   <option
@@ -902,6 +893,7 @@ export default function CallProvider({
             <CallMedia
               connection={active}
               onLeave={leave}
+     onControlsReady={setTDControlsReady}
               onError={mediaError}
             />
           </Suspense>

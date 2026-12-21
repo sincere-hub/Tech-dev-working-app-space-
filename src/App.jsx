@@ -59,6 +59,7 @@ import NavigationDrawer from "./components/NavigationDrawer.jsx";
 import DashboardWorkCycle from "./components/DashboardWorkCycle.jsx";
 import InsightsView from "./components/InsightsView.jsx";
 import { safeExternalUrl } from "./lib/reporting.js";
+import { decisionPayload, isDecisionModule } from "./lib/decisionWorkspace.js";
 import {workplaceModules,canAccessWorkplaceModule,} from "./lib/workplaceModules.js";
 import NotificationSettings from "./components/NotificationSettings.jsx";
 import { disableDeviceNotifications } from "./lib/pushNotifications.js";
@@ -1696,6 +1697,29 @@ async function deleteAnnouncement(announcement) {
   }
 
   async function submitWorkplaceRecord(module, event, platformRecord = null) {
+    if(isDecisionModule(module.id)){
+      event.preventDefault();
+      if(!session?.user?.id||!canAccessWorkplaceModule(module.id,profile?.role)||!isManager){
+        setError("You cannot edit this data workspace.");
+        return null;
+      }
+      const existing=platformRecord?.id ? data.workplaceRecords.find(row=>row.id===platformRecord.id&&row.module_id===module.id) : null;
+      if(platformRecord&&(!existing||existing.updated_at!==platformRecord.updated_at)){
+        setError("This record changed. Close the editor, refresh and try again.");
+        return null;
+      }
+      let payload;
+      try { payload=decisionPayload(module.id,new FormData(event.currentTarget),data.employees,existing?.metadata); }
+      catch(failure){setError(failure.message);return null;}
+      const result=await mutate(()=>{
+        const table=supabase.from("workplace_records");
+        if(!existing) return table.insert({...payload,module_id:module.id,created_by:session.user.id}).select("id").single();
+        return table.update({...payload,updated_at:new Date().toISOString()})
+          .eq("id",existing.id).eq("module_id",module.id).eq("updated_at",existing.updated_at).select("id").single();
+      });
+      if(result) setToast("Record saved.");
+      return result;
+    }
     /* TD_SOCIAL_SAVE_V1 */
 
     if(module.id==="culture.social") {

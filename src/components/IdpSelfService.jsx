@@ -1,6 +1,4 @@
-import PersonalIdp from "./PersonalIdp.jsx";
 import {
-        Terminal,
         Boxes,
         Server,
         Plug,
@@ -15,11 +13,11 @@ import {useEffect,useState} from 'react';
 import {supabase} from '../lib/supabase.js';
 import {safeExternalUrl} from '../lib/reporting.js';
 import {scaffold,starters,downloadProject} from '../lib/idpScaffolding.js';
-import DeveloperCatalog from './DeveloperCatalog.jsx';
 import './idp-self-service.css';
-import IdpDeleteButton,{IdpGuide} from "./IdpDeleteControls.jsx";
+import IdpDeleteButton from "./IdpDeleteControls.jsx";
 
 import './idp-professional.css';
+import './idp-workbench.css';
 
 const text=(values,key)=>String(values.get(key)||'').trim();
 const label=value=>String(value||'').replaceAll('_',' ');
@@ -55,10 +53,13 @@ function Field({name,label:caption,defaultValue='',...props}){
   </label>;
 }
 
-export default function IdpSelfService({userId,employees=[],legacy}) {
+export default function IdpSelfService({userId,employees=[]}) {
   const [repoNotice,setRepoNotice]=useState('');
- const [tab,setTab]=useState('personal');
+ const [tab,setTab]=useState('services');
   const [query,setQuery]=useState('');
+  const [lifecycle,setLifecycle]=useState('');
+  const [requestService,setRequestService]=useState('');
+  const [requestOpen,setRequestOpen]=useState(false);
   const [version,setVersion]=useState(0);
   const [data,setData]=useState(null);
   const [loadError,setLoadError]=useState('');
@@ -95,16 +96,16 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
         if(auth.session?.user.id!==userId)
           throw Error('Sign in again to open the developer platform.');
 
-        const [admin,services,providers,environments,runs]=await Promise.all([
+        const [admin,services,providers,environments]=await Promise.all([
           checked(supabase.rpc('td_idp_admin').abortSignal(controller.signal)),
           ...[
             'td_idp_services','td_idp_providers',
-            'td_idp_environments','td_idp_scaffold_runs'
+            'td_idp_environments'
           ].map(read)
         ]);
 
         if(!controller.signal.aborted)
-          setData({admin,services,providers,environments,runs});
+          setData({admin,services,providers,environments});
       }catch(error){
         if(!controller.signal.aborted)
           setLoadError(error.message||'Could not load the developer platform.');
@@ -176,25 +177,22 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
     }))))form.reset();
   }
 
-  async function generate(event){
+  function generate(event){
     event.preventDefault();
     const v=new FormData(event.currentTarget);
     const slug=text(v,'slug');
     const template=text(v,'template');
     const description=text(v,'description');
 
-    await run(async()=>{
+    setActionError('');
+    try {
       const files=scaffold(slug,template,description);
-      files['catalog-info.yaml']=files['catalog-info.yaml']
-        .replace('replace-with-owner',userId);
-
-      await checked(supabase.rpc('td_idp_scaffold',{
-        p_slug:slug,p_template:template,p_description:description
-      }));
-
-      setGenerated({slug,files});
+      files['catalog-info.yaml']=files['catalog-info.yaml'].replace('replace-with-owner',userId);
       downloadProject(slug,files);
-    });
+      setGenerated({slug,files});
+    } catch(error) {
+      setActionError(error.message || 'Could not generate the starter ZIP.');
+    }
   }
 
   const services=data?.services?.filter(row=>!row.removed_at)||[];
@@ -209,110 +207,83 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
   const matches=value=>
     value.toLowerCase().includes(query.trim().toLowerCase());
 
-  const tabs=[
-            ['personal','My workspace'],
-    ['services','Catalog'],
-    ['environments','Environments'],
-    ['scaffolding','Templates'],
-    ...(data?.admin?[['providers','Providers']]:[])
+  const visibleServices=services.filter(row=>
+    (!lifecycle||row.lifecycle===lifecycle)&&matches([
+      row.title,row.slug,row.kind,row.lifecycle,ownerName(row.owner_id)
+    ].join(' '))
+  );
+  const requestTarget=services.find(row=>String(row.id)===requestService);
+  const requestProviders=providers.filter(row=>row.tested_at&&(
+    !requestTarget||row.kind!=='render'||(requestTarget.kind==='website'&&
+      (!requestTarget.runtime||requestTarget.runtime==='static'))
+  ));
+
+  const sections = [
+    ['services', 'Service catalog', 'Find or register services and their owners.', Boxes],
+    ['environments', 'Self-service environments', 'Request and track development or staging environments.', Server],
+    ['scaffolding', 'Scaffolding', 'Download a starter or publish a private repository.', GitBranch]
   ];
+  const current = sections.find(([id]) => id === tab) || sections[0];
 
-  return <section className="td-idp-v2 td-idp-compact" aria-label="Internal developer platform">
-    
-
-    {/* TD_COMPACT_IDP_V3 */}
-
-    <header className="td-idp-v2-hero">
-
-        <div className="td-idp-heading">
-
-            <span className="td-idp-heading-icon">
-                <Terminal size={23}/>
-            </span>
-
-            <div>
-                <h1>Developer workspace</h1>
-                <p>TechDev Solutions</p>
-            </div>
-
-        </div>
-
-        <button
-            type="button"
-            disabled={busy}
-            onClick={() => setVersion(v => v + 1)}
-            title="Refresh workspace"
-        >
-            <RefreshCw size={17}/>
-            Refresh
-        </button>
-
+  return <section className="td-idp-v2 td-idp-workbench" aria-label="Internal developer platform">
+    <header className="td-idp-workbench-header">
+      <div>
+        <p>TECHDEV / DEVELOPER TOOLS</p>
+        <h1>Internal Developer Platform</h1>
+      </div>
+      <button type="button" onClick={() => setVersion(v => v + 1)} disabled={busy}>
+        <RefreshCw size={16} aria-hidden="true"/> Refresh
+      </button>
     </header>
 
-    <div className="td-idp-metrics">
-
-        {[
-            {
-                title: "Services",
-                value: data ? services.length : "—",
-                Icon: Boxes
-            },
-            {
-                title: "Environments",
-                value: data
-                    ? environments.filter(
-                        row => !["deleted","rejected"].includes(row.status)
-                      ).length
-                    : "—",
-                Icon: Server
-            },
-            {
-                title: "Tested providers",
-                value: data
-                    ? providers.filter(row => row.tested_at).length
-                    : "—",
-                Icon: Plug
-            }
-        ].map(({title,value,Icon}) => (
-
-            <article key={title} className="td-idp-metric">
-
-                <Icon size={19}/>
-
-                <strong>{value}</strong>
-
-                <span>{title}</span>
-
-            </article>
-
+    <div className="td-idp-workbench-layout">
+      <nav className="td-idp-workbench-nav" aria-label="Developer platform sections">
+        {sections.map(([id, name, , Icon]) => (
+          <button type="button" key={id} aria-pressed={tab === id}
+            onClick={() => { setTab(id); setQuery(''); setLifecycle(''); setRequestOpen(false); setRequestService(''); setActionError(''); setRepoNotice(''); }}>
+            <Icon size={18} aria-hidden="true"/> <span>{name}</span>
+          </button>
         ))}
+      </nav>
 
-    </div>
+      <div className="td-idp-workbench-content">
+        <div className="td-idp-workbench-section-head">
+          <div>
+            <h2>{current[1]}</h2>
+            <p>{current[2]}</p>
+          </div>
+          {data && tab === 'services' && <span>{services.length} services</span>}
+          {data && tab === 'environments' && <span>{environments.filter(row =>
+            !['deleted', 'rejected'].includes(row.status)).length} active requests or environments</span>}
+        </div>
 
-
-
-    <nav className="td-idp-v2-tabs" aria-label="Developer platform sections">
-      {tabs.map(([id,name])=>
-        <button type="button" key={id} aria-pressed={tab===id}
-          onClick={()=>{setTab(id);setQuery('');}}>
-            {id === "services" && <Boxes size={16}/>}
-            {id === "environments" && <Server size={16}/>}
-            {id === "scaffolding" && <GitBranch size={16}/>}
-            {id === "providers" && <Plug size={16}/>}
-            {name}
-        </button>
-      )}
-    </nav>
-
-        {/* TD_PERSONAL_IDP_V1 */}
-
-        {tab === "personal" && (
-            <PersonalIdp key={userId}/>
-        )}
-        
-<IdpGuide/>
-
-    {loadError && (
+    {tab === "scaffolding" && <section className="td-idp-v2-card td-idp-workbench-starter">
+          <form className="td-idp-v2-form" onSubmit={generate}>
+            <h2>Download a starter project</h2>
+            <label>
+              <span>Template</span>
+              <select name="template" defaultValue="" required>
+                <option value="" disabled>Choose a template</option>
+                {starters.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </select>
+            </label>
+            <Field name="slug" label="Project slug" placeholder="my-project"
+              required minLength={3} maxLength={48} pattern="[a-z][a-z0-9\-]{2,47}"/>
+            <label className="td-idp-v2-wide">
+              <span>Description (optional)</span>
+              <textarea name="description" maxLength={3000} />
+            </label>
+            <p>Creates a ZIP with starter files and a catalog descriptor. No GitHub connection needed.</p>
+            <div className="td-idp-v2-actions td-idp-v2-wide">
+              <button type="submit">Generate and download ZIP</button>
+              {generated && <button type="button"
+                onClick={() => downloadProject(generated.slug, generated.files)}>
+                Download {generated.slug}.zip again
+              </button>}
+            </div>
+          </form>
+        </section>}
+    {loadError && tab !== "scaffolding" && (
 
         <section className="td-idp-v2-card td-idp-error-panel">
 
@@ -340,15 +311,26 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
     )}
     {repoNotice&&<p role="status">{repoNotice}</p>}
   {actionError&&<p role="alert">{actionError}</p>}
-    {!data&&!loadError&&<p role="status">Loading developer platform…</p>}
+    {!data&&!loadError&&tab !== "scaffolding"&&<p role="status">Loading developer platform…</p>}
+    {tab === "scaffolding" && loadError && <p role="status">Private repository creation is unavailable while the platform is disconnected. Starter ZIPs still work.</p>}
 
-    {data && tab !== "personal" && <>
+    {data && <>
+      {tab !== "scaffolding" && <div className="td-idp-filterbar">
       <label className="td-idp-v2-search">
         <span>Search {label(tab)}</span>
         <input type="search" value={query}
           onChange={event=>setQuery(event.target.value)}
           placeholder="Search names, owners or status"/>
       </label>
+      {tab==='services'&&<label className="td-idp-v2-search">
+        <span>Lifecycle</span>
+        <select value={lifecycle} onChange={event=>setLifecycle(event.target.value)}>
+          <option value="">All lifecycles</option>
+          {[...new Set(services.map(row=>row.lifecycle).filter(Boolean))].sort().map(value=>
+            <option key={value} value={value}>{label(value)}</option>)}
+        </select>
+      </label>}
+      </div>}
 
       <fieldset className="td-idp-v2-controls" disabled={busy}>
         {tab==='services'&&<>
@@ -377,9 +359,7 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
 
 
           <div className="td-idp-v2-grid">
-            {services.filter(row=>matches([
-              row.title,row.slug,row.kind,row.lifecycle,ownerName(row.owner_id)
-            ].join(' '))).map(row=>
+            {visibleServices.map(row=>
               <article className="td-idp-v2-card" key={row.id}>
                 <h2>{row.title}</h2>
                 <span className="td-idp-v2-badge">
@@ -391,6 +371,12 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
                 <div className="td-idp-v2-actions">
                   <Link href={row.repository}>Repository</Link>
                   <Link href={row.docs}>Documentation</Link>
+                  {row.repository&&row.lifecycle!=='deprecated'&&(
+                    <button type="button" onClick={()=>{
+                      setRequestService(String(row.id)); setRequestOpen(true); setQuery('');
+                      setActionError(''); setRepoNotice(''); setTab('environments');
+                    }}>Request environment</button>
+                  )}
                   {data.admin&&<button type="button"
                     onClick={()=>setEditing(row)}>Edit service</button>}{(data.admin||row.owner_id===userId)&&<IdpDeleteButton kind="service" id={row.id} name={row.title} onDeleted={()=>{if(editing?.id===row.id)setEditing(null);if(generated?.slug===row.slug)setGenerated(null);setVersion(value=>value+1);}}/>}
                 </div>
@@ -398,13 +384,7 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
             )}
           </div>
 
-          {!services.some(row => matches([
-            row.title,
-            row.slug,
-            row.kind,
-            row.lifecycle,
-            ownerName(row.owner_id)
-        ].join(" "))) && (
+          {!visibleServices.length && (
 
             <div className="td-idp-empty">
 
@@ -418,7 +398,7 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
 
                 <p>
                     {services.length
-                        ? "Try another search."
+                        ? "Try a different search or lifecycle."
                         : "Import a GitHub repository to get started."}
                 </p>
 
@@ -429,7 +409,7 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
           <details hidden={!data.admin}
           open={editing?true:undefined}
           className="td-idp-v2-card">
-          <summary>Advanced · manual service registration</summary>{data.admin&&
+          <summary>Register or edit a service</summary>{data.admin&&
             <form className="td-idp-v2-card td-idp-v2-form"
               key={editing?.id||'new-service'} onSubmit={saveService}>
               <h2>{editing?'Edit service':'Register a service'}</h2>
@@ -502,35 +482,13 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
         {tab==='environments'&&<>
           
 
-        <details className="td-idp-action-disclosure">
-
-            <summary>
-
-                <span className="td-idp-action-icon">
-                    <Plus size={19}/>
-                </span>
-
-                <span className="td-idp-action-copy">
-
-                    <strong>Create test environment</strong>
-
-                    <small>Provision an isolated development or staging preview.</small>
-
-                </span>
-
-            </summary>
-
-            <IdpRepoWorkflow mode="environment" userId={userId} admin={data.admin} onDone={message=>{setRepoNotice(message);setVersion(v=>v+1);}}/>
-
-        </details>
-
-<details className="td-idp-v2-card"><summary>Advanced · request a registered service</summary><form className="td-idp-v2-card td-idp-v2-form"
+<details className="td-idp-v2-card" open={requestOpen} onToggle={event=>setRequestOpen(event.currentTarget.open)}><summary>Request an environment for a catalog service</summary><form className="td-idp-v2-card td-idp-v2-form"
             onSubmit={requestEnvironment}>
             <h2>Request a development or staging environment</h2>
 
             <label>
               <span>Service</span>
-              <select name="service" required defaultValue="">
+              <select name="service" required value={requestService} onChange={event=>setRequestService(event.target.value)}>
                 <option value="" disabled>Select a service</option>
                 {services.filter(row=>
                   row.repository&&row.lifecycle!=='deprecated'
@@ -542,9 +500,9 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
 
             <label>
               <span>Provider</span>
-              <select name="provider" required defaultValue="">
+              <select name="provider" key={requestService} required defaultValue="">
                 <option value="" disabled>Select a tested connection</option>
-                {providers.filter(row=>row.tested_at).map(row=>
+                {requestProviders.map(row=>
                   <option key={row.id} value={row.id}>{row.name}</option>
                 )}
               </select>
@@ -566,7 +524,10 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
               <textarea name="reason" required maxLength={2000}/>
             </label>
 
-            <button type="submit">Submit for approval</button>
+            <div className="td-idp-v2-wide">
+  {!requestProviders.length&&<p role="status">No tested provider fits this service. Ask an admin to connect one under environment settings.</p>}
+  <button type="submit" disabled={!requestProviders.length}>Submit for approval</button>
+</div>
 
             <p className="td-idp-v2-wide">
               An approved request can be provisioned using its saved blueprint.
@@ -574,6 +535,30 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
               use a compatible webhook provider. Delete environments when finished.
             </p>
           </form></details>
+
+        <details className="td-idp-action-disclosure">
+
+            <summary>
+
+                <span className="td-idp-action-icon">
+                    <Plus size={19}/>
+                </span>
+
+                <span className="td-idp-action-copy">
+
+                    <strong>Request from a GitHub repository</strong>
+
+                    <small>Choose a connected repository, branch and compatible provider.</small>
+
+                </span>
+
+            </summary>
+
+            <IdpRepoWorkflow mode="environment" userId={userId} admin={data.admin} onDone={message=>{setRepoNotice(message);setVersion(v=>v+1);}}/>
+
+        </details>
+
+
 
           <div className="td-idp-v2-grid">
             {environments.filter(row=>matches([
@@ -701,7 +686,7 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
 
 </>}
 
-        {tab==='providers'&&data.admin&&<><details className="td-idp-action-disclosure">
+        {tab==='environments'&&data.admin&&<details className="td-idp-v2-card td-idp-settings"><summary>Environment connections and approvals</summary><details className="td-idp-action-disclosure">
 
             <summary>
                 Repository &amp; approval policies
@@ -807,19 +792,14 @@ export default function IdpSelfService({userId,employees=[],legacy}) {
               Return deleted only after teardown completes.
             </p>
           </details>
-        </>}
+        </details>}
       </fieldset>
     </>}
 
     {busy&&<p role="status">Saving or contacting the provider…</p>}
 
-    {data?.admin && tab === "providers" &&
-          <Disclosure title="GitHub code inventory">
-        <DeveloperCatalog/>
-      </Disclosure>
-    }
-
-    
+      </div>
+    </div>
   </section>;
 }
 
@@ -856,15 +836,6 @@ function EnvironmentHistory({id}){
   return <details onToggle={event=>setOpen(event.currentTarget.open)}>
     <summary>Request history</summary>
     {open&&<EnvironmentEvents id={id}/>}
-  </details>;
-}
-
-function Disclosure({title,children}){
-  const [open,setOpen]=useState(false);
-  return <details className="td-idp-v2-card"
-    onToggle={event=>setOpen(event.currentTarget.open)}>
-    <summary>{title}</summary>
-    {open&&children}
   </details>;
 }
 

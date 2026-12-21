@@ -16,6 +16,15 @@
   -webkit-text-fill-color:currentColor!important;
   text-shadow:none!important;
  }
+ .td-chat .td-chat-feed .td-chat-empty > .td-chat-start-prompt {
+  display:inline-block;
+  margin:4px 0 0;
+  padding:5px 10px;
+  border-radius:8px;
+  background:#13263a!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+ }
  .td-chat :is(.td-chat-room,.td-chat-feed,.td-chat-welcome,.td-chat-composer,.td-chat-sidebar-footer,.td-chat-pagination,.td-chat-disclosure,.td-chat-compose-row,.td-chat-search,.td-chat-menu > div,.td-reply-quote,.td-chat-file,.td-chat-file-message,.td-chat-day span) {
   background:#f2f6fc!important;
   color:#173252!important;

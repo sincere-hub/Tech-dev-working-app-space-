@@ -1,3 +1,4 @@
+import {recordDevenPosition} from "./devenTimeline.js";
 
 import {useEffect,useRef,useState} from "react";
 import {supabase} from "./supabase.js";
@@ -181,13 +182,29 @@ export function useMochiCloudHistory(userId,open){
 
   async function append(turn){
 
-    return call("append",{
+    // TD_DEVEN_MESSAGE_TIMESTAMPS_V1
+
+    const stamp=new Date().toISOString();
+
+    const result=await call("append",{
       generation:turn.generation,
       threadId:turn.threadId,
       turnId:turn.turnId,
-      messages:turn.messages
+
+      messages:turn.messages.map(message=>({
+        ...message,
+        createdAt:message.createdAt||stamp
+      }))
     });
 
+    await recordDevenPosition({
+      accountId:userId,
+      kind:"message",
+      ref:turn.turnId,
+      threadId:turn.threadId
+    });
+
+    return result;
   }
 
   async function clear(){

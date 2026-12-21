@@ -1,9 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import techdevPwaBuild from "./techdev-pwa-build.mjs";
 import techdevPerformance from "./techdev-performance.mjs";
 
 export default defineConfig({
- plugins: [react(), techdevPerformance()],
+ plugins: [react(), techdevPerformance(), techdevPwaBuild()],
   build: {
     rollupOptions: {
       output: {

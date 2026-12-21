@@ -43,6 +43,8 @@ import DeveloperToolHeading, {
 } from "./DeveloperToolHeading.jsx";
 import "./internal-search.css";
 import InternalDeveloperPlatform from "./InternalDeveloperPlatform.jsx";
+import DecisionWorkspace from "./DecisionWorkspace.jsx";
+import { isDecisionModule } from "../lib/decisionWorkspace.js";
 import DeveloperStagingRequests from "./DeveloperStagingRequests.jsx";
 import PipelineRuns from "./PipelineRuns.jsx";
 import BuildSystems from "./BuildSystems.jsx";
@@ -226,6 +228,12 @@ if (selectedModule?.id === "platform.build-systems") {
             </ReleaseFeatureGate>
         );
 }
+  if (isDecisionModule(selectedModule?.id)) {
+    return <DecisionWorkspace key={selectedModule.id} moduleId={selectedModule.id}
+      records={records} employees={employees} canEdit={isManager}
+      onSave={(event,record)=>onCreate(selectedModule,event,record)}
+      onDelete={onDelete} onNavigate={onNavigate}/>;
+  }
   if (selectedModule?.id === "platform.internal-platform") {
     return (
       <InternalDeveloperPlatform

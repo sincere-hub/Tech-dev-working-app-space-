@@ -58,6 +58,14 @@ self.addEventListener("install", event => {
   })());
 });
 
+self.addEventListener("message", event => {
+  if (event.data?.type !== "TECHDEV_ACTIVATE_UPDATE" || !event.source?.url) return;
+  const source = new URL(event.source.url);
+  if (source.origin === scope.origin && source.pathname.startsWith(scope.pathname)) {
+    event.waitUntil(self.skipWaiting());
+  }
+});
+
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     if (SHELL_FILES.length) {

@@ -85,7 +85,7 @@ function dispose(session) {
 }
 
 export default function MochiMediaTools({userId, 
-  disabled, portrait, hasDraft, onTranscript
+  disabled, portrait, hasDraft, onVoiceNote, threadId
 }) {
   const current = useRef(null);
   const video = useRef(null);
@@ -247,52 +247,46 @@ export default function MochiMediaTools({userId,
     }
   }
 
-  async function transcribe() {
-    const session = current.current;
+  async function transcribe(){
 
-    if (!session?.blob || phase !== "review") return;
+      // TD_DEVEN_REAL_VOICE_NOTE_V1
 
-    if (!window.confirm(
-      "Send this recording to OpenAI for transcription?" +
-      (hasDraft ? " This will replace your current draft." : "")
-    )) return;
+      const session=current.current;
 
-    setPhase("transcribing");
-    setMessage("");
+      if(!session?.blob||phase!=="review")return;
 
-    const extension =
-      session.blob.type.includes("mp4") ? "mp4" :
-      session.blob.type.includes("ogg") ? "ogg" :
-      session.blob.type.includes("wav") ? "wav" : "webm";
+      if(!window.confirm(
+        "Send this voice note to Deven? "+
+        "Your audio will be saved privately and "+
+        "processed by OpenAI."
+      ))return;
 
-    const form = new FormData();
+      setPhase("transcribing");
+      setMessage("");
 
-    form.append("consent", "yes");
-    form.append("file", session.blob, "mochi-note." + extension);
+      try{
 
-    try {
-      const data = await invokeMedia(form);
+        await onVoiceNote(
+          session.blob,
+          ()=>{
+            finish(session,"");
+          }
+        );
 
-      if (current.current !== session) return;
+        if(current.current===session){
+          finish(session,"");
+        }
 
-      const text = String(data?.text || "").trim();
+      }catch(error){
 
-      if (!text) throw new Error("No speech was detected.");
+        if(current.current!==session)return;
 
-      if (text.length > 1800)
-        throw new Error("Voice note is too long. Try a shorter recording.");
-
-      onTranscript(text);
-
-      finish(session, "Review your voice note transcript, then send.");
-
-    } catch (error) {
-      if (current.current !== session) return;
-
-      setMessage(error.message);
-      setPhase("review");
+        setMessage(error.message||"Could not send voice note.");
+        setPhase("review");
+      }
     }
-  }
+
+
 
   async function startCall(kind) {
     if (!window.confirm(
@@ -303,6 +297,11 @@ export default function MochiMediaTools({userId,
     const session = begin(kind);
     if (!session) return;
     initMochiCall(session,userId);
+
+    // TD_DEVEN_CALL_THREAD_V1
+    if(session.callSummary){
+      session.callSummary.threadId=threadId||null;
+    }
 
 
     try {
@@ -327,11 +326,9 @@ export default function MochiMediaTools({userId,
         peer.addTrack(track, mic)
       );
 
-      if (kind === "video") {
-        session.video = peer.addTransceiver("video", {
-          direction: "sendonly"
-        });
-      }
+      // Negotiate a video sender up front without opening the camera.
+      // A voice call can then add a track without reconnecting.
+      session.video = peer.addTransceiver("video", { direction: "sendonly" });
 
       const channel = peer.createDataChannel("oai-events");
       session.channel = channel;
@@ -440,16 +437,9 @@ connectMochiMeter(session,incomingStream);
           session.ready = true;
           setPhase("live");
 
-          setCameraAvailable(
-            session.video?.currentDirection === "sendonly"
-          );
-
-          setMessage(
-            kind === "video" &&
-            session.video?.currentDirection !== "sendonly"
-              ? "Camera unavailable. You can continue by voice."
-              : ""
-          );
+          const canShareCamera = session.video?.currentDirection === "sendonly";
+          setCameraAvailable(canShareCamera);
+          setMessage(canShareCamera ? "" : "Camera unavailable. You can continue by voice.");
 
         } else if (data.type === "session.closed") {
           finish(session, "Call ended.");
@@ -510,7 +500,7 @@ connectMochiMeter(session,incomingStream);
   async function switchCamera() {
     const session = current.current;
 
-    if (!session?.ready || !session.video || session.cameraBusy) return;
+    if (!session?.ready || !cameraAvailable || session.closing || session.cameraBusy) return;
 
     session.cameraBusy = true;
     setCameraBusy(true);
@@ -522,6 +512,7 @@ connectMochiMeter(session,incomingStream);
 
         if (video.current) video.current.srcObject = null;
         setCameraOn(false);
+        setMode("voice");
 
         await session.video.sender.replaceTrack(null);
 
@@ -559,6 +550,8 @@ connectMochiMeter(session,incomingStream);
       if (video.current) video.current.srcObject = stream;
 
       setCameraOn(true);
+      setMode("video");
+      if (session.callSummary) session.callSummary.mode = "video";
       setMessage("");
 
       cameraContext(session, "The employee is sharing their live camera.");
@@ -571,6 +564,7 @@ connectMochiMeter(session,incomingStream);
 
         if (video.current) video.current.srcObject = null;
         setCameraOn(false);
+        setMode("voice");
 
         cameraContext(session, "Camera sharing has stopped.");
       };
@@ -700,7 +694,7 @@ connectMochiMeter(session,incomingStream);
       <strong>
         {phase === "recording" ? "Recording voice note…" :
           phase === "connecting" ? "Opening microphone…" :
-          phase === "transcribing" ? "Understanding your message…" :
+          phase === "transcribing" ? "Sending voice note…" :
           "Review your voice note"}
       </strong>
 
@@ -716,7 +710,7 @@ connectMochiMeter(session,incomingStream);
         </button>}
 
         {phase === "review" && <button type="button" onClick={transcribe}>
-          Transcribe voice note
+          Send voice note
         </button>}
 
         <button type="button"
@@ -729,7 +723,7 @@ connectMochiMeter(session,incomingStream);
     {mediaSlots.panel && ["voice", "video"].includes(mode) && createMochiPortal(
       <section className="td-mo-call" aria-label="Deven call">
         <div className="td-mo-call-top">
-          <span>{mode === "video" ? "Video call" : "Voice call"}</span>
+          <span aria-live="polite">{cameraOn ? "Video call" : "Voice call"}</span>
           <span>{phase === "live" ? "● Connected" : "Connecting…"}</span>
         </div>
 
@@ -750,21 +744,24 @@ connectMochiMeter(session,incomingStream);
         </div>
 
         <div className="td-mo-media-actions td-mo-call-controls">
-          <button type="button" disabled={phase !== "live"} onClick={toggleMute}>
-            {muted ? <MicOff size={19}/> : <Mic size={19}/>}
-            {muted ? "Unmute" : "Mute"}
+          <button type="button" disabled={phase !== "live"} onClick={toggleMute}
+            aria-label={muted ? "Unmute" : "Mute"} title={muted ? "Unmute" : "Mute"}>
+            {muted ? <MicOff aria-hidden="true"/> : <Mic aria-hidden="true"/>}
           </button>
 
-          {mode === "video" && <button type="button"
+          <button type="button"
             disabled={phase !== "live" || !cameraAvailable || cameraBusy}
+            aria-label={cameraOn ? "Switch to voice" : "Switch to video"}
+            title={cameraOn ? "Switch to voice (camera off)" :
+              cameraAvailable ? "Switch to video (share camera)" : "Camera unavailable"}
             onClick={switchCamera}>
-            {cameraOn ? <VideoOff size={19}/> : <Video size={19}/>}
-            {cameraOn ? "Camera off" : "Share camera"}
-          </button>}
+            {cameraOn ? <VideoOff aria-hidden="true"/> : <Video aria-hidden="true"/>}
+          </button>
 
           <button type="button" className="td-mo-end"
+            aria-label="End call" title="End call"
             disabled={phase === "ending"} onClick={endCall}>
-            <PhoneOff size={19}/> End call
+            <PhoneOff aria-hidden="true"/>
           </button>
         </div>
       </section>,

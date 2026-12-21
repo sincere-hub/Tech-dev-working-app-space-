@@ -1,5 +1,6 @@
 /* TD_CHAT_UNREAD_BADGES_V1 */
 import ChatUnreadBadge from "./ChatUnreadBadge.jsx";
+import { InstallTechDevMenuItem } from "./TechDevInstall.jsx";
 import {PositionText} from "./ProfileRequirements.jsx";
 import {groupPeopleNavigation} from "../lib/peopleGrowth.js";
 import { useEffect, useRef, useState } from "react";
@@ -298,6 +299,7 @@ export default function NavigationDrawer({ userId,
               event.currentTarget.scrollTop;
           }}
         >
+          {phoneMenu && <InstallTechDevMenuItem />}
           <nav
             aria-label="Workspace pages"
             className="drawer-pages"

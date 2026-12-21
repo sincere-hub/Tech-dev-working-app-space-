@@ -330,12 +330,12 @@ export default function IdpRepoWorkflow({mode,userId,admin,onDone}){
 
    {mode==='environment'&&!tested.length&&<p role="status">
     No tested provider is available. An admin can check the existing
-    connection under Providers.
+    connection under Environment connections and approvals.
    </p>}
 
    {mode==='scaffold'&&!admin&&!list.policy.allow_scaffolding&&
     <p role="status">
-     An admin must enable repository creation under Providers before
+     An admin must enable repository creation under Environment connections and approvals before
      developers can create projects.
     </p>
    }

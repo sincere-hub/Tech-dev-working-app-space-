@@ -1,0 +1,366 @@
+
+/* TECHDEV COMMUNICATION REPAIR V4 */
+
+body .td-call-layer .td-call-media-controls {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 14px !important;
+  width: 100% !important;
+  padding: 14px 8px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+body .td-call-layer .td-cx-controls {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  padding-bottom: 24px !important;
+}
+
+body .td-call-layer .td-cx-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+
+/* True circles, independent of global button styles */
+
+body .td-call-layer .td-call-media-controls button.td-cx-circle,
+body .td-call-layer .td-call-media-controls button.td-call-hangup {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px !important;
+  min-height: 54px !important;
+  max-width: 54px !important;
+  max-height: 54px !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid #ffffff24 !important;
+  background: #24364c !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  line-height: 1 !important;
+}
+
+body .td-call-layer .td-call-media-controls button.td-call-hangup {
+  background: #dc3545 !important;
+  border-color: #dc3545 !important;
+}
+
+body .td-call-layer button.td-cx-circle.is-off {
+  background: #526073 !important;
+}
+
+body .td-call-layer .td-call-media-controls button.td-cx-circle > svg,
+body .td-call-layer .td-call-media-controls button.td-call-hangup > svg {
+  display: block !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+body .td-call-layer button.td-call-hangup > span {
+  display: none !important;
+}
+
+body .td-call-layer .td-cx-device {
+  position: relative !important;
+  color: #cbd5e1 !important;
+  overflow: visible !important;
+}
+
+body .td-call-layer .td-cx-device button {
+  color: #e2e8f0 !important;
+}
+
+body .td-call-layer .td-cx-status {
+  position: absolute !important;
+  top: 60px !important;
+  left: 0 !important;
+  right: 0 !important;
+  text-align: center !important;
+  color: #cbd5e1 !important;
+  font-size: 11px !important;
+}
+
+/* Add participant */
+
+body .td-call-layer .td-call-add {
+  color: #f1f5f9 !important;
+  align-items: center !important;
+}
+
+body .td-call-layer .td-call-add button {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+body .td-call-layer .td-call-add button.td-picker-trigger {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0,1fr) 18px !important;
+  align-items: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  padding: 9px 12px !important;
+  min-height: 48px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  background: #f8fafc !important;
+  color: #182b40 !important;
+  -webkit-text-fill-color: #182b40 !important;
+}
+
+body .td-call-layer .td-call-add .td-picker-trigger
+:is(strong, small, span, svg) {
+  color: #182b40 !important;
+  -webkit-text-fill-color: #182b40 !important;
+  text-shadow: none !important;
+}
+
+/* Employee picker portal */
+
+body dialog.td-employee-picker-panel,
+body dialog.td-employee-picker-panel .td-picker-panel-inner {
+  background: #f8fafc !important;
+  color: #17263a !important;
+}
+
+body dialog.td-employee-picker-panel
+:is(header, strong, small, span, p, label, button, input) {
+  color: #17263a !important;
+  -webkit-text-fill-color: #17263a !important;
+  text-shadow: none !important;
+}
+
+body dialog.td-employee-picker-panel .td-picker-option {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+body dialog.td-employee-picker-panel .td-picker-option[aria-pressed="true"] {
+  background: #dcecf7 !important;
+}
+
+body dialog.td-employee-picker-panel input {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+body dialog.td-employee-picker-panel input::placeholder {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+}
+
+/* Start conversation empty state */
+
+body .td-chat-room .td-chat-empty,
+body #root .app-shell .td-chat-room .td-chat-empty {
+  background: #172b40 !important;
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  text-align: center !important;
+}
+
+body .td-chat-room .td-chat-empty :is(p,span,strong,svg),
+body #root .app-shell .td-chat-room .td-chat-empty :is(p,span,strong,svg) {
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  text-shadow: none !important;
+}
+
+/* Keep only one visible Leave control */
+
+body .td-call-layer:not(.is-minimized):has(button.td-call-hangup)
+> header > button.td-call-danger {
+  display: none !important;
+}
+
+body .td-call-layer.is-minimized .td-call-media-controls {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  body .td-call-layer .td-call-media-controls {
+    gap: 9px !important;
+  }
+
+  body .td-call-layer .td-cx-controls {
+    gap: 8px !important;
+  }
+
+  body .td-call-layer .td-call-media-controls button.td-cx-circle,
+  body .td-call-layer .td-call-media-controls button.td-call-hangup {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    flex-basis: 48px !important;
+  }
+
+  body .td-call-layer .td-cx-status {
+    top: 53px !important;
+  }
+
+  body .td-call-layer .td-call-add {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+  }
+
+  body .td-call-layer .td-call-add .td-employee-picker {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+}
+
+/* TD_COMMUNICATION_VISIBILITY_V5 */
+
+body #root .td-chat .td-chat-empty,
+body #root .td-chat .td-chat-empty p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+body #root .td-chat .td-chat-empty p {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+body .td-call-layer > header small,
+body .td-call-layer .td-cx-status,
+body .td-call-layer .td-call-tools > small,
+body .td-call-layer .td-call-tools > span {
+  color: #dce8f5 !important;
+  opacity: 1 !important;
+}
+
+body .td-call-layer .td-call-tools > button {
+  color: #ffffff !important;
+  background: #20364e !important;
+  border: 1px solid #40566e !important;
+}
+
+body .td-call-layer .td-cx-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  position: relative !important;
+}
+
+body .td-call-layer .td-cx-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+
+body .td-call-layer button.td-cx-circle {
+  display: grid !important;
+  place-items: center !important;
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #30465e !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff20 !important;
+}
+
+body .td-call-layer button.td-cx-circle.is-off {
+  background: #48586c !important;
+  color: #ffffff !important;
+}
+
+body .td-call-layer button.td-cx-circle svg {
+  width: 23px !important;
+  height: 23px !important;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+body .td-call-layer .td-cx-device {
+  display: flex !important;
+  align-items: center !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+
+body .td-call-layer .td-cx-device > button,
+body .td-call-layer .td-cx-device
+.lk-button-group-menu > button {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #263c53 !important;
+  color: white !important;
+  border: 1px solid #ffffff25 !important;
+}
+
+body .td-call-layer .td-cx-device button > svg {
+  width: 16px !important;
+  height: 16px !important;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+body .td-call-layer .td-cx-status {
+  font-size: 12px !important;
+  text-align: center !important;
+}
+
+body .td-call-layer button.td-call-hangup {
+  background: #dc3545 !important;
+  color: white !important;
+}
+
+@media (max-width: 767px) {
+  body .td-call-layer button.td-cx-circle {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+  }
+
+  body .td-call-layer .td-cx-status {
+    flex-basis: 100% !important;
+  }
+}
+
