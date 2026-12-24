@@ -118,7 +118,7 @@ export async function devenMeetingIntent({
       id:requestId,
       url:link,
       threadId,
-      consent:true
+      consent:true,voice:meetingVoiceConsent()
     });
 
     return {
@@ -176,7 +176,7 @@ export function DevenMeetingInvite({record}){
         recordId:record.id,
         schedule:scheduled,
         shareAttendees:share,
-        consent:true
+        consent:true,voice:meetingVoiceConsent()
       });
 
       setError(
@@ -460,4 +460,21 @@ export function DevenMeetingResults({
     )}
 
   </section>;
+}
+
+
+/* TD_DEVEN_MEETING_VOICE_OPTION_V1 */
+
+function meetingVoiceConsent(){
+
+  return window.confirm(
+    "Enable interactive AI voice replies?\n\n"+
+    "Deven will answer when addressed by name and use "+
+    "recent meeting discussion as context. "+
+    "Confirm that participants agree to this processing. "+
+    "Additional AI charges may apply.\n\n"+
+    "OK = Spoken replies and meeting minutes.\n"+
+    "Cancel = Meeting minutes only."
+  );
+
 }

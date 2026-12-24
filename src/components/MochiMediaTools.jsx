@@ -289,6 +289,10 @@ export default function MochiMediaTools({userId,
 
 
   async function startCall(kind) {
+    if (kind === "voice" || kind === "video") {
+      setMessage("Deven voice and video calls are temporarily unavailable.");
+      return;
+    }
     if (!window.confirm(
       "Your microphone audio will be processed by OpenAI. " +
       "Camera sharing is optional. A private text call summary will be saved to your account. API charges apply. Continue?"
@@ -642,7 +646,7 @@ connectMochiMeter(session,incomingStream);
       mediaSlots.note
     )}
 
-    {!mode && mediaSlots.calls && createMochiPortal(
+    {false && !mode && mediaSlots.calls && createMochiPortal(
       <details
         className="td-mo-call-picker"
         onBlur={e=>{

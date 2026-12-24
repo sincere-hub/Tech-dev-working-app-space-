@@ -139,6 +139,10 @@ Deno.serve(async req => {
       return json({ text: data.text || "" });
     }
 
+    // DEVEN_CALLS_TEMPORARILY_DISABLED
+    // Voice-note transcription above remains enabled.
+    return json({ error: "Deven voice and video calls are temporarily unavailable." }, 503);
+
     const raw = await req.text();
 
     if (raw.length > 64000)

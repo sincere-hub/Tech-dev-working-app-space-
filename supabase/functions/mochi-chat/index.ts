@@ -202,7 +202,7 @@ Deno.serve(async req => {
           })),
           store:false,
           reasoning:{effort:"none"},
-          max_output_tokens:600
+          max_output_tokens:1800
         }),
         signal:AbortSignal.timeout(40000)
       }
@@ -232,7 +232,7 @@ Deno.serve(async req => {
         error:"Deven did not return an answer. Please retry."
       },502);
 
-    return json({reply:reply.slice(0,1800)});
+    return json({reply});
 
   }catch{
 

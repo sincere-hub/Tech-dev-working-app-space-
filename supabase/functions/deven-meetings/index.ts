@@ -140,6 +140,15 @@ async function attendee(
   );
 
   if(!r.ok){
+    /* TD_ATTENDEE_ERROR_LOG */
+
+    const reason = (await r.text().catch(() => ""))
+      .split(key).join("[REDACTED]")
+      .replace(/https?:\/\/[^\s"'<>]+/g, "[URL]")
+      .slice(0, 2000);
+
+    console.error("ATTENDEE_API_ERROR", r.status, reason);
+  
 
     throw Object.assign(
       Error("Attendee returned HTTP "+r.status),
@@ -919,7 +928,25 @@ Deno.serve(async req=>{
 
     if(previous)return json(previous);
 
+    /* TD_DEVEN_INTERACTIVE_MEETINGS_V1 */
+
+    const voiceEnabled=body.voice===true;
+
+    if(
+      voiceEnabled&&(
+        env("DEVEN_MEETING_VOICE_ENABLED")!=="1"||
+        !env("ATTENDEE_WEBHOOK_SECRET")
+      )
+    ){
+      return json({
+        error:"Interactive meeting voice is not configured."
+      },503);
+    }
+
     const inserted=await db.from(table).insert({
+
+      voice_enabled:voiceEnabled,
+    
       id:body.id,
       owner_id:owner,
       record_id:recordId,
@@ -960,6 +987,21 @@ const isZoom=
 
 const bot=await attendee("bots","POST",{
 
+      ...(voiceEnabled?{
+
+        webhooks:[{
+          url:env("SUPABASE_URL")+
+            "/functions/v1/deven-meeting-voice",
+
+          triggers:[
+            "transcript.update",
+            "chat_messages.update"
+          ]
+        }]
+
+      }:{}),
+    
+
   meeting_url:url,
 
   bot_name:"Deven - TechDev AI Notetaker",
@@ -989,12 +1031,13 @@ const bot=await attendee("bots","POST",{
     wait_for_host_to_start_meeting_timeout_seconds:600,
     only_participant_in_meeting_timeout_seconds:60,
     max_uptime_seconds:10800,
-    enable_closed_captions_timeout_seconds:0
   },
 
   bot_chat_message:{
     to:"everyone",
-    message:notice
+    message:notice+(voiceEnabled
+      ?" Spoken AI replies are enabled. Address me by saying Deven, followed by your question."
+      :"")
   }
 
 });
